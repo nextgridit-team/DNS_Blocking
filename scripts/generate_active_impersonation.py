@@ -16,6 +16,7 @@ import ssl
 import sys
 import warnings
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import asdict, dataclass
 from difflib import SequenceMatcher
 from html import unescape
@@ -30,6 +31,7 @@ from requests import Response
 from requests.exceptions import RequestException
 from urllib3.exceptions import InsecureRequestWarning
 
+import build_resolver
 import generate_twisted
 
 
@@ -210,6 +212,14 @@ def parse_args() -> argparse.Namespace:
         help="Optionally cap the number of candidate domains audited per target",
     )
     parser.add_argument(
+        "--nameservers",
+        default=None,
+        help=(
+            "Comma-separated build resolver addresses (host[:port]) used for every lookup. "
+            "Defaults to ACTIVE_IMPERSONATION_NAMESERVERS, then DNSTWIST_NAMESERVERS"
+        ),
+    )
+    parser.add_argument(
         "--reuse-report",
         default=None,
         help=(
@@ -233,6 +243,22 @@ def resolve_selected_targets(cli_targets: Sequence[str]) -> set[str]:
         if env_value.strip():
             values = [item.strip() for item in env_value.split(",")]
     return {value.strip().lower() for value in values if value.strip()}
+
+
+def resolve_nameservers(cli_value: Optional[str]) -> Optional[str]:
+    """Resolve the build resolver list from CLI or environment.
+
+    ``ACTIVE_IMPERSONATION_NAMESERVERS`` wins so this job can be pointed at a
+    different resolver than DNSTwist; otherwise the DNSTwist setting is reused.
+    """
+    for value in (
+        cli_value,
+        os.environ.get("ACTIVE_IMPERSONATION_NAMESERVERS", ""),
+        os.environ.get("DNSTWIST_NAMESERVERS", ""),
+    ):
+        if value and value.strip():
+            return value.strip()
+    return None
 
 
 def resolve_max_domains_per_target(cli_value: Optional[int]) -> Optional[int]:
@@ -1502,6 +1528,97 @@ def load_reused_report(report_path: Path) -> Tuple[Dict, List[Dict], List[AuditR
     return report, target_reports, all_results
 
 
+def build_resolution_scope(cli_value: Optional[str]) -> Tuple[Optional[str], AbstractContextManager]:
+    """Return the configured nameservers plus a scope that resolves through them.
+
+    Every lookup and connection in the run must go through the build resolver:
+    resolving through the LAN filtering resolver makes a blocked candidate
+    answer 0.0.0.0/REFUSED, which this audit records as OFFLINE.
+    """
+    nameservers = resolve_nameservers(cli_value)
+    if not nameservers:
+        LOGGER.warning(
+            "No build resolver configured (ACTIVE_IMPERSONATION_NAMESERVERS / "
+            "DNSTWIST_NAMESERVERS); name resolution uses the system resolver, which "
+            "may be the filtering resolver and misreport blocked candidates as OFFLINE"
+        )
+        return None, nullcontext()
+
+    parsed_nameservers = build_resolver.parse_nameservers(nameservers)
+    probe = build_resolver.require_unfiltered(build_resolver.probe(parsed_nameservers))
+    LOGGER.info(
+        "Resolving through build resolver %s (%s answered %s)",
+        nameservers,
+        probe.domain,
+        ", ".join(probe.addresses),
+    )
+    return nameservers, build_resolver.nameserver_resolution(parsed_nameservers)
+
+
+def run_target_audits(
+    targets: Sequence[Dict],
+    max_workers: int,
+    target_jobs: int,
+    connect_timeout: float,
+    read_timeout: float,
+    max_response_bytes: int,
+    max_domains_per_target: Optional[int],
+) -> Tuple[List[AuditResult], List[Dict], List[str]]:
+    """Audit every selected target and return results, target reports and warnings."""
+    all_results: List[AuditResult] = []
+    target_reports: List[Dict] = []
+    warnings_list: List[str] = []
+
+    with ThreadPoolExecutor(max_workers=target_jobs) as executor:
+        future_map = {
+            executor.submit(
+                audit_target,
+                target,
+                max_workers,
+                connect_timeout,
+                read_timeout,
+                max_response_bytes,
+                max_domains_per_target,
+            ): target
+            for target in targets
+        }
+
+        for future in as_completed(future_map):
+            target = future_map[future]
+            try:
+                target_report, results, target_warnings = future.result()
+            except Exception as exc:  # pragma: no cover - defensive safety net
+                warning = f"{target['service_id']} target audit crashed: {exc}"
+                LOGGER.exception("Unexpected target audit failure for %s", target["service_id"])
+                warnings_list.append(warning)
+                target_report = {
+                    "service_id": target["service_id"],
+                    "name": target["name"],
+                    "category": target["category"],
+                    "seed_domains": target["seed_domains"],
+                    "candidate_count": 0,
+                    "audited_count": 0,
+                    "visible_count": 0,
+                    "filtered_redirect_count": 0,
+                    "blocklist_count": 0,
+                    "blocklist_domains": [],
+                    "review_queue_count": 0,
+                    "review_queue_domains": [],
+                    "status_counts": empty_status_counts(),
+                    "baselines": [],
+                    "results": [],
+                    "note": "Target audit crashed before producing a report.",
+                }
+                results = []
+                target_warnings = [warning]
+
+            all_results.extend(results)
+            target_reports.append(target_report)
+            warnings_list.extend(target_warnings)
+
+    return all_results, target_reports, warnings_list
+
+
 def main() -> int:
     args = parse_args()
     configure_logging(args.verbose)
@@ -1556,6 +1673,7 @@ def main() -> int:
             DEFAULT_MAX_RESPONSE_BYTES,
         )
         max_domains_per_target = resolve_max_domains_per_target(args.max_domains_per_target)
+        nameservers, resolution_scope = build_resolution_scope(args.nameservers)
 
         targets = build_target_list(config_path, selected_targets)
         if not targets:
@@ -1567,56 +1685,16 @@ def main() -> int:
             target_jobs,
             max_workers,
         )
-        all_results: List[AuditResult] = []
-        target_reports: List[Dict] = []
-        warnings_list: List[str] = []
-
-        with ThreadPoolExecutor(max_workers=target_jobs) as executor:
-            future_map = {
-                executor.submit(
-                    audit_target,
-                    target,
-                    max_workers,
-                    connect_timeout,
-                    read_timeout,
-                    max_response_bytes,
-                    max_domains_per_target,
-                ): target
-                for target in targets
-            }
-
-            for future in as_completed(future_map):
-                target = future_map[future]
-                try:
-                    target_report, results, target_warnings = future.result()
-                except Exception as exc:  # pragma: no cover - defensive safety net
-                    warning = f"{target['service_id']} target audit crashed: {exc}"
-                    LOGGER.exception("Unexpected target audit failure for %s", target["service_id"])
-                    warnings_list.append(warning)
-                    target_report = {
-                        "service_id": target["service_id"],
-                        "name": target["name"],
-                        "category": target["category"],
-                        "seed_domains": target["seed_domains"],
-                        "candidate_count": 0,
-                        "audited_count": 0,
-                        "visible_count": 0,
-                        "filtered_redirect_count": 0,
-                        "blocklist_count": 0,
-                        "blocklist_domains": [],
-                        "review_queue_count": 0,
-                        "review_queue_domains": [],
-                        "status_counts": empty_status_counts(),
-                        "baselines": [],
-                        "results": [],
-                        "note": "Target audit crashed before producing a report.",
-                    }
-                    results = []
-                    target_warnings = [warning]
-
-                all_results.extend(results)
-                target_reports.append(target_report)
-                warnings_list.extend(target_warnings)
+        with resolution_scope:
+            all_results, target_reports, warnings_list = run_target_audits(
+                targets,
+                max_workers,
+                target_jobs,
+                connect_timeout,
+                read_timeout,
+                max_response_bytes,
+                max_domains_per_target,
+            )
 
         all_results.sort(
             key=lambda item: (-item.score, -float(item.content_similarity), item.target_name, item.domain)
@@ -1634,6 +1712,7 @@ def main() -> int:
                 "max_response_bytes": max_response_bytes,
                 "max_domains_per_target": max_domains_per_target,
                 "selected_targets": sorted(selected_targets),
+                "nameservers": nameservers,
             },
             warnings_list,
         )

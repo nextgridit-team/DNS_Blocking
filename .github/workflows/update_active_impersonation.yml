@@ -20,6 +20,10 @@ jobs:
       ACTIVE_IMPERSONATION_CONNECT_TIMEOUT: ${{ vars.ACTIVE_IMPERSONATION_CONNECT_TIMEOUT }}
       ACTIVE_IMPERSONATION_READ_TIMEOUT: ${{ vars.ACTIVE_IMPERSONATION_READ_TIMEOUT }}
       ACTIVE_IMPERSONATION_TARGETS: ${{ vars.ACTIVE_IMPERSONATION_TARGETS }}
+      # Every lookup and connection in this job must go through the build-side
+      # resolver from deploy/build-resolver. Through the LAN filtering resolver a
+      # blocked candidate answers 0.0.0.0/REFUSED and is recorded as OFFLINE.
+      ACTIVE_IMPERSONATION_NAMESERVERS: ${{ vars.ACTIVE_IMPERSONATION_NAMESERVERS || vars.DNSTWIST_NAMESERVERS || '127.0.0.1:5354' }}
       VENV_PATH: .venv-active-impersonation
 
     steps:
@@ -39,7 +43,10 @@ jobs:
         run: |
           python3 -m venv "$VENV_PATH"
           "$VENV_PATH/bin/python" -m pip install --upgrade pip
-          "$VENV_PATH/bin/python" -m pip install pytest requests
+          "$VENV_PATH/bin/python" -m pip install dnspython pytest requests
+
+      - name: Verify build resolver
+        run: "$VENV_PATH/bin/python" scripts/build_resolver.py --nameservers "$ACTIVE_IMPERSONATION_NAMESERVERS" --compare-system
 
       - name: Generate Active Impersonation Review
         run: "$VENV_PATH/bin/python scripts/generate_active_impersonation.py"

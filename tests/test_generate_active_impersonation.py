@@ -1,6 +1,8 @@
 from pathlib import Path
 import sys
 
+import pytest
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -434,3 +436,75 @@ def test_finalize_report_marks_no_promotions_cycle(tmp_path):
     assert "## Promotion Rule" in readme
     assert "No promotions this cycle" in readme
     assert "xn--gogle-1ta.com" in (tmp_path / "review_queue" / "review_candidates.txt").read_text(encoding="utf-8")
+
+
+def test_resolve_nameservers_prefers_cli_then_active_env_then_dnstwist(monkeypatch):
+    monkeypatch.delenv("ACTIVE_IMPERSONATION_NAMESERVERS", raising=False)
+    monkeypatch.delenv("DNSTWIST_NAMESERVERS", raising=False)
+    assert active_impersonation.resolve_nameservers(None) is None
+
+    monkeypatch.setenv("DNSTWIST_NAMESERVERS", "172.30.53.53")
+    assert active_impersonation.resolve_nameservers(None) == "172.30.53.53"
+
+    monkeypatch.setenv("ACTIVE_IMPERSONATION_NAMESERVERS", "127.0.0.1:5354")
+    assert active_impersonation.resolve_nameservers(None) == "127.0.0.1:5354"
+    assert active_impersonation.resolve_nameservers("10.0.0.1") == "10.0.0.1"
+
+
+def test_build_resolution_scope_refuses_a_filtering_resolver(monkeypatch):
+    def fake_probe(nameservers, domain="doubleclick.net", timeout=5.0):
+        return active_impersonation.build_resolver.ProbeResult(
+            domain=domain,
+            nameservers=nameservers,
+            addresses=("0.0.0.0",),
+            reason="doubleclick.net returned the sinkhole address 0.0.0.0: the resolver is filtering",
+        )
+
+    monkeypatch.setattr(active_impersonation.build_resolver, "probe", fake_probe)
+
+    with pytest.raises(active_impersonation.build_resolver.ResolverFilteringError, match="filtering"):
+        active_impersonation.build_resolution_scope("127.0.0.53")
+
+
+def test_build_resolution_scope_installs_the_configured_resolver(monkeypatch):
+    monkeypatch.setenv("ACTIVE_IMPERSONATION_NAMESERVERS", "127.0.0.1:5354")
+
+    def fake_probe(nameservers, domain="doubleclick.net", timeout=5.0):
+        return active_impersonation.build_resolver.ProbeResult(
+            domain=domain,
+            nameservers=nameservers,
+            addresses=("64.233.176.100",),
+        )
+
+    installed = []
+
+    class FakeScope:
+        def __enter__(self):
+            installed.append("enter")
+
+        def __exit__(self, *exc_info):
+            installed.append("exit")
+            return False
+
+    monkeypatch.setattr(active_impersonation.build_resolver, "probe", fake_probe)
+    monkeypatch.setattr(
+        active_impersonation.build_resolver,
+        "nameserver_resolution",
+        lambda nameservers: FakeScope(),
+    )
+
+    nameservers, scope = active_impersonation.build_resolution_scope(None)
+    assert nameservers == "127.0.0.1:5354"
+    with scope:
+        pass
+    assert installed == ["enter", "exit"]
+
+
+def test_build_resolution_scope_without_nameservers_is_a_noop(monkeypatch):
+    monkeypatch.delenv("ACTIVE_IMPERSONATION_NAMESERVERS", raising=False)
+    monkeypatch.delenv("DNSTWIST_NAMESERVERS", raising=False)
+
+    nameservers, scope = active_impersonation.build_resolution_scope(None)
+    assert nameservers is None
+    with scope:
+        pass

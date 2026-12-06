@@ -213,3 +213,40 @@ def test_main_does_not_prune_unselected_targets_on_partial_run(monkeypatch, tmp_
     assert generate_twisted.main() == 0
     assert unrelated.exists()
     assert "ad0be.com" in (lists_dir / "adobe.txt").read_text(encoding="utf-8")
+
+
+def test_require_build_resolver_rejects_a_filtering_resolver(monkeypatch):
+    def fake_probe(nameservers, domain="doubleclick.net", timeout=5.0):
+        return generate_twisted.build_resolver.ProbeResult(
+            domain=domain,
+            nameservers=nameservers,
+            addresses=("0.0.0.0",),
+            reason="doubleclick.net returned the sinkhole address 0.0.0.0: the resolver is filtering",
+        )
+
+    monkeypatch.setattr(generate_twisted.build_resolver, "probe", fake_probe)
+
+    with pytest.raises(RuntimeError, match="filtering"):
+        generate_twisted.require_build_resolver("127.0.0.53")
+
+
+def test_require_build_resolver_accepts_real_answers(monkeypatch):
+    def fake_probe(nameservers, domain="doubleclick.net", timeout=5.0):
+        return generate_twisted.build_resolver.ProbeResult(
+            domain=domain,
+            nameservers=nameservers,
+            addresses=("64.233.176.100",),
+        )
+
+    monkeypatch.setattr(generate_twisted.build_resolver, "probe", fake_probe)
+
+    generate_twisted.require_build_resolver("127.0.0.1:5354")
+
+
+def test_require_build_resolver_leaves_doh_urls_to_dnstwist(monkeypatch):
+    def unexpected_probe(*args, **kwargs):  # pragma: no cover - must not be called
+        raise AssertionError("DoH URLs cannot be probed with a plain DNS query")
+
+    monkeypatch.setattr(generate_twisted.build_resolver, "probe", unexpected_probe)
+
+    generate_twisted.require_build_resolver("https://dns.google/dns-query")

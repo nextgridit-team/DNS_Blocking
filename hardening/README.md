@@ -53,10 +53,10 @@ If you want DNSTwist to query a resolver you control, set `DNSTWIST_NAMESERVERS`
 Example:
 
 ```bash
-DNSTWIST_NAMESERVERS=192.168.100.5 DNSTWIST_JOBS=2 python3 scripts/generate_twisted.py
+DNSTWIST_NAMESERVERS=127.0.0.1:5354 DNSTWIST_JOBS=2 python3 scripts/generate_twisted.py
 ```
 
-If that resolver lives on a private address like `192.168.100.5`, the scheduled workflow should run on a **self-hosted runner inside your home network**. GitHub-hosted runners cannot reach private LAN IPs.
+That resolver must **not** be the filtering resolver these lists feed: a blocked candidate answers `0.0.0.0` there and DNSTwist reports it as unregistered. `deploy/build-resolver` runs a recursive unbound on `127.0.0.1:5354` (container-internal only) for exactly this job.
 
 ## Categories
 
