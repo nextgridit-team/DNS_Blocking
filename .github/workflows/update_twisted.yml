@@ -40,7 +40,7 @@ jobs:
         run: |
           python3 -m venv "$VENV_PATH"
           "$VENV_PATH/bin/python" -m pip install --upgrade pip
-          "$VENV_PATH/bin/python" -m pip install dnstwist dnspython pytest
+          "$VENV_PATH/bin/python" -m pip install -r requirements-dev.txt
 
       - name: Verify build resolver
         run: $VENV_PATH/bin/python scripts/build_resolver.py --nameservers "$DNSTWIST_NAMESERVERS" --compare-system

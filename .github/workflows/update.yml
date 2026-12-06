@@ -32,7 +32,7 @@ jobs:
           
       - name: Install dependencies
         run: |
-          pip install requests pytest
+          pip install -r requirements-dev.txt
           
       - name: Make update script executable
         run: chmod +x ./update.sh
