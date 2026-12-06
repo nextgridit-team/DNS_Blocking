@@ -1677,6 +1677,80 @@ def write_unavailable_sources_report(failures: List[Dict[str, Optional[str]]]) -
         logger.warning("Could not write unavailable-source report to %s: %s", path, e)
 
 
+def build_run_summary(
+    profile_summaries: Optional[Dict[str, Dict]] = None,
+    failures: Optional[List[Dict[str, Optional[str]]]] = None,
+    skipped: Optional[List[str]] = None,
+    status: str = "ok",
+    error: Optional[str] = None,
+) -> Dict:
+    """Build the machine-readable per-source report for this run.
+
+    The workflow turns this into a job summary and, on failure, into the body of
+    the tracking issue, so it records every source that was written (with its
+    entry count), every source that could not be read, and every source dropped
+    for falling below its entry floor.
+    """
+    sources: Dict[str, Dict] = {}
+
+    for summary in (profile_summaries or {}).values():
+        for stat in summary.get("service_stats") or []:
+            service_id = str(stat.get("service"))
+            entries = int(stat.get("domains") or 0)
+            row = sources.get(service_id)
+            if row is None:
+                sources[service_id] = {
+                    "service": service_id,
+                    "group": stat.get("group"),
+                    "status": "ok",
+                    "entries": entries,
+                }
+            elif entries > int(row.get("entries") or 0):
+                row["entries"] = entries
+
+    skipped_ids = set(skipped or ())
+    for service_id in skipped_ids:
+        row = sources.setdefault(
+            service_id,
+            {"service": service_id, "group": None, "status": "skipped", "entries": 0},
+        )
+        row["status"] = "skipped"
+        row["reason"] = "dropped below its min_entries floor"
+
+    for entry in failures or []:
+        name = entry.get("service") or entry.get("url") or "unknown"
+        row = sources.setdefault(
+            str(name),
+            {"service": str(name), "group": None, "status": "failed", "entries": None},
+        )
+        if row["status"] == "skipped":
+            # A floor failure is a skip, not an unreadable feed.
+            row["url"] = entry.get("url")
+            continue
+        row["status"] = "failed"
+        row["reason"] = entry.get("reason")
+        row["url"] = entry.get("url")
+
+    return {
+        "generated_at": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "status": status,
+        "error": error,
+        "sources": sorted(sources.values(), key=lambda item: str(item["service"])),
+    }
+
+
+def write_run_summary(payload: Dict) -> None:
+    """Write the run report to ``$DNSB_RUN_SUMMARY`` for the CI summary step."""
+    destination = os.environ.get("DNSB_RUN_SUMMARY")
+    if not destination:
+        return
+    path = Path(destination)
+    try:
+        atomic_write_text(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    except OSError as e:
+        logger.warning("Could not write run summary to %s: %s", path, e)
+
+
 # Client errors that a retry can still fix: a timeout or a rate limit.
 RETRYABLE_CLIENT_STATUSES = frozenset({408, 429})
 
@@ -2705,6 +2779,8 @@ def main():
             timestamp,
         )
 
+    write_run_summary(build_run_summary(profile_summaries, SOURCE_FAILURES, below_floor))
+
     print("\n" + "=" * 70)
     print("✅ UPDATE COMPLETE!")
     print("=" * 70)
@@ -2724,4 +2800,9 @@ if __name__ == "__main__":
         logger.info("\nOperation cancelled by user")
     except Exception as e:
         logger.exception(f"Fatal error: {e}")
+        # The workflow's alarm step reads this report to name the failing
+        # sources; without it a dead run is just a red row in the run history.
+        write_run_summary(
+            build_run_summary(failures=SOURCE_FAILURES, status="failed", error=str(e))
+        )
         raise
