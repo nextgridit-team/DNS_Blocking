@@ -3,6 +3,11 @@ name: Subdomain Enumeration per Domain File (Parallel)
 on:
   workflow_dispatch:
 
+# Same output tree as update.yml and build_service_cats.yml (services/).
+concurrency:
+  group: publish-blocklists
+  cancel-in-progress: false
+
 jobs:
   prepare:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
@@ -120,17 +125,35 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}.git
 
-          # Fetch the latest main branch (do NOT reset)
-          git fetch origin main
-
-          # Merge latest changes from main to prevent conflicts
-          git merge --strategy-option ours origin/main || true
-
           # Stage and commit changes if any exist
           git add services/
-          if ! git diff --cached --quiet; then
-            git commit -m "Update blocklists - $(date +'%Y-%m-%d %H:%M:%S UTC')"
-            git push --force-with-lease origin main
-          else
+          if git diff --cached --quiet; then
             echo "No changes to commit."
+            exit 0
           fi
+          git commit -m "Update blocklists - $(date +'%Y-%m-%d %H:%M:%S UTC')"
+
+          # Another publisher can land on main while this batch runs. Rebase onto
+          # the new tip and retry, instead of settling conflicts in favour of
+          # this run and overwriting main: that erased a concurrent commit
+          # whenever the merge aborted on local changes.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if push_out=$(git push origin HEAD:main 2>&1); then
+              echo "$push_out"
+              exit 0
+            fi
+            echo "$push_out"
+            case "$push_out" in
+              *rejected*|*"non-fast-forward"*|*"fetch first"*) ;;
+              *)
+                echo "Push failed for a reason unrelated to a concurrent update." >&2
+                exit 1
+                ;;
+            esac
+            echo "Push raced with another update; retrying after rebase (attempt $attempt of 5)."
+            sleep $(( attempt * 5 ))
+          done
+          echo "Could not publish to main after 5 attempts." >&2
+          exit 1

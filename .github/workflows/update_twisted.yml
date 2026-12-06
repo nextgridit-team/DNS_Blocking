@@ -4,6 +4,12 @@ on:
     - cron: '0 4 * * 0,2,4,6'
   workflow_dispatch:
 
+# Shared with update_active_impersonation.yml: both publish under hardening/,
+# so they queue behind each other instead of racing on the same push.
+concurrency:
+  group: publish-hardening
+  cancel-in-progress: false
+
 jobs:
   update-hardening:
     # Default to a standard Linux self-hosted runner so private resolvers on the
@@ -51,4 +57,31 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}.git
           git add hardening/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update hardening lists" && git push)
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Update hardening lists"
+          # Another publisher can land on main while this job runs. Rebase onto
+          # the new tip and retry the push instead of failing the run, so both
+          # sets of changes survive.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if push_out=$(git push origin HEAD:main 2>&1); then
+              echo "$push_out"
+              exit 0
+            fi
+            echo "$push_out"
+            case "$push_out" in
+              *rejected*|*"non-fast-forward"*|*"fetch first"*) ;;
+              *)
+                echo "Push failed for a reason unrelated to a concurrent update." >&2
+                exit 1
+                ;;
+            esac
+            echo "Push raced with another update; retrying after rebase (attempt $attempt of 5)."
+            sleep $(( attempt * 5 ))
+          done
+          echo "Could not publish to main after 5 attempts." >&2
+          exit 1
