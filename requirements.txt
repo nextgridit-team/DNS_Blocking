@@ -1,0 +1,14 @@
+# Runtime dependencies for the DNS_Blocking pipeline.
+#
+# Every workflow installs from this manifest (and requirements-dev.txt for the
+# test runner) instead of naming packages inline, and local runs use it too:
+#
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+#
+# dnstwist is pinned because scripts/generate_twisted.py shells out to its CLI
+# (`--registered --format json --threads --nameservers --fuzzers --dictionary
+# --tld`); an unpinned upgrade can change that surface and silently empty the
+# hardening lists. tests/test_dependency_manifest.py smoke-tests the flags.
+dnspython==2.9.2
+dnstwist==20250130
+requests==2.34.2

@@ -1,0 +1,4 @@
+# Development/test dependencies. Includes the runtime manifest so a fresh venv
+# built from this file can run both the pipeline and `pytest -q tests`.
+-r requirements.txt
+pytest==9.2.0

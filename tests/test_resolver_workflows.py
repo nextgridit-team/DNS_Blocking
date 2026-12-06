@@ -45,7 +45,9 @@ def test_active_impersonation_job_defaults_to_the_build_resolver():
     assert "ACTIVE_IMPERSONATION_NAMESERVERS" in _step_body(text, "Verify build resolver")
 
 
-def test_resolver_workflows_install_dnspython():
+def test_resolver_workflows_install_from_the_manifest():
+    manifest = (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8")
+    assert "dnspython==" in manifest
     for name in ("update_twisted.yml", "update_active_impersonation.yml"):
         install = [
             line
@@ -53,4 +55,4 @@ def test_resolver_workflows_install_dnspython():
             if "pip install" in line and "--upgrade pip" not in line
         ]
         assert install, name
-        assert all("dnspython" in line for line in install), name
+        assert all("-r requirements-dev.txt" in line for line in install), name
