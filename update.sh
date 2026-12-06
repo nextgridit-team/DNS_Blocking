@@ -1,5 +1,12 @@
 set -e
 
+# Optional feeds may be down without failing the build. The generator records
+# which ones, and the validator skips the "file must exist" check for them so a
+# stale-but-good list survives until the feed returns.
+DNSB_UNAVAILABLE_SOURCES="$(mktemp -t dnsb-unavailable-XXXXXX.json)"
+export DNSB_UNAVAILABLE_SOURCES
+trap 'rm -f "$DNSB_UNAVAILABLE_SOURCES"' EXIT
+
 
 #echo "Building services.json"
 #python scripts/build_services.py
