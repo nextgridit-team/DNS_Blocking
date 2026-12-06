@@ -700,7 +700,10 @@ def main() -> int:
         atomic_write_text(out_path, content)
         logger.info("Saved %d exact host(s) to %s", count, out_path)
 
-    prune_unexpected_outputs([path for path, _, _ in pending_writes] + kept_previous)
+    if selected_targets:
+        logger.info("Partial run (--target); leaving lists for unselected targets untouched")
+    else:
+        prune_unexpected_outputs([path for path, _, _ in pending_writes] + kept_previous)
 
     generate_readme(timestamp, target_stats, category_stats, nameservers, job_count)
     write_report(

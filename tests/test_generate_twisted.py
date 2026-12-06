@@ -185,3 +185,31 @@ def test_main_keeps_published_list_for_empty_target_and_prunes_stale_files(monke
     published = {entry["service_id"]: entry["published"] for entry in report["targets"]}
     assert published == {"adobe": True, "paypal": False}
     assert any("paypal produced no live lookalike domains" in warning for warning in report["warnings"])
+
+
+def test_main_does_not_prune_unselected_targets_on_partial_run(monkeypatch, tmp_path):
+    hardening_dir = tmp_path / "hardening"
+    lists_dir = hardening_dir / "lists" / "brand_impersonation"
+    lists_dir.mkdir(parents=True)
+    unrelated = lists_dir / "retired.txt"
+    unrelated.write_text("# old run\n\n0.0.0.0 retired.example\n", encoding="utf-8")
+
+    _point_module_at(monkeypatch, hardening_dir)
+    config = _write_hardening_config(
+        tmp_path / "targets.json",
+        [
+            {"service_id": "adobe", "name": "Adobe", "seed_domains": ["adobe.com"]},
+            {"service_id": "paypal", "name": "PayPal", "seed_domains": ["paypal.com"]},
+        ],
+    )
+
+    def fake_execute_seed_jobs(targets, nameservers, thread_override, job_count):
+        assert [target["service_id"] for target in targets] == ["adobe"]
+        return {(0, 0): {"seed_domain": "adobe.com", "count": 1, "skipped": False, "domains": {"ad0be.com"}, "warning": None}}, []
+
+    monkeypatch.setattr(generate_twisted, "execute_seed_jobs", fake_execute_seed_jobs)
+    monkeypatch.setattr(sys, "argv", ["generate_twisted.py", "--config", str(config), "--target", "adobe"])
+
+    assert generate_twisted.main() == 0
+    assert unrelated.exists()
+    assert "ad0be.com" in (lists_dir / "adobe.txt").read_text(encoding="utf-8")
