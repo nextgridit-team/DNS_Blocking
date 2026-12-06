@@ -73,7 +73,9 @@ jobs:
       - name: Open or update the failure tracking issue
         if: failure()
         env:
-          GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
+          # `issues: write` above authorises the alarm; the PAT fallback this
+          # replaced only ever turned a stale secret into a silent failure.
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/ci_report.py issue \
             --workflow "$GITHUB_WORKFLOW" \

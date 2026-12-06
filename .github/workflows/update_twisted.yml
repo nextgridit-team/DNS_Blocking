@@ -33,7 +33,11 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.PAT_TOKEN }}
+          # The automatic token plus `permissions: contents: write` above is
+          # enough to publish to this repository. The PAT this used to carry
+          # was a long-lived secret that expired and 403'd every push (#2).
+          token: ${{ github.token }}
+          persist-credentials: true
 
       - name: Check local Python
         run: |
@@ -66,7 +70,9 @@ jobs:
       - name: Open or update the failure tracking issue
         if: failure()
         env:
-          GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
+          # `issues: write` above authorises the alarm; the PAT fallback this
+          # replaced only ever turned a stale secret into a silent failure.
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/ci_report.py issue \
             --workflow "$GITHUB_WORKFLOW" \
@@ -77,7 +83,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}.git
+          # No remote rewrite: checkout's persisted github.token credential is
+          # the push credential, and it respects `permissions: contents: write`.
           git add hardening/
           if git diff --quiet && git diff --staged --quiet; then
             echo "No changes to commit."
