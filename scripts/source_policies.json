@@ -7,6 +7,7 @@
     "must_exist": false,
     "max_delta_pct": 50,
     "min_baseline_count_for_delta": 5,
+    "required": true,
     "exclude_exact": [],
     "exclude_suffix": [],
     "required_domains": []
@@ -280,18 +281,21 @@
     "openphish": {
       "group": "phishing",
       "must_exist": true,
+      "required": false,
       "allow_shared_hosts": true,
       "max_delta_pct": 70
     },
     "phishing_army": {
       "group": "phishing",
       "must_exist": true,
+      "required": false,
       "allow_shared_hosts": true,
       "max_delta_pct": 70
     },
     "phishtank": {
       "group": "phishing",
       "must_exist": true,
+      "required": false,
       "allow_shared_hosts": true,
       "max_delta_pct": 70
     },
@@ -336,12 +340,14 @@
     "threatfox": {
       "group": "malware",
       "must_exist": true,
+      "required": false,
       "allow_shared_hosts": true,
       "max_delta_pct": 1000
     },
     "urlhaus": {
       "group": "malware",
       "must_exist": true,
+      "required": false,
       "allow_shared_hosts": true,
       "max_delta_pct": 150
     },

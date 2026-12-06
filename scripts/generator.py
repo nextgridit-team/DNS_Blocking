@@ -33,7 +33,7 @@ from io import StringIO, BytesIO
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
-from typing import Set, Dict, List, Optional, cast
+from typing import Set, Dict, List, Optional, Tuple, cast
 from urllib.parse import quote, urlparse
 
 # -----------------------------
@@ -1043,6 +1043,7 @@ def merge_policy_layers(*layers: Optional[Dict]) -> Dict:
         "forbid_public_suffix_entries": True,
         "allow_shared_hosts": False,
         "must_exist": False,
+        "required": True,
         "max_delta_pct": None,
         "min_baseline_count_for_delta": 5,
         "exclude_exact": [],
@@ -1057,6 +1058,7 @@ def merge_policy_layers(*layers: Optional[Dict]) -> Dict:
         "forbid_public_suffix_entries",
         "allow_shared_hosts",
         "must_exist",
+        "required",
         "max_delta_pct",
         "min_baseline_count_for_delta",
         "group",
@@ -1519,22 +1521,40 @@ def write_rpz_file(
 # Fetchers with retry logic
 # -----------------------------
 #: Every upstream URL that could not be read in this run. The generator refuses
-#: to write outputs while this is non-empty, so a dead source can never replace
-#: (or prune) the previously published lists.
-SOURCE_FAILURES: List[Dict[str, str]] = []
+#: to write outputs while a *required* source is outstanding, and keeps the last
+#: good file for any optional source that failed.
+SOURCE_FAILURES: List[Dict[str, Optional[str]]] = []
+
+#: Previous output files for these services are kept even though this run did not
+#: rewrite them, so an optional feed outage cannot delete a published list.
+PRUNE_PROTECTED_SERVICES: Set[str] = set()
+
+#: An optional source may be unavailable without failing the build, but a run
+#: where several optional feeds are gone means something systemic is wrong.
+MAX_OPTIONAL_SOURCE_FAILURES = 3
 
 
-def record_source_failure(url: str, reason: str) -> None:
+def record_source_failure(url: str, reason: str, service: Optional[str] = None) -> None:
     """Record an upstream that could not be read, deduplicated by URL."""
     for entry in SOURCE_FAILURES:
         if entry["url"] == url:
             entry["reason"] = reason
+            if service:
+                entry["service"] = service
             return
-    SOURCE_FAILURES.append({"url": url, "reason": reason})
+    SOURCE_FAILURES.append({"url": url, "reason": reason, "service": service})
 
 
 class SourceUnavailableError(RuntimeError):
     """Raised when one or more upstream sources could not be read."""
+
+
+def tag_source_failure(url: str, service: str) -> None:
+    """Attach a service id to an already-recorded failure for the same URL."""
+    for entry in SOURCE_FAILURES:
+        if entry["url"] == url:
+            entry["service"] = service
+            return
 
 
 def clear_source_failure(url: str) -> None:
@@ -1542,15 +1562,73 @@ def clear_source_failure(url: str) -> None:
     SOURCE_FAILURES[:] = [entry for entry in SOURCE_FAILURES if entry["url"] != url]
 
 
-def assert_no_source_failures(failures: Optional[List[Dict[str, str]]] = None) -> None:
-    """Refuse to write outputs when any source failed to load."""
+def is_source_required(service_id: Optional[str], policies: Optional[Dict]) -> bool:
+    """Return True when a service must load for the run to be considered good."""
+    if not service_id:
+        # An untagged failure cannot be proven survivable, so treat it as required.
+        return True
+    if not policies:
+        return True
+    service_policy = policies.get("services", {}).get(service_id, {})
+    group = service_policy.get("group")
+    effective = get_effective_policy(policies, group, service_id)
+    return bool(effective.get("required", True))
+
+
+def split_source_failures(
+    failures: Optional[List[Dict[str, Optional[str]]]] = None,
+    policies: Optional[Dict] = None,
+) -> Tuple[List[Dict[str, Optional[str]]], List[Dict[str, Optional[str]]]]:
+    """Split recorded failures into (required, optional) buckets."""
     recorded = SOURCE_FAILURES if failures is None else failures
-    if not recorded:
+    required: List[Dict[str, Optional[str]]] = []
+    optional: List[Dict[str, Optional[str]]] = []
+    for entry in recorded:
+        bucket = required if is_source_required(entry.get("service"), policies) else optional
+        bucket.append(entry)
+    return required, optional
+
+
+def assert_no_source_failures(
+    failures: Optional[List[Dict[str, Optional[str]]]] = None,
+    policies: Optional[Dict] = None,
+) -> List[Dict[str, Optional[str]]]:
+    """Refuse to write outputs when a required source failed; return optional failures."""
+    required, optional = split_source_failures(failures, policies)
+
+    if required:
+        details = "; ".join(f"{item['url']} ({item['reason']})" for item in required)
+        raise SourceUnavailableError(
+            f"{len(required)} required source(s) could not be read, refusing to write outputs: {details}"
+        )
+
+    if len(optional) > MAX_OPTIONAL_SOURCE_FAILURES:
+        details = "; ".join(f"{item['url']} ({item['reason']})" for item in optional)
+        raise SourceUnavailableError(
+            f"{len(optional)} optional source(s) could not be read, more than the "
+            f"{MAX_OPTIONAL_SOURCE_FAILURES} this run tolerates: {details}"
+        )
+
+    for item in optional:
+        logger.warning(
+            "Optional source unavailable, keeping its previous output: %s (%s)",
+            item.get("service") or item["url"],
+            item["reason"],
+        )
+
+    return optional
+
+
+def write_unavailable_sources_report(failures: List[Dict[str, Optional[str]]]) -> None:
+    """Publish optional-source failures for the validator and the job summary."""
+    destination = os.environ.get("DNSB_UNAVAILABLE_SOURCES")
+    if not destination:
         return
-    details = "; ".join(f"{item['url']} ({item['reason']})" for item in recorded)
-    raise SourceUnavailableError(
-        f"{len(recorded)} source(s) could not be read, refusing to write outputs: {details}"
-    )
+    path = Path(destination)
+    try:
+        atomic_write_text(path, json.dumps(failures, indent=2, sort_keys=True) + "\n")
+    except OSError as e:
+        logger.warning("Could not write unavailable-source report to %s: %s", path, e)
 
 
 def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIMEOUT) -> Optional[any]:
@@ -1687,6 +1765,11 @@ def prune_stale_outputs(profile_name: str, written_paths: Set[Path]) -> List[Pat
     removed: List[Path] = []
     for path in iter_profile_output_files(profile_name):
         if path.resolve() in written:
+            continue
+        if path.stem in PRUNE_PROTECTED_SERVICES:
+            logger.warning(
+                "Keeping previous output for unavailable source %s: %s", path.stem, path
+            )
             continue
         path.unlink()
         removed.append(path)
@@ -2200,6 +2283,7 @@ def main():
         logger.info(f"Phishing Army: {len(pa_domains)} domains")
     else:
         logger.error("Failed to fetch Phishing Army data")
+        tag_source_failure(PHISHING_ARMY_URL, "phishing_army")
 
     # OpenPhish
     openphish_text = fetch_text(OPENPHISH_URL)
@@ -2211,6 +2295,7 @@ def main():
         logger.info(f"OpenPhish: {len(op_domains)} domains")
     else:
         logger.error("Failed to fetch OpenPhish data")
+        tag_source_failure(OPENPHISH_URL, "openphish")
 
     # PhishTank
     phishtank_json = fetch_json(PHISHTANK_URL)
@@ -2230,6 +2315,7 @@ def main():
         logger.info(f"PhishTank: {len(pt_domains)} domains")
     else:
         logger.error("Failed to fetch PhishTank data")
+        tag_source_failure(PHISHTANK_URL, "phishtank")
 
     # -----------------------------
     # MALWARE FEEDS (per-source + aggregated)
@@ -2268,6 +2354,7 @@ def main():
         logger.info(f"ThreatFox: {len(all_threatfox_domains)} domains")
     else:
         logger.error("Failed to fetch ThreatFox data")
+        tag_source_failure(THREATFOX_URL, "threatfox")
 
     # URLhaus - malware distribution
     urlhaus_csv = fetch_text(URLHAUS_URL)
@@ -2282,6 +2369,7 @@ def main():
             logger.warning("URLhaus returned no valid domains after parsing")
     else:
         logger.error("Failed to fetch URLhaus data")
+        tag_source_failure(URLHAUS_URL, "urlhaus")
 
     # SSL Blacklist - certificate/IP intelligence rather than hostname domains
     logger.info(
@@ -2510,10 +2598,17 @@ def main():
     # -----------------------------
     # GENERATE ALL OUTPUT TIERS
     # -----------------------------
-    # Refuse to touch the published tree if any upstream could not be read: the
-    # old flow deleted every generated file first, so one dead feed wiped good
-    # lists before validation ever saw them.
-    assert_no_source_failures()
+    # Refuse to touch the published tree if a required upstream could not be read
+    # (the old flow deleted every generated file first, so one dead feed wiped good
+    # lists before validation ever saw them). Optional feeds may miss a run: their
+    # last good file is kept and reported instead of being pruned.
+    optional_failures = assert_no_source_failures(policies=source_policies)
+    for failure in optional_failures:
+        service_id = failure.get("service")
+        if service_id:
+            PRUNE_PROTECTED_SERVICES.add(service_id)
+    if optional_failures:
+        write_unavailable_sources_report(optional_failures)
 
     profile_summaries = {}
     for profile_name in OUTPUT_PROFILES:

@@ -427,7 +427,7 @@ def test_assert_no_source_failures_names_every_dead_source():
         generator.assert_no_source_failures(failures)
     except generator.SourceUnavailableError as exc:
         message = str(exc)
-        assert "2 source(s)" in message
+        assert "2 required source(s)" in message
         assert "threatfox.abuse.ch" in message
         assert "urlhaus.abuse.ch" in message
     else:
@@ -442,9 +442,129 @@ def test_record_source_failure_deduplicates_and_can_be_cleared(monkeypatch):
     generator.record_source_failure("https://a.example/feed", "timeout")
     generator.record_source_failure("https://a.example/feed", "410 Gone")
 
-    assert generator.SOURCE_FAILURES == [{"url": "https://a.example/feed", "reason": "410 Gone"}]
+    assert generator.SOURCE_FAILURES == [
+        {"url": "https://a.example/feed", "reason": "410 Gone", "service": None}
+    ]
 
     generator.clear_source_failure("https://a.example/feed")
 
     assert generator.SOURCE_FAILURES == []
     generator.assert_no_source_failures()
+
+
+# -----------------------------
+# Required vs optional sources (issue #9)
+# -----------------------------
+def make_policies():
+    return {
+        "defaults": {"required": True},
+        "categories": {},
+        "services": {
+            "core_list": {"group": "malware", "must_exist": True},
+            "flaky_feed": {"group": "malware", "must_exist": True, "required": False},
+        },
+    }
+
+
+def test_required_source_failure_aborts_build_naming_only_that_source():
+    failures = [
+        {"url": "https://core.example/list.txt", "reason": "500 Server Error", "service": "core_list"},
+        {"url": "https://flaky.example/feed", "reason": "410 Gone", "service": "flaky_feed"},
+    ]
+
+    try:
+        generator.assert_no_source_failures(failures, make_policies())
+    except generator.SourceUnavailableError as exc:
+        message = str(exc)
+        assert "1 required source(s)" in message
+        assert "core.example" in message
+        assert "flaky.example" not in message
+    else:
+        raise AssertionError("expected SourceUnavailableError for a required source")
+
+
+def test_optional_source_failure_is_tolerated_and_reported():
+    failures = [{"url": "https://flaky.example/feed", "reason": "410 Gone", "service": "flaky_feed"}]
+
+    optional = generator.assert_no_source_failures(failures, make_policies())
+
+    assert [item["service"] for item in optional] == ["flaky_feed"]
+
+
+def test_too_many_optional_failures_aborts_build():
+    failures = [
+        {"url": f"https://flaky{i}.example/feed", "reason": "timeout", "service": "flaky_feed"}
+        for i in range(generator.MAX_OPTIONAL_SOURCE_FAILURES + 1)
+    ]
+
+    try:
+        generator.assert_no_source_failures(failures, make_policies())
+    except generator.SourceUnavailableError as exc:
+        assert "optional source(s) could not be read" in str(exc)
+    else:
+        raise AssertionError("expected SourceUnavailableError when too many optional feeds fail")
+
+
+def test_untagged_failure_is_treated_as_required():
+    failures = [{"url": "https://unknown.example/feed", "reason": "boom"}]
+
+    try:
+        generator.assert_no_source_failures(failures, make_policies())
+    except generator.SourceUnavailableError as exc:
+        assert "required source(s)" in str(exc)
+    else:
+        raise AssertionError("an untagged failure must not be assumed optional")
+
+
+def test_is_source_required_inherits_from_defaults():
+    policies = make_policies()
+    assert generator.is_source_required("core_list", policies) is True
+    assert generator.is_source_required("flaky_feed", policies) is False
+    assert generator.is_source_required("unlisted_service", policies) is True
+
+
+def test_prune_keeps_previous_output_of_an_unavailable_source(tmp_path, monkeypatch):
+    lists_dir = tmp_path / "lists"
+    categories_dir = tmp_path / "categories"
+    recommended_dir = tmp_path / "recommended"
+    stale = lists_dir / "malware" / "flaky_feed.txt"
+    stale.parent.mkdir(parents=True, exist_ok=True)
+    stale.write_text("0.0.0.0 still-blocked.example\n", encoding="utf-8")
+    orphan = lists_dir / "malware" / "removed_source.txt"
+    orphan.write_text("0.0.0.0 old.example\n", encoding="utf-8")
+
+    profile = {
+        "lists_dir": lists_dir,
+        "categories_dir": categories_dir,
+        "recommended_dir": recommended_dir,
+        "file_extension": ".txt",
+    }
+    monkeypatch.setattr(generator, "get_output_profile", lambda name: profile)
+    monkeypatch.setattr(generator, "PRUNE_PROTECTED_SERVICES", {"flaky_feed"})
+
+    removed = generator.prune_stale_outputs("services", set())
+
+    assert [path.name for path in removed] == ["removed_source.txt"]
+    assert stale.exists()
+    assert not orphan.exists()
+
+
+def test_validate_skips_required_file_check_for_unavailable_source(tmp_path, monkeypatch):
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import validate_lists
+
+    profile = {
+        "lists_dir": tmp_path / "lists",
+        "categories_dir": tmp_path / "categories",
+        "include_groups": None,
+        "file_extension": ".txt",
+    }
+    policies = make_policies()
+
+    without_outage = validate_lists.expected_service_paths(policies, profile)
+    with_outage = validate_lists.expected_service_paths(
+        policies, profile, {"flaky_feed": {"service": "flaky_feed", "url": "u", "reason": "410"}}
+    )
+
+    assert [service for _, service, _ in without_outage] == ["core_list", "flaky_feed"]
+    assert [service for _, service, _ in with_outage] == ["core_list"]

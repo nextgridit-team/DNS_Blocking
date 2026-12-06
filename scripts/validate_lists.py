@@ -2,6 +2,7 @@
 """Validate generated blocklist outputs against repo quality policies."""
 
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -269,12 +270,42 @@ def validate_file(path: Path, profile_name: str, profile: Dict[str, object], pol
     return summary, issues
 
 
-def expected_service_paths(policies: Dict, profile: Dict[str, object]) -> List[Tuple[str, str, Path]]:
+def load_unavailable_sources() -> Dict[str, Dict]:
+    """Read the optional-source outages the generator recorded for this run."""
+    location = os.environ.get("DNSB_UNAVAILABLE_SOURCES")
+    if not location:
+        return {}
+    path = Path(location)
+    if not path.exists():
+        return {}
+    try:
+        entries = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"Could not read unavailable-source report {path}: {e}", file=sys.stderr)
+        return {}
+    if not isinstance(entries, list):
+        return {}
+    return {
+        entry["service"]: entry
+        for entry in entries
+        if isinstance(entry, dict) and entry.get("service")
+    }
+
+
+def expected_service_paths(
+    policies: Dict,
+    profile: Dict[str, object],
+    unavailable: Optional[Dict[str, Dict]] = None,
+) -> List[Tuple[str, str, Path]]:
     """Return required generated service files for a given output profile."""
     include_groups = profile.get("include_groups")
+    unavailable = unavailable or {}
     paths = []
     for service_id, policy in policies.get("services", {}).items():
         if not isinstance(policy, dict) or not policy.get("must_exist"):
+            continue
+        if service_id in unavailable:
+            # Its last published file is intentionally kept by the generator.
             continue
         group = policy.get("group")
         if not group:
@@ -303,7 +334,8 @@ def validate_profile(profile_name: str, policies: Dict) -> Tuple[Dict, List[Dict
     issues: List[Dict] = []
     file_summaries: List[Dict] = []
 
-    for group, service_id, expected_path in expected_service_paths(policies, profile):
+    unavailable = load_unavailable_sources()
+    for group, service_id, expected_path in expected_service_paths(policies, profile, unavailable):
         if not expected_path.exists():
             issues.append(
                 build_issue(
@@ -328,6 +360,7 @@ def validate_profile(profile_name: str, policies: Dict) -> Tuple[Dict, List[Dict
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "profile": profile_name,
         "status": "passed" if not issues else "failed",
+        "unavailable_sources": sorted(unavailable.values(), key=lambda item: item["service"]),
         "summary": {
             "files_checked": len(file_summaries),
             "issues": len(issues),
@@ -357,6 +390,13 @@ def main() -> int:
             f"{profile_name}: checked {report['summary']['files_checked']} files, "
             f"{report['summary']['issues']} issue(s)"
         )
+
+    unavailable = load_unavailable_sources()
+    if unavailable:
+        print("Optional sources unavailable this run (previous files kept):")
+        for service_id in sorted(unavailable):
+            entry = unavailable[service_id]
+            print(f"  - {service_id}: {entry.get('reason')} ({entry.get('url')})")
 
     if all_issues:
         for issue in all_issues:
