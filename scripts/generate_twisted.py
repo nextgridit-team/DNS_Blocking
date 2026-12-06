@@ -7,7 +7,6 @@ import argparse
 import json
 import logging
 import os
-import shutil
 import subprocess
 import sys
 from collections import defaultdict
@@ -33,6 +32,9 @@ HARDENING_REPORT_PATH = HARDENING_DIR / "report.json"
 
 HOSTS_PREFIX = "0.0.0.0 "
 DNS_KEYS = ("dns_a", "dns_aaaa", "dns_ns", "dns_mx")
+#: dnstwist reports per-record lookup failures as markers such as "!ServFail"
+#: inside the dns_* lists. Those are not records and must never count as "live".
+DNS_STATUS_MARKER_PREFIX = "!"
 
 DEFAULT_TIMEOUT_SECONDS = 300
 DEFAULT_THREADS = 8
@@ -341,6 +343,21 @@ def execute_seed_jobs(
     return seed_outputs, warnings
 
 
+def has_live_dns_records(entry: Dict) -> bool:
+    """Return True when dnstwist resolved at least one real record for an entry.
+
+    dnstwist writes lookup failures into the dns_* lists as markers such as
+    ``"!ServFail"``. Treating those as records made every permutation look live
+    whenever the resolver was unhealthy: each seed then blew past
+    ``max_variants_per_seed``, was discarded, and an empty list was published.
+    """
+    for key in DNS_KEYS:
+        for value in entry.get(key) or []:
+            if isinstance(value, str) and value.strip() and not value.startswith(DNS_STATUS_MARKER_PREFIX):
+                return True
+    return False
+
+
 def filter_dnstwist_results(results: Sequence[Dict], target: Dict) -> Set[str]:
     """Filter dnstwist results into a set of exact lookalike hostnames."""
     exact_excludes = set(target.get("exclude_exact", []))
@@ -361,7 +378,7 @@ def filter_dnstwist_results(results: Sequence[Dict], target: Dict) -> Set[str]:
             continue
         if any(domain_matches_suffix(domain, suffix) for suffix in suffix_excludes):
             continue
-        if target["require_dns_records"] and not any(entry.get(key) for key in DNS_KEYS):
+        if target["require_dns_records"] and not has_live_dns_records(entry):
             continue
 
         filtered.add(domain)
@@ -369,28 +386,57 @@ def filter_dnstwist_results(results: Sequence[Dict], target: Dict) -> Set[str]:
     return filtered
 
 
-def clear_previous_outputs() -> None:
-    """Clear previously generated hardening outputs."""
-    if HARDENING_LISTS_DIR.exists():
-        shutil.rmtree(HARDENING_LISTS_DIR)
-    if HARDENING_CATEGORIES_DIR.exists():
-        shutil.rmtree(HARDENING_CATEGORIES_DIR)
-    for path in (HARDENING_README_PATH, HARDENING_REPORT_PATH):
-        if path.exists():
-            path.unlink()
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` without ever destroying the previous file.
 
-
-def write_hosts_file(path: Path, domains: Iterable[str], header: str) -> int:
-    """Write a hosts-format list preserving exact hostnames."""
+    The content is rendered to a sibling temporary file and then swapped in with
+    ``os.replace``, which is atomic on POSIX. If rendering fails, the previous
+    file is left untouched.
+    """
     ensure_dir(path.parent)
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+
+def render_hosts_file(domains: Iterable[str], header: str) -> Tuple[str, int]:
+    """Render a hosts-format list, returning its text and unique host count."""
     unique_domains = sorted({normalize_domain(domain) for domain in domains if normalize_domain(domain)})
 
     content = header.rstrip() + "\n\n"
     for domain in unique_domains:
         content += f"{HOSTS_PREFIX}{domain}\n"
 
-    path.write_text(content, encoding="utf-8")
-    return len(unique_domains)
+    return content, len(unique_domains)
+
+
+def prune_unexpected_outputs(expected_paths: Iterable[Path]) -> List[Path]:
+    """Delete generated list files this run did not write.
+
+    Only ever called after a successful run has written its lists, so a failed
+    or empty generation can never delete a published list.
+    """
+    expected = {path.resolve() for path in expected_paths}
+    removed: List[Path] = []
+
+    for root in (HARDENING_LISTS_DIR, HARDENING_CATEGORIES_DIR):
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*.txt")):
+            if path.resolve() in expected:
+                continue
+            path.unlink()
+            removed.append(path)
+            logger.info("  Removed stale list %s", path)
+        for subdir in sorted((item for item in root.iterdir() if item.is_dir()), reverse=True):
+            if not any(subdir.iterdir()):
+                subdir.rmdir()
+
+    return removed
 
 
 def render_category_name(category: str) -> str:
@@ -538,12 +584,12 @@ def main() -> int:
     thread_override = resolve_threads(args.threads)
     job_count = resolve_jobs(args.jobs)
 
-    clear_previous_outputs()
-
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     target_stats: List[Dict] = []
     category_domains: Dict[str, Set[str]] = defaultdict(set)
     warnings: List[str] = []
+    pending_writes: List[Tuple[Path, str, int]] = []
+    kept_previous: List[Path] = []
 
     targets = [merge_target_config(defaults, target) for target in config["targets"]]
     if selected_targets:
@@ -591,8 +637,17 @@ def main() -> int:
             f"# Seed domains: {', '.join(target['seed_domains'])}\n"
             "# Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening"
         )
-        count = write_hosts_file(out_path, collected, header)
-        logger.info("  Saved %d exact host(s) to %s", count, out_path)
+        content, count = render_hosts_file(collected, header)
+        if count == 0:
+            warning = (
+                f"{target['service_id']} produced no live lookalike domains; "
+                "keeping the previously published list instead of an empty one"
+            )
+            logger.warning(warning)
+            warnings.append(warning)
+            kept_previous.append(out_path)
+        else:
+            pending_writes.append((out_path, content, count))
 
         target_stats.append(
             {
@@ -601,6 +656,7 @@ def main() -> int:
                 "name": target["name"],
                 "seed_domains": target["seed_domains"],
                 "count": count,
+                "published": count > 0,
                 "path": str(out_path.relative_to(REPO_ROOT)),
                 "seed_results": seed_results,
                 "had_skipped_seed": skipped,
@@ -617,15 +673,37 @@ def main() -> int:
             "# Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved\n"
             "# Purpose: Aggregated DNSTwist-based impersonation hardening"
         )
-        count = write_hosts_file(out_path, domains, header)
+        content, count = render_hosts_file(domains, header)
+        if count == 0:
+            warning = f"category {category} produced no live lookalike domains; keeping the previously published list"
+            logger.warning(warning)
+            warnings.append(warning)
+            kept_previous.append(out_path)
+        else:
+            pending_writes.append((out_path, content, count))
         category_stats.append(
             {
                 "category": category,
                 "count": count,
+                "published": count > 0,
                 "path": str(out_path.relative_to(REPO_ROOT)),
             }
         )
+
+    if not pending_writes:
+        raise RuntimeError(
+            "every hardening target produced zero live lookalike domains; refusing to publish empty "
+            "lists (check that DNSTWIST_NAMESERVERS answers lookups and that the seeds still resolve)"
+        )
+
+    for out_path, content, count in pending_writes:
+        atomic_write_text(out_path, content)
         logger.info("Saved %d exact host(s) to %s", count, out_path)
+
+    if selected_targets:
+        logger.info("Partial run (--target); leaving lists for unselected targets untouched")
+    else:
+        prune_unexpected_outputs([path for path, _, _ in pending_writes] + kept_previous)
 
     generate_readme(timestamp, target_stats, category_stats, nameservers, job_count)
     write_report(
