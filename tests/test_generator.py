@@ -1,6 +1,11 @@
 from collections import defaultdict
 from pathlib import Path
+import logging
 import sys
+import time
+
+import pytest
+import requests
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -670,3 +675,86 @@ def test_gate_page_never_replaces_a_published_list(tmp_path, monkeypatch):
     generator.generate_profile_outputs("services", services, "2026-12-06 00:00:00 UTC")
 
     assert published.read_text(encoding="utf-8") == "0.0.0.0 previous.example\n"
+
+
+def make_http_response(status_code: int) -> "requests.Response":
+    response = requests.Response()
+    response.status_code = status_code
+    response.url = "https://gone.example/feed.txt"
+    response._content = b"gone"
+    return response
+
+
+def test_fetch_with_retry_fails_fast_on_permanent_client_error(monkeypatch, caplog):
+    calls = []
+    sleeps = []
+
+    def fake_get(url, timeout=None):  # noqa: ARG001
+        calls.append(url)
+        return make_http_response(410)
+
+    monkeypatch.setattr(generator.requests, "get", fake_get)
+    monkeypatch.setattr(time, "sleep", lambda seconds: sleeps.append(seconds))
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+
+    with caplog.at_level(logging.ERROR, logger="generator"):
+        result = generator.fetch_with_retry("https://gone.example/feed.txt")
+
+    assert result is None
+    assert len(calls) == 1
+    assert sleeps == []
+    assert any(
+        "Permanent HTTP 410" in record.message and "not retrying" in record.message
+        for record in caplog.records
+    )
+    assert [entry["url"] for entry in generator.SOURCE_FAILURES] == [
+        "https://gone.example/feed.txt"
+    ]
+
+
+def test_fetch_with_retry_still_retries_transient_server_error(monkeypatch):
+    calls = []
+    sleeps = []
+
+    def fake_get(url, timeout=None):  # noqa: ARG001
+        calls.append(url)
+        return make_http_response(503)
+
+    monkeypatch.setattr(generator.requests, "get", fake_get)
+    monkeypatch.setattr(time, "sleep", lambda seconds: sleeps.append(seconds))
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+
+    assert generator.fetch_with_retry("https://gone.example/feed.txt") is None
+    assert len(calls) == generator.MAX_RETRIES
+    assert len(sleeps) == generator.MAX_RETRIES - 1
+
+
+@pytest.mark.parametrize("status_code", [408, 429])
+def test_fetch_with_retry_retries_retryable_client_errors(monkeypatch, status_code):
+    calls = []
+
+    def fake_get(url, timeout=None):  # noqa: ARG001
+        calls.append(url)
+        return make_http_response(status_code)
+
+    monkeypatch.setattr(generator.requests, "get", fake_get)
+    monkeypatch.setattr(time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+
+    assert generator.fetch_with_retry("https://gone.example/feed.txt") is None
+    assert len(calls) == generator.MAX_RETRIES
+
+
+def test_fetch_with_retry_still_retries_connection_errors(monkeypatch):
+    calls = []
+
+    def fake_get(url, timeout=None):  # noqa: ARG001
+        calls.append(url)
+        raise requests.exceptions.ConnectionError("connection reset")
+
+    monkeypatch.setattr(generator.requests, "get", fake_get)
+    monkeypatch.setattr(time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+
+    assert generator.fetch_with_retry("https://gone.example/feed.txt") is None
+    assert len(calls) == generator.MAX_RETRIES
