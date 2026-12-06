@@ -281,3 +281,170 @@ def test_write_rpz_file_uses_wildcard_for_registrable_domains(tmp_path, monkeypa
     assert count == 1
     assert "example.co.uk CNAME ." in content
     assert "*.example.co.uk CNAME ." in content
+
+
+# -----------------------------
+# Output safety (issue #8): never destroy a published file
+# -----------------------------
+def test_atomic_write_text_keeps_previous_file_when_render_fails(tmp_path, monkeypatch):
+    target = tmp_path / "list.txt"
+    target.write_text("previous run\n", encoding="utf-8")
+
+    real_write_text = Path.write_text
+
+    def exploding_write_text(self, data, *args, **kwargs):
+        if self.name.startswith(".list.txt"):
+            raise OSError("disk full")
+        return real_write_text(self, data, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", exploding_write_text)
+
+    try:
+        generator.atomic_write_text(target, "new run\n")
+    except OSError:
+        pass
+    else:
+        raise AssertionError("expected the write failure to propagate")
+
+    assert target.read_text(encoding="utf-8") == "previous run\n"
+    assert not (tmp_path / ".list.txt.tmp").exists()
+
+
+def test_atomic_write_text_replaces_existing_file(tmp_path):
+    target = tmp_path / "list.txt"
+    target.write_text("previous run\n", encoding="utf-8")
+
+    generator.atomic_write_text(target, "new run\n")
+
+    assert target.read_text(encoding="utf-8") == "new run\n"
+    assert list(tmp_path.iterdir()) == [target]
+
+
+def test_prune_stale_outputs_removes_only_unwritten_files(tmp_path, monkeypatch):
+    lists_dir = tmp_path / "lists"
+    categories_dir = tmp_path / "categories"
+    recommended_dir = tmp_path / "recommended"
+    for path in (
+        lists_dir / "abuse" / "kept.txt",
+        lists_dir / "abuse" / "gone.txt",
+        categories_dir / "kept.txt",
+        categories_dir / "stale.txt",
+        recommended_dir / "bundle.txt",
+    ):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("x\n", encoding="utf-8")
+
+    profile = {
+        "lists_dir": lists_dir,
+        "categories_dir": categories_dir,
+        "recommended_dir": recommended_dir,
+        "file_extension": ".txt",
+    }
+    monkeypatch.setattr(generator, "get_output_profile", lambda name: profile)
+
+    removed = generator.prune_stale_outputs(
+        "services",
+        {lists_dir / "abuse" / "kept.txt", categories_dir / "kept.txt", recommended_dir / "bundle.txt"},
+    )
+
+    assert sorted(p.name for p in removed) == ["gone.txt", "stale.txt"]
+    assert (lists_dir / "abuse" / "kept.txt").exists()
+    assert not (lists_dir / "abuse" / "gone.txt").exists()
+    assert (categories_dir / "kept.txt").exists()
+    assert (recommended_dir / "bundle.txt").exists()
+
+
+def test_generate_profile_outputs_does_not_clear_before_writing(tmp_path, monkeypatch):
+    profile = {
+        "lists_dir": tmp_path / "lists",
+        "categories_dir": tmp_path / "categories",
+        "recommended_dir": tmp_path / "recommended",
+        "file_extension": ".txt",
+        "format": "hosts",
+        "include_groups": None,
+        "force_exact_groups": set(),
+        "recommended_bundles": [],
+    }
+    existing = profile["lists_dir"] / "malware" / "threatfox.txt"
+    existing.parent.mkdir(parents=True, exist_ok=True)
+    existing.write_text("0.0.0.0 previous.example\n", encoding="utf-8")
+
+    monkeypatch.setattr(generator, "get_output_profile", lambda name: profile)
+    monkeypatch.setattr(generator, "build_profile_readme", lambda *a, **k: None)
+
+    services = make_services()
+    services["threatfox"] = {
+        "group": "malware",
+        "name": "ThreatFox",
+        "domains": {"fresh.example"},
+    }
+
+    generator.generate_profile_outputs("services", services, "2026-12-06 00:00:00 UTC")
+
+    assert "fresh.example" in existing.read_text(encoding="utf-8")
+    assert "previous.example" not in existing.read_text(encoding="utf-8")
+
+
+def test_generate_profile_outputs_keeps_old_files_when_a_write_fails(tmp_path, monkeypatch):
+    profile = {
+        "lists_dir": tmp_path / "lists",
+        "categories_dir": tmp_path / "categories",
+        "recommended_dir": tmp_path / "recommended",
+        "file_extension": ".txt",
+        "format": "hosts",
+        "include_groups": None,
+        "force_exact_groups": set(),
+        "recommended_bundles": [],
+    }
+    previous = profile["lists_dir"] / "malware" / "threatfox.txt"
+    previous.parent.mkdir(parents=True, exist_ok=True)
+    previous.write_text("0.0.0.0 previous.example\n", encoding="utf-8")
+
+    monkeypatch.setattr(generator, "get_output_profile", lambda name: profile)
+    monkeypatch.setattr(generator, "build_profile_readme", lambda *a, **k: None)
+    monkeypatch.setattr(generator, "write_output_file", lambda *a, **k: (_ for _ in ()).throw(ValueError("oversize")))
+
+    services = make_services()
+    services["threatfox"] = {"group": "malware", "name": "ThreatFox", "domains": {"fresh.example"}}
+
+    try:
+        generator.generate_profile_outputs("services", services, "2026-12-06 00:00:00 UTC")
+    except RuntimeError as exc:
+        assert "refusing to prune" in str(exc)
+    else:
+        raise AssertionError("expected a write failure to abort the profile")
+
+    assert previous.read_text(encoding="utf-8") == "0.0.0.0 previous.example\n"
+
+
+def test_assert_no_source_failures_names_every_dead_source():
+    failures = [
+        {"url": "https://threatfox.abuse.ch/export/json/domains/recent/", "reason": "410 Gone"},
+        {"url": "https://urlhaus.abuse.ch/downloads/csv_recent/", "reason": "410 Gone"},
+    ]
+
+    try:
+        generator.assert_no_source_failures(failures)
+    except generator.SourceUnavailableError as exc:
+        message = str(exc)
+        assert "2 source(s)" in message
+        assert "threatfox.abuse.ch" in message
+        assert "urlhaus.abuse.ch" in message
+    else:
+        raise AssertionError("expected SourceUnavailableError")
+
+    generator.assert_no_source_failures([])
+
+
+def test_record_source_failure_deduplicates_and_can_be_cleared(monkeypatch):
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+
+    generator.record_source_failure("https://a.example/feed", "timeout")
+    generator.record_source_failure("https://a.example/feed", "410 Gone")
+
+    assert generator.SOURCE_FAILURES == [{"url": "https://a.example/feed", "reason": "410 Gone"}]
+
+    generator.clear_source_failure("https://a.example/feed")
+
+    assert generator.SOURCE_FAILURES == []
+    generator.assert_no_source_failures()

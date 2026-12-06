@@ -24,6 +24,7 @@ import re
 import csv
 import gzip
 import json
+import os
 import subprocess
 import tarfile
 import logging
@@ -32,7 +33,7 @@ from io import StringIO, BytesIO
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
-from typing import Set, Dict, List, Optional
+from typing import Set, Dict, List, Optional, cast
 from urllib.parse import quote, urlparse
 
 # -----------------------------
@@ -1393,6 +1394,23 @@ def get_public_suffix_rules() -> Optional[tuple]:
     return exact_rules, wildcard_rules, exception_rules
 
 
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` without ever destroying the previous file.
+
+    The content is rendered to a sibling temporary file and then swapped in with
+    ``os.replace``, which is atomic on POSIX. If rendering fails, the previous
+    file is left untouched.
+    """
+    ensure_dir(path.parent)
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+
 def write_domain_file(
     path: Path,
     domains: Set[str],
@@ -1431,7 +1449,7 @@ def write_domain_file(
     if size_mb > MAX_FILE_SIZE_MB:
         raise ValueError(f"{path} exceeds {MAX_FILE_SIZE_MB}MB ({size_mb:.2f}MB)")
     
-    path.write_text(content, encoding="utf-8")
+    atomic_write_text(path, content)
     return len(sorted_domains), size_mb
 
 
@@ -1493,13 +1511,48 @@ def write_rpz_file(
     if size_mb > MAX_FILE_SIZE_MB:
         raise ValueError(f"{path} exceeds {MAX_FILE_SIZE_MB}MB ({size_mb:.2f}MB)")
 
-    path.write_text(content, encoding="utf-8")
+    atomic_write_text(path, content)
     return len(sorted_domains), size_mb
 
 
 # -----------------------------
 # Fetchers with retry logic
 # -----------------------------
+#: Every upstream URL that could not be read in this run. The generator refuses
+#: to write outputs while this is non-empty, so a dead source can never replace
+#: (or prune) the previously published lists.
+SOURCE_FAILURES: List[Dict[str, str]] = []
+
+
+def record_source_failure(url: str, reason: str) -> None:
+    """Record an upstream that could not be read, deduplicated by URL."""
+    for entry in SOURCE_FAILURES:
+        if entry["url"] == url:
+            entry["reason"] = reason
+            return
+    SOURCE_FAILURES.append({"url": url, "reason": reason})
+
+
+class SourceUnavailableError(RuntimeError):
+    """Raised when one or more upstream sources could not be read."""
+
+
+def clear_source_failure(url: str) -> None:
+    """Forget a recorded failure, for sources with a successful fallback path."""
+    SOURCE_FAILURES[:] = [entry for entry in SOURCE_FAILURES if entry["url"] != url]
+
+
+def assert_no_source_failures(failures: Optional[List[Dict[str, str]]] = None) -> None:
+    """Refuse to write outputs when any source failed to load."""
+    recorded = SOURCE_FAILURES if failures is None else failures
+    if not recorded:
+        return
+    details = "; ".join(f"{item['url']} ({item['reason']})" for item in recorded)
+    raise SourceUnavailableError(
+        f"{len(recorded)} source(s) could not be read, refusing to write outputs: {details}"
+    )
+
+
 def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIMEOUT) -> Optional[any]:
     """
     Fetch URL with retry logic.
@@ -1530,6 +1583,7 @@ def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIM
                 time.sleep(RETRY_DELAY)
             else:
                 logger.error(f"Failed to fetch {url} after {MAX_RETRIES} attempts")
+                record_source_failure(url, str(e))
                 return None
     
     return None
@@ -1574,10 +1628,13 @@ def fetch_json_with_curl(
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.strip() if e.stderr else str(e)
         logger.error(f"curl failed for {url}: {stderr}")
+        record_source_failure(url, stderr)
     except gzip.BadGzipFile as e:
         logger.error(f"Invalid gzip returned by curl for {url}: {e}")
+        record_source_failure(url, f"invalid gzip: {e}")
     except json.JSONDecodeError as e:
         logger.error(f"Invalid JSON returned by curl for {url}: {e}")
+        record_source_failure(url, f"invalid json: {e}")
 
     return None
 
@@ -1598,27 +1655,42 @@ def fetch_binary(url: str, timeout: int = 120) -> Optional[bytes]:
             if attempt < MAX_RETRIES - 1:
                 time.sleep(RETRY_DELAY)
             else:
-                logger.error(f"Failed to fetch {url} after {MAX_RETRIES} attempts")
+                logger.error(f"Failed to fetch binary {url} after {MAX_RETRIES} attempts")
+                record_source_failure(url, str(e))
                 return None
     
     return None
 
 
 # -----------------------------
-def clear_profile_outputs(profile_name: str) -> None:
-    """Remove previously generated files for one output profile."""
+def iter_profile_output_files(profile_name: str) -> List[Path]:
+    """Return every generated file currently on disk for one output profile."""
     profile = get_output_profile(profile_name)
-    ensure_dir(profile["lists_dir"])
-    ensure_dir(profile["categories_dir"])
-    ensure_dir(profile["recommended_dir"])
-
+    lists_dir = cast(Path, profile["lists_dir"])
+    categories_dir = cast(Path, profile["categories_dir"])
+    recommended_dir = cast(Path, profile["recommended_dir"])
     pattern = f"*{profile['file_extension']}"
-    for path in profile["lists_dir"].rglob(pattern):
+    paths: List[Path] = []
+    paths.extend(lists_dir.rglob(pattern))
+    paths.extend(categories_dir.glob(pattern))
+    paths.extend(recommended_dir.glob(pattern))
+    return paths
+
+
+def prune_stale_outputs(profile_name: str, written_paths: Set[Path]) -> List[Path]:
+    """Remove generated files from earlier runs that were not written this run.
+
+    This replaces the old "delete everything, then write" behaviour: outputs are
+    only removed once the replacement set has been written successfully.
+    """
+    written = {path.resolve() for path in written_paths}
+    removed: List[Path] = []
+    for path in iter_profile_output_files(profile_name):
+        if path.resolve() in written:
+            continue
         path.unlink()
-    for path in profile["categories_dir"].glob(pattern):
-        path.unlink()
-    for path in profile["recommended_dir"].glob(pattern):
-        path.unlink()
+        removed.append(path)
+    return removed
 
 
 def write_output_file(
@@ -1660,6 +1732,7 @@ def generate_recommended_bundles(
     timestamp: str,
     category_domains: Dict[str, Set[str]],
     category_preserve_subdomains: Dict[str, bool],
+    write_failures: Optional[List[str]] = None,
 ) -> List[Dict[str, object]]:
     """Generate recommended starter bundles for one output profile."""
     profile = get_output_profile(profile_name)
@@ -1705,9 +1778,13 @@ def generate_recommended_bundles(
             logger.info("✓ %s — %d entries (%.2fMB)", out_path, count, size_mb)
         except ValueError as e:
             logger.warning("Skipped %s: %s", out_path, e)
+            if write_failures is not None:
+                write_failures.append(f"{out_path}: {e}")
             continue
         except Exception as e:
             logger.error("Error writing %s: %s", out_path, e)
+            if write_failures is not None:
+                write_failures.append(f"{out_path}: {e}")
             continue
 
         bundle_stats.append(
@@ -1856,9 +1933,10 @@ def generate_profile_outputs(
 ) -> Dict[str, object]:
     """Generate files and README for one output profile."""
     profile = get_output_profile(profile_name)
-    clear_profile_outputs(profile_name)
 
     logger.info("Writing %s outputs...", profile_name)
+    written_paths: Set[Path] = set()
+    write_failures: List[str] = []
     service_stats = []
     category_domains = defaultdict(set)
     category_preserve_subdomains = defaultdict(bool)
@@ -1894,9 +1972,11 @@ def generate_profile_outputs(
             logger.info("✓ %s — %d entries (%.2fMB)", out_path, count, size_mb)
         except ValueError as e:
             logger.warning("Skipped %s: %s", out_path, e)
+            write_failures.append(f"{out_path}: {e}")
             continue
         except Exception as e:
             logger.error("Error writing %s: %s", out_path, e)
+            write_failures.append(f"{out_path}: {e}")
             continue
 
         service_stats.append(
@@ -1908,6 +1988,7 @@ def generate_profile_outputs(
                 "path": out_path,
             }
         )
+        written_paths.add(out_path)
         category_domains[group].update(domains)
         category_preserve_subdomains[group] = (
             category_preserve_subdomains[group] or preserve_subdomains
@@ -1940,20 +2021,39 @@ def generate_profile_outputs(
             logger.info("✓ %s — %d entries (%.2fMB)", out_path, count, size_mb)
         except ValueError as e:
             logger.warning("Skipped %s: %s", out_path, e)
+            write_failures.append(f"{out_path}: {e}")
             continue
         except Exception as e:
             logger.error("Error writing %s: %s", out_path, e)
+            write_failures.append(f"{out_path}: {e}")
             continue
 
         category_stats.append({"group": group, "domains": count, "path": out_path})
+        written_paths.add(out_path)
 
     bundle_stats = generate_recommended_bundles(
         profile_name,
         timestamp,
         category_domains,
         category_preserve_subdomains,
+        write_failures=write_failures,
     )
+    for bundle in bundle_stats:
+        written_paths.add(cast(Path, bundle["path"]))
+
     build_profile_readme(profile_name, timestamp, service_stats, category_stats, bundle_stats)
+
+    if write_failures:
+        details = "; ".join(write_failures)
+        raise RuntimeError(
+            f"{len(write_failures)} {profile_name} output file(s) failed to write, "
+            f"refusing to prune stale outputs: {details}"
+        )
+
+    removed = prune_stale_outputs(profile_name, written_paths)
+    for stale_path in removed:
+        logger.info("Removed stale output %s", stale_path)
+
     return {
         "service_stats": service_stats,
         "category_stats": category_stats,
@@ -2126,6 +2226,7 @@ def main():
         services_by_target["phishtank"]["group"] = "phishing"
         services_by_target["phishtank"]["name"] = "PhishTank"
         services_by_target["phishtank"]["domains"].update(pt_domains)
+        clear_source_failure(PHISHTANK_URL)
         logger.info(f"PhishTank: {len(pt_domains)} domains")
     else:
         logger.error("Failed to fetch PhishTank data")
@@ -2409,6 +2510,11 @@ def main():
     # -----------------------------
     # GENERATE ALL OUTPUT TIERS
     # -----------------------------
+    # Refuse to touch the published tree if any upstream could not be read: the
+    # old flow deleted every generated file first, so one dead feed wiped good
+    # lists before validation ever saw them.
+    assert_no_source_failures()
+
     profile_summaries = {}
     for profile_name in OUTPUT_PROFILES:
         profile_summaries[profile_name] = generate_profile_outputs(
