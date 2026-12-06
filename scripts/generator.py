@@ -1046,6 +1046,7 @@ def merge_policy_layers(*layers: Optional[Dict]) -> Dict:
         "required": True,
         "max_delta_pct": None,
         "min_baseline_count_for_delta": 5,
+        "min_entries": 0,
         "exclude_exact": [],
         "exclude_suffix": [],
         "required_domains": [],
@@ -1061,6 +1062,7 @@ def merge_policy_layers(*layers: Optional[Dict]) -> Dict:
         "required",
         "max_delta_pct",
         "min_baseline_count_for_delta",
+        "min_entries",
         "group",
     )
 
@@ -1234,6 +1236,50 @@ def apply_source_policies(services_by_target: Dict, policies: Dict) -> None:
             )
 
         svc_data["domains"] = filtered_domains
+
+
+def enforce_min_entries(services_by_target: Dict, policies: Dict) -> List[str]:
+    """
+    Refuse to publish a source whose parsed payload is below its policy floor.
+
+    A gate or error page served with HTTP 200 parses into a handful of entries.
+    Writing that out replaces a good list with junk, so any source under its
+    ``min_entries`` floor is reported as a source failure and dropped from this
+    run: its previous output is kept, and a required source aborts the run
+    before anything is written.
+
+    Returns:
+        The service ids that were dropped for falling below their floor.
+    """
+    if not policies:
+        return []
+
+    dropped: List[str] = []
+    for service_id, svc_data in list(services_by_target.items()):
+        group = svc_data.get("group", "")
+        effective_policy = get_effective_policy(policies, group, service_id)
+        min_entries = effective_policy.get("min_entries") or 0
+        if min_entries <= 0:
+            continue
+
+        observed = len(svc_data.get("domains") or ())
+        if observed >= min_entries:
+            continue
+
+        if any(entry.get("service") == service_id for entry in SOURCE_FAILURES):
+            # Already reported as unreadable; do not count the source twice.
+            dropped.append(service_id)
+            continue
+
+        reason = f"parsed {observed} entries, below min_entries {min_entries}"
+        record_source_failure(service_id, reason, service_id)
+        logger.error("%s: %s — refusing to write it as a list", service_id, reason)
+        dropped.append(service_id)
+
+    for service_id in dropped:
+        services_by_target.pop(service_id, None)
+
+    return dropped
 
 
 def build_existing_domains_index(services_by_target: Dict) -> Dict[str, str]:
@@ -2594,6 +2640,21 @@ def main():
     # -----------------------------
     logger.info("Applying source policies...")
     apply_source_policies(services_by_target, source_policies)
+
+    # -----------------------------
+    # REFUSE GATE/ERROR PAGES
+    # -----------------------------
+    # A 200 response that carries a gate or error page parses into a handful of
+    # entries. Any source below its min_entries floor is reported as failed here
+    # so its previous list survives and a required source stops the run.
+    logger.info("Checking per-source entry floors...")
+    below_floor = enforce_min_entries(services_by_target, source_policies)
+    if below_floor:
+        logger.warning(
+            "Dropped %d source(s) below their min_entries floor: %s",
+            len(below_floor),
+            ", ".join(sorted(below_floor)),
+        )
 
     # -----------------------------
     # GENERATE ALL OUTPUT TIERS

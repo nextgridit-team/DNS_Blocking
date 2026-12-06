@@ -8,6 +8,7 @@
     "max_delta_pct": 50,
     "min_baseline_count_for_delta": 5,
     "required": true,
+    "min_entries": 0,
     "exclude_exact": [],
     "exclude_suffix": [],
     "required_domains": []
@@ -145,77 +146,90 @@
       "group": "scam",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 40000
     },
     "blp_abuse": {
       "group": "abuse",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 50000
     },
     "blp_crypto": {
       "group": "crypto",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 100
+      "max_delta_pct": 100,
+      "min_entries": 300
     },
     "blp_drugs": {
       "group": "drugs",
       "must_exist": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 5000
     },
     "blp_piracy": {
       "group": "piracy",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 300
     },
     "blp_redirect": {
       "group": "redirect",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 25000
     },
     "blp_ransomware": {
       "group": "malware",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 400
     },
     "blp_scam": {
       "group": "scam",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 1200
+      "max_delta_pct": 1200,
+      "min_entries": 2000
     },
     "blp_smart_tv": {
       "group": "smart_tv",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 20
     },
     "blp_torrent": {
       "group": "torrent",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 600
     },
     "blp_tracking": {
       "group": "tracking",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 800
+      "max_delta_pct": 800,
+      "min_entries": 30000
     },
     "blp_vaping": {
       "group": "vaping",
       "must_exist": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 10
     },
     "chadmayfield_porn": {
       "group": "adult",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 1500
     },
     "epic_games": {
       "group": "gaming",
@@ -236,31 +250,36 @@
       "group": "dynamic_dns",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 50
+      "max_delta_pct": 50,
+      "min_entries": 300
     },
     "hagezi_doh_vpn_proxy_bypass": {
       "group": "dns_bypass",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 4000
     },
     "hagezi_fake": {
       "group": "scam",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 4000
     },
     "hagezi_hoster": {
       "group": "badware_hoster",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 50
+      "max_delta_pct": 50,
+      "min_entries": 300
     },
     "hagezi_urlshortener": {
       "group": "url_shortener",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 2500
     },
     "netflix": {
       "group": "streaming",
@@ -283,21 +302,24 @@
       "must_exist": true,
       "required": false,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 75
     },
     "phishing_army": {
       "group": "phishing",
       "must_exist": true,
       "required": false,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 50000
     },
     "phishtank": {
       "group": "phishing",
       "must_exist": true,
       "required": false,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 5000
     },
     "playstation": {
       "group": "gaming",
@@ -327,7 +349,8 @@
       "group": "adult",
       "must_exist": true,
       "allow_shared_hosts": true,
-      "max_delta_pct": 70
+      "max_delta_pct": 70,
+      "min_entries": 20000
     },
     "steam": {
       "group": "gaming",
@@ -342,14 +365,16 @@
       "must_exist": true,
       "required": false,
       "allow_shared_hosts": true,
-      "max_delta_pct": 1000
+      "max_delta_pct": 1000,
+      "min_entries": 300
     },
     "urlhaus": {
       "group": "malware",
       "must_exist": true,
       "required": false,
       "allow_shared_hosts": true,
-      "max_delta_pct": 150
+      "max_delta_pct": 150,
+      "min_entries": 150
     },
     "xboxlive": {
       "group": "gaming",

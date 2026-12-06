@@ -568,3 +568,105 @@ def test_validate_skips_required_file_check_for_unavailable_source(tmp_path, mon
 
     assert [service for _, service, _ in without_outage] == ["core_list", "flaky_feed"]
     assert [service for _, service, _ in with_outage] == ["core_list"]
+
+
+# -----------------------------
+# Per-source minimum entry count (issue #10)
+# -----------------------------
+def make_floor_policies(min_entries=100, required=True):
+    return {
+        "defaults": {"required": True},
+        "categories": {},
+        "services": {
+            "tiny_source": {
+                "group": "malware",
+                "required": required,
+                "min_entries": min_entries,
+            },
+        },
+    }
+
+
+def test_below_min_entries_is_refused_naming_source_and_count(monkeypatch):
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+
+    payload = "0.0.0.0 gate.example\n0.0.0.0 error.example\n0.0.0.0 login.example\n"
+    services = make_services()
+    services["tiny_source"]["group"] = "malware"
+    services["tiny_source"]["domains"].update(generator.extract_domains_from_hosts_file(payload))
+
+    dropped = generator.enforce_min_entries(services, make_floor_policies())
+
+    assert dropped == ["tiny_source"]
+    assert "tiny_source" not in services
+
+    try:
+        generator.assert_no_source_failures(policies=make_floor_policies())
+    except generator.SourceUnavailableError as exc:
+        message = str(exc)
+        assert "tiny_source" in message
+        assert "parsed 3 entries" in message
+        assert "min_entries 100" in message
+    else:
+        raise AssertionError("expected the gate page to be refused")
+
+
+def test_source_at_or_above_min_entries_is_kept(monkeypatch):
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+
+    services = make_services()
+    services["tiny_source"]["group"] = "malware"
+    services["tiny_source"]["domains"].update({f"host{index}.example" for index in range(3)})
+
+    dropped = generator.enforce_min_entries(services, make_floor_policies(min_entries=3))
+
+    assert dropped == []
+    assert "tiny_source" in services
+    assert generator.SOURCE_FAILURES == []
+
+
+def test_already_failed_source_is_not_counted_twice(monkeypatch):
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+    generator.record_source_failure("https://tiny.example/feed", "500 Server Error", "tiny_source")
+
+    services = make_services()
+    services["tiny_source"]["group"] = "malware"
+
+    dropped = generator.enforce_min_entries(services, make_floor_policies())
+
+    assert dropped == ["tiny_source"]
+    assert len(generator.SOURCE_FAILURES) == 1
+
+
+def test_gate_page_never_replaces_a_published_list(tmp_path, monkeypatch):
+    profile = {
+        "lists_dir": tmp_path / "lists",
+        "categories_dir": tmp_path / "categories",
+        "recommended_dir": tmp_path / "recommended",
+        "file_extension": ".txt",
+        "format": "hosts",
+        "include_groups": None,
+        "force_exact_groups": set(),
+        "recommended_bundles": [],
+    }
+    published = profile["lists_dir"] / "malware" / "tiny_source.txt"
+    published.parent.mkdir(parents=True, exist_ok=True)
+    published.write_text("0.0.0.0 previous.example\n", encoding="utf-8")
+
+    monkeypatch.setattr(generator, "SOURCE_FAILURES", [])
+    monkeypatch.setattr(generator, "get_output_profile", lambda name: profile)
+    monkeypatch.setattr(generator, "build_profile_readme", lambda *a, **k: None)
+    monkeypatch.setattr(generator, "PRUNE_PROTECTED_SERVICES", {"tiny_source"})
+
+    services = make_services()
+    services["tiny_source"]["group"] = "malware"
+    services["tiny_source"]["domains"].update({"gate.example", "error.example", "login.example"})
+
+    policies = make_floor_policies(required=False)
+    generator.enforce_min_entries(services, policies)
+    optional = generator.assert_no_source_failures(policies=policies)
+    assert [item["service"] for item in optional] == ["tiny_source"]
+
+    generator.generate_profile_outputs("services", services, "2026-12-06 00:00:00 UTC")
+
+    assert published.read_text(encoding="utf-8") == "0.0.0.0 previous.example\n"
