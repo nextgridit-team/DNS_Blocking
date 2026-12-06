@@ -3,8 +3,8 @@ name: build_service_cats
 on:
   workflow_dispatch: # Allow manual trigger
 
-# Same output tree as update.yml and subdomains.yml (services/), so those runs
-# queue behind each other instead of racing on the same push.
+# Same output tree as update.yml (services/), so the two runs queue behind each
+# other instead of racing on the same push.
 concurrency:
   group: publish-blocklists
   cancel-in-progress: false
