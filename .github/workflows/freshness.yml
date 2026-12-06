@@ -1,0 +1,39 @@
+name: Freshness monitor
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+# Independent of update.yml: a scheduled publisher can be disabled, queued
+# forever or failing every day without changing anything a reader sees. This
+# job only reads the committed trees and shouts when their newest `Generated:`
+# header is older than three days — the check that would have caught 46 days of
+# silent failure.
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: freshness-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fail when published outputs go stale
+        run: python3 scripts/check_freshness.py --max-age-days 3 --output "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the failure tracking issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/ci_report.py issue \
+            --workflow "$GITHUB_WORKFLOW" \
+            --repo "$GITHUB_REPOSITORY" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

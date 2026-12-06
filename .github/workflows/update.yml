@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # The alarm step opens or comments on the failure-tracking issue. Without this
+  # the run still fails, but silently — which is the defect this fixes.
+  issues: write
 
 # One group per output tree: two runs of the same publisher (or the daily
 # build and a manual dispatch) queue instead of racing on the same push.
@@ -17,6 +20,10 @@ concurrency:
 jobs:
   generate-blocklists:
     runs-on: ubuntu-latest
+    env:
+      # The generator writes one report per run; the summary and alarm steps
+      # below turn it into a job summary and a named failure issue.
+      DNSB_RUN_SUMMARY: ${{ github.workspace }}/run-summary.json
 
     steps:
       - name: Checkout repository
@@ -42,6 +49,26 @@ jobs:
 
       - name: Run tests
         run: python3 -m pytest -q
+
+      - name: Publish per-source run summary
+        if: always()
+        run: python3 scripts/ci_report.py summary --output "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify outputs are fresh
+        # A run that exits 0 but writes nothing is exactly the silent failure
+        # this issue is about: the committed trees stayed at 2026-10-21 while
+        # every scheduled run reported "No changes to commit".
+        run: python3 scripts/check_freshness.py --max-age-days 1 --output "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the failure tracking issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || github.token }}
+        run: |
+          python3 scripts/ci_report.py issue \
+            --workflow "$GITHUB_WORKFLOW" \
+            --repo "$GITHUB_REPOSITORY" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       - name: Configure Git for push
         run: |
