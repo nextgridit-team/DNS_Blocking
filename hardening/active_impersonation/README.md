@@ -36,6 +36,16 @@ Domains that only canonical-redirect to the real brand are filtered out of the v
 - Aggregated hosts blocklist: [categories/active_impersonation.txt](categories/active_impersonation.txt)
 - Aggregated RPZ blocklist: [categories/active_impersonation.rpz](categories/active_impersonation.rpz)
 
+## Promotion Rule
+
+- Rule: A visible finding is promoted to the blocklists only when its status is HIGH_MATCH (score >= 6) and it does not canonical-redirect to the real brand. MEDIUM_MATCH findings (score >= 3) are written to the analyst review queue instead of the blocklists.
+- Promotion status this run: `no_promotions`
+- Last promoted count: `0` blocklist domain(s) from `5279` visible finding(s)
+- Last review queue count: `10` domain(s) awaiting analyst judgment
+- Review queue artifacts: [review_queue/review_candidates.txt](review_queue/review_candidates.txt), [review_queue/review_candidates.rpz](review_queue/review_candidates.rpz)
+
+> No promotions this cycle: 0 of 5279 visible finding(s) reached HIGH_MATCH (score >= 6); 10 MEDIUM_MATCH finding(s) are queued in the review queue for analyst judgment.
+
 ## Overall Summary
 
 | HIGH | MEDIUM | LOW | INCONCLUSIVE | OFFLINE | ERROR |
@@ -44,57 +54,58 @@ Domains that only canonical-redirect to the real brand are filtered out of the v
 
 ## Blocking Lists
 
-Only `HIGH_MATCH` domains that do **not** canonical-redirect to the real brand are added to these exact-host blocklists.
+Only `HIGH_MATCH` domains (score >= 6) that do **not** canonical-redirect to the real brand are added to these exact-host blocklists.
 
 | Output | Entries | File |
 |--------|---------|------|
 | Hosts | 0 | [categories/active_impersonation.txt](categories/active_impersonation.txt) |
 | RPZ | 0 | [categories/active_impersonation.rpz](categories/active_impersonation.rpz) |
+| Review queue (not blocked) | 10 | [review_queue/review_candidates.txt](review_queue/review_candidates.txt) |
 
 ## Per-Target Summary
 
-| Target | Seeds | Audited | Visible | Blocklist | Filtered Redirects | High | Medium | Low | Offline | Errors | Note |
-|--------|-------|---------|---------|-----------|--------------------|------|--------|-----|---------|--------|------|
-| Adobe | 2 | 181 | 139 | 0 | 42 | 0 | 1 | 77 | 41 | 0 |  |
-| Amazon | 1 | 262 | 122 | 0 | 140 | 0 | 0 | 33 | 80 | 0 |  |
-| Apple | 2 | 350 | 333 | 0 | 17 | 0 | 0 | 122 | 164 | 0 |  |
-| Atlassian | 1 | 47 | 42 | 0 | 5 | 0 | 0 | 13 | 19 | 0 |  |
-| Auth0 | 1 | 187 | 183 | 0 | 4 | 0 | 0 | 5 | 73 | 0 |  |
-| Box | 1 | 103 | 103 | 0 | 0 | 0 | 0 | 73 | 27 | 0 |  |
-| Cloudflare | 1 | 172 | 170 | 0 | 2 | 0 | 0 | 28 | 128 | 0 |  |
-| Coinbase | 1 | 255 | 255 | 0 | 0 | 0 | 0 | 18 | 50 | 0 |  |
-| DHL | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
-| Docker | 1 | 87 | 87 | 0 | 0 | 0 | 0 | 46 | 32 | 0 |  |
-| DocuSign | 1 | 90 | 85 | 0 | 5 | 0 | 0 | 28 | 46 | 0 |  |
-| Dropbox | 2 | 132 | 131 | 0 | 1 | 0 | 0 | 48 | 73 | 0 |  |
-| Duo | 1 | 118 | 118 | 0 | 0 | 0 | 0 | 72 | 29 | 0 |  |
-| FedEx | 1 | 118 | 118 | 0 | 0 | 0 | 0 | 39 | 71 | 0 |  |
-| Figma | 1 | 81 | 81 | 0 | 0 | 0 | 0 | 44 | 24 | 0 |  |
-| GitHub | 1 | 156 | 150 | 0 | 6 | 0 | 0 | 59 | 57 | 0 |  |
-| GitLab | 1 | 80 | 80 | 0 | 0 | 0 | 0 | 38 | 36 | 0 |  |
-| Google | 2 | 561 | 550 | 0 | 11 | 0 | 9 | 155 | 319 | 0 |  |
-| Intuit | 1 | 140 | 140 | 0 | 0 | 0 | 0 | 50 | 67 | 0 |  |
-| Jira | 1 | 100 | 100 | 0 | 0 | 0 | 0 | 66 | 23 | 0 |  |
-| Microsoft | 5 | 929 | 860 | 0 | 69 | 0 | 0 | 335 | 405 | 0 |  |
-| Notion | 1 | 12 | 12 | 0 | 0 | 0 | 0 | 6 | 5 | 0 |  |
-| Okta | 1 | 110 | 109 | 0 | 1 | 0 | 0 | 60 | 30 | 0 |  |
-| OneLogin | 1 | 31 | 31 | 0 | 0 | 0 | 0 | 7 | 19 | 0 |  |
-| PayPal | 1 | 213 | 205 | 0 | 8 | 0 | 0 | 59 | 47 | 0 |  |
-| Ping Identity | 1 | 31 | 31 | 0 | 0 | 0 | 0 | 1 | 29 | 0 |  |
-| QuickBooks | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
-| Salesforce | 1 | 119 | 104 | 0 | 15 | 0 | 0 | 25 | 58 | 0 |  |
-| ServiceNow | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
-| Shopify | 1 | 183 | 148 | 0 | 35 | 0 | 0 | 78 | 52 | 0 |  |
-| Slack | 1 | 90 | 90 | 0 | 0 | 0 | 0 | 47 | 25 | 0 |  |
-| Stripe | 1 | 99 | 93 | 0 | 6 | 0 | 0 | 44 | 39 | 0 |  |
-| Trello | 1 | 61 | 60 | 0 | 1 | 0 | 0 | 29 | 18 | 0 |  |
-| TurboTax | 1 | 151 | 127 | 0 | 24 | 0 | 0 | 28 | 90 | 0 |  |
-| UPS | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
-| USPS | 1 | 98 | 98 | 0 | 0 | 0 | 0 | 59 | 27 | 0 |  |
-| Venmo | 1 | 73 | 72 | 0 | 1 | 0 | 0 | 30 | 23 | 0 |  |
-| Zendesk | 1 | 58 | 56 | 0 | 2 | 0 | 0 | 22 | 25 | 0 |  |
-| Zoom | 1 | 81 | 81 | 0 | 0 | 0 | 0 | 32 | 40 | 0 |  |
-| eBay | 1 | 127 | 115 | 0 | 12 | 0 | 0 | 41 | 54 | 0 |  |
+| Target | Seeds | Audited | Visible | Blocklist | Review Queue | Filtered Redirects | High | Medium | Low | Offline | Errors | Note |
+|--------|-------|---------|---------|-----------|--------------|--------------------|------|--------|-----|---------|--------|------|
+| Adobe | 2 | 181 | 139 | 0 | 1 | 42 | 0 | 1 | 77 | 41 | 0 |  |
+| Amazon | 1 | 262 | 122 | 0 | 0 | 140 | 0 | 0 | 33 | 80 | 0 |  |
+| Apple | 2 | 350 | 333 | 0 | 0 | 17 | 0 | 0 | 122 | 164 | 0 |  |
+| Atlassian | 1 | 47 | 42 | 0 | 0 | 5 | 0 | 0 | 13 | 19 | 0 |  |
+| Auth0 | 1 | 187 | 183 | 0 | 0 | 4 | 0 | 0 | 5 | 73 | 0 |  |
+| Box | 1 | 103 | 103 | 0 | 0 | 0 | 0 | 0 | 73 | 27 | 0 |  |
+| Cloudflare | 1 | 172 | 170 | 0 | 0 | 2 | 0 | 0 | 28 | 128 | 0 |  |
+| Coinbase | 1 | 255 | 255 | 0 | 0 | 0 | 0 | 0 | 18 | 50 | 0 |  |
+| DHL | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
+| Docker | 1 | 87 | 87 | 0 | 0 | 0 | 0 | 0 | 46 | 32 | 0 |  |
+| DocuSign | 1 | 90 | 85 | 0 | 0 | 5 | 0 | 0 | 28 | 46 | 0 |  |
+| Dropbox | 2 | 132 | 131 | 0 | 0 | 1 | 0 | 0 | 48 | 73 | 0 |  |
+| Duo | 1 | 118 | 118 | 0 | 0 | 0 | 0 | 0 | 72 | 29 | 0 |  |
+| FedEx | 1 | 118 | 118 | 0 | 0 | 0 | 0 | 0 | 39 | 71 | 0 |  |
+| Figma | 1 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 44 | 24 | 0 |  |
+| GitHub | 1 | 156 | 150 | 0 | 0 | 6 | 0 | 0 | 59 | 57 | 0 |  |
+| GitLab | 1 | 80 | 80 | 0 | 0 | 0 | 0 | 0 | 38 | 36 | 0 |  |
+| Google | 2 | 561 | 550 | 0 | 9 | 11 | 0 | 9 | 155 | 319 | 0 |  |
+| Intuit | 1 | 140 | 140 | 0 | 0 | 0 | 0 | 0 | 50 | 67 | 0 |  |
+| Jira | 1 | 100 | 100 | 0 | 0 | 0 | 0 | 0 | 66 | 23 | 0 |  |
+| Microsoft | 5 | 929 | 860 | 0 | 0 | 69 | 0 | 0 | 335 | 405 | 0 |  |
+| Notion | 1 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 6 | 5 | 0 |  |
+| Okta | 1 | 110 | 109 | 0 | 0 | 1 | 0 | 0 | 60 | 30 | 0 |  |
+| OneLogin | 1 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 7 | 19 | 0 |  |
+| PayPal | 1 | 213 | 205 | 0 | 0 | 8 | 0 | 0 | 59 | 47 | 0 |  |
+| Ping Identity | 1 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 1 | 29 | 0 |  |
+| QuickBooks | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
+| Salesforce | 1 | 119 | 104 | 0 | 0 | 15 | 0 | 0 | 25 | 58 | 0 |  |
+| ServiceNow | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
+| Shopify | 1 | 183 | 148 | 0 | 0 | 35 | 0 | 0 | 78 | 52 | 0 |  |
+| Slack | 1 | 90 | 90 | 0 | 0 | 0 | 0 | 0 | 47 | 25 | 0 |  |
+| Stripe | 1 | 99 | 93 | 0 | 0 | 6 | 0 | 0 | 44 | 39 | 0 |  |
+| Trello | 1 | 61 | 60 | 0 | 0 | 1 | 0 | 0 | 29 | 18 | 0 |  |
+| TurboTax | 1 | 151 | 127 | 0 | 0 | 24 | 0 | 0 | 28 | 90 | 0 |  |
+| UPS | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
+| USPS | 1 | 98 | 98 | 0 | 0 | 0 | 0 | 0 | 59 | 27 | 0 |  |
+| Venmo | 1 | 73 | 72 | 0 | 0 | 1 | 0 | 0 | 30 | 23 | 0 |  |
+| Zendesk | 1 | 58 | 56 | 0 | 0 | 2 | 0 | 0 | 22 | 25 | 0 |  |
+| Zoom | 1 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 32 | 40 | 0 |  |
+| eBay | 1 | 127 | 115 | 0 | 0 | 12 | 0 | 0 | 41 | 54 | 0 |  |
 
 ## Per-Target Blocking Lists
 
@@ -118,6 +129,7 @@ No block-worthy domains were emitted in this run.
 ## Operational Notes
 
 1. Canonical redirects to the real brand are intentionally excluded from both the report rows and the blocklists
-2. The blocking lists are conservative and only include `HIGH_MATCH` domains
-3. Review `MEDIUM_MATCH` findings manually before promoting them anywhere
-4. Re-run the report when you regenerate hardening lists or change target coverage
+2. The blocking lists are conservative and only include `HIGH_MATCH` domains (score >= 6)
+3. `MEDIUM_MATCH` findings are written to the review queue (see the Promotion Rule section) and must be reviewed manually before promoting them anywhere
+4. A run that promotes nothing records an explicit `no_promotions` status in `report.json` and this README instead of silently publishing an unexplained empty feed
+5. Re-run the report when you regenerate hardening lists or change target coverage
