@@ -3,9 +3,26 @@
     "category_hosts": "categories/active_impersonation.txt",
     "category_rpz": "categories/active_impersonation.rpz",
     "count": 0,
+    "review_queue": {
+      "count": 10,
+      "hosts_path": "review_queue/review_candidates.txt",
+      "rpz_path": "review_queue/review_candidates.rpz"
+    },
     "targets": []
   },
   "generated_at": "2026-10-11T11:45:57.150397+00:00",
+  "promotion": {
+    "entries": 0,
+    "high_match_results": 0,
+    "high_match_threshold": 6,
+    "medium_match_results": 10,
+    "medium_match_threshold": 3,
+    "message": "No promotions this cycle: 0 of 5279 visible finding(s) reached HIGH_MATCH (score >= 6); 10 MEDIUM_MATCH finding(s) are queued in the review queue for analyst judgment.",
+    "review_queue_entries": 10,
+    "rule": "A visible finding is promoted to the blocklists only when its status is HIGH_MATCH (score >= 6) and it does not canonical-redirect to the real brand. MEDIUM_MATCH findings (score >= 3) are written to the analyst review queue instead of the blocklists.",
+    "status": "no_promotions",
+    "visible_results": 5279
+  },
   "settings": {
     "connect_timeout": 3.0,
     "max_domains_per_target": null,
@@ -19,6 +36,8 @@
     "blocklist_entries": 0,
     "domains_audited": 5686,
     "filtered_brand_redirects": 407,
+    "promotion_status": "no_promotions",
+    "review_queue_entries": 10,
     "statuses": {
       "ERROR": 0,
       "HIGH_MATCH": 0,
@@ -2254,6 +2273,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "amazon.com"
       ],
@@ -4812,6 +4833,10 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 1,
+      "review_queue_domains": [
+        "acrodat.com"
+      ],
       "seed_domains": [
         "adobe.com",
         "acrobat.com"
@@ -6384,6 +6409,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "docusign.com"
       ],
@@ -8798,6 +8825,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "dropbox.com",
         "hellosign.com"
@@ -14849,6 +14878,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "apple.com",
         "icloud.com"
@@ -17591,6 +17622,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "github.com"
       ],
@@ -18388,6 +18421,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "atlassian.com"
       ],
@@ -20229,6 +20264,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "jira.com"
       ],
@@ -30185,6 +30222,18 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 9,
+      "review_queue_domains": [
+        "xn--gogl-epa1d.com",
+        "xn--gogl-jpa1d.com",
+        "xn--gogle-1ta.com",
+        "xn--gogle-g91b.com",
+        "xn--googl-9cc.com",
+        "xn--googl-lsa.com",
+        "xn--gool-dxa1756b.com",
+        "xn--ooge-21a88g.com",
+        "xn--ooge-9wa5r.com"
+      ],
       "seed_domains": [
         "google.com",
         "gmail.com"
@@ -30785,6 +30834,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "onelogin.com"
       ],
@@ -34120,6 +34171,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "auth0.com"
       ],
@@ -34145,6 +34198,8 @@
       "name": "ServiceNow",
       "note": "Skipped target because no reachable baselines were available.",
       "results": [],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "servicenow.com"
       ],
@@ -34744,6 +34799,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "pingidentity.com"
       ],
@@ -36747,6 +36804,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "okta.com"
       ],
@@ -40478,6 +40537,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "paypal.com"
       ],
@@ -42391,6 +42452,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "salesforce.com"
       ],
@@ -44052,6 +44115,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "slack.com"
       ],
@@ -45767,6 +45832,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "stripe.com"
       ],
@@ -47104,6 +47171,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "venmo.com"
       ],
@@ -62670,6 +62739,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "microsoft.com",
         "microsoftonline.com",
@@ -65235,6 +65306,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "intuit.com"
       ],
@@ -69866,6 +69939,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "coinbase.com"
       ],
@@ -69891,6 +69966,8 @@
       "name": "QuickBooks",
       "note": "Skipped target because no reachable baselines were available.",
       "results": [],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "quickbooks.com"
       ],
@@ -71390,6 +71467,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "zoom.us"
       ],
@@ -73717,6 +73796,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "turbotax.com"
       ],
@@ -75882,6 +75963,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "duo.com"
       ],
@@ -78983,6 +79066,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "cloudflare.com"
       ],
@@ -80590,6 +80675,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "docker.com"
       ],
@@ -82071,6 +82158,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "gitlab.com"
       ],
@@ -82328,6 +82417,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "notion.so"
       ],
@@ -83827,6 +83918,8 @@
           "title_similarity": "0.23"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "figma.com"
       ],
@@ -84876,6 +84969,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "zendesk.com"
       ],
@@ -84901,6 +84996,8 @@
       "name": "UPS",
       "note": "Skipped target because no reachable baselines were available.",
       "results": [],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "ups.com"
       ],
@@ -86796,6 +86893,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "box.com"
       ],
@@ -86821,6 +86920,8 @@
       "name": "DHL",
       "note": "Skipped target because no reachable baselines were available.",
       "results": [],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "dhl.com"
       ],
@@ -88626,6 +88727,8 @@
           "title_similarity": "0.26"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "usps.com"
       ],
@@ -91331,6 +91434,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "shopify.com"
       ],
@@ -93442,6 +93547,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "ebay.com"
       ],
@@ -94563,6 +94670,8 @@
           "title_similarity": "0.18"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "trello.com"
       ],
@@ -96728,6 +96837,8 @@
           "title_similarity": "0.00"
         }
       ],
+      "review_queue_count": 0,
+      "review_queue_domains": [],
       "seed_domains": [
         "fedex.com"
       ],

@@ -125,3 +125,14 @@ If you want to validate the active impersonation stage too, try a small scoped r
 ```bash
 ACTIVE_IMPERSONATION_MAX_CANDIDATES=10 python scripts/generate_active_impersonation.py --target paypal
 ```
+
+That stage only publishes `HIGH_MATCH` findings (`score >= 6`) to the blocklists; `MEDIUM_MATCH`
+findings go to `hardening/active_impersonation/review_queue/` for analyst review. If a run promotes
+nothing it records `promotion.status: no_promotions` in `report.json` and says so in the README and
+in the blocklist headers.
+
+To re-render the report artifacts from an already committed `report.json` without probing upstreams:
+
+```bash
+python scripts/generate_active_impersonation.py --reuse-report hardening/active_impersonation/report.json
+```

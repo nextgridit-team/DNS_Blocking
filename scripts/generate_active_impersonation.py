@@ -59,8 +59,23 @@ ACTIVE_REPORT_TSV = ACTIVE_REPORT_DIR / "results.tsv"
 ACTIVE_REPORT_README = ACTIVE_REPORT_DIR / "README.md"
 HOSTS_PREFIX = "0.0.0.0 "
 MAX_NOTE_LENGTH = 400
+HIGH_MATCH_THRESHOLD = 6
+MEDIUM_MATCH_THRESHOLD = 3
 ACTIONABLE_BLOCKLIST_STATUSES = {"HIGH_MATCH"}
+REVIEW_QUEUE_STATUSES = {"MEDIUM_MATCH"}
 ACTIONABLE_CATEGORY_NAME = "active_impersonation"
+REVIEW_QUEUE_DIRNAME = "review_queue"
+REVIEW_QUEUE_HOSTS_REL = Path(REVIEW_QUEUE_DIRNAME) / "review_candidates.txt"
+REVIEW_QUEUE_RPZ_REL = Path(REVIEW_QUEUE_DIRNAME) / "review_candidates.rpz"
+PROMOTION_RULE = (
+    "A visible finding is promoted to the blocklists only when its status is HIGH_MATCH "
+    f"(score >= {HIGH_MATCH_THRESHOLD}) and it does not canonical-redirect to the real brand. "
+    f"MEDIUM_MATCH findings (score >= {MEDIUM_MATCH_THRESHOLD}) are written to the analyst review "
+    "queue instead of the blocklists."
+)
+PROMOTION_STATUS_PROMOTED = "promoted"
+PROMOTION_STATUS_NONE = "no_promotions"
+PROMOTION_STATUS_NO_VISIBLE = "no_visible_results"
 
 
 @dataclass(frozen=True)
@@ -193,6 +208,14 @@ def parse_args() -> argparse.Namespace:
         "--max-domains-per-target",
         type=int,
         help="Optionally cap the number of candidate domains audited per target",
+    )
+    parser.add_argument(
+        "--reuse-report",
+        default=None,
+        help=(
+            "Re-render the artifacts from an existing report.json instead of probing upstreams "
+            "(no network access; the recorded generated_at timestamp is preserved)"
+        ),
     )
     parser.add_argument(
         "--verbose",
@@ -591,9 +614,9 @@ def classify_domain(
     if not current.text_preview:
         notes.append("visible text unavailable")
 
-    if score >= 6:
+    if score >= HIGH_MATCH_THRESHOLD:
         status = "HIGH_MATCH"
-    elif score >= 3:
+    elif score >= MEDIUM_MATCH_THRESHOLD:
         status = "MEDIUM_MATCH"
     elif score >= 1:
         status = "LOW_MATCH"
@@ -755,18 +778,73 @@ def partition_visible_results(results: Sequence[AuditResult]) -> Tuple[List[Audi
     return visible, filtered_redirects
 
 
+def select_domains_by_status(results: Sequence[AuditResult], statuses: Iterable[str]) -> List[str]:
+    """Select sorted domains from visible results whose status is in ``statuses``."""
+    wanted = set(statuses)
+    return sorted({result.domain for result in results if result.status in wanted})
+
+
 def select_blocklist_domains(results: Sequence[AuditResult]) -> List[str]:
     """Select conservative blocklist domains from visible review results."""
-    return sorted(
-        {
-            result.domain
-            for result in results
-            if result.status in ACTIONABLE_BLOCKLIST_STATUSES
-        }
-    )
+    return select_domains_by_status(results, ACTIONABLE_BLOCKLIST_STATUSES)
 
 
-def write_hosts_blocklist(path: Path, domains: Sequence[str], title: str, generated_at: str) -> None:
+def select_review_queue_domains(results: Sequence[AuditResult]) -> List[str]:
+    """Select domains that need analyst review but are not promoted to the blocklists."""
+    return select_domains_by_status(results, REVIEW_QUEUE_STATUSES)
+
+
+def build_promotion_summary(
+    status_counts: Dict[str, int],
+    visible_count: int,
+    blocklist_count: int,
+    review_queue_count: int,
+) -> Dict[str, object]:
+    """Describe whether this run promoted blocklist entries and, if not, why."""
+    summary: Dict[str, object] = {
+        "rule": PROMOTION_RULE,
+        "high_match_threshold": HIGH_MATCH_THRESHOLD,
+        "medium_match_threshold": MEDIUM_MATCH_THRESHOLD,
+        "visible_results": visible_count,
+        "high_match_results": status_counts.get("HIGH_MATCH", 0),
+        "medium_match_results": status_counts.get("MEDIUM_MATCH", 0),
+        "entries": blocklist_count,
+        "review_queue_entries": review_queue_count,
+    }
+    if blocklist_count > 0:
+        summary["status"] = PROMOTION_STATUS_PROMOTED
+        summary["message"] = (
+            f"Promoted {blocklist_count} HIGH_MATCH domain(s) to the blocklists; "
+            f"{review_queue_count} finding(s) are queued for analyst review."
+        )
+    elif visible_count == 0:
+        summary["status"] = PROMOTION_STATUS_NO_VISIBLE
+        summary["message"] = (
+            "No promotions this cycle: the run produced no visible (non-canonical) findings to score."
+        )
+    elif review_queue_count > 0:
+        summary["status"] = PROMOTION_STATUS_NONE
+        summary["message"] = (
+            f"No promotions this cycle: 0 of {visible_count} visible finding(s) reached HIGH_MATCH "
+            f"(score >= {HIGH_MATCH_THRESHOLD}); {review_queue_count} MEDIUM_MATCH finding(s) are "
+            "queued in the review queue for analyst judgment."
+        )
+    else:
+        summary["status"] = PROMOTION_STATUS_NONE
+        summary["message"] = (
+            f"No promotions this cycle: 0 of {visible_count} visible finding(s) reached HIGH_MATCH "
+            f"(score >= {HIGH_MATCH_THRESHOLD}) and no MEDIUM_MATCH findings were queued for review."
+        )
+    return summary
+
+
+def write_hosts_blocklist(
+    path: Path,
+    domains: Sequence[str],
+    title: str,
+    generated_at: str,
+    empty_note: str = "",
+) -> None:
     """Write an exact-host blocklist in hosts-file format."""
     path.parent.mkdir(parents=True, exist_ok=True)
     unique_domains = sorted({normalize_domain(domain) for domain in domains if normalize_domain(domain)})
@@ -775,13 +853,21 @@ def write_hosts_blocklist(path: Path, domains: Sequence[str], title: str, genera
         f"# Generated: {generated_at}",
         "# Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved",
         f"# Entries: {len(unique_domains)}",
-        "",
     ]
+    if not unique_domains and empty_note:
+        lines.append(f"# {empty_note}")
+    lines.append("")
     lines.extend(f"{HOSTS_PREFIX}{domain}" for domain in unique_domains)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_rpz_blocklist(path: Path, domains: Sequence[str], title: str, generated_at: str) -> None:
+def write_rpz_blocklist(
+    path: Path,
+    domains: Sequence[str],
+    title: str,
+    generated_at: str,
+    empty_note: str = "",
+) -> None:
     """Write an exact-host blocklist in RPZ format."""
     path.parent.mkdir(parents=True, exist_ok=True)
     unique_domains = sorted({normalize_domain(domain) for domain in domains if normalize_domain(domain)})
@@ -790,29 +876,43 @@ def write_rpz_blocklist(path: Path, domains: Sequence[str], title: str, generate
         f"; Generated: {generated_at}",
         "; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved",
         f"; Entries: {len(unique_domains)}",
-        "",
     ]
+    if not unique_domains and empty_note:
+        lines.append(f"; {empty_note}")
+    lines.append("")
     lines.extend(f"{domain} CNAME ." for domain in unique_domains)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_blocklist_outputs(base_dir: Path, generated_at: str, target_reports: Sequence[Dict]) -> Dict:
-    """Write aggregated and per-target blocking lists from actionable results."""
+def write_blocklist_outputs(
+    base_dir: Path,
+    generated_at: str,
+    target_reports: Sequence[Dict],
+    empty_note: str = "",
+) -> Dict:
+    """Write aggregated and per-target blocking lists plus the analyst review queue."""
     category_dir = base_dir / "categories"
     lists_dir = base_dir / "lists"
-    if category_dir.exists():
-        shutil.rmtree(category_dir)
-    if lists_dir.exists():
-        shutil.rmtree(lists_dir)
+    review_dir = base_dir / REVIEW_QUEUE_DIRNAME
+    for stale_dir in (category_dir, lists_dir, review_dir):
+        if stale_dir.exists():
+            shutil.rmtree(stale_dir)
 
     category_dir.mkdir(parents=True, exist_ok=True)
     lists_dir.mkdir(parents=True, exist_ok=True)
+    review_dir.mkdir(parents=True, exist_ok=True)
 
     aggregated_domains = set()
+    review_domains = set()
     target_outputs: List[Dict] = []
 
     for target in sorted(target_reports, key=lambda item: item["name"]):
         domains = sorted({normalize_domain(domain) for domain in target.get("blocklist_domains", []) if normalize_domain(domain)})
+        review_domains.update(
+            normalize_domain(domain)
+            for domain in target.get("review_queue_domains", [])
+            if normalize_domain(domain)
+        )
         if not domains:
             continue
 
@@ -838,18 +938,42 @@ def write_blocklist_outputs(base_dir: Path, generated_at: str, target_reports: S
         sorted(aggregated_domains),
         "Active Impersonation Blocklist",
         generated_at,
+        empty_note,
     )
     write_rpz_blocklist(
         base_dir / category_rpz_rel,
         sorted(aggregated_domains),
         "Active Impersonation Blocklist",
         generated_at,
+        empty_note,
+    )
+
+    review_hosts_rel = REVIEW_QUEUE_HOSTS_REL
+    review_rpz_rel = REVIEW_QUEUE_RPZ_REL
+    write_hosts_blocklist(
+        base_dir / review_hosts_rel,
+        sorted(review_domains),
+        "Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)",
+        generated_at,
+        "No review candidates this cycle: no MEDIUM_MATCH findings were recorded.",
+    )
+    write_rpz_blocklist(
+        base_dir / review_rpz_rel,
+        sorted(review_domains),
+        "Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)",
+        generated_at,
+        "No review candidates this cycle: no MEDIUM_MATCH findings were recorded.",
     )
 
     return {
         "count": len(aggregated_domains),
         "category_hosts": category_hosts_rel.as_posix(),
         "category_rpz": category_rpz_rel.as_posix(),
+        "review_queue": {
+            "count": len(review_domains),
+            "hosts_path": review_hosts_rel.as_posix(),
+            "rpz_path": review_rpz_rel.as_posix(),
+        },
         "targets": target_outputs,
     }
 
@@ -956,6 +1080,32 @@ def write_readme(path: Path, report: Dict, results: Sequence[AuditResult]) -> No
     lines.append(f"- Aggregated hosts blocklist: [{blocklists['category_hosts']}]({blocklists['category_hosts']})")
     lines.append(f"- Aggregated RPZ blocklist: [{blocklists['category_rpz']}]({blocklists['category_rpz']})\n")
 
+    promotion = report.get("promotion", {})
+    review_queue = blocklists.get("review_queue", {})
+    lines.append("## Promotion Rule\n")
+    lines.append(
+        f"- Rule: {promotion.get('rule', PROMOTION_RULE)}"
+    )
+    lines.append(
+        f"- Promotion status this run: `{report['summary'].get('promotion_status', 'unknown')}`"
+    )
+    lines.append(
+        f"- Last promoted count: `{report['summary']['blocklist_entries']}` blocklist domain(s) "
+        f"from `{report['summary']['visible_results']}` visible finding(s)"
+    )
+    lines.append(
+        f"- Last review queue count: `{report['summary'].get('review_queue_entries', review_queue.get('count', 0))}` "
+        "domain(s) awaiting analyst judgment"
+    )
+    lines.append(
+        f"- Review queue artifacts: [{review_queue.get('hosts_path', REVIEW_QUEUE_HOSTS_REL.as_posix())}]"
+        f"({review_queue.get('hosts_path', REVIEW_QUEUE_HOSTS_REL.as_posix())}), "
+        f"[{review_queue.get('rpz_path', REVIEW_QUEUE_RPZ_REL.as_posix())}]"
+        f"({review_queue.get('rpz_path', REVIEW_QUEUE_RPZ_REL.as_posix())})"
+    )
+    if promotion.get("message"):
+        lines.append(f"\n> {promotion['message']}\n")
+
     lines.append("## Overall Summary\n")
     lines.append("| HIGH | MEDIUM | LOW | INCONCLUSIVE | OFFLINE | ERROR |")
     lines.append("|------|--------|-----|--------------|---------|-------|")
@@ -967,7 +1117,8 @@ def write_readme(path: Path, report: Dict, results: Sequence[AuditResult]) -> No
 
     lines.append("## Blocking Lists\n")
     lines.append(
-        "Only `HIGH_MATCH` domains that do **not** canonical-redirect to the real brand are added to these exact-host blocklists.\n"
+        f"Only `HIGH_MATCH` domains (score >= {HIGH_MATCH_THRESHOLD}) that do **not** canonical-redirect "
+        "to the real brand are added to these exact-host blocklists.\n"
     )
     lines.append("| Output | Entries | File |")
     lines.append("|--------|---------|------|")
@@ -977,16 +1128,22 @@ def write_readme(path: Path, report: Dict, results: Sequence[AuditResult]) -> No
     lines.append(
         f"| RPZ | {blocklists['count']} | [{blocklists['category_rpz']}]({blocklists['category_rpz']}) |"
     )
+    lines.append(
+        f"| Review queue (not blocked) | {review_queue.get('count', 0)} | "
+        f"[{review_queue.get('hosts_path', REVIEW_QUEUE_HOSTS_REL.as_posix())}]"
+        f"({review_queue.get('hosts_path', REVIEW_QUEUE_HOSTS_REL.as_posix())}) |"
+    )
     lines.append("")
 
     lines.append("## Per-Target Summary\n")
-    lines.append("| Target | Seeds | Audited | Visible | Blocklist | Filtered Redirects | High | Medium | Low | Offline | Errors | Note |")
-    lines.append("|--------|-------|---------|---------|-----------|--------------------|------|--------|-----|---------|--------|------|")
+    lines.append("| Target | Seeds | Audited | Visible | Blocklist | Review Queue | Filtered Redirects | High | Medium | Low | Offline | Errors | Note |")
+    lines.append("|--------|-------|---------|---------|-----------|--------------|--------------------|------|--------|-----|---------|--------|------|")
     for target in sorted(targets, key=lambda item: item["name"]):
         counts = target["status_counts"]
         lines.append(
             f"| {target['name']} | {len(target['seed_domains'])} | {target['audited_count']} | "
             f"{target.get('visible_count', target['audited_count'])} | {target.get('blocklist_count', 0)} | "
+            f"{target.get('review_queue_count', 0)} | "
             f"{target.get('filtered_redirect_count', 0)} | {counts['HIGH_MATCH']} | {counts['MEDIUM_MATCH']} | "
             f"{counts['LOW_MATCH']} | {counts['OFFLINE']} | {counts['ERROR']} | {target.get('note', '')} |"
         )
@@ -1031,9 +1188,18 @@ def write_readme(path: Path, report: Dict, results: Sequence[AuditResult]) -> No
 
     lines.append("## Operational Notes\n")
     lines.append("1. Canonical redirects to the real brand are intentionally excluded from both the report rows and the blocklists")
-    lines.append("2. The blocking lists are conservative and only include `HIGH_MATCH` domains")
-    lines.append("3. Review `MEDIUM_MATCH` findings manually before promoting them anywhere")
-    lines.append("4. Re-run the report when you regenerate hardening lists or change target coverage\n")
+    lines.append(
+        f"2. The blocking lists are conservative and only include `HIGH_MATCH` domains (score >= {HIGH_MATCH_THRESHOLD})"
+    )
+    lines.append(
+        f"3. `MEDIUM_MATCH` findings are written to the review queue "
+        f"(see the Promotion Rule section) and must be reviewed manually before promoting them anywhere"
+    )
+    lines.append(
+        "4. A run that promotes nothing records an explicit `no_promotions` status in `report.json` and this README "
+        "instead of silently publishing an unexplained empty feed"
+    )
+    lines.append("5. Re-run the report when you regenerate hardening lists or change target coverage\n")
 
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -1192,6 +1358,7 @@ def audit_target(
     visible_results, filtered_redirects = partition_visible_results(results)
     status_counts = count_statuses(visible_results)
     blocklist_domains = select_blocklist_domains(visible_results)
+    review_queue_domains = select_review_queue_domains(visible_results)
 
     target_summary = {
         "service_id": target["service_id"],
@@ -1204,6 +1371,8 @@ def audit_target(
         "filtered_redirect_count": len(filtered_redirects),
         "blocklist_count": len(blocklist_domains),
         "blocklist_domains": blocklist_domains,
+        "review_queue_count": len(review_queue_domains),
+        "review_queue_domains": review_queue_domains,
         "status_counts": status_counts,
         "baselines": [asdict(item) for item in baselines],
         "results": [asdict(item) for item in visible_results],
@@ -1241,6 +1410,98 @@ def ensure_placeholder_readme(path: Path) -> None:
     )
 
 
+def finalize_report(
+    output_dir: Path,
+    target_reports: Sequence[Dict],
+    all_results: Sequence[AuditResult],
+    generated_at: str,
+    settings: Dict,
+    warnings_list: Sequence[str],
+) -> Dict:
+    """Write every report artifact and return the report that was emitted."""
+    all_results = sorted(
+        all_results,
+        key=lambda item: (-item.score, -float(item.content_similarity), item.target_name, item.domain),
+    )
+    total_audited = sum(target["audited_count"] for target in target_reports)
+    total_filtered_redirects = sum(target.get("filtered_redirect_count", 0) for target in target_reports)
+    summary_counts = count_statuses(all_results)
+    review_queue_count = len(select_review_queue_domains(all_results))
+    promotion = build_promotion_summary(
+        summary_counts,
+        len(all_results),
+        sum(len(target.get("blocklist_domains", [])) for target in target_reports),
+        review_queue_count,
+    )
+    blocklists = write_blocklist_outputs(
+        output_dir,
+        generated_at,
+        target_reports,
+        empty_note=str(promotion["message"]),
+    )
+
+    report = {
+        "generated_at": generated_at,
+        "settings": settings,
+        "summary": {
+            "targets_audited": len(target_reports),
+            "domains_audited": total_audited,
+            "visible_results": len(all_results),
+            "filtered_brand_redirects": total_filtered_redirects,
+            "blocklist_entries": blocklists["count"],
+            "review_queue_entries": review_queue_count,
+            "promotion_status": promotion["status"],
+            "statuses": summary_counts,
+        },
+        "promotion": promotion,
+        "blocklists": blocklists,
+        "targets": list(target_reports),
+        "warnings": list(warnings_list),
+    }
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_json_report(output_dir / ACTIVE_REPORT_JSON.name, report)
+    write_results_tsv(output_dir / ACTIVE_REPORT_TSV.name, all_results)
+    write_readme(output_dir / ACTIVE_REPORT_README.name, report, all_results)
+
+    LOGGER.info("Active impersonation review complete")
+    LOGGER.info("Targets audited: %d", len(target_reports))
+    LOGGER.info("Domains audited: %d", total_audited)
+    LOGGER.info("Visible findings kept: %d", len(all_results))
+    LOGGER.info("Canonical brand redirects filtered: %d", total_filtered_redirects)
+    LOGGER.info("Blocklist entries emitted: %d", blocklists["count"])
+    LOGGER.info("Review queue entries emitted: %d", review_queue_count)
+    LOGGER.info("Promotion status: %s", promotion["status"])
+    LOGGER.warning("%s", promotion["message"])
+    return report
+
+
+def load_reused_report(report_path: Path) -> Tuple[Dict, List[Dict], List[AuditResult]]:
+    """Reload a recorded report so its artifacts can be re-rendered without new probes.
+
+    Filtered canonical redirects are not stored per-result in the report, so the recorded
+    ``filtered_redirect_count`` is preserved instead of being recomputed from scratch.
+    """
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    target_reports = report["targets"]
+    all_results: List[AuditResult] = []
+    for target in target_reports:
+        recorded_filtered = target.get("filtered_redirect_count", 0)
+        target_results = [AuditResult(**item) for item in target.get("results", [])]
+        visible_results, filtered_redirects = partition_visible_results(target_results)
+        blocklist_domains = select_blocklist_domains(visible_results)
+        review_queue_domains = select_review_queue_domains(visible_results)
+        target["visible_count"] = len(visible_results)
+        target["filtered_redirect_count"] = recorded_filtered + len(filtered_redirects)
+        target["blocklist_count"] = len(blocklist_domains)
+        target["blocklist_domains"] = blocklist_domains
+        target["review_queue_count"] = len(review_queue_domains)
+        target["review_queue_domains"] = review_queue_domains
+        target["status_counts"] = count_statuses(visible_results)
+        all_results.extend(visible_results)
+    return report, target_reports, all_results
+
+
 def main() -> int:
     args = parse_args()
     configure_logging(args.verbose)
@@ -1248,6 +1509,25 @@ def main() -> int:
     config_path = Path(args.config).resolve()
     output_dir = Path(args.output_dir).resolve()
     selected_targets = resolve_selected_targets(args.target)
+
+    if args.reuse_report:
+        try:
+            reused_report, reused_targets, reused_results = load_reused_report(
+                Path(args.reuse_report).resolve()
+            )
+        except FileNotFoundError as exc:
+            LOGGER.error("%s", exc)
+            return 1
+        LOGGER.info("Re-rendering artifacts from recorded report %s", args.reuse_report)
+        finalize_report(
+            output_dir,
+            reused_targets,
+            reused_results,
+            reused_report["generated_at"],
+            reused_report.get("settings", {}),
+            reused_report.get("warnings", []),
+        )
+        return 0
 
     try:
         max_workers = resolve_positive_int(
@@ -1324,6 +1604,8 @@ def main() -> int:
                         "filtered_redirect_count": 0,
                         "blocklist_count": 0,
                         "blocklist_domains": [],
+                        "review_queue_count": 0,
+                        "review_queue_domains": [],
                         "status_counts": empty_status_counts(),
                         "baselines": [],
                         "results": [],
@@ -1339,15 +1621,12 @@ def main() -> int:
         all_results.sort(
             key=lambda item: (-item.score, -float(item.content_similarity), item.target_name, item.domain)
         )
-        total_audited = sum(target["audited_count"] for target in target_reports)
-        total_filtered_redirects = sum(target.get("filtered_redirect_count", 0) for target in target_reports)
-        summary_counts = count_statuses(all_results)
-        generated_at = generate_twisted.datetime.now(generate_twisted.timezone.utc).isoformat()
-        blocklists = write_blocklist_outputs(output_dir, generated_at, target_reports)
-
-        report = {
-            "generated_at": generated_at,
-            "settings": {
+        finalize_report(
+            output_dir,
+            target_reports,
+            all_results,
+            generate_twisted.datetime.now(generate_twisted.timezone.utc).isoformat(),
+            {
                 "max_workers": max_workers,
                 "target_jobs": target_jobs,
                 "connect_timeout": connect_timeout,
@@ -1356,34 +1635,8 @@ def main() -> int:
                 "max_domains_per_target": max_domains_per_target,
                 "selected_targets": sorted(selected_targets),
             },
-            "summary": {
-                "targets_audited": len(target_reports),
-                "domains_audited": total_audited,
-                "visible_results": len(all_results),
-                "filtered_brand_redirects": total_filtered_redirects,
-                "blocklist_entries": blocklists["count"],
-                "statuses": summary_counts,
-            },
-            "blocklists": blocklists,
-            "targets": target_reports,
-            "warnings": warnings_list,
-        }
-
-        output_dir.mkdir(parents=True, exist_ok=True)
-        json_path = output_dir / ACTIVE_REPORT_JSON.name
-        tsv_path = output_dir / ACTIVE_REPORT_TSV.name
-        readme_path = output_dir / ACTIVE_REPORT_README.name
-
-        write_json_report(json_path, report)
-        write_results_tsv(tsv_path, all_results)
-        write_readme(readme_path, report, all_results)
-
-        LOGGER.info("Active impersonation review complete")
-        LOGGER.info("Targets audited: %d", len(target_reports))
-        LOGGER.info("Domains audited: %d", total_audited)
-        LOGGER.info("Visible findings kept: %d", len(all_results))
-        LOGGER.info("Canonical brand redirects filtered: %d", total_filtered_redirects)
-        LOGGER.info("Blocklist entries emitted: %d", blocklists["count"])
+            warnings_list,
+        )
         return 0
     except KeyboardInterrupt:
         LOGGER.error("Interrupted by user")
