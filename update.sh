@@ -1,4 +1,5 @@
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
 # Optional feeds may be down without failing the build. The generator records
 # which ones, and the validator skips the "file must exist" check for them so a
