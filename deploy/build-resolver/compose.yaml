@@ -1,0 +1,41 @@
+# Build-side recursive resolver for the DNS-dependent hardening jobs.
+#
+# The build host's /etc/resolv.conf points at the LAN filtering resolver, and
+# Docker hands that resolver to every container through 127.0.0.11. Any domain
+# this repo publishes resolves to 0.0.0.0 there, so DNSTwist and the
+# active-impersonation audit see every blocked candidate as dead.
+#
+# This stack gives those jobs a resolver that is not filtering: recursion from
+# the root servers, no forwarders, and no LAN listener. It is published only on
+# the host loopback at port 5354 so a self-hosted runner that runs directly on
+# the build host can query it without competing with the system resolver on :53.
+name: dns-blocking-build
+
+services:
+  resolver:
+    image: mvance/unbound:1.22.0
+    container_name: dnsb-build-resolver
+    restart: unless-stopped
+    volumes:
+      - ./unbound.conf:/opt/unbound/etc/unbound/unbound.conf:ro
+    # Loopback only. Nothing on the LAN can reach this resolver, and it never
+    # binds the host's :53 (which belongs to the filtering resolver).
+    ports:
+      - "127.0.0.1:5354:53/tcp"
+      - "127.0.0.1:5354:53/udp"
+    networks:
+      build-dns:
+        ipv4_address: 172.30.53.53
+    healthcheck:
+      test: ["CMD-SHELL", "unbound-host -r -t A example.com >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  build-dns:
+    name: dnsb-build-dns
+    ipam:
+      config:
+        - subnet: 172.30.53.0/24

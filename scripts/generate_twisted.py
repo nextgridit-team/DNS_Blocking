@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 from urllib.parse import urlparse
 
+import build_resolver
+
 
 REPO = "sparksbenjamin/DNS_Blocking"
 BRANCH = "main"
@@ -147,6 +149,36 @@ def resolve_nameservers(cli_value: Optional[str]) -> Optional[str]:
     """Resolve the nameserver list from CLI or environment."""
     value = cli_value or os.environ.get("DNSTWIST_NAMESERVERS", "")
     return value.strip() or None
+
+
+def require_build_resolver(nameservers: str) -> None:
+    """Fail fast when DNSTWIST_NAMESERVERS points at a filtering resolver.
+
+    DNSTwist reports a blocked candidate as unregistered when the resolver
+    answers 0.0.0.0, so a filtering resolver silently shrinks the published
+    lists. Refuse to start instead.
+    """
+    try:
+        parsed = build_resolver.parse_nameservers(nameservers)
+    except build_resolver.ResolverError:
+        # dnstwist also accepts DoH URLs; those cannot be probed with a plain
+        # UDP/TCP query, so leave them to dnstwist itself.
+        logger.info("Skipping resolver probe for non-plain nameserver list %s", nameservers)
+        return
+
+    probe = build_resolver.probe(parsed)
+    if not probe.ok:
+        raise RuntimeError(
+            f"DNSTWIST_NAMESERVERS={nameservers} cannot be used: {probe.reason}. "
+            "Start deploy/build-resolver and point DNSTWIST_NAMESERVERS at it."
+        )
+    logger.info(
+        "Build resolver %s answered %s with %s",
+        nameservers,
+        probe.domain,
+        ", ".join(probe.addresses),
+    )
+
 
 
 def resolve_threads(cli_value: Optional[int]) -> Optional[int]:
@@ -520,11 +552,12 @@ def generate_readme(
     )
     lines.append("Example:\n")
     lines.append("```bash")
-    lines.append("DNSTWIST_NAMESERVERS=192.168.100.5 DNSTWIST_JOBS=2 python3 scripts/generate_twisted.py")
+    lines.append("DNSTWIST_NAMESERVERS=127.0.0.1:5354 DNSTWIST_JOBS=2 python3 scripts/generate_twisted.py")
     lines.append("```\n")
     lines.append(
-        "If that resolver lives on a private address like `192.168.100.5`, the scheduled workflow should run on "
-        "a **self-hosted runner inside your home network**. GitHub-hosted runners cannot reach private LAN IPs.\n"
+        "That resolver must **not** be the filtering resolver these lists feed: a blocked candidate answers "
+        "`0.0.0.0` there and DNSTwist reports it as unregistered. `deploy/build-resolver` runs a recursive "
+        "unbound on `127.0.0.1:5354` (container-internal only) for exactly this job.\n"
     )
     lines.append("## Categories\n")
     lines.append("| Category | Exact Hosts | File | Raw URL |")
@@ -581,6 +614,13 @@ def main() -> int:
 
     selected_targets = {value.strip().lower() for value in args.target if value.strip()}
     nameservers = resolve_nameservers(args.nameservers)
+    if nameservers:
+        require_build_resolver(nameservers)
+    else:
+        logger.warning(
+            "DNSTWIST_NAMESERVERS is not set; DNSTwist resolves through the system resolver, "
+            "which on the build host is the filtering resolver"
+        )
     thread_override = resolve_threads(args.threads)
     job_count = resolve_jobs(args.jobs)
 

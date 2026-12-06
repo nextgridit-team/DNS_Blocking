@@ -1,20 +1,27 @@
 # Hardening Runner Setup
 
-These workflows now default to a **self-hosted Linux GitHub Actions runner** so
-they can reach a private resolver on your home network without extra repo setup.
-They use the runner's installed `python3` instead of `actions/setup-python`,
-which avoids platform-compatibility issues on self-hosted systems. On Debian 13
-and similar systems, the workflows create their own virtual environments so they
-do not try to install packages into the system Python.
+These workflows now default to a **self-hosted Linux GitHub Actions runner**
+because they must reach a build-side resolver that is not the LAN filtering
+resolver. They use the runner's installed `python3` instead of
+`actions/setup-python`, which avoids platform-compatibility issues on
+self-hosted systems. On Debian 13 and similar systems, the workflows create
+their own virtual environments so they do not try to install packages into the
+system Python.
 
-If you want DNSTwist to use a private resolver such as `192.168.100.5`, a
-GitHub-hosted runner will not work because it cannot reach your LAN.
+**Do not point these jobs at the LAN resolver.** The build host's
+`/etc/resolv.conf` points at the filtering resolver these lists feed, and Docker
+hands that resolver to every container through `127.0.0.11`. A blocked candidate
+answers `0.0.0.0` (or `REFUSED`) there, so DNSTwist reports it as unregistered
+and the active-impersonation audit records it as OFFLINE.
 
 ## Recommended Topology
 
-- Host the runner inside an `LXC` container on your home network
-- Keep the container on the same VLAN/subnet that can reach your Unbound server
-- Let it keep the default GitHub labels such as `self-hosted` and `linux`
+- Run `deploy/build-resolver` on the build host: a recursive unbound that is
+  reachable only on the host loopback at `127.0.0.1:5354` (never the host's
+  port 53) and forwards to no one.
+- Host the runner on the build host, or in a container attached to the stack
+  network with `dns: 172.30.53.53`.
+- Let the runner keep the default GitHub labels such as `self-hosted` and `linux`.
 
 ## Repo Configuration
 
@@ -55,8 +62,16 @@ Set these GitHub repository variables:
   Example:
   `262144`
 - `DNSTWIST_NAMESERVERS`
+  The build resolver the DNSTwist job queries. The workflow defaults to
+  `127.0.0.1:5354`, which `deploy/build-resolver` publishes on the host loopback.
   Example:
-  `192.168.100.5`
+  `127.0.0.1:5354`
+- `ACTIVE_IMPERSONATION_NAMESERVERS`
+  Optional override for the active-impersonation audit. If unset it falls back to
+  `DNSTWIST_NAMESERVERS`, then to `127.0.0.1:5354`. Every lookup and connection in
+  that job is routed through this resolver.
+  Example:
+  `127.0.0.1:5354`
 - `DNSTWIST_JOBS`
   Optional concurrent seed-job count. The workflow now defaults to:
   `3`
@@ -93,7 +108,7 @@ Inside the container:
 3. Install the GitHub Actions runner
 4. Register it with this repo
 5. Confirm the runner shows the default `self-hosted` and `linux` labels
-6. Confirm it can resolve through `192.168.100.5`
+6. Confirm `deploy/build-resolver` answers on `127.0.0.1:5354` (see its README)
 7. Confirm `python3 -m pip` and `python3 -m venv` work on the runner host
 8. Tune `DNSTWIST_JOBS` and `DNSTWIST_THREADS` together instead of cranking only one knob
 9. If you leave the variables unset, the workflow will run with `DNSTWIST_JOBS=3` and `DNSTWIST_THREADS=12`
@@ -115,7 +130,8 @@ python3 -m venv .venv-hardening
 . .venv-hardening/bin/activate
 python -m pip install --upgrade pip
 python -m pip install dnstwist dnspython requests
-DNSTWIST_NAMESERVERS=192.168.100.5 DNSTWIST_JOBS=3 DNSTWIST_THREADS=12 python scripts/generate_twisted.py --target paypal
+DNSTWIST_NAMESERVERS=127.0.0.1:5354 python scripts/build_resolver.py --compare-system
+DNSTWIST_NAMESERVERS=127.0.0.1:5354 DNSTWIST_JOBS=3 DNSTWIST_THREADS=12 python scripts/generate_twisted.py --target paypal
 ```
 
 If that succeeds, the scheduled hardening workflow should work too.
