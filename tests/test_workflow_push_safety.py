@@ -7,21 +7,20 @@ WORKFLOWS = REPO_ROOT / ".github" / "workflows"
 
 # Every workflow that publishes to main, and the commit/push step it uses.
 # Two scheduled pipelines firing near each other used to end with one run
-# rejected (`! [rejected] ... (fetch first)`), and subdomains.yml answered that
-# by force-pushing over the other run's commit.
+# rejected (`! [rejected] ... (fetch first)`), and one of them — the since
+# deleted subdomains.yml — answered that by force-pushing over the other run's
+# commit.
 PUBLISHERS = {
     "update.yml": "Commit and push changes",
     "update_twisted.yml": "Commit and Push",
     "update_active_impersonation.yml": "Commit and Push",
     "build_service_cats.yml": "Commit and push changes",
-    "subdomains.yml": "Commit and push safely",
 }
 
 # One concurrency group per output tree, so same-tree runs queue instead of race.
 EXPECTED_GROUPS = {
     "update.yml": "publish-blocklists",
     "build_service_cats.yml": "publish-blocklists",
-    "subdomains.yml": "publish-blocklists",
     "update_twisted.yml": "publish-hardening",
     "update_active_impersonation.yml": "publish-hardening",
 }
