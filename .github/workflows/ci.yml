@@ -1,0 +1,50 @@
+name: CI
+
+# The only gate that runs on a pull request. The publishing workflows are
+# schedule/dispatch only, so before this existed an edit could reach main
+# without ever being compiled, linted or tested.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Pinned so a new actionlint release cannot change the gate under us.
+      ACTIONLINT_VERSION: 1.7.12
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Byte-compile every script and test
+        # Catches a syntax error in a script no test imports.
+        run: python -m compileall -q scripts tests
+
+      - name: Install actionlint
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash) \
+            "$ACTIONLINT_VERSION" "$RUNNER_TEMP"
+
+      - name: Lint workflow files
+        run: ACTIONLINT_BIN="$RUNNER_TEMP/actionlint" python scripts/lint_workflows.py
+
+      - name: Run the test suite
+        run: python -m pytest -q tests
