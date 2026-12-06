@@ -1677,6 +1677,24 @@ def write_unavailable_sources_report(failures: List[Dict[str, Optional[str]]]) -
         logger.warning("Could not write unavailable-source report to %s: %s", path, e)
 
 
+# Client errors that a retry can still fix: a timeout or a rate limit.
+RETRYABLE_CLIENT_STATUSES = frozenset({408, 429})
+
+
+def permanent_http_status(exc: requests.exceptions.RequestException) -> Optional[int]:
+    """Return the HTTP status when retrying the request cannot help, else None.
+
+    Any 4xx answer except a request timeout (408) or a rate limit (429) is a
+    permanent failure: the upstream answered and will keep answering the same
+    way, so burning the retry budget only delays the failure.
+    """
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    if isinstance(status, int) and 400 <= status < 500 and status not in RETRYABLE_CLIENT_STATUSES:
+        return status
+    return None
+
+
 def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIMEOUT) -> Optional[any]:
     """
     Fetch URL with retry logic.
@@ -1702,6 +1720,14 @@ def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIM
             return resp.text
             
         except requests.exceptions.RequestException as e:
+            permanent_status = permanent_http_status(e)
+            if permanent_status is not None:
+                logger.error(
+                    f"Permanent HTTP {permanent_status} for {url}: {e} (not retrying)"
+                )
+                record_source_failure(url, str(e))
+                return None
+
             logger.warning(f"Attempt {attempt + 1} failed for {url}: {e}")
             if attempt < MAX_RETRIES - 1:
                 time.sleep(RETRY_DELAY)
