@@ -3,6 +3,12 @@ name: build_service_cats
 on:
   workflow_dispatch: # Allow manual trigger
 
+# Same output tree as update.yml and subdomains.yml (services/), so those runs
+# queue behind each other instead of racing on the same push.
+concurrency:
+  group: publish-blocklists
+  cancel-in-progress: false
+
 jobs:
   generate-blocklists:
     runs-on: ubuntu-latest
@@ -31,4 +37,31 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add services/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update blocklists - $(date +'%Y-%m-%d %H:%M:%S UTC')" && git push)
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Update blocklists - $(date +'%Y-%m-%d %H:%M:%S UTC')"
+          # Another publisher can land on main while this job runs. Rebase onto
+          # the new tip and retry the push instead of failing the run, so both
+          # sets of changes survive.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if push_out=$(git push origin HEAD:main 2>&1); then
+              echo "$push_out"
+              exit 0
+            fi
+            echo "$push_out"
+            case "$push_out" in
+              *rejected*|*"non-fast-forward"*|*"fetch first"*) ;;
+              *)
+                echo "Push failed for a reason unrelated to a concurrent update." >&2
+                exit 1
+                ;;
+            esac
+            echo "Push raced with another update; retrying after rebase (attempt $attempt of 5)."
+            sleep $(( attempt * 5 ))
+          done
+          echo "Could not publish to main after 5 attempts." >&2
+          exit 1

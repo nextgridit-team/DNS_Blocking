@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
 
+# One group per output tree: two runs of the same publisher (or the daily
+# build and a manual dispatch) queue instead of racing on the same push.
+concurrency:
+  group: publish-blocklists
+  cancel-in-progress: false
+
 jobs:
   generate-blocklists:
     runs-on: ubuntu-latest
@@ -50,4 +56,26 @@ jobs:
             exit 0
           fi
           git commit -m "Update blocklists - $(date +'%Y-%m-%d %H:%M:%S UTC')"
-          git push origin HEAD:main
+          # Another publisher (hardening, subdomains, a manual re-run) can land on
+          # main while this job is building. Rebase onto the new tip and retry
+          # the push instead of failing the run, so both sets of changes survive.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if push_out=$(git push origin HEAD:main 2>&1); then
+              echo "$push_out"
+              exit 0
+            fi
+            echo "$push_out"
+            case "$push_out" in
+              *rejected*|*"non-fast-forward"*|*"fetch first"*) ;;
+              *)
+                echo "Push failed for a reason unrelated to a concurrent update." >&2
+                exit 1
+                ;;
+            esac
+            echo "Push raced with another update; retrying after rebase (attempt $attempt of 5)."
+            sleep $(( attempt * 5 ))
+          done
+          echo "Could not publish to main after 5 attempts." >&2
+          exit 1

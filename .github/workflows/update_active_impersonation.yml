@@ -5,6 +5,12 @@ on:
     - cron: '30 5 * * *'
   workflow_dispatch:
 
+# Shared with update_twisted.yml: both publish under hardening/, so they queue
+# behind each other instead of racing on the same push.
+concurrency:
+  group: publish-hardening
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -46,7 +52,8 @@ jobs:
           "$VENV_PATH/bin/python" -m pip install dnspython pytest requests
 
       - name: Verify build resolver
-        run: "$VENV_PATH/bin/python" scripts/build_resolver.py --nameservers "$ACTIVE_IMPERSONATION_NAMESERVERS" --compare-system
+        run: |
+          "$VENV_PATH/bin/python" scripts/build_resolver.py --nameservers "$ACTIVE_IMPERSONATION_NAMESERVERS" --compare-system
 
       - name: Generate Active Impersonation Review
         run: "$VENV_PATH/bin/python scripts/generate_active_impersonation.py"
@@ -66,4 +73,26 @@ jobs:
           fi
 
           git commit -m "Update active impersonation review"
-          git push origin HEAD:main
+          # Another publisher can land on main while this job runs. Rebase onto
+          # the new tip and retry the push instead of failing the run, so both
+          # sets of changes survive.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if push_out=$(git push origin HEAD:main 2>&1); then
+              echo "$push_out"
+              exit 0
+            fi
+            echo "$push_out"
+            case "$push_out" in
+              *rejected*|*"non-fast-forward"*|*"fetch first"*) ;;
+              *)
+                echo "Push failed for a reason unrelated to a concurrent update." >&2
+                exit 1
+                ;;
+            esac
+            echo "Push raced with another update; retrying after rebase (attempt $attempt of 5)."
+            sleep $(( attempt * 5 ))
+          done
+          echo "Could not publish to main after 5 attempts." >&2
+          exit 1
