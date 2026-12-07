@@ -1,8 +1,8 @@
 # HaGeZi DoH VPN Proxy Bypass
 # Category: dns_bypass
-# Generated: 2026-12-07 04:07:39 UTC
+# Generated: 2026-12-07 11:17:38 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 16397
+# Original domains (before deduplication): 16400
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -2949,6 +2949,8 @@
 0.0.0.0 canadianshield.cira.ca
 0.0.0.0 candle.clean.abrdns.com
 0.0.0.0 candle.registration.abrdns.com
+0.0.0.0 candyedge.com
+0.0.0.0 candyedge.link
 0.0.0.0 candyget.com
 0.0.0.0 candytally.monster
 0.0.0.0 candytally.net
@@ -6567,6 +6569,7 @@
 0.0.0.0 facomunit.ddns.net
 0.0.0.0 facts.teach.sdm-tv.com
 0.0.0.0 fairfieldps.org
+0.0.0.0 fairwidth.com
 0.0.0.0 fake.bayworld.net
 0.0.0.0 fakeip.org
 0.0.0.0 falais.com
@@ -7822,6 +7825,7 @@
 0.0.0.0 happ-proxy.biz
 0.0.0.0 happ-vpn.me
 0.0.0.0 happ.su
+0.0.0.0 happproxya.com
 0.0.0.0 happy-bean-roastery.com
 0.0.0.0 happy-vpn.com
 0.0.0.0 happydata.info
@@ -8355,12 +8359,14 @@
 0.0.0.0 hotfreevpn.com
 0.0.0.0 hotspotshield.com
 0.0.0.0 hotspotvpn.com
+0.0.0.0 hotstarproxy.com
 0.0.0.0 hotvpn.help
 0.0.0.0 houwangjiasu.com
 0.0.0.0 hoverfc.com
 0.0.0.0 how.learn.harimurti.web.id
 0.0.0.0 how.prep.topmoto.pl
 0.0.0.0 howdy.id
+0.0.0.0 howmanylions.xyz
 0.0.0.0 howo.pages.dev
 0.0.0.0 howvpn.help
 0.0.0.0 hoxx.net
@@ -8532,10 +8538,10 @@
 0.0.0.0 iditinahuipidorasidagga.net
 0.0.0.0 idkkilo.accesscam.org
 0.0.0.0 idleforest.com
+0.0.0.0 idlepay.io
 0.0.0.0 idofjvj.easterndns.com
 0.0.0.0 ieatmonsters.atamanco.eu
 0.0.0.0 ieplcloud.net
-0.0.0.0 if.candyedge.com
 0.0.0.0 ifejwgt.com
 0.0.0.0 ifyoublockthisurgay-ggnewo.vercel.app
 0.0.0.0 igenuinelyneed.help
@@ -9165,7 +9171,6 @@
 0.0.0.0 keito.swanndvr.net
 0.0.0.0 kejifenxiang.com
 0.0.0.0 kellerbier-home.com
-0.0.0.0 kelviro.ru
 0.0.0.0 kelvpn.com
 0.0.0.0 kemonofox.com
 0.0.0.0 kendrickandpetezah.s81.fast-page.org
@@ -10821,7 +10826,6 @@
 0.0.0.0 nintendogames.net
 0.0.0.0 niovf.ipv64.net
 0.0.0.0 nirbytes.com
-0.0.0.0 nirbytesovercloaked.ho-danone.id
 0.0.0.0 nitter.ujwie.co
 0.0.0.0 njal.la
 0.0.0.0 njtzzrvg0lwj3bsn.info
@@ -11600,7 +11604,6 @@
 0.0.0.0 planet-config.com
 0.0.0.0 planet-free-vpn.net
 0.0.0.0 planet-vpn-free.ru
-0.0.0.0 planet-vpn-ru.com
 0.0.0.0 planet-vpn-ru.net
 0.0.0.0 planet-vpn-rus.com
 0.0.0.0 planet-vpn-rus.net

@@ -1,11 +1,11 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-07 04:07:39 UTC
+; Generated: 2026-12-07 11:17:38 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 10500
+; Original domains (before deduplication): 10501
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796616528 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796642346 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -194,6 +194,7 @@ agrial-culture.com CNAME .
 agrialfinanzen.de CNAME .
 agriandindusupply.com CNAME .
 agricolaindustrial.com CNAME .
+agrigrovemart.com CNAME .
 agriservice640.com CNAME .
 agritechcenter.de CNAME .
 agroelementgmbh.de CNAME .
@@ -252,6 +253,7 @@ alessandrozavettiweste.de CNAME .
 alex-deals.com CNAME .
 alexisggpools.com CNAME .
 alfa-aesar.fr CNAME .
+alfcasino1.com CNAME .
 alfiag.cfd CNAME .
 alfinags.work CNAME .
 alfonsa.de CNAME .
@@ -392,6 +394,7 @@ amoora.de CNAME .
 amouravienna.com CNAME .
 amp-finance.com CNAME .
 amprisiaenergies.com CNAME .
+amsglobalhub.com CNAME .
 amsterdam-nl.com CNAME .
 amsterdamout.store CNAME .
 amundi-france.com CNAME .
@@ -468,6 +471,7 @@ antmineroutlet.com CNAME .
 antobi-shop.de CNAME .
 antrag-pflegegrad.de CNAME .
 antriebdiscount.de CNAME .
+antriebprode.com CNAME .
 anuchka.store CNAME .
 anuraclo.com CNAME .
 anwalt-sirrenberg.com CNAME .
@@ -1777,7 +1781,6 @@ cintra.group CNAME .
 cinzpflanzenhof.com CNAME .
 circlefraktionspanel.de CNAME .
 circularsales.de CNAME .
-cirkuldeutschland.de CNAME .
 cirtadistribution.com CNAME .
 citmarkets.com CNAME .
 citrades.com CNAME .
@@ -2134,6 +2137,7 @@ dbooking.de CNAME .
 dbpass.de CNAME .
 dbw-handel.de CNAME .
 dc-germania.com CNAME .
+dc-versand.de CNAME .
 dcjdkqrf.shop CNAME .
 de-angebot.site CNAME .
 de-bike.com CNAME .
@@ -2479,6 +2483,7 @@ dream-fun.com CNAME .
 dreamsleepz.de CNAME .
 dreamwardrobe.online CNAME .
 drechselbanke.com CNAME .
+drechselwebshop.com CNAME .
 drehmoment-shop.com CNAME .
 dreihundertpunkt.de CNAME .
 drelkuvizen-at.net CNAME .
@@ -3080,6 +3085,7 @@ fahrspab.com CNAME .
 fahrtechnikteile.com CNAME .
 fahrzeugcamp.com CNAME .
 fahrzeugkomfort.de CNAME .
+fahrzeugteile-shop.com CNAME .
 fainki.com CNAME .
 fair-praesente.de CNAME .
 fairvesta.de CNAME .
@@ -4121,6 +4127,7 @@ hauptmarkt.com CNAME .
 haus-apotheke.eu CNAME .
 haus-elektro.de CNAME .
 haus-kaufen-istrien.de CNAME .
+hausaura.de CNAME .
 hausdampf.com CNAME .
 hausgeek.com CNAME .
 hausgerat.com CNAME .
@@ -4177,6 +4184,7 @@ heatingcontainers.com CNAME .
 heatingonsale.com CNAME .
 heatsy-hamburg.de CNAME .
 hebero.de CNAME .
+hechtkloth-brennholz.com CNAME .
 heckmeist.shop CNAME .
 hederich-co.de CNAME .
 heidel-heizoel.de CNAME .
@@ -4385,7 +4393,6 @@ hiziel.de CNAME .
 hjmyfzzw.com CNAME .
 hjullagerdrivaxlar.com CNAME .
 hjz-handel.de CNAME .
-hk2.hjkgghjj.com CNAME .
 hkp-biofuels.com CNAME .
 hlene.com CNAME .
 hlihdawi.shop CNAME .
@@ -4552,6 +4559,7 @@ hub-wiser.com CNAME .
 hubbodenpoolservice.de CNAME .
 hubertkotschnig.at CNAME .
 hubneme.eu CNAME .
+hubwerkshop24.com CNAME .
 huffingtonposttoday.com CNAME .
 huismeubilair.com CNAME .
 hunde-katzen.at CNAME .
@@ -4887,6 +4895,7 @@ jinbeideutschland.shop CNAME .
 jivligcm.shop CNAME .
 jjmorganonline.com CNAME .
 jk-treuhand.de CNAME .
+jlxdiffusion.com CNAME .
 jmautopecas.com CNAME .
 jmbe-finances.com CNAME .
 jmierrmensshirts.com CNAME .
@@ -5879,7 +5888,6 @@ magicwandshop.de CNAME .
 magiluxe-store.com CNAME .
 magischepfoten.de CNAME .
 magischesparfum.de CNAME .
-magiskzip.com CNAME .
 magtechnik.de CNAME .
 mahershop24.com CNAME .
 mahertech24.com CNAME .
@@ -5951,6 +5959,7 @@ mariemero-salestore.shop CNAME .
 marien-apotheke-elstra.de CNAME .
 marievonmallwitzverlag.de CNAME .
 marinepartde.com CNAME .
+marinepartdepots.com CNAME .
 marinerproworks.com CNAME .
 marinesafetygear.com CNAME .
 marioholzofenpizza.de CNAME .
@@ -6623,7 +6632,6 @@ naturwaerme-karow.de CNAME .
 natuuroutlet.com CNAME .
 nauticalpartsstore.com CNAME .
 nauticaukwebsite.com CNAME .
-nauticwerk.com CNAME .
 navantepharmaceuticals.com CNAME .
 navaru.de CNAME .
 navessaa.com CNAME .
@@ -7531,6 +7539,7 @@ prinsale.com CNAME .
 printtestpageonline.com CNAME .
 privaninvestment.com CNAME .
 private-wine.com CNAME .
+pro-binary.com CNAME .
 pro-containers.de CNAME .
 pro-hubei-online.com CNAME .
 pro-radler.de CNAME .
@@ -8075,7 +8084,6 @@ saleelectrical.com CNAME .
 saleemrizwan.com CNAME .
 salegermaniatools.com CNAME .
 salehasafdarglobalconsulting.com CNAME .
-salehokasports.com CNAME .
 salejcb.de CNAME .
 salelcov.click CNAME .
 salemeds24.com CNAME .
@@ -8427,7 +8435,6 @@ shutterlans.myshopify.com CNAME .
 shuttleockstore.com CNAME .
 shuuykj.com CNAME .
 sicama.eu CNAME .
-sideinstaller.com CNAME .
 sidiaustria.com CNAME .
 sieker-versand.de CNAME .
 sieundihn.de CNAME .
@@ -9049,7 +9056,6 @@ talvurieks.online CNAME .
 talvurieks.org CNAME .
 tamarisdanmark.com CNAME .
 tangobonn.de CNAME .
-tanner-shoes.com CNAME .
 tapetenweltde.com CNAME .
 tapex-tapes.de CNAME .
 tara-energy.de CNAME .
@@ -9196,7 +9202,6 @@ thegentlemenstore.de CNAME .
 thegoels.net CNAME .
 thehealthyrituals.shop CNAME .
 theheraldnewstoday.com CNAME .
-thehickorygolfer.com CNAME .
 theindependentnewstoday.com CNAME .
 theirishtimestoday.com CNAME .
 thejbweld.com CNAME .
@@ -9665,7 +9670,6 @@ unternehmenstegister.de CNAME .
 unterwaeschede.de CNAME .
 unzerfinanzpro.de CNAME .
 up2sales.de CNAME .
-upap-papu.post CNAME .
 upysztxb.shop CNAME .
 uqhpcgsq.shop CNAME .
 urban-rituals.shop CNAME .
@@ -9693,7 +9697,6 @@ ussolesensation.com CNAME .
 ustennisaccessories.com CNAME .
 uswestnews.com CNAME .
 utilitech-anhaenger.com CNAME .
-uttpforum.st CNAME .
 utubechannelsforsale.com CNAME .
 uvives.de CNAME .
 uwb-beratung.com CNAME .
@@ -9965,7 +9968,6 @@ wacooball.com CNAME .
 waerme-pumpen24.de CNAME .
 waermepumpe-solar.de CNAME .
 waermewelt.com CNAME .
-waffenlager.com CNAME .
 wagner-baumaschinen.com CNAME .
 wahlgartenalltag.com CNAME .
 wakato-online.net CNAME .
@@ -10366,7 +10368,6 @@ yes-pills.com CNAME .
 yeti-southafrica.co.za CNAME .
 yeti.com.de CNAME .
 yguxodod.shop CNAME .
-yinga-vital.de CNAME .
 yinzmkt-sales.com CNAME .
 yiqixiuba.com CNAME .
 yiyang-solar.com CNAME .

@@ -1,8 +1,8 @@
 # HaGeZi URL Shortener
 # Category: url_shortener
-# Generated: 2026-12-07 04:07:39 UTC
+# Generated: 2026-12-07 11:17:38 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9565
+# Original domains (before deduplication): 9567
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -6028,6 +6028,7 @@
 0.0.0.0 qraus.com
 0.0.0.0 qrb.us
 0.0.0.0 qrbee.net
+0.0.0.0 qrbiolink.com
 0.0.0.0 qrcaard.com
 0.0.0.0 qrcc.io
 0.0.0.0 qrcc.me
@@ -6384,6 +6385,7 @@
 0.0.0.0 rtc.la
 0.0.0.0 rtfo.site
 0.0.0.0 rtk.tools
+0.0.0.0 rtr.sh
 0.0.0.0 rtube.nl
 0.0.0.0 rtvote.com
 0.0.0.0 rtxt.co
@@ -6737,7 +6739,6 @@
 0.0.0.0 short-link.me
 0.0.0.0 short-link.net
 0.0.0.0 short-ly.co
-0.0.0.0 short-me.me
 0.0.0.0 short-url.co
 0.0.0.0 short-url.link
 0.0.0.0 short-url.org
@@ -7326,6 +7327,7 @@
 0.0.0.0 snipqr.com
 0.0.0.0 snipr.com
 0.0.0.0 snipurl.com
+0.0.0.0 snipurl.me
 0.0.0.0 snipurl.net
 0.0.0.0 snipy.co
 0.0.0.0 snipzr.com
