@@ -19,7 +19,16 @@ concurrency:
 
 jobs:
   generate-blocklists:
-    runs-on: ubuntu-latest
+    # Publishing runs on the Nexus self-hosted runner: it has its own recursive
+    # resolver (/opt/stacks/dnsb-runner), so feed hostnames resolve truthfully
+    # instead of being answered 0.0.0.0 by the LAN filtering resolver. Set the
+    # repo variable UPDATE_RUNNER_LABELS (e.g. '["ubuntu-latest"]') to move the
+    # publisher back to GitHub-hosted capacity.
+    #
+    # SAFETY: this job is schedule + workflow_dispatch only. Never give a job
+    # pinned to a self-hosted runner a pull_request / pull_request_target
+    # trigger on this public repo — that would execute fork code on Nexus.
+    runs-on: ${{ fromJSON(vars.UPDATE_RUNNER_LABELS || '["self-hosted","linux","dnsb"]') }}
     env:
       # The generator writes one report per run; the summary and alarm steps
       # below turn it into a job summary and a named failure issue.
