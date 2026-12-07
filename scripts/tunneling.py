@@ -17,7 +17,7 @@ import csv
 from io import StringIO, BytesIO
 import zipfile
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 # === Configuration ===
 TUNNELING_DIR = Path("tunneling")
@@ -230,7 +230,7 @@ def main() -> None:
 
     print("✅ Completed tunneling list generation.")
 
-    timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     update_readme(timestamp)
 
 
