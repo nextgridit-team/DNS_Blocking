@@ -86,7 +86,7 @@ jobs:
             exit 0
           fi
           git commit -m "Update blocklists - $(date +'%Y-%m-%d %H:%M:%S UTC')"
-          # Another publisher (hardening, build_service_cats, a manual re-run) can
+          # Another publisher (hardening, a manual re-run) can
           # land on main while this job is building. Rebase onto the new tip and
           # retry the push instead of failing the run, so both sets of changes
           # survive.

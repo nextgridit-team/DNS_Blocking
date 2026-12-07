@@ -1,9 +1,9 @@
 """``services.json`` is gone, and nothing may quietly bring it back.
 
 The 34 MB ``services.json`` at the repo root was last written on 2026-01-11 and
-its generator (``scripts/build_services.py``) has been commented out of
-``update.sh`` since; the only script that read the file, ``scripts/group_services.py``,
-is itself unreferenced. Nothing consumed it, but ``update.yml`` still staged it on
+its generator has been commented out of ``update.sh`` since; the only script
+that read the file was itself unreferenced and is now deleted too (DNSB-017).
+Nothing consumed it, but ``update.yml`` still staged it on
 every scheduled run, so every checkout carried the orphan and every run had to
 hash it.
 

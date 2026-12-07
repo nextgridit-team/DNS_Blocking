@@ -9,16 +9,6 @@ export DNSB_UNAVAILABLE_SOURCES
 trap 'rm -f "$DNSB_UNAVAILABLE_SOURCES"' EXIT
 
 
-#echo "Building services.json"
-#python scripts/build_services.py
-
-#echo "Running Services Script"
-#python scripts/service_list_generator.py
-
-
-#echo "Custom Cats"
-#./scripts/build_categories.sh
-
 echo "Run Generator"
 python3 scripts/generator.py
 echo "Running Quality Validation"
