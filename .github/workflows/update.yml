@@ -29,6 +29,9 @@ jobs:
     # pinned to a self-hosted runner a pull_request / pull_request_target
     # trigger on this public repo — that would execute fork code on Nexus.
     runs-on: ${{ fromJSON(vars.UPDATE_RUNNER_LABELS || '["self-hosted","linux","dnsb"]') }}
+    # The publisher hangs when an upstream stalls; without a limit it
+    # occupies the single runner and every later job queues behind it forever.
+    timeout-minutes: 90
     env:
       # The generator writes one report per run; the summary and alarm steps
       # below turn it into a job summary and a named failure issue.

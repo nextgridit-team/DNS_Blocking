@@ -21,6 +21,9 @@ jobs:
     # home network remain reachable. Override with HARDENING_RUNNER_LABELS if you
     # want a stricter label match such as ["self-hosted","linux","x64"].
     runs-on: ${{ fromJSON(vars.HARDENING_RUNNER_LABELS || '["self-hosted","linux"]') }}
+    # A hardening scrape hangs when an upstream stalls; without a limit it
+    # occupies the single runner and every later job queues behind it forever.
+    timeout-minutes: 45
     env:
       DNSTWIST_JOBS: ${{ vars.DNSTWIST_JOBS || '3' }}
       # Must be the build-side resolver from deploy/build-resolver, never the LAN

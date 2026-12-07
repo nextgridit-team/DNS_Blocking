@@ -18,6 +18,9 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # The test suite hangs when an upstream stalls; without a limit it
+    # occupies the single runner and every later job queues behind it forever.
+    timeout-minutes: 20
     env:
       # Pinned so a new actionlint release cannot change the gate under us.
       ACTIONLINT_VERSION: 1.7.12
