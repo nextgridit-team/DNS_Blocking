@@ -1,4 +1,10 @@
-apiproxy-appboot-d1lsx-canry-chap-baseline.netflix.net
-apiproxy-device-rcqsh-canry-chap-baseline.netflix.net
-apiproxy-ftl-ajrav-canry-chap-baseline.netflix.net
-tagproxydash-origin-oc-euw1.prod.netflix.net
+apiproxy-appboot-jpcjg-canry-chap-canary.netflix.net
+apiproxy-log-97qfd-canry-chap-baseline.dynprod.netflix.net
+apiproxy-log-97qfd-canry-chap-baseline.netflix.net
+apiproxy-log-97qfd-canry-chap-baseline.prod.netflix.net
+apiproxy-log-97qfd-canry-chap-baseline.us-west-2.prod.netflix.net
+apiproxy-log-97qfd-canry-chap-canary.prod.netflix.net
+apiproxy-logging-rykrd-canry-chap-baseline.prod.netflix.net
+apiproxy-nrdp-s1-eafet-canry-chap-canary.dynprod.netflix.net
+apiproxy-website-xaoqc-canry-chap-baseline.netflix.net
+apiproxy-website-xaoqc-canry-chap-baseline.us-west-2.prod.netflix.net

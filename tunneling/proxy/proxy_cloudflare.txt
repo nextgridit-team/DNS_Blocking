@@ -1,6 +1,5 @@
 api.proxy.diagnostics.homesmart.ikea.com.cdn.cloudflare.net
-cf-proxy-au.inaturalist.org.cdn.cloudflare.net
-content-proxy.manutd.com.cdn.cloudflare.net
+fcount-proxima.guinfra.com.cdn.cloudflare.net
 haproxy-ingress-bubblefish.life360.com.cdn.cloudflare.net
 haproxy-ingress-bumblebee.life360.com.cdn.cloudflare.net
 haproxy-ingress-portcullis.life360.com.cdn.cloudflare.net
@@ -8,6 +7,7 @@ proxsee.pscp.tv.cdn.cloudflare.net
 proxy-fallback.webconnex.io.cdn.cloudflare.net
 proxy.angelstudios.com.cdn.cloudflare.net
 proxy.diagnostics.homesmart.ikea.com.cdn.cloudflare.net
+proxy.fallback.clubrunner.ca.cdn.cloudflare.net
 proxy.saas.cimm2.com.cdn.cloudflare.net
 sdk-api-proxy.postscript.io.cdn.cloudflare.net
 v1.api.proxy.diagnostics.homesmart.ikea.com.cdn.cloudflare.net

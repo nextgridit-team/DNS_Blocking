@@ -12,8 +12,8 @@
     },
     {
       "baseline_count": 5505,
-      "delta_pct": 0.0,
-      "domain_count": 5505,
+      "delta_pct": 0.02,
+      "domain_count": 5504,
       "group": "adult",
       "kind": "service",
       "path": "services/lists/adult/chadmayfield_porn.txt",
@@ -21,9 +21,9 @@
       "service": "chadmayfield_porn"
     },
     {
-      "baseline_count": 68238,
-      "delta_pct": 5.16,
-      "domain_count": 71760,
+      "baseline_count": 71760,
+      "delta_pct": 0.0,
+      "domain_count": 71762,
       "group": "adult",
       "kind": "service",
       "path": "services/lists/adult/stevenblack_porn.txt",
@@ -41,7 +41,7 @@
       "service": "chatgpt"
     },
     {
-      "baseline_count": 2,
+      "baseline_count": 3,
       "delta_pct": null,
       "domain_count": 3,
       "group": "ai",
@@ -81,7 +81,7 @@
       "service": "dola"
     },
     {
-      "baseline_count": 1,
+      "baseline_count": 3,
       "delta_pct": null,
       "domain_count": 3,
       "group": "ai",
@@ -111,7 +111,7 @@
       "service": "manus"
     },
     {
-      "baseline_count": 1,
+      "baseline_count": 3,
       "delta_pct": null,
       "domain_count": 3,
       "group": "ai",
@@ -151,8 +151,8 @@
       "service": "qwen"
     },
     {
-      "baseline_count": 1077,
-      "delta_pct": 25.91,
+      "baseline_count": 1356,
+      "delta_pct": 0.0,
       "domain_count": 1356,
       "group": "badware_hoster",
       "kind": "service",
@@ -641,7 +641,7 @@
       "service": "africandatingplanet"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -971,7 +971,7 @@
       "service": "annonce_de_rencontre"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -981,7 +981,7 @@
       "service": "annunciasiatiche"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1071,7 +1071,7 @@
       "service": "armadillo"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1129,6 +1129,16 @@
       "path": "services/lists/dating/asian_meet.txt",
       "profile": "services",
       "service": "asian_meet"
+    },
+    {
+      "baseline_count": null,
+      "delta_pct": null,
+      "domain_count": 1,
+      "group": "dating",
+      "kind": "service",
+      "path": "services/lists/dating/asiandate.txt",
+      "profile": "services",
+      "service": "asiandate"
     },
     {
       "baseline_count": 1,
@@ -1211,7 +1221,7 @@
       "service": "asianmatching"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1231,7 +1241,7 @@
       "service": "asianpeoplemeet"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1441,7 +1451,7 @@
       "service": "bbwdate"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1451,7 +1461,7 @@
       "service": "bbwdating"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1461,7 +1471,7 @@
       "service": "bbwlove"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1621,7 +1631,7 @@
       "service": "bikerdatelink"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1631,7 +1641,7 @@
       "service": "bikernext"
     },
     {
-      "baseline_count": 1,
+      "baseline_count": 2,
       "delta_pct": null,
       "domain_count": 2,
       "group": "dating",
@@ -1781,7 +1791,7 @@
       "service": "bookofmatches"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -1911,7 +1921,7 @@
       "service": "californiaflirt"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -2131,7 +2141,7 @@
       "service": "chatdate"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -2141,7 +2151,7 @@
       "service": "chatevangelica"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -2441,7 +2451,7 @@
       "service": "contactos_casuales"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -2451,7 +2461,7 @@
       "service": "contactosmonterrey"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -2521,7 +2531,7 @@
       "service": "couplesdating"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -3171,6 +3181,16 @@
       "service": "datesforyou"
     },
     {
+      "baseline_count": null,
+      "delta_pct": null,
+      "domain_count": 1,
+      "group": "dating",
+      "kind": "service",
+      "path": "services/lists/dating/datesomebody.txt",
+      "profile": "services",
+      "service": "datesomebody"
+    },
+    {
       "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
@@ -3231,7 +3251,7 @@
       "service": "datewiz"
     },
     {
-      "baseline_count": 1,
+      "baseline_count": 2,
       "delta_pct": null,
       "domain_count": 2,
       "group": "dating",
@@ -3341,7 +3361,7 @@
       "service": "dating_south_africa"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -3771,7 +3791,7 @@
       "service": "deailinks"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -3801,7 +3821,7 @@
       "service": "derya"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -4031,7 +4051,7 @@
       "service": "donneimmature"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -4051,7 +4071,7 @@
       "service": "drawingdownthemoon"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -4099,6 +4119,16 @@
       "path": "services/lists/dating/easy_chat.txt",
       "profile": "services",
       "service": "easy_chat"
+    },
+    {
+      "baseline_count": null,
+      "delta_pct": null,
+      "domain_count": 1,
+      "group": "dating",
+      "kind": "service",
+      "path": "services/lists/dating/ebonymatches.txt",
+      "profile": "services",
+      "service": "ebonymatches"
     },
     {
       "baseline_count": 1,
@@ -4211,7 +4241,7 @@
       "service": "elovedates"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -4311,7 +4341,7 @@
       "service": "erwinsdate"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -4531,7 +4561,7 @@
       "service": "findashemalelover"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -4709,6 +4739,16 @@
       "path": "services/lists/dating/flirtingbuddies.txt",
       "profile": "services",
       "service": "flirtingbuddies"
+    },
+    {
+      "baseline_count": null,
+      "delta_pct": null,
+      "domain_count": 2,
+      "group": "dating",
+      "kind": "service",
+      "path": "services/lists/dating/flirtmax.txt",
+      "profile": "services",
+      "service": "flirtmax"
     },
     {
       "baseline_count": 1,
@@ -4901,7 +4941,7 @@
       "service": "gay_personals"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -5001,7 +5041,7 @@
       "service": "gayonlinedatingsites"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -5081,7 +5121,7 @@
       "service": "girlsinbloemfontein"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -5091,7 +5131,7 @@
       "service": "girlsinportelizabeth"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -5371,7 +5411,7 @@
       "service": "hasimausi"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -5641,7 +5681,7 @@
       "service": "imgix"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -5701,7 +5741,7 @@
       "service": "incontricatanzaro"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -5861,7 +5901,7 @@
       "service": "interracialcupid"
     },
     {
-      "baseline_count": 1,
+      "baseline_count": 2,
       "delta_pct": null,
       "domain_count": 2,
       "group": "dating",
@@ -5911,7 +5951,7 @@
       "service": "interracialmatcher"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6221,7 +6261,7 @@
       "service": "kansas_singles"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6231,7 +6271,7 @@
       "service": "kansasflirt"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6251,7 +6291,7 @@
       "service": "kelrencontre"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6601,7 +6641,7 @@
       "service": "libimseti"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6671,7 +6711,7 @@
       "service": "localmeets"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6741,7 +6781,7 @@
       "service": "lovagency"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6771,7 +6811,7 @@
       "service": "love2knowu"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6801,7 +6841,7 @@
       "service": "loveandfriends"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6831,7 +6871,7 @@
       "service": "lovearts"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6849,6 +6889,16 @@
       "path": "services/lists/dating/loveawake.txt",
       "profile": "services",
       "service": "loveawake"
+    },
+    {
+      "baseline_count": null,
+      "delta_pct": null,
+      "domain_count": 1,
+      "group": "dating",
+      "kind": "service",
+      "path": "services/lists/dating/lovechatme.txt",
+      "profile": "services",
+      "service": "lovechatme"
     },
     {
       "baseline_count": 1,
@@ -6921,7 +6971,7 @@
       "service": "loveme"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -6961,7 +7011,7 @@
       "service": "lover2cu"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -7091,7 +7141,7 @@
       "service": "madacherie"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -7101,7 +7151,7 @@
       "service": "madurabuscajoven"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -7291,7 +7341,7 @@
       "service": "maturebi"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -7361,7 +7411,7 @@
       "service": "mazaltov"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -7369,6 +7419,16 @@
       "path": "services/lists/dating/mcdating.txt",
       "profile": "services",
       "service": "mcdating"
+    },
+    {
+      "baseline_count": null,
+      "delta_pct": null,
+      "domain_count": 1,
+      "group": "dating",
+      "kind": "service",
+      "path": "services/lists/dating/mdates.txt",
+      "profile": "services",
+      "service": "mdates"
     },
     {
       "baseline_count": 1,
@@ -7401,7 +7461,7 @@
       "service": "meeta_img"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -7451,7 +7511,7 @@
       "service": "meetcupid"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 2,
       "delta_pct": null,
       "domain_count": 2,
       "group": "dating",
@@ -7791,7 +7851,7 @@
       "service": "monsecretsexy"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -7821,7 +7881,7 @@
       "service": "muslimdatingplanet"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -8201,7 +8261,7 @@
       "service": "online_dating"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -8531,7 +8591,7 @@
       "service": "perfectmatch"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -8611,7 +8671,7 @@
       "service": "polovinka"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -8661,7 +8721,7 @@
       "service": "portugays"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -8781,7 +8841,7 @@
       "service": "rande"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -9371,7 +9431,7 @@
       "service": "ruralsingles"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -9571,6 +9631,16 @@
       "service": "seekingcougars"
     },
     {
+      "baseline_count": null,
+      "delta_pct": null,
+      "domain_count": 1,
+      "group": "dating",
+      "kind": "service",
+      "path": "services/lists/dating/seekmeetdate.txt",
+      "profile": "services",
+      "service": "seekmeetdate"
+    },
+    {
       "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
@@ -9641,7 +9711,7 @@
       "service": "seniorcasualdating"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -10711,7 +10781,7 @@
       "service": "tchatche"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -10721,7 +10791,7 @@
       "service": "tchatmature"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -10761,7 +10831,7 @@
       "service": "teendatingsite"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -10881,7 +10951,7 @@
       "service": "thedatingnetwork"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -10931,7 +11001,7 @@
       "service": "thepickuppros"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 2,
       "delta_pct": null,
       "domain_count": 2,
       "group": "dating",
@@ -11121,7 +11191,7 @@
       "service": "toprencontres"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -11141,7 +11211,7 @@
       "service": "transen_dating"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -11151,7 +11221,7 @@
       "service": "transexualrelationship"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -11211,7 +11281,7 @@
       "service": "trudating"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -11391,7 +11461,7 @@
       "service": "upforit"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -11781,7 +11851,7 @@
       "service": "whitedate"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -12141,8 +12211,8 @@
       "service": "googleDNS"
     },
     {
-      "baseline_count": 16276,
-      "delta_pct": 0.74,
+      "baseline_count": 16397,
+      "delta_pct": 0.0,
       "domain_count": 16397,
       "group": "dns_bypass",
       "kind": "service",
@@ -12161,8 +12231,8 @@
       "service": "blp_drugs"
     },
     {
-      "baseline_count": 1071,
-      "delta_pct": 36.41,
+      "baseline_count": 1461,
+      "delta_pct": 0.0,
       "domain_count": 1461,
       "group": "dynamic_dns",
       "kind": "service",
@@ -12271,7 +12341,7 @@
       "service": "blizzard_entertainment"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "gaming",
@@ -12391,8 +12461,8 @@
       "service": "nexusmods"
     },
     {
-      "baseline_count": 17,
-      "delta_pct": 5.88,
+      "baseline_count": 18,
+      "delta_pct": 0.0,
       "domain_count": 18,
       "group": "gaming",
       "kind": "service",
@@ -12561,8 +12631,8 @@
       "service": "warnerbrosgames"
     },
     {
-      "baseline_count": 8,
-      "delta_pct": 12.5,
+      "baseline_count": 9,
+      "delta_pct": 0.0,
       "domain_count": 9,
       "group": "gaming",
       "kind": "service",
@@ -12711,8 +12781,8 @@
       "service": "skype"
     },
     {
-      "baseline_count": 4,
-      "delta_pct": null,
+      "baseline_count": 5,
+      "delta_pct": 0.0,
       "domain_count": 5,
       "group": "messenger",
       "kind": "service",
@@ -12761,8 +12831,8 @@
       "service": "whatsapp"
     },
     {
-      "baseline_count": 278,
-      "delta_pct": 11.15,
+      "baseline_count": 247,
+      "delta_pct": 0.0,
       "domain_count": 247,
       "group": "phishing",
       "kind": "service",
@@ -12771,8 +12841,8 @@
       "service": "openphish"
     },
     {
-      "baseline_count": 284792,
-      "delta_pct": 0.41,
+      "baseline_count": 285953,
+      "delta_pct": 0.0,
       "domain_count": 285953,
       "group": "phishing",
       "kind": "service",
@@ -12781,9 +12851,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 22593,
-      "delta_pct": 45.11,
-      "domain_count": 12402,
+      "baseline_count": 12402,
+      "delta_pct": 0.26,
+      "domain_count": 12370,
       "group": "phishing",
       "kind": "service",
       "path": "services/lists/phishing/phishtank.txt",
@@ -12831,7 +12901,7 @@
       "service": "blp_redirect"
     },
     {
-      "baseline_count": 157357,
+      "baseline_count": 157359,
       "delta_pct": 0.0,
       "domain_count": 157359,
       "group": "scam",
@@ -12851,8 +12921,8 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 17432,
-      "delta_pct": 39.96,
+      "baseline_count": 10466,
+      "delta_pct": 0.0,
       "domain_count": 10466,
       "group": "scam",
       "kind": "service",
@@ -13031,8 +13101,8 @@
       "service": "clubhouse"
     },
     {
-      "baseline_count": 28,
-      "delta_pct": 7.14,
+      "baseline_count": 26,
+      "delta_pct": 0.0,
       "domain_count": 26,
       "group": "social_network",
       "kind": "service",
@@ -13691,8 +13761,8 @@
       "service": "blp_tracking"
     },
     {
-      "baseline_count": 9899,
-      "delta_pct": 3.37,
+      "baseline_count": 9565,
+      "delta_pct": 0.0,
       "domain_count": 9565,
       "group": "url_shortener",
       "kind": "service",
@@ -13721,9 +13791,9 @@
       "service": null
     },
     {
-      "baseline_count": 70772,
-      "delta_pct": 4.98,
-      "domain_count": 74294,
+      "baseline_count": 74294,
+      "delta_pct": 0.0,
+      "domain_count": 74295,
       "group": "adult",
       "kind": "category",
       "path": "services/categories/adult.txt",
@@ -13731,8 +13801,8 @@
       "service": null
     },
     {
-      "baseline_count": 25,
-      "delta_pct": 20.0,
+      "baseline_count": 30,
+      "delta_pct": 0.0,
       "domain_count": 30,
       "group": "ai",
       "kind": "category",
@@ -13741,8 +13811,8 @@
       "service": null
     },
     {
-      "baseline_count": 1077,
-      "delta_pct": 25.91,
+      "baseline_count": 1356,
+      "delta_pct": 0.0,
       "domain_count": 1356,
       "group": "badware_hoster",
       "kind": "category",
@@ -13771,9 +13841,9 @@
       "service": null
     },
     {
-      "baseline_count": 1370,
-      "delta_pct": 5.47,
-      "domain_count": 1445,
+      "baseline_count": 1445,
+      "delta_pct": 0.55,
+      "domain_count": 1453,
       "group": "dating",
       "kind": "category",
       "path": "services/categories/dating.txt",
@@ -13791,8 +13861,8 @@
       "service": null
     },
     {
-      "baseline_count": 16276,
-      "delta_pct": 0.74,
+      "baseline_count": 16397,
+      "delta_pct": 0.0,
       "domain_count": 16397,
       "group": "dns_bypass",
       "kind": "category",
@@ -13811,8 +13881,8 @@
       "service": null
     },
     {
-      "baseline_count": 1071,
-      "delta_pct": 36.41,
+      "baseline_count": 1461,
+      "delta_pct": 0.0,
       "domain_count": 1461,
       "group": "dynamic_dns",
       "kind": "category",
@@ -13831,8 +13901,8 @@
       "service": null
     },
     {
-      "baseline_count": 250,
-      "delta_pct": 1.2,
+      "baseline_count": 253,
+      "delta_pct": 0.0,
       "domain_count": 253,
       "group": "gaming",
       "kind": "category",
@@ -13851,8 +13921,8 @@
       "service": null
     },
     {
-      "baseline_count": 3253,
-      "delta_pct": 48.69,
+      "baseline_count": 1669,
+      "delta_pct": 0.0,
       "domain_count": 1669,
       "group": "malware",
       "kind": "category",
@@ -13861,8 +13931,8 @@
       "service": null
     },
     {
-      "baseline_count": 55,
-      "delta_pct": 1.82,
+      "baseline_count": 56,
+      "delta_pct": 0.0,
       "domain_count": 56,
       "group": "messenger",
       "kind": "category",
@@ -13871,9 +13941,9 @@
       "service": null
     },
     {
-      "baseline_count": 305948,
-      "delta_pct": 2.74,
-      "domain_count": 297565,
+      "baseline_count": 297565,
+      "delta_pct": 0.01,
+      "domain_count": 297535,
       "group": "phishing",
       "kind": "category",
       "path": "services/categories/phishing.txt",
@@ -13911,8 +13981,8 @@
       "service": null
     },
     {
-      "baseline_count": 182328,
-      "delta_pct": 3.72,
+      "baseline_count": 175544,
+      "delta_pct": 0.0,
       "domain_count": 175544,
       "group": "scam",
       "kind": "category",
@@ -13991,8 +14061,8 @@
       "service": null
     },
     {
-      "baseline_count": 9899,
-      "delta_pct": 3.37,
+      "baseline_count": 9565,
+      "delta_pct": 0.0,
       "domain_count": 9565,
       "group": "url_shortener",
       "kind": "category",
@@ -14011,14 +14081,14 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-07T00:44:57.270517+00:00",
+  "generated_at": "2026-12-07T04:09:10.016976+00:00",
   "issues": [],
   "profile": "services",
   "status": "passed",
   "summary": {
-    "files_checked": 1401,
+    "files_checked": 1408,
     "issues": 0,
-    "total_domains": 2126197
+    "total_domains": 2126153
   },
   "unavailable_sources": [
     {

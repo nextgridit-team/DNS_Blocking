@@ -1,8 +1,8 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-07 00:43:49 UTC
+# Generated: 2026-12-07 04:07:39 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 15506
+# Original domains (before deduplication): 15465
 
 0.0.0.0 00075887.site
 0.0.0.0 001k.pro
@@ -1691,7 +1691,6 @@
 0.0.0.0 browser.lol
 0.0.0.0 brs024-313114278077.southamerica-east1.run.app
 0.0.0.0 brshops.shop
-0.0.0.0 brshops21.shop
 0.0.0.0 brshops26.shop
 0.0.0.0 brskiztnr.firebaseapp.com
 0.0.0.0 brskiztnr.web.app
@@ -1866,13 +1865,11 @@
 0.0.0.0 brt-vz.eu.cc
 0.0.0.0 brt-wa.eu.cc
 0.0.0.0 brt-wc.eu.cc
-0.0.0.0 brt-we.eu.cc
 0.0.0.0 brt-wi.eu.cc
 0.0.0.0 brt-ws.eu.cc
 0.0.0.0 brt-wu.eu.cc
 0.0.0.0 brt-wv.eu.cc
 0.0.0.0 brt-wz.eu.cc
-0.0.0.0 brt-ya.eu.cc
 0.0.0.0 brt-yc.eu.cc
 0.0.0.0 brt-yn.eu.cc
 0.0.0.0 brt-ys.eu.cc
@@ -1968,7 +1965,6 @@
 0.0.0.0 byethost7.com
 0.0.0.0 byfidelity.webflow.io
 0.0.0.0 byfqsy.com
-0.0.0.0 bystrahodnotex.shop
 0.0.0.0 byvkpjvpatradb.firebaseapp.com
 0.0.0.0 byvkpjvpatradb.web.app
 0.0.0.0 bzdsklou.firebaseapp.com
@@ -2418,7 +2414,6 @@
 0.0.0.0 claim-fb.netlify.app
 0.0.0.0 claim-fod.netlify.app
 0.0.0.0 claim-fsf.netlify.app
-0.0.0.0 claim-gli.netlify.app
 0.0.0.0 claim-gu.netlify.app
 0.0.0.0 claim-gy.netlify.app
 0.0.0.0 claim-hx.netlify.app
@@ -3088,7 +3083,6 @@
 0.0.0.0 deskloni.firebaseapp.com
 0.0.0.0 deskloni.web.app
 0.0.0.0 desktop-clienthelp.wixstudio.com
-0.0.0.0 desktop-clients.wixstudio.com
 0.0.0.0 desktop-lives-ledgrs.wixstudio.com
 0.0.0.0 desktop-station.wixstudio.com
 0.0.0.0 desktp-livelegg.wixstudio.com
@@ -3144,7 +3138,6 @@
 0.0.0.0 dhnotify-inter.icu
 0.0.0.0 dhsunfhbi.firebaseapp.com
 0.0.0.0 dhsunfhbi.web.app
-0.0.0.0 diadasmaes-belezanaweb.vercel.app
 0.0.0.0 diagnostika.com.ar
 0.0.0.0 diakiteci.firebaseapp.com
 0.0.0.0 diakiteci.web.app
@@ -3662,7 +3655,6 @@
 0.0.0.0 empowerworkplacebw.one
 0.0.0.0 empresachat.one
 0.0.0.0 empresacomseguranca.digital
-0.0.0.0 empresacomseguranca.online
 0.0.0.0 empresahabilitada.kinghost.net
 0.0.0.0 empresameusnet.kinghost.net
 0.0.0.0 empresascomseguranca.online
@@ -4066,7 +4058,6 @@
 0.0.0.0 finanzen.net
 0.0.0.0 find-cloudb-us.help
 0.0.0.0 find-device-phone.live
-0.0.0.0 find-gps-help.info
 0.0.0.0 findhaunts.com
 0.0.0.0 findmyiforgot-fmi.cfd
 0.0.0.0 finedropmultilub.com
@@ -4394,7 +4385,6 @@
 0.0.0.0 gearflon.de
 0.0.0.0 gebrauchte.at
 0.0.0.0 geckotristate.com
-0.0.0.0 ged88ztu.pages.dev
 0.0.0.0 gedivan.duckdns.org
 0.0.0.0 geek-nerd-server.firebaseapp.com
 0.0.0.0 geek-nerd-server.web.app
@@ -4669,7 +4659,6 @@
 0.0.0.0 guardiandashboardv2.web.app
 0.0.0.0 guiaemfoco.com.br
 0.0.0.0 guiatotalbrasil.com
-0.0.0.0 guide-trezorsuites.framer.ai
 0.0.0.0 guideapp-ledzercdn.wixstudio.com
 0.0.0.0 guldsmycken24.com
 0.0.0.0 gulfcoastapp-j1.firebaseapp.com
@@ -5281,7 +5270,6 @@
 0.0.0.0 isabella-j1.web.app
 0.0.0.0 isabella-k1.firebaseapp.com
 0.0.0.0 isabella-k1.web.app
-0.0.0.0 isabellemontage.xyz
 0.0.0.0 isentapj.digital
 0.0.0.0 isitprivatelfr.firebaseapp.com
 0.0.0.0 isitprivatelfr.web.app
@@ -6351,7 +6339,6 @@
 0.0.0.0 maxis-xx.eu.cc
 0.0.0.0 maxis-xx.shop
 0.0.0.0 maxis-y.biz.id
-0.0.0.0 maxis-y.shop
 0.0.0.0 maxis-y.web.id
 0.0.0.0 maxis-yes.biz.id
 0.0.0.0 maxis-yes.eu.cc
@@ -7100,11 +7087,9 @@
 0.0.0.0 netanswer-potalsite.com
 0.0.0.0 netatualizarempresas.digital
 0.0.0.0 netclientepro.info
-0.0.0.0 netcomengineering.com.kh
 0.0.0.0 netempresa-portal.info
 0.0.0.0 netempresagerenciapj.app
 0.0.0.0 netempresarialpj.com
-0.0.0.0 netempresas-atendimentos.net
 0.0.0.0 netempresas-portal.info
 0.0.0.0 netempresasac.info
 0.0.0.0 netempresasatendimentopj.app
@@ -7385,13 +7370,11 @@
 0.0.0.0 oferta1414124412.shop
 0.0.0.0 oferta1543215.cfd
 0.0.0.0 oferta1553215.cfd
-0.0.0.0 oferta1758691.click
 0.0.0.0 oferta1827381237.shop
 0.0.0.0 oferta18273819273123512.shop
 0.0.0.0 oferta19294.click
 0.0.0.0 oferta2284984024.cfd
 0.0.0.0 oferta233823.cfd
-0.0.0.0 oferta280zywn09.forum
 0.0.0.0 oferta28472zve388.forum
 0.0.0.0 oferta28wqv39owb37gw8.cfd
 0.0.0.0 oferta293484pl.click
@@ -7431,7 +7414,6 @@
 0.0.0.0 oferty.lat
 0.0.0.0 oferty24.cfd
 0.0.0.0 ofeta-ogloszenie563462134.sbs
-0.0.0.0 ofeta01339.sbs
 0.0.0.0 ofeta3484762-kat78239845.shop
 0.0.0.0 offer0925015.shop
 0.0.0.0 offer7939.shop
@@ -7581,7 +7563,6 @@
 0.0.0.0 oplackoszyk.sbs
 0.0.0.0 oplata9120378523.sbs
 0.0.0.0 oportoflowers.pt
-0.0.0.0 oppositionmona.net
 0.0.0.0 opsjfut.cfd
 0.0.0.0 opte2300129.buzz
 0.0.0.0 optikgeneral.com
@@ -7825,7 +7806,6 @@
 0.0.0.0 peee-dash-zim-six.vercel.app
 0.0.0.0 peexprod.com
 0.0.0.0 pejagic525.wixsite.com
-0.0.0.0 pelano.icu
 0.0.0.0 pemaloraine.wixsite.com
 0.0.0.0 pemepk.com
 0.0.0.0 pencabcetelem.firebaseapp.com
@@ -7888,7 +7868,6 @@
 0.0.0.0 pi-oferta885815.lat
 0.0.0.0 pi-oferta98456.lol
 0.0.0.0 pi-off8585152.lat
-0.0.0.0 pi-off858715.lat
 0.0.0.0 pi-ogioszenie832478716749673982.shop
 0.0.0.0 pi-przednnioty.sbs
 0.0.0.0 pi-udostepniona83745.lol
@@ -7986,7 +7965,6 @@
 0.0.0.0 pl-6435523432.shop
 0.0.0.0 pl-643639l4.cfd
 0.0.0.0 pl-657458.sbs
-0.0.0.0 pl-7294723.click
 0.0.0.0 pl-735272652oferta9927l3839.sbs
 0.0.0.0 pl-7543235678.click
 0.0.0.0 pl-7563897653.cfd
@@ -8028,7 +8006,6 @@
 0.0.0.0 pl-m8s8f.click
 0.0.0.0 pl-me-paycore.one
 0.0.0.0 pl-numerbiletu32138491.sbs
-0.0.0.0 pl-of1cjalnie848284781.sbs
 0.0.0.0 pl-oferta-0731-3941-2931.sbs
 0.0.0.0 pl-oferta-7308-8038-8038-8397.sbs
 0.0.0.0 pl-oferta-7461-3819-3842.sbs
@@ -8242,7 +8219,6 @@
 0.0.0.0 poliskantini.com
 0.0.0.0 polite-tulumba-704e1b.netlify.app
 0.0.0.0 polkadotjs-book.gitbook.io
-0.0.0.0 polserloasr.vercel.app
 0.0.0.0 polska-przedmiot.cfd
 0.0.0.0 polska.services
 0.0.0.0 polygon-apes-minting.netlify.app
@@ -8255,7 +8231,6 @@
 0.0.0.0 poppin-405201.firebaseapp.com
 0.0.0.0 poppin-405201.web.app
 0.0.0.0 popstudios.com.sv
-0.0.0.0 popular-orchid-395656.framer.app
 0.0.0.0 porala8119.wixsite.com
 0.0.0.0 porezna-uperava.firebaseapp.com
 0.0.0.0 porezna-uperava.web.app
@@ -8525,7 +8500,6 @@
 0.0.0.0 prwan845b45g.casa
 0.0.0.0 prwtsupportbpfr.firebaseapp.com
 0.0.0.0 pry2318127192.click
-0.0.0.0 pryi40-23gf2.casa
 0.0.0.0 prywanm8549j.casa
 0.0.0.0 prywatne483291.baby
 0.0.0.0 prywatne53289012.shop
@@ -9216,7 +9190,6 @@
 0.0.0.0 pub-b2707942da4b4b1b9da6407477696690.r2.dev
 0.0.0.0 pub-b27278e8e32f4130a5fb4602619eebb9.r2.dev
 0.0.0.0 pub-b325673d26f6495d8c9a34b45cc26df4.r2.dev
-0.0.0.0 pub-b41f7b040693436981a868002ff590a8.r2.dev
 0.0.0.0 pub-b43623d1f8d04692b046b1b89fd00e45.r2.dev
 0.0.0.0 pub-b4b9b49baf264e868a8509a342d18251.r2.dev
 0.0.0.0 pub-b4f19f47bf054b6589fb36a7a9659885.r2.dev
@@ -9373,7 +9346,6 @@
 0.0.0.0 pub-e2386be042c04d98ba0207945bd2a8cf.r2.dev
 0.0.0.0 pub-e2923dfb637546ad8411c76efaf82342.r2.dev
 0.0.0.0 pub-e368ed196d714ac7853677d86e9f0329.r2.dev
-0.0.0.0 pub-e395fede5a7d41279bb5c314b6d97c5f.r2.dev
 0.0.0.0 pub-e3974f4c00f54fc28eadd63f1eacad4a.r2.dev
 0.0.0.0 pub-e41c158bb48c4f51af8a325dfae9246c.r2.dev
 0.0.0.0 pub-e42592fffefe4ab08f6eae257b2c6329.r2.dev
@@ -10622,7 +10594,6 @@
 0.0.0.0 soft-swan-70c94b.netlify.app
 0.0.0.0 softech360.com
 0.0.0.0 softether.net
-0.0.0.0 soge-courrierspersonnels.bolt.host
 0.0.0.0 sognfr.firebaseapp.com
 0.0.0.0 sognfr.web.app
 0.0.0.0 sognnfr.firebaseapp.com
@@ -10809,7 +10780,6 @@
 0.0.0.0 startedio-trezencdn.wixstudio.com
 0.0.0.0 starteds-bridgecdn.wixstudio.com
 0.0.0.0 startetrzer.wixstudio.com
-0.0.0.0 starthub.framer.website
 0.0.0.0 startin-appsettoro.wixstudio.com
 0.0.0.0 startivo.wixstudio.com
 0.0.0.0 startoledgar.wixstudio.com
@@ -11300,7 +11270,6 @@
 0.0.0.0 touesquestiondossier.web.app
 0.0.0.0 touwale-89321.firebaseapp.com
 0.0.0.0 touwale-89321.web.app
-0.0.0.0 towaysdnn.com
 0.0.0.0 towerbanks.com
 0.0.0.0 towroster.org.nz
 0.0.0.0 toystodolls.com
@@ -12211,7 +12180,6 @@
 0.0.0.0 yetiskarristerrasgenralsi.web.app
 0.0.0.0 yetisportbar.com
 0.0.0.0 yeurulbenagri.firebaseapp.com
-0.0.0.0 yh9zlq.icu
 0.0.0.0 yhbgu.cc
 0.0.0.0 yhdhdggd979.square.site
 0.0.0.0 yhzt-525a9.firebaseapp.com
