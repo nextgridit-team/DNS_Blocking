@@ -1,0 +1,13 @@
+# Byte-compiled and cached Python artefacts. These appeared as untracked on
+# every session because the suite imports every script in scripts/ and tests/.
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local virtual environments. `python3 -m venv .venv` puts one in the repo
+# root and the fix lane keeps a scratch one under .agent-work/; neither is
+# ever committed and .agent-work/ was previously hidden only by the local
+# .git/info/exclude, which a fresh clone does not inherit.
+.venv*/
+.agent-work/
