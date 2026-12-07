@@ -21,6 +21,9 @@ concurrency:
 jobs:
   check-freshness:
     runs-on: ubuntu-latest
+    # The freshness check hangs when an upstream stalls; without a limit it
+    # occupies the single runner and every later job queues behind it forever.
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
