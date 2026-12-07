@@ -26,7 +26,6 @@ PUBLISHERS = (
     "update.yml",
     "update_twisted.yml",
     "update_active_impersonation.yml",
-    "build_service_cats.yml",
 )
 
 #: The only acceptable token expression: the per-run automatic token.

@@ -14,13 +14,11 @@ PUBLISHERS = {
     "update.yml": "Commit and push changes",
     "update_twisted.yml": "Commit and Push",
     "update_active_impersonation.yml": "Commit and Push",
-    "build_service_cats.yml": "Commit and push changes",
 }
 
 # One concurrency group per output tree, so same-tree runs queue instead of race.
 EXPECTED_GROUPS = {
     "update.yml": "publish-blocklists",
-    "build_service_cats.yml": "publish-blocklists",
     "update_twisted.yml": "publish-hardening",
     "update_active_impersonation.yml": "publish-hardening",
 }
