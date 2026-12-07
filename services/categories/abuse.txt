@@ -1,5 +1,5 @@
 # Abuse Blocklist
-# Generated: 2026-10-21 07:24:52 UTC
+# Generated: 2026-12-07 00:43:49 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
 # Original domains (before deduplication): 434661
 
@@ -62518,7 +62518,6 @@
 0.0.0.0 dns-syn.com
 0.0.0.0 dns-vip.net
 0.0.0.0 dns-windows-268d3-error.review
-0.0.0.0 dns.army
 0.0.0.0 dns04.com
 0.0.0.0 dns05.com
 0.0.0.0 dns1.us
@@ -100636,6 +100635,7 @@
 0.0.0.0 herssitfoheg.ru
 0.0.0.0 herstantosu.ru
 0.0.0.0 herstedhus.dk
+0.0.0.0 herster.iptime.org
 0.0.0.0 herstrip.com
 0.0.0.0 hertapo.gq
 0.0.0.0 hertdog.site
@@ -110889,7 +110889,6 @@
 0.0.0.0 ipt.se
 0.0.0.0 iptechnologysolutions.com
 0.0.0.0 iptestlabs.com
-0.0.0.0 iptime.org
 0.0.0.0 iptm.com.vn
 0.0.0.0 iptnzl890.host
 0.0.0.0 iptool.xyz
@@ -197115,6 +197114,7 @@
 0.0.0.0 staticnode9860.win
 0.0.0.0 staticnode99427.win
 0.0.0.0 staticnode99991.win
+0.0.0.0 staticpane.dns.army
 0.0.0.0 staticpoints.com
 0.0.0.0 staticquo.com
 0.0.0.0 staticsfs.host

@@ -1,6 +1,6 @@
 # Threat Intelligence & Content Blocklists
 
-**Generated:** 2026-10-21 07:24:52 UTC
+**Generated:** 2026-12-07 00:43:49 UTC
 
 **Audience:** Home-safe / standard
 
@@ -26,9 +26,9 @@ Use these starter bundles if you want a fast, opinionated default instead of pic
 
 | Bundle | Best For | Root Domains | Includes | File | Raw URL |
 |--------|----------|---------|----------|------|---------|
-| **Home Safe** | Most home users | 933,605 | Abuse & Malvertising, Badware Hosters, Dynamic DNS, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics | [home_safe.txt](recommended/home_safe.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/home_safe.txt) |
-| **Family** | Shared devices and kid-safe networks | 1,023,753 | Abuse & Malvertising, Adult Content, Badware Hosters, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics, Vaping | [family.txt](recommended/family.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/family.txt) |
-| **Aggressive** | Lock-it-down blocking | 1,027,161 | Abuse & Malvertising, Adult Content, Badware Hosters, Crypto & Cryptojacking, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Piracy, Redirectors, Scam & Fraud, Torrent, Tracking & Analytics, Vaping | [aggressive.txt](recommended/aggressive.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/aggressive.txt) |
+| **Home Safe** | Most home users | 917,919 | Abuse & Malvertising, Badware Hosters, Dynamic DNS, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics | [home_safe.txt](recommended/home_safe.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/home_safe.txt) |
+| **Family** | Shared devices and kid-safe networks | 1,011,677 | Abuse & Malvertising, Adult Content, Badware Hosters, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics, Vaping | [family.txt](recommended/family.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/family.txt) |
+| **Aggressive** | Lock-it-down blocking | 1,015,084 | Abuse & Malvertising, Adult Content, Badware Hosters, Crypto & Cryptojacking, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Piracy, Redirectors, Scam & Fraud, Torrent, Tracking & Analytics, Vaping | [aggressive.txt](recommended/aggressive.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/aggressive.txt) |
 
 ## Why Trust This Layer
 
@@ -44,26 +44,26 @@ One-click blocklists combining multiple sources for everyday blocking.
 | Category | Root Domains | Sources | File | Raw URL |
 |----------|---------|---------|------|---------|
 | [🚨 Abuse & Malvertising](#abuse) | 240,648 | 1 | [abuse.txt](categories/abuse.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/abuse.txt) |
-| [🔞 Adult Content](#adult) | 70,772 | 2 | [adult.txt](categories/adult.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/adult.txt) |
-| [🤖 AI Assistants](#ai) | 25 | 12 | [ai.txt](categories/ai.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/ai.txt) |
-| [🗄️ Badware Hosters](#badware-hoster) | 1,077 | 1 | [badware_hoster.txt](categories/badware_hoster.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/badware_hoster.txt) |
+| [🔞 Adult Content](#adult) | 74,294 | 2 | [adult.txt](categories/adult.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/adult.txt) |
+| [🤖 AI Assistants](#ai) | 30 | 12 | [ai.txt](categories/ai.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/ai.txt) |
+| [🗄️ Badware Hosters](#badware-hoster) | 1,356 | 1 | [badware_hoster.txt](categories/badware_hoster.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/badware_hoster.txt) |
 | [☁️ CDNs & Edge](#cdn) | 24 | 1 | [cdn.txt](categories/cdn.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/cdn.txt) |
 | [🪙 Crypto & Cryptojacking](#crypto) | 1,269 | 1 | [crypto.txt](categories/crypto.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/crypto.txt) |
-| [💕 Dating Services](#dating) | 1,370 | 1124 | [dating.txt](categories/dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/dating.txt) |
+| [💕 Dating Services](#dating) | 1,445 | 1194 | [dating.txt](categories/dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/dating.txt) |
 | [🛜 DNS Providers](#dns) | 2 | 2 | [dns.txt](categories/dns.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/dns.txt) |
-| [🛡️ DNS / VPN Bypass](#dns-bypass) | 16,276 | 1 | [dns_bypass.txt](categories/dns_bypass.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/dns_bypass.txt) |
+| [🛡️ DNS / VPN Bypass](#dns-bypass) | 16,397 | 1 | [dns_bypass.txt](categories/dns_bypass.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/dns_bypass.txt) |
 | [💊 Drugs](#drugs) | 18,317 | 1 | [drugs.txt](categories/drugs.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/drugs.txt) |
-| [🌐 Dynamic DNS](#dynamic-dns) | 1,071 | 1 | [dynamic_dns.txt](categories/dynamic_dns.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/dynamic_dns.txt) |
+| [🌐 Dynamic DNS](#dynamic-dns) | 1,461 | 1 | [dynamic_dns.txt](categories/dynamic_dns.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/dynamic_dns.txt) |
 | [🎰 Gambling & Betting](#gambling) | 61 | 5 | [gambling.txt](categories/gambling.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/gambling.txt) |
-| [🎮 Gaming Platforms](#gaming) | 250 | 34 | [gaming.txt](categories/gaming.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/gaming.txt) |
+| [🎮 Gaming Platforms](#gaming) | 253 | 35 | [gaming.txt](categories/gaming.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/gaming.txt) |
 | [🗃️ Hosting & File Platforms](#hosting) | 33 | 4 | [hosting.txt](categories/hosting.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/hosting.txt) |
-| [🦠 Malware & Threats](#malware) | 3,253 | 3 | [malware.txt](categories/malware.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/malware.txt) |
-| [💬 Messaging Apps](#messenger) | 55 | 12 | [messenger.txt](categories/messenger.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/messenger.txt) |
-| [🎣 Phishing & Scam Sites](#phishing) | 305,948 | 3 | [phishing.txt](categories/phishing.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/phishing.txt) |
+| [🦠 Malware & Threats](#malware) | 1,669 | 1 | [malware.txt](categories/malware.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/malware.txt) |
+| [💬 Messaging Apps](#messenger) | 56 | 12 | [messenger.txt](categories/messenger.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/messenger.txt) |
+| [🎣 Phishing & Scam Sites](#phishing) | 297,565 | 3 | [phishing.txt](categories/phishing.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/phishing.txt) |
 | [🏴‍☠️ Piracy](#piracy) | 1,066 | 1 | [piracy.txt](categories/piracy.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/piracy.txt) |
 | [🕶️ Privacy Tools](#privacy) | 6 | 2 | [privacy.txt](categories/privacy.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/privacy.txt) |
 | [↪️ Redirectors](#redirect) | 99,202 | 1 | [redirect.txt](categories/redirect.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/redirect.txt) |
-| [💸 Scam & Fraud](#scam) | 182,328 | 3 | [scam.txt](categories/scam.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/scam.txt) |
+| [💸 Scam & Fraud](#scam) | 175,544 | 3 | [scam.txt](categories/scam.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/scam.txt) |
 | [🛍️ Shopping & Marketplaces](#shopping) | 567 | 10 | [shopping.txt](categories/shopping.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/shopping.txt) |
 | [📡 Smart TV Telemetry](#smart-tv) | 70 | 1 | [smart_tv.txt](categories/smart_tv.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/smart_tv.txt) |
 | [📱 Social Networks](#social-network) | 840 | 27 | [social_network.txt](categories/social_network.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/social_network.txt) |
@@ -71,7 +71,7 @@ One-click blocklists combining multiple sources for everyday blocking.
 | [📺 Streaming Services](#streaming) | 454 | 41 | [streaming.txt](categories/streaming.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/streaming.txt) |
 | [🧲 Torrent](#torrent) | 2,190 | 1 | [torrent.txt](categories/torrent.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/torrent.txt) |
 | [🛰️ Tracking & Analytics](#tracking) | 115,748 | 1 | [tracking.txt](categories/tracking.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/tracking.txt) |
-| [🔗 URL Shorteners](#url-shortener) | 9,899 | 1 | [url_shortener.txt](categories/url_shortener.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/url_shortener.txt) |
+| [🔗 URL Shorteners](#url-shortener) | 9,565 | 1 | [url_shortener.txt](categories/url_shortener.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/url_shortener.txt) |
 | [💨 Vaping](#vaping) | 32 | 1 | [vaping.txt](categories/vaping.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/categories/vaping.txt) |
 
 ## Individual Sources
@@ -89,21 +89,21 @@ For granular control, each source is available separately if you want source-lev
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
 | Chad Mayfield Porn | 5,505 | [chadmayfield_porn.txt](lists/adult/chadmayfield_porn.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/adult/chadmayfield_porn.txt) |
-| StevenBlack Porn | 68,238 | [stevenblack_porn.txt](lists/adult/stevenblack_porn.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/adult/stevenblack_porn.txt) |
+| StevenBlack Porn | 71,760 | [stevenblack_porn.txt](lists/adult/stevenblack_porn.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/adult/stevenblack_porn.txt) |
 
 ### AI Assistants
 
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
 | ChatGPT | 4 | [chatgpt.txt](lists/ai/chatgpt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/chatgpt.txt) |
-| Claude | 2 | [claude.txt](lists/ai/claude.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/claude.txt) |
+| Claude | 3 | [claude.txt](lists/ai/claude.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/claude.txt) |
 | Copilot | 4 | [copilot.txt](lists/ai/copilot.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/copilot.txt) |
 | DeepSeek | 1 | [deepseek.txt](lists/ai/deepseek.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/deepseek.txt) |
 | Dola | 3 | [dola.txt](lists/ai/dola.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/dola.txt) |
-| Google Gemini | 1 | [gemini.txt](lists/ai/gemini.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/gemini.txt) |
+| Google Gemini | 3 | [gemini.txt](lists/ai/gemini.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/gemini.txt) |
 | Grok | 2 | [grok.txt](lists/ai/grok.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/grok.txt) |
 | Manus | 2 | [manus.txt](lists/ai/manus.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/manus.txt) |
-| Meta AI | 1 | [meta_ai.txt](lists/ai/meta_ai.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/meta_ai.txt) |
+| Meta AI | 3 | [meta_ai.txt](lists/ai/meta_ai.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/meta_ai.txt) |
 | Perplexity | 1 | [perplexity.txt](lists/ai/perplexity.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/perplexity.txt) |
 | QuestionAI | 2 | [questionai.txt](lists/ai/questionai.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/questionai.txt) |
 | Qwen | 2 | [qwen.txt](lists/ai/qwen.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/ai/qwen.txt) |
@@ -112,7 +112,7 @@ For granular control, each source is available separately if you want source-lev
 
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
-| HaGeZi Badware Hoster | 1,077 | [hagezi_hoster.txt](lists/badware_hoster/hagezi_hoster.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/badware_hoster/hagezi_hoster.txt) |
+| HaGeZi Badware Hoster | 1,356 | [hagezi_hoster.txt](lists/badware_hoster/hagezi_hoster.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/badware_hoster/hagezi_hoster.txt) |
 
 ### CDNs & Edge
 
@@ -176,6 +176,7 @@ For granular control, each source is available separately if you want source-lev
 | Affection | 1 | [affection.txt](lists/dating/affection.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/affection.txt) |
 | Affiny | 1 | [affiny.txt](lists/dating/affiny.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/affiny.txt) |
 | Africandatingplanet | 1 | [africandatingplanet.txt](lists/dating/africandatingplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/africandatingplanet.txt) |
+| Afrikaansdating | 1 | [afrikaansdating.txt](lists/dating/afrikaansdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/afrikaansdating.txt) |
 | Afrointroductions | 1 | [afrointroductions.txt](lists/dating/afrointroductions.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/afrointroductions.txt) |
 | Afroromance | 1 | [afroromance.txt](lists/dating/afroromance.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/afroromance.txt) |
 | Agapechristiansingles | 1 | [agapechristiansingles.txt](lists/dating/agapechristiansingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/agapechristiansingles.txt) |
@@ -208,6 +209,8 @@ For granular control, each source is available separately if you want source-lev
 | Amputeedate | 1 | [amputeedate.txt](lists/dating/amputeedate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/amputeedate.txt) |
 | Anastasiadate | 1 | [anastasiadate.txt](lists/dating/anastasiadate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/anastasiadate.txt) |
 | Annonce De Rencontre | 1 | [annonce_de_rencontre.txt](lists/dating/annonce_de_rencontre.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/annonce_de_rencontre.txt) |
+| Annunciasiatiche | 1 | [annunciasiatiche.txt](lists/dating/annunciasiatiche.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/annunciasiatiche.txt) |
+| Annuncidonnacercauomo | 1 | [annuncidonnacercauomo.txt](lists/dating/annuncidonnacercauomo.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/annuncidonnacercauomo.txt) |
 | Annuncipersesso | 1 | [annuncipersesso.txt](lists/dating/annuncipersesso.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/annuncipersesso.txt) |
 | Aondenamoro | 1 | [aondenamoro.txt](lists/dating/aondenamoro.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/aondenamoro.txt) |
 | Apiteamn | 1 | [apiteamn.txt](lists/dating/apiteamn.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/apiteamn.txt) |
@@ -216,6 +219,7 @@ For granular control, each source is available separately if you want source-lev
 | Arabiandate | 1 | [arabiandate.txt](lists/dating/arabiandate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/arabiandate.txt) |
 | Arabsingles | 1 | [arabsingles.txt](lists/dating/arabsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/arabsingles.txt) |
 | Armadillo | 1 | [armadillo.txt](lists/dating/armadillo.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/armadillo.txt) |
+| Asexualdating | 1 | [asexualdating.txt](lists/dating/asexualdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asexualdating.txt) |
 | Asexualitic | 1 | [asexualitic.txt](lists/dating/asexualitic.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asexualitic.txt) |
 | Asiafind | 1 | [asiafind.txt](lists/dating/asiafind.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asiafind.txt) |
 | Asiafriendfinder | 1 | [asiafriendfinder.txt](lists/dating/asiafriendfinder.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asiafriendfinder.txt) |
@@ -229,7 +233,9 @@ For granular control, each source is available separately if you want source-lev
 | Asianhearts | 1 | [asianhearts.txt](lists/dating/asianhearts.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asianhearts.txt) |
 | Asianlovesearch | 1 | [asianlovesearch.txt](lists/dating/asianlovesearch.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asianlovesearch.txt) |
 | Asianmatching | 1 | [asianmatching.txt](lists/dating/asianmatching.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asianmatching.txt) |
+| Asiannext | 1 | [asiannext.txt](lists/dating/asiannext.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asiannext.txt) |
 | Asianpeoplemeet | 1 | [asianpeoplemeet.txt](lists/dating/asianpeoplemeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asianpeoplemeet.txt) |
+| Asiansingles | 1 | [asiansingles.txt](lists/dating/asiansingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asiansingles.txt) |
 | Asianwomendate | 1 | [asianwomendate.txt](lists/dating/asianwomendate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asianwomendate.txt) |
 | Asianwomenplanet | 1 | [asianwomenplanet.txt](lists/dating/asianwomenplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/asianwomenplanet.txt) |
 | Astarfleyid | 1 | [astarfleyid.txt](lists/dating/astarfleyid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/astarfleyid.txt) |
@@ -250,6 +256,9 @@ For granular control, each source is available separately if you want source-lev
 | Bbwbbm | 1 | [bbwbbm.txt](lists/dating/bbwbbm.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bbwbbm.txt) |
 | Bbwcupid | 1 | [bbwcupid.txt](lists/dating/bbwcupid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bbwcupid.txt) |
 | Bbwdate | 1 | [bbwdate.txt](lists/dating/bbwdate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bbwdate.txt) |
+| Bbwdating | 1 | [bbwdating.txt](lists/dating/bbwdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bbwdating.txt) |
+| Bbwlove | 1 | [bbwlove.txt](lists/dating/bbwlove.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bbwlove.txt) |
+| Bbwsingles | 1 | [bbwsingles.txt](lists/dating/bbwsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bbwsingles.txt) |
 | Be2 | 10 | [be2.txt](lists/dating/be2.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/be2.txt) |
 | Beboo | 1 | [beboo.txt](lists/dating/beboo.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/beboo.txt) |
 | Becoquin | 1 | [becoquin.txt](lists/dating/becoquin.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/becoquin.txt) |
@@ -265,7 +274,8 @@ For granular control, each source is available separately if you want source-lev
 | Bicupid | 1 | [bicupid.txt](lists/dating/bicupid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bicupid.txt) |
 | Bigchurch | 1 | [bigchurch.txt](lists/dating/bigchurch.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bigchurch.txt) |
 | Bikerdatelink | 1 | [bikerdatelink.txt](lists/dating/bikerdatelink.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bikerdatelink.txt) |
-| Bikerplanet | 1 | [bikerplanet.txt](lists/dating/bikerplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bikerplanet.txt) |
+| Bikernext | 1 | [bikernext.txt](lists/dating/bikernext.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bikernext.txt) |
+| Bikerplanet | 2 | [bikerplanet.txt](lists/dating/bikerplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bikerplanet.txt) |
 | Bildkontakte | 1 | [bildkontakte.txt](lists/dating/bildkontakte.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bildkontakte.txt) |
 | Bisexualfling | 1 | [bisexualfling.txt](lists/dating/bisexualfling.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bisexualfling.txt) |
 | Blackbabyboomermeet | 1 | [blackbabyboomermeet.txt](lists/dating/blackbabyboomermeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/blackbabyboomermeet.txt) |
@@ -280,6 +290,7 @@ For granular control, each source is available separately if you want source-lev
 | Bonplanrencontre | 1 | [bonplanrencontre.txt](lists/dating/bonplanrencontre.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bonplanrencontre.txt) |
 | Boo | 2 | [boo.txt](lists/dating/boo.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/boo.txt) |
 | Bookofmatches | 1 | [bookofmatches.txt](lists/dating/bookofmatches.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bookofmatches.txt) |
+| Boydategirl | 1 | [boydategirl.txt](lists/dating/boydategirl.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/boydategirl.txt) |
 | Brazil Bbw | 1 | [brazil_bbw.txt](lists/dating/brazil_bbw.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/brazil_bbw.txt) |
 | Brazilcupid | 1 | [brazilcupid.txt](lists/dating/brazilcupid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/brazilcupid.txt) |
 | Bride | 1 | [bride.txt](lists/dating/bride.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/bride.txt) |
@@ -292,6 +303,7 @@ For granular control, each source is available separately if you want source-lev
 | C Date | 2 | [c_date.txt](lists/dating/c_date.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/c_date.txt) |
 | C Dating | 1 | [c_dating.txt](lists/dating/c_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/c_dating.txt) |
 | Californiaflirt | 1 | [californiaflirt.txt](lists/dating/californiaflirt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/californiaflirt.txt) |
+| Cameroondating | 1 | [cameroondating.txt](lists/dating/cameroondating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/cameroondating.txt) |
 | Campus | 1 | [campus.txt](lists/dating/campus.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/campus.txt) |
 | Caribsingles | 1 | [caribsingles.txt](lists/dating/caribsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/caribsingles.txt) |
 | Casual Date | 1 | [casual_date.txt](lists/dating/casual_date.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/casual_date.txt) |
@@ -313,6 +325,8 @@ For granular control, each source is available separately if you want source-lev
 | Celibouest | 1 | [celibouest.txt](lists/dating/celibouest.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/celibouest.txt) |
 | Celibparis | 1 | [celibparis.txt](lists/dating/celibparis.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/celibparis.txt) |
 | Chatdate | 1 | [chatdate.txt](lists/dating/chatdate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/chatdate.txt) |
+| Chatevangelica | 1 | [chatevangelica.txt](lists/dating/chatevangelica.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/chatevangelica.txt) |
+| Chatjapan | 1 | [chatjapan.txt](lists/dating/chatjapan.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/chatjapan.txt) |
 | Chattijd | 1 | [chattijd.txt](lists/dating/chattijd.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/chattijd.txt) |
 | Chemistry | 1 | [chemistry.txt](lists/dating/chemistry.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/chemistry.txt) |
 | Chinesedating | 1 | [chinesedating.txt](lists/dating/chinesedating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/chinesedating.txt) |
@@ -342,12 +356,15 @@ For granular control, each source is available separately if you want source-lev
 | Conexiontrios | 1 | [conexiontrios.txt](lists/dating/conexiontrios.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/conexiontrios.txt) |
 | Connectingsingles | 1 | [connectingsingles.txt](lists/dating/connectingsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/connectingsingles.txt) |
 | Contactos Casuales | 1 | [contactos_casuales.txt](lists/dating/contactos_casuales.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/contactos_casuales.txt) |
+| Contactosmonterrey | 1 | [contactosmonterrey.txt](lists/dating/contactosmonterrey.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/contactosmonterrey.txt) |
+| Contactostijuana | 1 | [contactostijuana.txt](lists/dating/contactostijuana.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/contactostijuana.txt) |
 | Contactsingles | 1 | [contactsingles.txt](lists/dating/contactsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/contactsingles.txt) |
 | Cooldating | 1 | [cooldating.txt](lists/dating/cooldating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/cooldating.txt) |
 | Coolsitesforsingles | 1 | [coolsitesforsingles.txt](lists/dating/coolsitesforsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/coolsitesforsingles.txt) |
 | Cougar | 1 | [cougar.txt](lists/dating/cougar.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/cougar.txt) |
 | Countrysinglesplace | 1 | [countrysinglesplace.txt](lists/dating/countrysinglesplace.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/countrysinglesplace.txt) |
 | Couplesdating | 1 | [couplesdating.txt](lists/dating/couplesdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/couplesdating.txt) |
+| Cowboymate | 1 | [cowboymate.txt](lists/dating/cowboymate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/cowboymate.txt) |
 | Crossdressinglover | 1 | [crossdressinglover.txt](lists/dating/crossdressinglover.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/crossdressinglover.txt) |
 | Csajokespasik | 1 | [csajokespasik.txt](lists/dating/csajokespasik.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/csajokespasik.txt) |
 | Cuckold Lovers | 1 | [cuckold_lovers.txt](lists/dating/cuckold_lovers.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/cuckold_lovers.txt) |
@@ -418,7 +435,7 @@ For granular control, each source is available separately if you want source-lev
 | Datewesternislessingles | 1 | [datewesternislessingles.txt](lists/dating/datewesternislessingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datewesternislessingles.txt) |
 | Datewithgays | 1 | [datewithgays.txt](lists/dating/datewithgays.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datewithgays.txt) |
 | Datewiz | 1 | [datewiz.txt](lists/dating/datewiz.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datewiz.txt) |
-| Dating | 1 | [dating.txt](lists/dating/dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating.txt) |
+| Dating | 2 | [dating.txt](lists/dating/dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating.txt) |
 | Dating Central | 1 | [dating_central.txt](lists/dating/dating_central.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating_central.txt) |
 | Dating Finder | 1 | [dating_finder.txt](lists/dating/dating_finder.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating_finder.txt) |
 | Dating Guides | 1 | [dating_guides.txt](lists/dating/dating_guides.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating_guides.txt) |
@@ -429,6 +446,7 @@ For granular control, each source is available separately if you want source-lev
 | Dating Site | 1 | [dating_site.txt](lists/dating/dating_site.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating_site.txt) |
 | Dating South Africa | 1 | [dating_south_africa.txt](lists/dating/dating_south_africa.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating_south_africa.txt) |
 | Dating4Bisexuals | 1 | [dating4bisexuals.txt](lists/dating/dating4bisexuals.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dating4bisexuals.txt) |
+| Datingadvice | 1 | [datingadvice.txt](lists/dating/datingadvice.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datingadvice.txt) |
 | Datingagency | 1 | [datingagency.txt](lists/dating/datingagency.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datingagency.txt) |
 | Datinganerd | 1 | [datinganerd.txt](lists/dating/datinganerd.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datinganerd.txt) |
 | Datingapp | 1 | [datingapp.txt](lists/dating/datingapp.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datingapp.txt) |
@@ -471,8 +489,10 @@ For granular control, each source is available separately if you want source-lev
 | Datingzest | 1 | [datingzest.txt](lists/dating/datingzest.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/datingzest.txt) |
 | Deafdatingzone | 1 | [deafdatingzone.txt](lists/dating/deafdatingzone.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/deafdatingzone.txt) |
 | Deailinks | 1 | [deailinks.txt](lists/dating/deailinks.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/deailinks.txt) |
+| Delawareflirt | 1 | [delawareflirt.txt](lists/dating/delawareflirt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/delawareflirt.txt) |
 | Democraticpeoplemeet | 1 | [democraticpeoplemeet.txt](lists/dating/democraticpeoplemeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/democraticpeoplemeet.txt) |
 | Derya | 1 | [derya.txt](lists/dating/derya.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/derya.txt) |
+| Deutschchat | 1 | [deutschchat.txt](lists/dating/deutschchat.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/deutschchat.txt) |
 | Dfg | 1 | [dfg.txt](lists/dating/dfg.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dfg.txt) |
 | Dial | 93 | [dial.txt](lists/dating/dial.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dial.txt) |
 | Dial2A | 1 | [dial2a.txt](lists/dating/dial2a.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dial2a.txt) |
@@ -495,7 +515,9 @@ For granular control, each source is available separately if you want source-lev
 | Dogging | 1 | [dogging.txt](lists/dating/dogging.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dogging.txt) |
 | Domerencontre | 1 | [domerencontre.txt](lists/dating/domerencontre.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/domerencontre.txt) |
 | Donneimmature | 1 | [donneimmature.txt](lists/dating/donneimmature.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/donneimmature.txt) |
+| Donneover40 | 1 | [donneover40.txt](lists/dating/donneover40.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/donneover40.txt) |
 | Drawingdownthemoon | 1 | [drawingdownthemoon.txt](lists/dating/drawingdownthemoon.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/drawingdownthemoon.txt) |
+| Dvipcdn | 1 | [dvipcdn.txt](lists/dating/dvipcdn.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dvipcdn.txt) |
 | Dxbexpats | 1 | [dxbexpats.txt](lists/dating/dxbexpats.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/dxbexpats.txt) |
 | E Amour | 1 | [e_amour.txt](lists/dating/e_amour.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/e_amour.txt) |
 | Easternhoneys | 1 | [easternhoneys.txt](lists/dating/easternhoneys.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/easternhoneys.txt) |
@@ -510,6 +532,7 @@ For granular control, each source is available separately if you want source-lev
 | Elitemate | 1 | [elitemate.txt](lists/dating/elitemate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/elitemate.txt) |
 | Elitesingles | 1 | [elitesingles.txt](lists/dating/elitesingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/elitesingles.txt) |
 | Elovedates | 1 | [elovedates.txt](lists/dating/elovedates.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/elovedates.txt) |
+| Elvaltrandi | 1 | [elvaltrandi.txt](lists/dating/elvaltrandi.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/elvaltrandi.txt) |
 | Encount | 1 | [encount.txt](lists/dating/encount.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/encount.txt) |
 | Encounters | 1 | [encounters.txt](lists/dating/encounters.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/encounters.txt) |
 | Encuentroadulto | 2 | [encuentroadulto.txt](lists/dating/encuentroadulto.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/encuentroadulto.txt) |
@@ -519,6 +542,7 @@ For granular control, each source is available separately if you want source-lev
 | Entremetteurs | 1 | [entremetteurs.txt](lists/dating/entremetteurs.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/entremetteurs.txt) |
 | Epolishwife | 1 | [epolishwife.txt](lists/dating/epolishwife.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/epolishwife.txt) |
 | Erwinsdate | 1 | [erwinsdate.txt](lists/dating/erwinsdate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/erwinsdate.txt) |
+| Esdating | 1 | [esdating.txt](lists/dating/esdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/esdating.txt) |
 | Espace Live | 1 | [espace_live.txt](lists/dating/espace_live.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/espace_live.txt) |
 | Eterocuriosi | 1 | [eterocuriosi.txt](lists/dating/eterocuriosi.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/eterocuriosi.txt) |
 | Europe Tchat Rencontre | 1 | [europe_tchat_rencontre.txt](lists/dating/europe_tchat_rencontre.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/europe_tchat_rencontre.txt) |
@@ -540,6 +564,7 @@ For granular control, each source is available separately if you want source-lev
 | Filipinokisses | 1 | [filipinokisses.txt](lists/dating/filipinokisses.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/filipinokisses.txt) |
 | Findanewlover | 1 | [findanewlover.txt](lists/dating/findanewlover.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/findanewlover.txt) |
 | Findashemalelover | 1 | [findashemalelover.txt](lists/dating/findashemalelover.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/findashemalelover.txt) |
+| Findealteresingles | 1 | [findealteresingles.txt](lists/dating/findealteresingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/findealteresingles.txt) |
 | Finder | 1 | [finder.txt](lists/dating/finder.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/finder.txt) |
 | Findme | 1 | [findme.txt](lists/dating/findme.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/findme.txt) |
 | Findmymatches | 1 | [findmymatches.txt](lists/dating/findmymatches.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/findmymatches.txt) |
@@ -576,6 +601,7 @@ For granular control, each source is available separately if you want source-lev
 | Furfling | 1 | [furfling.txt](lists/dating/furfling.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/furfling.txt) |
 | Fusion101 | 1 | [fusion101.txt](lists/dating/fusion101.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/fusion101.txt) |
 | Gay Personals | 1 | [gay_personals.txt](lists/dating/gay_personals.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gay_personals.txt) |
+| Gayatheistdating | 1 | [gayatheistdating.txt](lists/dating/gayatheistdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gayatheistdating.txt) |
 | Gaybdsmdate | 2 | [gaybdsmdate.txt](lists/dating/gaybdsmdate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gaybdsmdate.txt) |
 | Gaychatr | 1 | [gaychatr.txt](lists/dating/gaychatr.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gaychatr.txt) |
 | Gaychristiandating | 1 | [gaychristiandating.txt](lists/dating/gaychristiandating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gaychristiandating.txt) |
@@ -585,6 +611,7 @@ For granular control, each source is available separately if you want source-lev
 | Gaymeetmarket | 1 | [gaymeetmarket.txt](lists/dating/gaymeetmarket.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gaymeetmarket.txt) |
 | Gaymenonlinedating | 1 | [gaymenonlinedating.txt](lists/dating/gaymenonlinedating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gaymenonlinedating.txt) |
 | Gayonlinedatingsites | 1 | [gayonlinedatingsites.txt](lists/dating/gayonlinedatingsites.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gayonlinedatingsites.txt) |
+| Gayprisonpersonals | 1 | [gayprisonpersonals.txt](lists/dating/gayprisonpersonals.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gayprisonpersonals.txt) |
 | Gaysocialnetwork | 1 | [gaysocialnetwork.txt](lists/dating/gaysocialnetwork.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gaysocialnetwork.txt) |
 | Gaysugardaddydating | 1 | [gaysugardaddydating.txt](lists/dating/gaysugardaddydating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gaysugardaddydating.txt) |
 | Gayukonlinepersonals | 1 | [gayukonlinepersonals.txt](lists/dating/gayukonlinepersonals.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gayukonlinepersonals.txt) |
@@ -592,6 +619,8 @@ For granular control, each source is available separately if you want source-lev
 | Genxpeoplemeet | 1 | [genxpeoplemeet.txt](lists/dating/genxpeoplemeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/genxpeoplemeet.txt) |
 | Girlsdateforfree | 1 | [girlsdateforfree.txt](lists/dating/girlsdateforfree.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/girlsdateforfree.txt) |
 | Girlsinbloemfontein | 1 | [girlsinbloemfontein.txt](lists/dating/girlsinbloemfontein.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/girlsinbloemfontein.txt) |
+| Girlsinportelizabeth | 1 | [girlsinportelizabeth.txt](lists/dating/girlsinportelizabeth.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/girlsinportelizabeth.txt) |
+| Girlsinpretoria | 1 | [girlsinpretoria.txt](lists/dating/girlsinpretoria.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/girlsinpretoria.txt) |
 | Girlsneedsex | 1 | [girlsneedsex.txt](lists/dating/girlsneedsex.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/girlsneedsex.txt) |
 | Gleeden | 1 | [gleeden.txt](lists/dating/gleeden.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/gleeden.txt) |
 | Globalladies | 1 | [globalladies.txt](lists/dating/globalladies.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/globalladies.txt) |
@@ -619,6 +648,7 @@ For granular control, each source is available separately if you want source-lev
 | Happysingles | 1 | [happysingles.txt](lists/dating/happysingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/happysingles.txt) |
 | Harmonylove | 1 | [harmonylove.txt](lists/dating/harmonylove.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/harmonylove.txt) |
 | Hasimausi | 1 | [hasimausi.txt](lists/dating/hasimausi.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/hasimausi.txt) |
+| Hawaiiflirt | 1 | [hawaiiflirt.txt](lists/dating/hawaiiflirt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/hawaiiflirt.txt) |
 | Heavenly Match | 1 | [heavenly_match.txt](lists/dating/heavenly_match.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/heavenly_match.txt) |
 | Heliumdating | 1 | [heliumdating.txt](lists/dating/heliumdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/heliumdating.txt) |
 | Herkert | 1 | [herkert.txt](lists/dating/herkert.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/herkert.txt) |
@@ -644,11 +674,13 @@ For granular control, each source is available separately if you want source-lev
 | Iltuoamore | 1 | [iltuoamore.txt](lists/dating/iltuoamore.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/iltuoamore.txt) |
 | Ima Dating | 1 | [ima_dating.txt](lists/dating/ima_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/ima_dating.txt) |
 | Imgix | 1 | [imgix.txt](lists/dating/imgix.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/imgix.txt) |
+| Imnoviplay | 1 | [imnoviplay.txt](lists/dating/imnoviplay.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/imnoviplay.txt) |
 | Incontramilf | 1 | [incontramilf.txt](lists/dating/incontramilf.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontramilf.txt) |
 | Incontri | 1 | [incontri.txt](lists/dating/incontri.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontri.txt) |
 | Incontri Adulti | 1 | [incontri_adulti.txt](lists/dating/incontri_adulti.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontri_adulti.txt) |
 | Incontricasual | 2 | [incontricasual.txt](lists/dating/incontricasual.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontricasual.txt) |
 | Incontricatanzaro | 1 | [incontricatanzaro.txt](lists/dating/incontricatanzaro.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontricatanzaro.txt) |
+| Incontricattolica | 1 | [incontricattolica.txt](lists/dating/incontricattolica.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontricattolica.txt) |
 | Incontrilatex | 1 | [incontrilatex.txt](lists/dating/incontrilatex.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontrilatex.txt) |
 | Incontriromantici | 1 | [incontriromantici.txt](lists/dating/incontriromantici.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontriromantici.txt) |
 | Incontrisugardaddy | 1 | [incontrisugardaddy.txt](lists/dating/incontrisugardaddy.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/incontrisugardaddy.txt) |
@@ -664,11 +696,12 @@ For granular control, each source is available separately if you want source-lev
 | Internationaldatingplanet | 1 | [internationaldatingplanet.txt](lists/dating/internationaldatingplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/internationaldatingplanet.txt) |
 | Interracialcougardating | 1 | [interracialcougardating.txt](lists/dating/interracialcougardating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialcougardating.txt) |
 | Interracialcupid | 1 | [interracialcupid.txt](lists/dating/interracialcupid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialcupid.txt) |
-| Interracialdating | 1 | [interracialdating.txt](lists/dating/interracialdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialdating.txt) |
+| Interracialdating | 2 | [interracialdating.txt](lists/dating/interracialdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialdating.txt) |
 | Interracialdatingcentral | 1 | [interracialdatingcentral.txt](lists/dating/interracialdatingcentral.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialdatingcentral.txt) |
 | Interracialgaydating | 1 | [interracialgaydating.txt](lists/dating/interracialgaydating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialgaydating.txt) |
 | Interracialism | 1 | [interracialism.txt](lists/dating/interracialism.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialism.txt) |
 | Interracialmatcher | 1 | [interracialmatcher.txt](lists/dating/interracialmatcher.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/interracialmatcher.txt) |
+| Iowaflirt | 1 | [iowaflirt.txt](lists/dating/iowaflirt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/iowaflirt.txt) |
 | Italianpeoplemeet | 1 | [italianpeoplemeet.txt](lists/dating/italianpeoplemeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/italianpeoplemeet.txt) |
 | Itocd | 1 | [itocd.txt](lists/dating/itocd.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/itocd.txt) |
 | Iwantu | 1 | [iwantu.txt](lists/dating/iwantu.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/iwantu.txt) |
@@ -699,7 +732,10 @@ For granular control, each source is available separately if you want source-lev
 | Jwed | 1 | [jwed.txt](lists/dating/jwed.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/jwed.txt) |
 | K9 | 1 | [k9.txt](lists/dating/k9.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/k9.txt) |
 | Kansas Singles | 1 | [kansas_singles.txt](lists/dating/kansas_singles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/kansas_singles.txt) |
+| Kansasflirt | 1 | [kansasflirt.txt](lists/dating/kansasflirt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/kansasflirt.txt) |
+| Kazudate | 1 | [kazudate.txt](lists/dating/kazudate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/kazudate.txt) |
 | Kelrencontre | 1 | [kelrencontre.txt](lists/dating/kelrencontre.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/kelrencontre.txt) |
+| Kismetweb | 1 | [kismetweb.txt](lists/dating/kismetweb.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/kismetweb.txt) |
 | Komonskliek | 1 | [komonskliek.txt](lists/dating/komonskliek.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/komonskliek.txt) |
 | Koreancupid | 1 | [koreancupid.txt](lists/dating/koreancupid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/koreancupid.txt) |
 | Kroow | 1 | [kroow.txt](lists/dating/kroow.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/kroow.txt) |
@@ -734,24 +770,30 @@ For granular control, each source is available separately if you want source-lev
 | Lexa | 1 | [lexa.txt](lists/dating/lexa.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lexa.txt) |
 | Lgbt Dating | 1 | [lgbt_dating.txt](lists/dating/lgbt_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lgbt_dating.txt) |
 | Libimseti | 1 | [libimseti.txt](lists/dating/libimseti.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/libimseti.txt) |
+| Likesingles | 1 | [likesingles.txt](lists/dating/likesingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/likesingles.txt) |
 | Lilaherzen | 1 | [lilaherzen.txt](lists/dating/lilaherzen.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lilaherzen.txt) |
 | Lipsticklesbians | 1 | [lipsticklesbians.txt](lists/dating/lipsticklesbians.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lipsticklesbians.txt) |
 | Localgilfs | 1 | [localgilfs.txt](lists/dating/localgilfs.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/localgilfs.txt) |
 | Localhottiesnow | 1 | [localhottiesnow.txt](lists/dating/localhottiesnow.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/localhottiesnow.txt) |
 | Localmaturedating | 1 | [localmaturedating.txt](lists/dating/localmaturedating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/localmaturedating.txt) |
 | Localmeets | 1 | [localmeets.txt](lists/dating/localmeets.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/localmeets.txt) |
+| Localsingles | 1 | [localsingles.txt](lists/dating/localsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/localsingles.txt) |
 | Lonelyparentsdate | 1 | [lonelyparentsdate.txt](lists/dating/lonelyparentsdate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lonelyparentsdate.txt) |
 | Lonelywivesdatelink | 1 | [lonelywivesdatelink.txt](lists/dating/lonelywivesdatelink.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lonelywivesdatelink.txt) |
 | Loopylove | 1 | [loopylove.txt](lists/dating/loopylove.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loopylove.txt) |
 | Loquovipgay | 1 | [loquovipgay.txt](lists/dating/loquovipgay.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loquovipgay.txt) |
 | Lottoie | 1 | [lottoie.txt](lists/dating/lottoie.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lottoie.txt) |
 | Lovagency | 1 | [lovagency.txt](lists/dating/lovagency.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovagency.txt) |
+| Lovdates | 1 | [lovdates.txt](lists/dating/lovdates.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovdates.txt) |
 | Love | 1 | [love.txt](lists/dating/love.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/love.txt) |
+| Love Match | 1 | [love_match.txt](lists/dating/love_match.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/love_match.txt) |
 | Love You2 | 1 | [love_you2.txt](lists/dating/love_you2.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/love_you2.txt) |
 | Love2Knowu | 1 | [love2knowu.txt](lists/dating/love2knowu.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/love2knowu.txt) |
 | Loveandfriends | 2 | [loveandfriends.txt](lists/dating/loveandfriends.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveandfriends.txt) |
+| Loveandink | 1 | [loveandink.txt](lists/dating/loveandink.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveandink.txt) |
 | Loveandseek | 3 | [loveandseek.txt](lists/dating/loveandseek.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveandseek.txt) |
 | Lovearts | 1 | [lovearts.txt](lists/dating/lovearts.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovearts.txt) |
+| Loveasians | 1 | [loveasians.txt](lists/dating/loveasians.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveasians.txt) |
 | Loveawake | 1 | [loveawake.txt](lists/dating/loveawake.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveawake.txt) |
 | Lovedating | 1 | [lovedating.txt](lists/dating/lovedating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovedating.txt) |
 | Lovedesir | 1 | [lovedesir.txt](lists/dating/lovedesir.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovedesir.txt) |
@@ -760,9 +802,11 @@ For granular control, each source is available separately if you want source-lev
 | Lovely | 1 | [lovely.txt](lists/dating/lovely.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovely.txt) |
 | Lovemage | 1 | [lovemage.txt](lists/dating/lovemage.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovemage.txt) |
 | Loveme | 1 | [loveme.txt](lists/dating/loveme.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveme.txt) |
+| Lovemedates | 1 | [lovemedates.txt](lists/dating/lovemedates.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovemedates.txt) |
 | Loveplace | 1 | [loveplace.txt](lists/dating/loveplace.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveplace.txt) |
 | Loveplanet | 1 | [loveplanet.txt](lists/dating/loveplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loveplanet.txt) |
 | Lover2Cu | 1 | [lover2cu.txt](lists/dating/lover2cu.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lover2cu.txt) |
+| Loves2Meet | 1 | [loves2meet.txt](lists/dating/loves2meet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/loves2meet.txt) |
 | Lovespiritually | 1 | [lovespiritually.txt](lists/dating/lovespiritually.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovespiritually.txt) |
 | Lovestruck | 1 | [lovestruck.txt](lists/dating/lovestruck.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovestruck.txt) |
 | Lovetest | 1 | [lovetest.txt](lists/dating/lovetest.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lovetest.txt) |
@@ -775,6 +819,8 @@ For granular control, each source is available separately if you want source-lev
 | Lyad | 1 | [lyad.txt](lists/dating/lyad.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/lyad.txt) |
 | Maatje | 1 | [maatje.txt](lists/dating/maatje.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maatje.txt) |
 | Madacherie | 1 | [madacherie.txt](lists/dating/madacherie.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/madacherie.txt) |
+| Madurabuscajoven | 1 | [madurabuscajoven.txt](lists/dating/madurabuscajoven.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/madurabuscajoven.txt) |
+| Maineflirt | 1 | [maineflirt.txt](lists/dating/maineflirt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maineflirt.txt) |
 | Makelove | 1 | [makelove.txt](lists/dating/makelove.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/makelove.txt) |
 | Manwoman | 1 | [manwoman.txt](lists/dating/manwoman.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/manwoman.txt) |
 | Mariadating | 1 | [mariadating.txt](lists/dating/mariadating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mariadating.txt) |
@@ -793,19 +839,23 @@ For granular control, each source is available separately if you want source-lev
 | Matrymonia | 1 | [matrymonia.txt](lists/dating/matrymonia.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/matrymonia.txt) |
 | Mature | 1 | [mature.txt](lists/dating/mature.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mature.txt) |
 | Maturebi | 1 | [maturebi.txt](lists/dating/maturebi.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maturebi.txt) |
+| Maturechat | 1 | [maturechat.txt](lists/dating/maturechat.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maturechat.txt) |
 | Maturedating | 1 | [maturedating.txt](lists/dating/maturedating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maturedating.txt) |
 | Maturelovedates | 1 | [maturelovedates.txt](lists/dating/maturelovedates.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maturelovedates.txt) |
 | Maturerelationship | 1 | [maturerelationship.txt](lists/dating/maturerelationship.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maturerelationship.txt) |
 | Maturesdating | 1 | [maturesdating.txt](lists/dating/maturesdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maturesdating.txt) |
 | Maxi Offerte | 1 | [maxi_offerte.txt](lists/dating/maxi_offerte.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/maxi_offerte.txt) |
 | Mazaltov | 1 | [mazaltov.txt](lists/dating/mazaltov.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mazaltov.txt) |
+| Mcdating | 1 | [mcdating.txt](lists/dating/mcdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mcdating.txt) |
 | Mecacroquer | 1 | [mecacroquer.txt](lists/dating/mecacroquer.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mecacroquer.txt) |
 | Meet Dating | 1 | [meet_dating.txt](lists/dating/meet_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meet_dating.txt) |
 | Meeta Img | 1 | [meeta_img.txt](lists/dating/meeta_img.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meeta_img.txt) |
+| Meetacowboy | 1 | [meetacowboy.txt](lists/dating/meetacowboy.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetacowboy.txt) |
 | Meetarabic | 1 | [meetarabic.txt](lists/dating/meetarabic.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetarabic.txt) |
 | Meetasiangirls | 1 | [meetasiangirls.txt](lists/dating/meetasiangirls.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetasiangirls.txt) |
 | Meetattheairport | 1 | [meetattheairport.txt](lists/dating/meetattheairport.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetattheairport.txt) |
 | Meetcupid | 1 | [meetcupid.txt](lists/dating/meetcupid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetcupid.txt) |
+| Meetfarmers | 2 | [meetfarmers.txt](lists/dating/meetfarmers.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetfarmers.txt) |
 | Meetic | 5 | [meetic.txt](lists/dating/meetic.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetic.txt) |
 | Meeticaffinity | 1 | [meeticaffinity.txt](lists/dating/meeticaffinity.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meeticaffinity.txt) |
 | Meetlocalbisexuals | 1 | [meetlocalbisexuals.txt](lists/dating/meetlocalbisexuals.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/meetlocalbisexuals.txt) |
@@ -839,8 +889,10 @@ For granular control, each source is available separately if you want source-lev
 | Mixeddating | 1 | [mixeddating.txt](lists/dating/mixeddating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mixeddating.txt) |
 | Mon Bled | 1 | [mon_bled.txt](lists/dating/mon_bled.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mon_bled.txt) |
 | Monsecretsexy | 1 | [monsecretsexy.txt](lists/dating/monsecretsexy.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/monsecretsexy.txt) |
+| Motordating | 1 | [motordating.txt](lists/dating/motordating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/motordating.txt) |
 | Mtch | 1 | [mtch.txt](lists/dating/mtch.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mtch.txt) |
 | Muslimdatingplanet | 1 | [muslimdatingplanet.txt](lists/dating/muslimdatingplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/muslimdatingplanet.txt) |
+| Muslimsingles | 1 | [muslimsingles.txt](lists/dating/muslimsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/muslimsingles.txt) |
 | My Casual Date | 1 | [my_casual_date.txt](lists/dating/my_casual_date.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/my_casual_date.txt) |
 | Mydate | 1 | [mydate.txt](lists/dating/mydate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mydate.txt) |
 | Mydates | 1 | [mydates.txt](lists/dating/mydates.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/mydates.txt) |
@@ -878,6 +930,7 @@ For granular control, each source is available separately if you want source-lev
 | Onenightonly | 1 | [onenightonly.txt](lists/dating/onenightonly.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/onenightonly.txt) |
 | Onewife | 1 | [onewife.txt](lists/dating/onewife.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/onewife.txt) |
 | Online Dating | 1 | [online_dating.txt](lists/dating/online_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/online_dating.txt) |
+| Onlineconnectionsinc | 1 | [onlineconnectionsinc.txt](lists/dating/onlineconnectionsinc.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/onlineconnectionsinc.txt) |
 | Onlinedating | 1 | [onlinedating.txt](lists/dating/onlinedating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/onlinedating.txt) |
 | Onlinedatingpost | 1 | [onlinedatingpost.txt](lists/dating/onlinedatingpost.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/onlinedatingpost.txt) |
 | Onlinedejt | 1 | [onlinedejt.txt](lists/dating/onlinedejt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/onlinedejt.txt) |
@@ -910,6 +963,7 @@ For granular control, each source is available separately if you want source-lev
 | Perfect10Dating | 1 | [perfect10dating.txt](lists/dating/perfect10dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/perfect10dating.txt) |
 | Perfectdates | 1 | [perfectdates.txt](lists/dating/perfectdates.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/perfectdates.txt) |
 | Perfectmatch | 1 | [perfectmatch.txt](lists/dating/perfectmatch.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/perfectmatch.txt) |
+| Personalads | 1 | [personalads.txt](lists/dating/personalads.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/personalads.txt) |
 | Petdatingplanet | 1 | [petdatingplanet.txt](lists/dating/petdatingplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/petdatingplanet.txt) |
 | Petloversdatelink | 1 | [petloversdatelink.txt](lists/dating/petloversdatelink.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/petloversdatelink.txt) |
 | Petpeoplemeet | 1 | [petpeoplemeet.txt](lists/dating/petpeoplemeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/petpeoplemeet.txt) |
@@ -917,10 +971,12 @@ For granular control, each source is available separately if you want source-lev
 | Plenty of Fish | 1 | [plenty_of_fish.txt](lists/dating/plenty_of_fish.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/plenty_of_fish.txt) |
 | Polishdating | 1 | [polishdating.txt](lists/dating/polishdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/polishdating.txt) |
 | Polovinka | 1 | [polovinka.txt](lists/dating/polovinka.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/polovinka.txt) |
+| Polskiczat | 1 | [polskiczat.txt](lists/dating/polskiczat.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/polskiczat.txt) |
 | Polyamorosos | 1 | [polyamorosos.txt](lists/dating/polyamorosos.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/polyamorosos.txt) |
 | Polyamorsenior | 2 | [polyamorsenior.txt](lists/dating/polyamorsenior.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/polyamorsenior.txt) |
 | Pop6 | 1 | [pop6.txt](lists/dating/pop6.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/pop6.txt) |
 | Portugays | 1 | [portugays.txt](lists/dating/portugays.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/portugays.txt) |
+| Posdate | 1 | [posdate.txt](lists/dating/posdate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/posdate.txt) |
 | Posdating | 1 | [posdating.txt](lists/dating/posdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/posdating.txt) |
 | Positivesingles | 1 | [positivesingles.txt](lists/dating/positivesingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/positivesingles.txt) |
 | Pre Dating | 1 | [pre_dating.txt](lists/dating/pre_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/pre_dating.txt) |
@@ -933,6 +989,7 @@ For granular control, each source is available separately if you want source-lev
 | RDV | 96 | [rdv.txt](lists/dating/rdv.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/rdv.txt) |
 | Radar Rencontres | 1 | [radar_rencontres.txt](lists/dating/radar_rencontres.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/radar_rencontres.txt) |
 | Rande | 2 | [rande.txt](lists/dating/rande.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/rande.txt) |
+| Randka | 1 | [randka.txt](lists/dating/randka.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/randka.txt) |
 | Randkisympatia | 1 | [randkisympatia.txt](lists/dating/randkisympatia.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/randkisympatia.txt) |
 | Raw | 1 | [raw.txt](lists/dating/raw.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/raw.txt) |
 | Rbrides | 1 | [rbrides.txt](lists/dating/rbrides.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/rbrides.txt) |
@@ -990,6 +1047,7 @@ For granular control, each source is available separately if you want source-lev
 | Rsvp | 1 | [rsvp.txt](lists/dating/rsvp.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/rsvp.txt) |
 | Ru Brides | 1 | [ru_brides.txt](lists/dating/ru_brides.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/ru_brides.txt) |
 | Ruralsingles | 1 | [ruralsingles.txt](lists/dating/ruralsingles.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/ruralsingles.txt) |
+| Rus Woman | 1 | [rus_woman.txt](lists/dating/rus_woman.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/rus_woman.txt) |
 | Russ Love | 1 | [russ_love.txt](lists/dating/russ_love.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/russ_love.txt) |
 | Russian Dating | 1 | [russian_dating.txt](lists/dating/russian_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/russian_dating.txt) |
 | Russian Enigma | 1 | [russian_enigma.txt](lists/dating/russian_enigma.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/russian_enigma.txt) |
@@ -1016,6 +1074,7 @@ For granular control, each source is available separately if you want source-lev
 | Seniorblackpeoplemeet | 1 | [seniorblackpeoplemeet.txt](lists/dating/seniorblackpeoplemeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/seniorblackpeoplemeet.txt) |
 | Seniorbondage | 1 | [seniorbondage.txt](lists/dating/seniorbondage.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/seniorbondage.txt) |
 | Seniorcasualdating | 1 | [seniorcasualdating.txt](lists/dating/seniorcasualdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/seniorcasualdating.txt) |
+| Seniorchat | 1 | [seniorchat.txt](lists/dating/seniorchat.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/seniorchat.txt) |
 | Seniorcrossdresser | 1 | [seniorcrossdresser.txt](lists/dating/seniorcrossdresser.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/seniorcrossdresser.txt) |
 | Seniorcrossdressusa | 1 | [seniorcrossdressusa.txt](lists/dating/seniorcrossdressusa.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/seniorcrossdressusa.txt) |
 | Seniordate | 1 | [seniordate.txt](lists/dating/seniordate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/seniordate.txt) |
@@ -1122,9 +1181,12 @@ For granular control, each source is available separately if you want source-lev
 | Tangodatingonline | 1 | [tangodatingonline.txt](lists/dating/tangodatingonline.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tangodatingonline.txt) |
 | Tattoolovers | 1 | [tattoolovers.txt](lists/dating/tattoolovers.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tattoolovers.txt) |
 | Tchatche | 1 | [tchatche.txt](lists/dating/tchatche.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tchatche.txt) |
+| Tchatmature | 1 | [tchatmature.txt](lists/dating/tchatmature.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tchatmature.txt) |
+| Tchatonline | 1 | [tchatonline.txt](lists/dating/tchatonline.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tchatonline.txt) |
 | Teamo | 1 | [teamo.txt](lists/dating/teamo.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/teamo.txt) |
 | Teendatingplanet | 1 | [teendatingplanet.txt](lists/dating/teendatingplanet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/teendatingplanet.txt) |
 | Teendatingsite | 1 | [teendatingsite.txt](lists/dating/teendatingsite.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/teendatingsite.txt) |
+| Temptationfinder | 1 | [temptationfinder.txt](lists/dating/temptationfinder.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/temptationfinder.txt) |
 | Tennesseeflirt | 1 | [tennesseeflirt.txt](lists/dating/tennesseeflirt.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tennesseeflirt.txt) |
 | Tennisdating | 1 | [tennisdating.txt](lists/dating/tennisdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tennisdating.txt) |
 | Textdatingservice | 1 | [textdatingservice.txt](lists/dating/textdatingservice.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/textdatingservice.txt) |
@@ -1136,10 +1198,12 @@ For granular control, each source is available separately if you want source-lev
 | Thedataagency | 1 | [thedataagency.txt](lists/dating/thedataagency.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thedataagency.txt) |
 | Thedatingjudge | 1 | [thedatingjudge.txt](lists/dating/thedatingjudge.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thedatingjudge.txt) |
 | Thedatingnetwork | 1 | [thedatingnetwork.txt](lists/dating/thedatingnetwork.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thedatingnetwork.txt) |
+| Thelocalmatches | 1 | [thelocalmatches.txt](lists/dating/thelocalmatches.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thelocalmatches.txt) |
 | Thematchmakerofmaine | 1 | [thematchmakerofmaine.txt](lists/dating/thematchmakerofmaine.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thematchmakerofmaine.txt) |
 | Thematureconnection | 1 | [thematureconnection.txt](lists/dating/thematureconnection.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thematureconnection.txt) |
 | Thepeggingclub | 2 | [thepeggingclub.txt](lists/dating/thepeggingclub.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thepeggingclub.txt) |
 | Thepickuppros | 1 | [thepickuppros.txt](lists/dating/thepickuppros.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thepickuppros.txt) |
+| Thepure | 2 | [thepure.txt](lists/dating/thepure.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thepure.txt) |
 | Thethreesomeconnection | 1 | [thethreesomeconnection.txt](lists/dating/thethreesomeconnection.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thethreesomeconnection.txt) |
 | Thirtyflirty | 1 | [thirtyflirty.txt](lists/dating/thirtyflirty.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/thirtyflirty.txt) |
 | Threesomeconnection | 1 | [threesomeconnection.txt](lists/dating/threesomeconnection.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/threesomeconnection.txt) |
@@ -1158,12 +1222,16 @@ For granular control, each source is available separately if you want source-lev
 | Topdatings | 1 | [topdatings.txt](lists/dating/topdatings.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/topdatings.txt) |
 | Toplop | 1 | [toplop.txt](lists/dating/toplop.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/toplop.txt) |
 | Toprencontres | 1 | [toprencontres.txt](lists/dating/toprencontres.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/toprencontres.txt) |
+| Traffabiker | 1 | [traffabiker.txt](lists/dating/traffabiker.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/traffabiker.txt) |
 | Transen Dating | 1 | [transen_dating.txt](lists/dating/transen_dating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/transen_dating.txt) |
+| Transexualrelationship | 1 | [transexualrelationship.txt](lists/dating/transexualrelationship.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/transexualrelationship.txt) |
+| Transhearts | 1 | [transhearts.txt](lists/dating/transhearts.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/transhearts.txt) |
 | Travesti | 1 | [travesti.txt](lists/dating/travesti.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/travesti.txt) |
 | Tresor Sexe | 1 | [tresor_sexe.txt](lists/dating/tresor_sexe.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tresor_sexe.txt) |
 | Triocontactos | 1 | [triocontactos.txt](lists/dating/triocontactos.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/triocontactos.txt) |
 | Trioespana | 1 | [trioespana.txt](lists/dating/trioespana.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/trioespana.txt) |
 | Trudating | 1 | [trudating.txt](lists/dating/trudating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/trudating.txt) |
+| Trueheartmeet | 1 | [trueheartmeet.txt](lists/dating/trueheartmeet.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/trueheartmeet.txt) |
 | Tsdate | 1 | [tsdate.txt](lists/dating/tsdate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tsdate.txt) |
 | Tsdates | 1 | [tsdates.txt](lists/dating/tsdates.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tsdates.txt) |
 | Tsdating | 1 | [tsdating.txt](lists/dating/tsdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/tsdating.txt) |
@@ -1181,6 +1249,7 @@ For granular control, each source is available separately if you want source-lev
 | Ultrarichmatch | 1 | [ultrarichmatch.txt](lists/dating/ultrarichmatch.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/ultrarichmatch.txt) |
 | Unefemmeronde | 1 | [unefemmeronde.txt](lists/dating/unefemmeronde.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/unefemmeronde.txt) |
 | Upforit | 1 | [upforit.txt](lists/dating/upforit.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/upforit.txt) |
+| Upoznaj Me | 1 | [upoznaj_me.txt](lists/dating/upoznaj_me.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/upoznaj_me.txt) |
 | Uppdating | 1 | [uppdating.txt](lists/dating/uppdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/uppdating.txt) |
 | Upward App | 1 | [upward_app.txt](lists/dating/upward_app.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/upward_app.txt) |
 | Urbansocial | 1 | [urbansocial.txt](lists/dating/urbansocial.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/urbansocial.txt) |
@@ -1219,6 +1288,7 @@ For granular control, each source is available separately if you want source-lev
 | Wheelchairdating | 1 | [wheelchairdating.txt](lists/dating/wheelchairdating.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/wheelchairdating.txt) |
 | Whispers4U | 1 | [whispers4u.txt](lists/dating/whispers4u.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/whispers4u.txt) |
 | Whitedate | 1 | [whitedate.txt](lists/dating/whitedate.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/whitedate.txt) |
+| Whitegirls | 1 | [whitegirls.txt](lists/dating/whitegirls.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/whitegirls.txt) |
 | Wiccandatingsite | 1 | [wiccandatingsite.txt](lists/dating/wiccandatingsite.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/wiccandatingsite.txt) |
 | Widowedsinglesnear | 1 | [widowedsinglesnear.txt](lists/dating/widowedsinglesnear.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/widowedsinglesnear.txt) |
 | Widowmatch | 1 | [widowmatch.txt](lists/dating/widowmatch.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dating/widowmatch.txt) |
@@ -1266,7 +1336,7 @@ For granular control, each source is available separately if you want source-lev
 
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
-| HaGeZi DoH VPN Proxy Bypass | 16,276 | [hagezi_doh_vpn_proxy_bypass.txt](lists/dns_bypass/hagezi_doh_vpn_proxy_bypass.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dns_bypass/hagezi_doh_vpn_proxy_bypass.txt) |
+| HaGeZi DoH VPN Proxy Bypass | 16,397 | [hagezi_doh_vpn_proxy_bypass.txt](lists/dns_bypass/hagezi_doh_vpn_proxy_bypass.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dns_bypass/hagezi_doh_vpn_proxy_bypass.txt) |
 
 ### Drugs
 
@@ -1278,7 +1348,7 @@ For granular control, each source is available separately if you want source-lev
 
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
-| HaGeZi Dynamic DNS | 1,071 | [hagezi_dyndns.txt](lists/dynamic_dns/hagezi_dyndns.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dynamic_dns/hagezi_dyndns.txt) |
+| HaGeZi Dynamic DNS | 1,461 | [hagezi_dyndns.txt](lists/dynamic_dns/hagezi_dyndns.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/dynamic_dns/hagezi_dyndns.txt) |
 
 ### Gambling & Betting
 
@@ -1299,6 +1369,7 @@ For granular control, each source is available separately if you want source-lev
 | Battle.net | 4 | [battle_net.txt](lists/gaming/battle_net.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/battle_net.txt) |
 | Battlestate Games | 2 | [battlestate_games.txt](lists/gaming/battlestate_games.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/battlestate_games.txt) |
 | Blizzard Entertainment | 14 | [blizzard_entertainment.txt](lists/gaming/blizzard_entertainment.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/blizzard_entertainment.txt) |
+| Blur LAN CE | 1 | [blur.txt](lists/gaming/blur.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/blur.txt) |
 | City of Heroes | 1 | [city_of_heroes.txt](lists/gaming/city_of_heroes.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/city_of_heroes.txt) |
 | Daybreak Games | 1 | [daybreak_games.txt](lists/gaming/daybreak_games.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/daybreak_games.txt) |
 | Electronic Arts | 6 | [electronic_arts.txt](lists/gaming/electronic_arts.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/electronic_arts.txt) |
@@ -1310,7 +1381,7 @@ For granular control, each source is available separately if you want source-lev
 | Minecraft | 6 | [minecraft.txt](lists/gaming/minecraft.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/minecraft.txt) |
 | Neverwinter | 1 | [neverwinter.txt](lists/gaming/neverwinter.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/neverwinter.txt) |
 | Nexus Mods | 1 | [nexusmods.txt](lists/gaming/nexusmods.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/nexusmods.txt) |
-| Nintendo | 17 | [nintendo.txt](lists/gaming/nintendo.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/nintendo.txt) |
+| Nintendo | 18 | [nintendo.txt](lists/gaming/nintendo.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/nintendo.txt) |
 | Origin | 9 | [origin.txt](lists/gaming/origin.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/origin.txt) |
 | Path of Exile | 1 | [path_of_exile.txt](lists/gaming/path_of_exile.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/path_of_exile.txt) |
 | PlayStation | 10 | [playstation.txt](lists/gaming/playstation.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/playstation.txt) |
@@ -1327,7 +1398,7 @@ For granular control, each source is available separately if you want source-lev
 | Warframe | 1 | [warframe.txt](lists/gaming/warframe.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/warframe.txt) |
 | Wargaming | 9 | [wargaming.txt](lists/gaming/wargaming.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/wargaming.txt) |
 | Warner Bros. Games | 1 | [warnerbrosgames.txt](lists/gaming/warnerbrosgames.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/warnerbrosgames.txt) |
-| Xbox Live | 8 | [xboxlive.txt](lists/gaming/xboxlive.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/xboxlive.txt) |
+| Xbox Live | 9 | [xboxlive.txt](lists/gaming/xboxlive.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/gaming/xboxlive.txt) |
 
 ### Hosting & File Platforms
 
@@ -1343,8 +1414,6 @@ For granular control, each source is available separately if you want source-lev
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
 | Block List Project Ransomware | 1,669 | [blp_ransomware.txt](lists/malware/blp_ransomware.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/malware/blp_ransomware.txt) |
-| ThreatFox | 1,060 | [threatfox.txt](lists/malware/threatfox.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/malware/threatfox.txt) |
-| URLhaus | 546 | [urlhaus.txt](lists/malware/urlhaus.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/malware/urlhaus.txt) |
 
 ### Messaging Apps
 
@@ -1357,7 +1426,7 @@ For granular control, each source is available separately if you want source-lev
 | Olvid | 2 | [olvid.txt](lists/messenger/olvid.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/olvid.txt) |
 | Signal | 2 | [signal.txt](lists/messenger/signal.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/signal.txt) |
 | Skype | 7 | [skype.txt](lists/messenger/skype.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/skype.txt) |
-| Slack | 4 | [slack.txt](lists/messenger/slack.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/slack.txt) |
+| Slack | 5 | [slack.txt](lists/messenger/slack.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/slack.txt) |
 | Telegram (Web) | 17 | [telegram.txt](lists/messenger/telegram.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/telegram.txt) |
 | Viber | 1 | [viber.txt](lists/messenger/viber.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/viber.txt) |
 | WeChat | 4 | [wechat.txt](lists/messenger/wechat.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/messenger/wechat.txt) |
@@ -1367,9 +1436,9 @@ For granular control, each source is available separately if you want source-lev
 
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
-| OpenPhish | 278 | [openphish.txt](lists/phishing/openphish.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/phishing/openphish.txt) |
-| PhishTank | 22,593 | [phishtank.txt](lists/phishing/phishtank.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/phishing/phishtank.txt) |
-| Phishing Army | 284,792 | [phishing_army.txt](lists/phishing/phishing_army.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/phishing/phishing_army.txt) |
+| OpenPhish | 247 | [openphish.txt](lists/phishing/openphish.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/phishing/openphish.txt) |
+| PhishTank | 12,402 | [phishtank.txt](lists/phishing/phishtank.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/phishing/phishtank.txt) |
+| Phishing Army | 285,953 | [phishing_army.txt](lists/phishing/phishing_army.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/phishing/phishing_army.txt) |
 
 ### Piracy
 
@@ -1394,9 +1463,9 @@ For granular control, each source is available separately if you want source-lev
 
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
-| Block List Project Fraud | 157,357 | [blp_fraud.txt](lists/scam/blp_fraud.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/scam/blp_fraud.txt) |
+| Block List Project Fraud | 157,359 | [blp_fraud.txt](lists/scam/blp_fraud.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/scam/blp_fraud.txt) |
 | Block List Project Scam | 7,932 | [blp_scam.txt](lists/scam/blp_scam.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/scam/blp_scam.txt) |
-| HaGeZi Fake | 17,432 | [hagezi_fake.txt](lists/scam/hagezi_fake.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/scam/hagezi_fake.txt) |
+| HaGeZi Fake | 10,466 | [hagezi_fake.txt](lists/scam/hagezi_fake.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/scam/hagezi_fake.txt) |
 
 ### Shopping & Marketplaces
 
@@ -1520,7 +1589,7 @@ For granular control, each source is available separately if you want source-lev
 
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
-| HaGeZi URL Shortener | 9,899 | [hagezi_urlshortener.txt](lists/url_shortener/hagezi_urlshortener.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/url_shortener/hagezi_urlshortener.txt) |
+| HaGeZi URL Shortener | 9,565 | [hagezi_urlshortener.txt](lists/url_shortener/hagezi_urlshortener.txt) | [Raw](https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/lists/url_shortener/hagezi_urlshortener.txt) |
 
 ### Vaping
 

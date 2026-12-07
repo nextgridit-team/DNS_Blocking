@@ -1,13 +1,14 @@
 # Xbox Live
 # Category: gaming
-# Generated: 2026-10-21 07:24:52 UTC
+# Generated: 2026-12-07 00:43:49 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 15
+# Original domains (before deduplication): 16
 
 0.0.0.0 gamepass.com
 0.0.0.0 microsoft.com
 0.0.0.0 nsatc.net
 0.0.0.0 windows.com
+0.0.0.0 xbox.com
 0.0.0.0 xboxab.com
 0.0.0.0 xboxab.net
 0.0.0.0 xboxlive.com

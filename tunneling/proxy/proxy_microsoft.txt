@@ -8,8 +8,6 @@ api-uaen.flightproxy.teams.microsoft.com
 api.flightproxy.dod.teams.microsoft.us
 api.flightproxy.gov.teams.microsoft.us
 api.flightproxy.teams.microsoft.com
-dod-govaz-01.flightproxy.dod.teams.microsoft.us
-dod-govtx-01.flightproxy.dod.teams.microsoft.us
 ep-auea-01-prod-aks.flightproxy.teams.microsoft.com
 ep-auea-02-prod-aks.flightproxy.teams.microsoft.com
 ep-auea-03-prod-aks.flightproxy.teams.microsoft.com
@@ -22,7 +20,6 @@ ep-brso-04-prod-aks.flightproxy.teams.microsoft.com
 ep-brso-05-prod-aks.flightproxy.teams.microsoft.com
 ep-euno-01-msit-aks.flightproxy.teams.microsoft.com
 ep-euno-01-prod-aks.flightproxy.teams.microsoft.com
-ep-euno-02-msit-aks.flightproxy.teams.microsoft.com
 ep-euno-02-prod-aks.flightproxy.teams.microsoft.com
 ep-euno-03-prod-aks.flightproxy.teams.microsoft.com
 ep-euno-04-prod-aks.flightproxy.teams.microsoft.com
@@ -30,7 +27,6 @@ ep-euno-05-prod-aks.flightproxy.teams.microsoft.com
 ep-euno-06-prod-aks.flightproxy.teams.microsoft.com
 ep-euwe-01-msit-aks.flightproxy.teams.microsoft.com
 ep-euwe-01-prod-aks.flightproxy.teams.microsoft.com
-ep-euwe-02-msit-aks.flightproxy.teams.microsoft.com
 ep-euwe-02-prod-aks.flightproxy.teams.microsoft.com
 ep-euwe-03-prod-aks.flightproxy.teams.microsoft.com
 ep-euwe-04-prod-aks.flightproxy.teams.microsoft.com
@@ -70,7 +66,6 @@ ep-swce-05-prod-aks.flightproxy.teams.microsoft.com
 ep-swce-06-prod-aks.flightproxy.teams.microsoft.com
 ep-usce-01-msit-aks.flightproxy.teams.microsoft.com
 ep-usce-01-prod-aks.flightproxy.teams.microsoft.com
-ep-usce-02-msit-aks.flightproxy.teams.microsoft.com
 ep-usce-02-prod-aks.flightproxy.teams.microsoft.com
 ep-usce-03-prod-aks.flightproxy.teams.microsoft.com
 ep-usce-04-prod-aks.flightproxy.teams.microsoft.com
@@ -82,7 +77,6 @@ ep-usea-04-prod-aks.flightproxy.teams.microsoft.com
 ep-usea-05-prod-aks.flightproxy.teams.microsoft.com
 ep-usea2-01-msit-aks.flightproxy.teams.microsoft.com
 ep-usea2-01-prod-aks.flightproxy.teams.microsoft.com
-ep-usea2-02-msit-aks.flightproxy.teams.microsoft.com
 ep-usea2-02-prod-aks.flightproxy.teams.microsoft.com
 ep-usea2-03-prod-aks.flightproxy.teams.microsoft.com
 ep-usea2-04-prod-aks.flightproxy.teams.microsoft.com
@@ -98,12 +92,5 @@ flightproxy.teams.microsoft.com
 govaz-01.flightproxy.gov.teams.microsoft.us
 govtx-01.flightproxy.gov.teams.microsoft.us
 latm-noam.flightproxy.teams.microsoft.com
-proxy.amsua0402.manage.microsoft.com
-proxy.amsua0702.manage.microsoft.com
-proxy.amsub0202.manage.microsoft.com
-proxy.amsub0302.manage.microsoft.com
-proxy.msua06.manage.microsoft.com
-proxy.msud01.manage.microsoft.com
 proxy.uet.s.microsoft.com
-r2-api.flightproxy.teams.microsoft.com
 r3-api.flightproxy.teams.microsoft.com

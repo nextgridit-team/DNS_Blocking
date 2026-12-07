@@ -1,9 +1,9 @@
 {
   "files": [
     {
-      "baseline_count": 1075,
-      "delta_pct": 0.28,
-      "domain_count": 1078,
+      "baseline_count": 1078,
+      "delta_pct": 26.16,
+      "domain_count": 1360,
       "group": "badware_hoster",
       "kind": "service",
       "path": "security/lists/badware_hoster/hagezi_hoster.txt",
@@ -12,8 +12,8 @@
     },
     {
       "baseline_count": 1071,
-      "delta_pct": 0.0,
-      "domain_count": 1071,
+      "delta_pct": 36.41,
+      "domain_count": 1461,
       "group": "dynamic_dns",
       "kind": "service",
       "path": "security/lists/dynamic_dns/hagezi_dyndns.txt",
@@ -31,8 +31,8 @@
       "service": "blp_ransomware"
     },
     {
-      "baseline_count": 639,
-      "delta_pct": 76.84,
+      "baseline_count": 1130,
+      "delta_pct": 0.0,
       "domain_count": 1130,
       "group": "malware",
       "kind": "service",
@@ -41,8 +41,8 @@
       "service": "threatfox"
     },
     {
-      "baseline_count": 584,
-      "delta_pct": 2.4,
+      "baseline_count": 598,
+      "delta_pct": 0.0,
       "domain_count": 598,
       "group": "malware",
       "kind": "service",
@@ -51,9 +51,9 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 259,
-      "delta_pct": 7.72,
-      "domain_count": 279,
+      "baseline_count": 279,
+      "delta_pct": 6.45,
+      "domain_count": 261,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/openphish.txt",
@@ -62,8 +62,8 @@
     },
     {
       "baseline_count": 385976,
-      "delta_pct": 0.0,
-      "domain_count": 385976,
+      "delta_pct": 0.27,
+      "domain_count": 387031,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishing_army.txt",
@@ -71,9 +71,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 29716,
-      "delta_pct": 1.79,
-      "domain_count": 29185,
+      "baseline_count": 29185,
+      "delta_pct": 46.87,
+      "domain_count": 15506,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -101,9 +101,9 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 17427,
-      "delta_pct": 0.38,
-      "domain_count": 17494,
+      "baseline_count": 17494,
+      "delta_pct": 39.98,
+      "domain_count": 10500,
       "group": "scam",
       "kind": "service",
       "path": "security/lists/scam/hagezi_fake.txt",
@@ -111,9 +111,9 @@
       "service": "hagezi_fake"
     },
     {
-      "baseline_count": 1075,
-      "delta_pct": 0.28,
-      "domain_count": 1078,
+      "baseline_count": 1078,
+      "delta_pct": 26.16,
+      "domain_count": 1360,
       "group": "badware_hoster",
       "kind": "category",
       "path": "security/categories/badware_hoster.txt",
@@ -122,8 +122,8 @@
     },
     {
       "baseline_count": 1071,
-      "delta_pct": 0.0,
-      "domain_count": 1071,
+      "delta_pct": 36.41,
+      "domain_count": 1461,
       "group": "dynamic_dns",
       "kind": "category",
       "path": "security/categories/dynamic_dns.txt",
@@ -131,9 +131,9 @@
       "service": null
     },
     {
-      "baseline_count": 3105,
-      "delta_pct": 16.3,
-      "domain_count": 3611,
+      "baseline_count": 3611,
+      "delta_pct": 47.27,
+      "domain_count": 1904,
       "group": "malware",
       "kind": "category",
       "path": "security/categories/malware.txt",
@@ -141,9 +141,9 @@
       "service": null
     },
     {
-      "baseline_count": 414360,
-      "delta_pct": 0.14,
-      "domain_count": 413768,
+      "baseline_count": 413768,
+      "delta_pct": 2.89,
+      "domain_count": 401825,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -151,9 +151,9 @@
       "service": null
     },
     {
-      "baseline_count": 310562,
-      "delta_pct": 0.02,
-      "domain_count": 310628,
+      "baseline_count": 310628,
+      "delta_pct": 2.2,
+      "domain_count": 303805,
       "group": "scam",
       "kind": "category",
       "path": "security/categories/scam.txt",
@@ -161,13 +161,25 @@
       "service": null
     }
   ],
-  "generated_at": "2026-10-21T07:26:00.447317+00:00",
+  "generated_at": "2026-12-07T00:45:03.527903+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
   "summary": {
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1462420
-  }
+    "total_domains": 1423655
+  },
+  "unavailable_sources": [
+    {
+      "reason": "410 Client Error: Gone for url: https://threatfox.abuse.ch/export/json/domains/recent/",
+      "service": "threatfox",
+      "url": "https://threatfox.abuse.ch/export/json/domains/recent/"
+    },
+    {
+      "reason": "410 Client Error: Gone for url: https://urlhaus.abuse.ch/downloads/csv_recent/",
+      "service": "urlhaus",
+      "url": "https://urlhaus.abuse.ch/downloads/csv_recent/"
+    }
+  ]
 }

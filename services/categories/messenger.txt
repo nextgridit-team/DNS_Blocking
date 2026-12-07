@@ -1,7 +1,7 @@
 # Messenger Blocklist
-# Generated: 2026-10-21 07:24:52 UTC
+# Generated: 2026-12-07 00:43:49 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 56
+# Original domains (before deduplication): 57
 
 0.0.0.0 comments.app
 0.0.0.0 contest.com
@@ -27,6 +27,7 @@
 0.0.0.0 skypeassets.net
 0.0.0.0 skypedata.akadns.net
 0.0.0.0 slack-edge.com
+0.0.0.0 slack-files.com
 0.0.0.0 slack-imgs.com
 0.0.0.0 slack.com
 0.0.0.0 slackb.com

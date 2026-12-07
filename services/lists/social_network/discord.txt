@@ -1,6 +1,6 @@
 # Discord
 # Category: social_network
-# Generated: 2026-10-21 07:24:52 UTC
+# Generated: 2026-12-07 00:43:49 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
 # Original domains (before deduplication): 26
 
@@ -30,5 +30,3 @@
 0.0.0.0 discordstatus.com
 0.0.0.0 watchanimeattheoffice.com
 0.0.0.0 zendesk.com
-0.0.0.0 cdn.discord.com
-0.0.0.0 media.discord.com

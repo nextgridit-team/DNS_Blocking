@@ -1,7 +1,7 @@
 # Gaming Blocklist
-# Generated: 2026-10-21 07:24:52 UTC
+# Generated: 2026-12-07 00:43:49 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 329
+# Original domains (before deduplication): 338
 
 0.0.0.0 163.com
 0.0.0.0 8686c.com
@@ -91,6 +91,7 @@
 0.0.0.0 humanorganising.org
 0.0.0.0 ioi.dk
 0.0.0.0 ksyna.com
+0.0.0.0 lanparty.fyi
 0.0.0.0 leagueoflegends.co.kr
 0.0.0.0 leagueoflegends.com
 0.0.0.0 llnwd.net
@@ -233,6 +234,7 @@
 0.0.0.0 warnerbrosgames.com
 0.0.0.0 wgcdn.co
 0.0.0.0 wgcrowd.io
+0.0.0.0 wii.com
 0.0.0.0 windows.com
 0.0.0.0 wmsj.cn
 0.0.0.0 wmsjsteam.com
@@ -240,6 +242,7 @@
 0.0.0.0 worldofwarplanes.com
 0.0.0.0 worldofwarships.eu
 0.0.0.0 wotblitz.com
+0.0.0.0 xbox.com
 0.0.0.0 xboxab.com
 0.0.0.0 xboxab.net
 0.0.0.0 xboxlive.com
