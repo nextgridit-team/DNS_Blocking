@@ -3,6 +3,8 @@ from pathlib import Path
 import logging
 import sys
 import time
+import warnings
+from datetime import datetime, timezone
 
 import pytest
 import requests
@@ -758,3 +760,53 @@ def test_fetch_with_retry_still_retries_connection_errors(monkeypatch):
 
     assert generator.fetch_with_retry("https://gone.example/feed.txt") is None
     assert len(calls) == generator.MAX_RETRIES
+
+
+def _soa_serial(path):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "IN SOA" in line:
+            return int(line.split()[-5])
+    raise AssertionError(f"no SOA record in {path}")
+
+
+def test_rpz_serial_is_strictly_increasing_within_the_same_hour():
+    generator._LAST_RPZ_SERIAL = 0
+    moment = datetime(2026, 12, 6, 12, 5, tzinfo=timezone.utc)
+
+    first = generator.rpz_serial(moment)
+    second = generator.rpz_serial(moment)
+
+    # Two runs in the same hour used to emit one identical YYYYMMDDHH value.
+    assert first == int(moment.timestamp())
+    assert second == first + 1
+    assert 0 < first < 2**32
+
+
+def test_write_rpz_file_serial_changes_between_consecutive_runs(tmp_path):
+    generator._LAST_RPZ_SERIAL = 0
+    first = tmp_path / "first.rpz"
+    second = tmp_path / "second.rpz"
+
+    generator.write_rpz_file(first, {"example.com"})
+    generator.write_rpz_file(second, {"example.com"})
+
+    serial_a = _soa_serial(first)
+    serial_b = _soa_serial(second)
+    assert serial_a != serial_b
+    assert serial_b > serial_a
+
+
+def test_generator_writes_rpz_and_run_summary_without_deprecation_warnings(tmp_path):
+    generator._LAST_RPZ_SERIAL = 0
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        generator.write_rpz_file(tmp_path / "a.rpz", {"example.com"})
+        summary = generator.build_run_summary()
+
+    assert summary["generated_at"].endswith(" UTC")
+
+
+def test_pipeline_scripts_do_not_call_deprecated_utcnow():
+    for script in sorted((REPO_ROOT / "scripts").glob("*.py")):
+        source = script.read_text(encoding="utf-8")
+        assert ".utcnow(" not in source, f"{script.name} still calls datetime.utcnow()"

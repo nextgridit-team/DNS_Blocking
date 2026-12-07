@@ -32,7 +32,7 @@ from functools import lru_cache
 from io import StringIO, BytesIO
 from pathlib import Path
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Set, Dict, List, Optional, Tuple, cast
 from urllib.parse import quote, urlparse
 
@@ -1516,6 +1516,28 @@ def normalize_domains(domains: Set[str], preserve_subdomains: bool = False) -> L
     return sorted(normalized_domains)
 
 
+#: Last SOA serial emitted by this process. The old ``YYYYMMDDHH`` serial
+#: repeated for every run inside the same hour, so a second run looked like the
+#: same zone version to a secondary resolver.
+_LAST_RPZ_SERIAL = 0
+
+
+def rpz_serial(now: Optional[datetime] = None) -> int:
+    """Return a strictly increasing 32-bit SOA serial for the RPZ zone files.
+
+    The serial is seconds since the Unix epoch: it advances on every run (so
+    two runs in one hour no longer collide), stays inside the unsigned 32-bit
+    field RFC 1035 serial arithmetic requires until 2106, and is timezone
+    independent. Writes inside the same second are bumped by one so a rapid
+    pair of generations never emits an identical serial either.
+    """
+    global _LAST_RPZ_SERIAL
+    moment = now or datetime.now(timezone.utc)
+    current = int(moment.timestamp())
+    _LAST_RPZ_SERIAL = max(current, _LAST_RPZ_SERIAL + 1)
+    return _LAST_RPZ_SERIAL
+
+
 def write_rpz_file(
     path: Path,
     domains: Set[str],
@@ -1531,7 +1553,7 @@ def write_rpz_file(
     """
     ensure_dir(path.parent)
     sorted_domains = normalize_domains(domains, preserve_subdomains)
-    serial = datetime.utcnow().strftime("%Y%m%d%H")
+    serial = rpz_serial()
 
     lines = []
     if header:
@@ -1732,7 +1754,7 @@ def build_run_summary(
         row["url"] = entry.get("url")
 
     return {
-        "generated_at": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
         "status": status,
         "error": error,
         "sources": sorted(sources.values(), key=lambda item: str(item["service"])),
@@ -2300,7 +2322,7 @@ def main():
     print("THREAT INTELLIGENCE BLOCKLIST GENERATOR")
     print("=" * 70)
 
-    timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     # Dictionary to collect domains by target service/platform
     # Key: service name (e.g., "facebook", "tiktok", "emotet")

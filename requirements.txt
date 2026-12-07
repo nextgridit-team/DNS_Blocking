@@ -1,7 +1,9 @@
 # Runtime dependencies for the DNS_Blocking pipeline.
 #
 # Every workflow installs from this manifest (and requirements-dev.txt for the
-# test runner) instead of naming packages inline, and local runs use it too:
+# test runner) instead of naming packages inline, and local runs use it too.
+# The supported interpreter is pinned in .python-version (3.14) and both
+# workflows read it, so CI and a local venv run the same Python:
 #
 #   python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 #
