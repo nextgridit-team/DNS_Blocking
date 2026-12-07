@@ -1,6 +1,7 @@
 {
   "name": "DNS Blocking",
-  "repository": "https://github.com/sparksbenjamin/DNS_Blocking",
+  "repository": "https://github.com/nextgridit-team/DNS_Blocking",
+  "raw_base": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main",
   "summary": "Public DNS blocklists, exact-host security feeds, RPZ policies, and optional hardening outputs for Pi-hole, AdGuard Home, Unbound, NextDNS, and similar DNS filtering setups.",
   "keywords": [
     "dns blocklist",
@@ -12,12 +13,13 @@
     "phishing domain list",
     "malware domain list",
     "scam domain list",
-    "parental control dns",
-    "social media blocklist",
+    "parental control dns list",
+    "social network blocklist",
     "streaming blocklist",
     "gaming blocklist",
     "torrent blocklist",
-    "dns bypass blocking"
+    "dns bypass blocking",
+    "url shortener blocking"
   ],
   "suggested_github_topics": [
     "dns-blocklist",
@@ -46,43 +48,126 @@
   "machine_readable_docs": {
     "llms": "llms.txt",
     "llms_full": "llms-full.txt",
-    "repo_index": "repo-index.json"
+    "repo_index": "repo-index.json",
+    "generator": "scripts/generate_repo_docs.py"
   },
+  "key_docs": [
+    "README.md",
+    "PUBLISHING_POLICY.md",
+    "services/README.md",
+    "security/README.md",
+    "rpz/README.md",
+    "hardening/README.md",
+    "hardening/active_impersonation/README.md",
+    "tunneling/README.md"
+  ],
   "recommended_profiles": [
     {
       "id": "home_safe",
       "layer": "services",
       "path": "services/recommended/home_safe.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/home_safe.txt",
-      "best_for": "Most home users"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt",
+      "title": "Home Safe",
+      "best_for": "Most home users",
+      "included_categories": [
+        "abuse",
+        "badware_hoster",
+        "dynamic_dns",
+        "malware",
+        "phishing",
+        "redirect",
+        "scam",
+        "tracking"
+      ],
+      "original_domains": 1387140,
+      "generated_at": "2026-12-07 00:43:49 UTC"
     },
     {
       "id": "family",
       "layer": "services",
       "path": "services/recommended/family.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/family.txt",
-      "best_for": "Shared devices and kid-safe networks"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/family.txt",
+      "title": "Family",
+      "best_for": "Shared devices and kid-safe networks",
+      "included_categories": [
+        "abuse",
+        "adult",
+        "badware_hoster",
+        "dating",
+        "drugs",
+        "dynamic_dns",
+        "gambling",
+        "malware",
+        "phishing",
+        "redirect",
+        "scam",
+        "tracking",
+        "vaping"
+      ],
+      "original_domains": 1542390,
+      "generated_at": "2026-12-07 00:43:49 UTC"
     },
     {
       "id": "aggressive",
       "layer": "services",
       "path": "services/recommended/aggressive.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/aggressive.txt",
-      "best_for": "Stronger all-in-one blocking"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/aggressive.txt",
+      "title": "Aggressive",
+      "best_for": "Stronger all-in-one blocking",
+      "included_categories": [
+        "abuse",
+        "adult",
+        "badware_hoster",
+        "crypto",
+        "dating",
+        "drugs",
+        "dynamic_dns",
+        "gambling",
+        "malware",
+        "phishing",
+        "piracy",
+        "redirect",
+        "scam",
+        "torrent",
+        "tracking",
+        "vaping"
+      ],
+      "original_domains": 1547400,
+      "generated_at": "2026-12-07 00:43:49 UTC"
     },
     {
       "id": "security",
       "layer": "security",
       "path": "security/recommended/security.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/security/recommended/security.txt",
-      "best_for": "Exact-host phishing and malware blocking"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/security/recommended/security.txt",
+      "title": "Security",
+      "best_for": "Exact-host phishing and malware blocking",
+      "included_categories": [
+        "badware_hoster",
+        "dynamic_dns",
+        "malware",
+        "phishing",
+        "scam"
+      ],
+      "original_domains": 710082,
+      "generated_at": "2026-12-07 00:43:49 UTC"
     },
     {
       "id": "security_rpz",
-      "layer": "rpz",
+      "layer": "security",
       "path": "rpz/recommended/security.rpz",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/rpz/recommended/security.rpz",
-      "best_for": "Unbound and RPZ-capable resolvers"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/recommended/security.rpz",
+      "title": "Security RPZ",
+      "best_for": "Unbound and RPZ-capable resolvers",
+      "included_categories": [
+        "badware_hoster",
+        "dynamic_dns",
+        "malware",
+        "phishing",
+        "scam"
+      ],
+      "original_domains": 710082,
+      "generated_at": "2026-12-07 00:43:49 UTC"
     }
   ],
   "layers": {
@@ -121,7 +206,45 @@
         "tracking",
         "url_shortener",
         "vaping"
-      ]
+      ],
+      "counts": {
+        "files_checked": 1401,
+        "domains": 2126197,
+        "status": "passed",
+        "generated_at": "2026-12-07T00:44:57.270517+00:00",
+        "category_domains": {
+          "abuse": 481296,
+          "adult": 151559,
+          "ai": 60,
+          "badware_hoster": 2712,
+          "cdn": 48,
+          "crypto": 2538,
+          "dating": 2890,
+          "dns": 4,
+          "dns_bypass": 32794,
+          "drugs": 36634,
+          "dynamic_dns": 2922,
+          "gambling": 122,
+          "gaming": 517,
+          "hosting": 66,
+          "malware": 4944,
+          "messenger": 112,
+          "phishing": 596167,
+          "piracy": 2132,
+          "privacy": 12,
+          "redirect": 198404,
+          "scam": 351301,
+          "shopping": 1134,
+          "smart_tv": 140,
+          "social_network": 1681,
+          "software": 26,
+          "streaming": 912,
+          "torrent": 4380,
+          "tracking": 231496,
+          "url_shortener": 19130,
+          "vaping": 64
+        }
+      }
     },
     "security": {
       "description": "Exact-host security blocklists for phishing, malware, scams, dynamic DNS, and badware hosters.",
@@ -133,7 +256,20 @@
         "malware",
         "phishing",
         "scam"
-      ]
+      ],
+      "counts": {
+        "files_checked": 16,
+        "domains": 1423655,
+        "status": "passed",
+        "generated_at": "2026-12-07T00:45:03.527903+00:00",
+        "category_domains": {
+          "badware_hoster": 2720,
+          "dynamic_dns": 2922,
+          "malware": 5536,
+          "phishing": 804623,
+          "scam": 607854
+        }
+      }
     },
     "rpz": {
       "description": "RPZ outputs generated from the same exact-host security layer for Unbound and similar resolvers.",
@@ -145,23 +281,120 @@
         "malware",
         "phishing",
         "scam"
-      ]
+      ],
+      "counts": {
+        "files_checked": 16,
+        "domains": 1423655,
+        "status": "passed",
+        "generated_at": "2026-12-07T00:45:11.160846+00:00",
+        "category_domains": {
+          "badware_hoster": 2720,
+          "dynamic_dns": 2922,
+          "malware": 5536,
+          "phishing": 804623,
+          "scam": 607854
+        }
+      }
     },
     "hardening": {
       "description": "Optional DNSTwist-derived lookalike blocking and live active-impersonation review outputs.",
       "readme": "hardening/README.md",
       "brand_impersonation": "hardening/categories/brand_impersonation.txt",
       "active_impersonation": "hardening/active_impersonation/categories/active_impersonation.txt",
-      "active_impersonation_rpz": "hardening/active_impersonation/categories/active_impersonation.rpz"
+      "active_impersonation_rpz": "hardening/active_impersonation/categories/active_impersonation.rpz",
+      "outputs": {
+        "brand_impersonation": {
+          "path": "hardening/categories/brand_impersonation.txt",
+          "entries": 6124,
+          "generated_at": "2026-06-07 07:58:35 UTC"
+        },
+        "active_impersonation": {
+          "path": "hardening/active_impersonation/categories/active_impersonation.txt",
+          "entries": 0,
+          "generated_at": "2026-10-11T11:45:57.150397+00:00"
+        },
+        "active_impersonation_rpz": {
+          "path": "hardening/active_impersonation/categories/active_impersonation.rpz",
+          "entries": 0,
+          "generated_at": "2026-10-11T11:45:57.150397+00:00"
+        }
+      },
+      "totals": {
+        "domains": 6124,
+        "files": 3
+      }
     },
     "tunneling": {
       "description": "VPN and proxy-related DNS blocking outputs for bypass reduction.",
-      "readme": "tunneling/README.md"
+      "readme": "tunneling/README.md",
+      "outputs": {
+        "proxy": {
+          "path": "tunneling/proxy",
+          "files": 3376
+        },
+        "vpn": {
+          "path": "tunneling/vpn",
+          "files": 3699
+        }
+      },
+      "totals": {
+        "domains": null,
+        "files": 7075
+      }
     }
   },
   "update_schedule": {
-    "services": "Daily at 02:00 UTC",
-    "hardening": "Sunday, Tuesday, Thursday, and Saturday at 04:00 UTC",
-    "active_impersonation": "Daily at 05:30 UTC"
-  }
+    "services": "daily at 02:00 UTC",
+    "hardening": "Sunday, Tuesday, Thursday and Saturday at 04:00 UTC",
+    "active_impersonation": "daily at 05:30 UTC",
+    "freshness": "daily at 06:00 UTC",
+    "workflows": {
+      ".github/workflows/update.yml": {
+        "name": "Update",
+        "cron": "0 2 * * *",
+        "schedule": "daily at 02:00 UTC"
+      },
+      ".github/workflows/update_twisted.yml": {
+        "name": "Update Hardening Lists",
+        "cron": "0 4 * * 0,2,4,6",
+        "schedule": "Sunday, Tuesday, Thursday and Saturday at 04:00 UTC"
+      },
+      ".github/workflows/update_active_impersonation.yml": {
+        "name": "Update Active Impersonation Review",
+        "cron": "30 5 * * *",
+        "schedule": "daily at 05:30 UTC"
+      },
+      ".github/workflows/freshness.yml": {
+        "name": "Freshness monitor",
+        "cron": "0 6 * * *",
+        "schedule": "daily at 06:00 UTC"
+      }
+    }
+  },
+  "tools": [
+    {
+      "path": "scripts/generator.py",
+      "purpose": "the only blocklist builder"
+    },
+    {
+      "path": "scripts/validate_lists.py",
+      "purpose": "writes the per-layer quality reports"
+    },
+    {
+      "path": "scripts/tunneling.py",
+      "purpose": "writes the tunneling trees"
+    },
+    {
+      "path": "scripts/generate_repo_docs.py",
+      "purpose": "writes these machine-readable docs"
+    },
+    {
+      "path": "scripts/check_freshness.py",
+      "purpose": "fails when published outputs stop ageing out"
+    },
+    {
+      "path": "scripts/source_policies.json",
+      "purpose": "shared-infrastructure and noisy-match policy"
+    }
+  ]
 }

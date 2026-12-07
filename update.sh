@@ -15,3 +15,9 @@ echo "Running Quality Validation"
 python3 scripts/validate_lists.py
 echo "Running Tunneling Script"
 python3 scripts/tunneling.py
+
+# Last, because it reads the quality reports the validator just wrote: the
+# machine-readable docs are derived, never hand-edited, so they cannot describe
+# a tree that no longer exists.
+echo "Refreshing machine-readable docs"
+python3 scripts/generate_repo_docs.py
