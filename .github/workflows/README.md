@@ -36,6 +36,27 @@ that marker, so the exception cannot drift back in silently.
 | --- | --- | --- |
 | _(none)_ | | No workflow chains into another; publishers run their own tests. |
 
+## Where jobs run
+
+`update.yml` (the daily publisher) and the hardening publishers run on the
+self-hosted **`nexus-dnsb`** runner on the Nexus host, not on GitHub-hosted
+capacity. The reason is resolution truth: that runner sends every query to its
+own recursive Unbound instance (`/opt/stacks/dnsb-runner` on Nexus), so a
+hostname in a feed resolves to what the internet says it is. The LAN filtering
+resolver answers blocked names with `0.0.0.0`, which would make a build classify
+live domains as dead.
+
+- Runner labels: `self-hosted`, `linux`, `x64`, `dnsb`, `nexus`.
+- Escape hatch: set the repo variable `UPDATE_RUNNER_LABELS` (JSON array, e.g.
+  `["ubuntu-latest"]`) to move the publisher back to GitHub-hosted capacity when
+  the Nexus box is down.
+- PR-triggered CI stays on `ubuntu-latest`. This repository is public, so a
+  self-hosted runner must never be attached to a `pull_request` /
+  `pull_request_target` job — that would execute fork code on the LAN host.
+- Re-registering the runner (after deleting it, or a lost state volume) needs a
+  fresh registration token:
+  `gh api -X POST repos/nextgridit-team/DNS_Blocking/actions/runners/registration-token`.
+
 ## Retiring the secret
 
 With no workflow left referencing it, the `PAT_TOKEN` Actions secret can be
