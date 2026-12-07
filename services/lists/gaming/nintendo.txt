@@ -1,8 +1,8 @@
 # Nintendo
 # Category: gaming
-# Generated: 2026-10-21 07:24:52 UTC
+# Generated: 2026-12-07 00:43:49 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 25
+# Original domains (before deduplication): 32
 
 0.0.0.0 nintendo-europe.com
 0.0.0.0 nintendo.be
@@ -21,3 +21,4 @@
 0.0.0.0 nintendo.pt
 0.0.0.0 nintendoswitch.cn
 0.0.0.0 nintendowifi.net
+0.0.0.0 wii.com
