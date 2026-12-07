@@ -3,6 +3,12 @@ name: build_service_cats
 on:
   workflow_dispatch: # Allow manual trigger
 
+# This job commits and pushes to this repository, so it needs an explicit
+# contents: write. Without the block it inherited whatever the repository
+# default happened to be, which is exactly the silent drift this fixes.
+permissions:
+  contents: write
+
 # Same output tree as update.yml (services/), so the two runs queue behind each
 # other instead of racing on the same push.
 concurrency:
@@ -17,7 +23,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.PAT_TOKEN }}
+          # The automatic token, authorised by `permissions: contents: write`.
+          token: ${{ github.token }}
+          persist-credentials: true
           
       - name: Make update script executable
         run: chmod +x ./scripts/create_service_categories.sh
@@ -30,7 +38,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}.git 
+          # No remote rewrite: checkout's persisted github.token is the push
+          # credential. Rewriting origin to a PAT URL is what made every push
+          # depend on one long-lived secret.
           
       - name: Commit and push changes
         run: |
