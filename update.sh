@@ -13,5 +13,7 @@ echo "Run Generator"
 python3 scripts/generator.py
 echo "Running Quality Validation"
 python3 scripts/validate_lists.py
+echo "Regenerating Machine-Readable Docs"
+python3 scripts/generate_docs.py
 echo "Running Tunneling Script"
 python3 scripts/tunneling.py

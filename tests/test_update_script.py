@@ -10,6 +10,7 @@ UPDATE_SCRIPT = REPO_ROOT / "update.sh"
 STUB_STEPS = {
     "generator.py": 'print("generator ok")\n',
     "validate_lists.py": 'print("validate ok")\n',
+    "generate_docs.py": 'print("docs ok")\n',
     "tunneling.py": 'print("tunneling ok")\n',
 }
 
@@ -51,6 +52,7 @@ def test_update_script_runs_as_direct_executable(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "generator ok" in result.stdout
     assert "validate ok" in result.stdout
+    assert "docs ok" in result.stdout
     assert "tunneling ok" in result.stdout
 
 

@@ -1,7 +1,8 @@
 {
   "name": "DNS Blocking",
-  "repository": "https://github.com/sparksbenjamin/DNS_Blocking",
+  "repository": "https://github.com/nextgridit-team/DNS_Blocking",
   "summary": "Public DNS blocklists, exact-host security feeds, RPZ policies, and optional hardening outputs for Pi-hole, AdGuard Home, Unbound, NextDNS, and similar DNS filtering setups.",
+  "generated_by": "scripts/generate_docs.py",
   "keywords": [
     "dns blocklist",
     "dns blocking",
@@ -12,7 +13,7 @@
     "phishing domain list",
     "malware domain list",
     "scam domain list",
-    "parental control dns",
+    "parental control dns list",
     "social media blocklist",
     "streaming blocklist",
     "gaming blocklist",
@@ -51,37 +52,42 @@
   "recommended_profiles": [
     {
       "id": "home_safe",
+      "name": "Home Safe",
       "layer": "services",
       "path": "services/recommended/home_safe.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/home_safe.txt",
-      "best_for": "Most home users"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt",
+      "best_for": "most home users"
     },
     {
       "id": "family",
+      "name": "Family",
       "layer": "services",
       "path": "services/recommended/family.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/family.txt",
-      "best_for": "Shared devices and kid-safe networks"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/family.txt",
+      "best_for": "shared devices and kid-safe networks"
     },
     {
       "id": "aggressive",
+      "name": "Aggressive",
       "layer": "services",
       "path": "services/recommended/aggressive.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/services/recommended/aggressive.txt",
-      "best_for": "Stronger all-in-one blocking"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/aggressive.txt",
+      "best_for": "users who want stronger category blocking in one file"
     },
     {
       "id": "security",
+      "name": "Security",
       "layer": "security",
       "path": "security/recommended/security.txt",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/security/recommended/security.txt",
-      "best_for": "Exact-host phishing and malware blocking"
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/security/recommended/security.txt",
+      "best_for": "users who want exact-host phishing and malware blocking"
     },
     {
       "id": "security_rpz",
+      "name": "Security RPZ",
       "layer": "rpz",
       "path": "rpz/recommended/security.rpz",
-      "raw_url": "https://raw.githubusercontent.com/sparksbenjamin/DNS_Blocking/main/rpz/recommended/security.rpz",
+      "raw_url": "https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/recommended/security.rpz",
       "best_for": "Unbound and RPZ-capable resolvers"
     }
   ],
@@ -121,7 +127,13 @@
         "tracking",
         "url_shortener",
         "vaping"
-      ]
+      ],
+      "stats": {
+        "files": 1330,
+        "domains": 2150849,
+        "status": "passed",
+        "report_generated_at": "2026-10-21T07:25:55Z"
+      }
     },
     "security": {
       "description": "Exact-host security blocklists for phishing, malware, scams, dynamic DNS, and badware hosters.",
@@ -133,7 +145,13 @@
         "malware",
         "phishing",
         "scam"
-      ]
+      ],
+      "stats": {
+        "files": 16,
+        "domains": 1462420,
+        "status": "passed",
+        "report_generated_at": "2026-10-21T07:26:00Z"
+      }
     },
     "rpz": {
       "description": "RPZ outputs generated from the same exact-host security layer for Unbound and similar resolvers.",
@@ -145,14 +163,19 @@
         "malware",
         "phishing",
         "scam"
-      ]
+      ],
+      "stats": {
+        "files": 16,
+        "RPZ_rules": 1462420,
+        "status": "passed",
+        "report_generated_at": "2026-10-21T07:26:06Z"
+      }
     },
     "hardening": {
       "description": "Optional DNSTwist-derived lookalike blocking and live active-impersonation review outputs.",
       "readme": "hardening/README.md",
       "brand_impersonation": "hardening/categories/brand_impersonation.txt",
-      "active_impersonation": "hardening/active_impersonation/categories/active_impersonation.txt",
-      "active_impersonation_rpz": "hardening/active_impersonation/categories/active_impersonation.rpz"
+      "active_impersonation": "hardening/active_impersonation/categories/active_impersonation.rpz"
     },
     "tunneling": {
       "description": "VPN and proxy-related DNS blocking outputs for bypass reduction.",
