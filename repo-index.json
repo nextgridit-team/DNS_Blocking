@@ -299,53 +299,76 @@
     "hardening": {
       "description": "Optional DNSTwist-derived lookalike blocking and live active-impersonation review outputs.",
       "readme": "hardening/README.md",
-      "categories": {
+      "brand_impersonation": "hardening/categories/brand_impersonation.txt",
+      "active_impersonation": "hardening/active_impersonation/categories/active_impersonation.txt",
+      "active_impersonation_rpz": "hardening/active_impersonation/categories/active_impersonation.rpz",
+      "outputs": {
         "brand_impersonation": {
           "path": "hardening/categories/brand_impersonation.txt",
-          "domains": 6124,
+          "entries": 6124,
           "generated_at": "2026-06-07 07:58:35 UTC"
         },
         "active_impersonation": {
           "path": "hardening/active_impersonation/categories/active_impersonation.txt",
-          "domains": 0,
+          "entries": 0,
+          "generated_at": "2026-10-11T11:45:57.150397+00:00"
+        },
+        "active_impersonation_rpz": {
+          "path": "hardening/active_impersonation/categories/active_impersonation.rpz",
+          "entries": 0,
           "generated_at": "2026-10-11T11:45:57.150397+00:00"
         }
+      },
+      "totals": {
+        "domains": 6124,
+        "files": 3
       }
     },
     "tunneling": {
       "description": "VPN and proxy-related DNS blocking outputs for bypass reduction.",
       "readme": "tunneling/README.md",
-      "categories": {
+      "outputs": {
         "proxy": {
+          "path": "tunneling/proxy",
           "files": 3324
         },
         "vpn": {
+          "path": "tunneling/vpn",
           "files": 3659
         }
       },
-      "files": 6983
+      "totals": {
+        "domains": null,
+        "files": 6983
+      }
     }
   },
   "update_schedule": {
-    ".github/workflows/update.yml": {
-      "name": "Update",
-      "cron": "0 2 * * *",
-      "schedule": "daily at 02:00 UTC"
-    },
-    ".github/workflows/update_twisted.yml": {
-      "name": "Update Hardening Lists",
-      "cron": "0 4 * * 0,2,4,6",
-      "schedule": "Sunday, Tuesday, Thursday and Saturday at 04:00 UTC"
-    },
-    ".github/workflows/update_active_impersonation.yml": {
-      "name": "Update Active Impersonation Review",
-      "cron": "30 5 * * *",
-      "schedule": "daily at 05:30 UTC"
-    },
-    ".github/workflows/freshness.yml": {
-      "name": "Freshness monitor",
-      "cron": "0 6 * * *",
-      "schedule": "daily at 06:00 UTC"
+    "services": "daily at 02:00 UTC",
+    "hardening": "Sunday, Tuesday, Thursday and Saturday at 04:00 UTC",
+    "active_impersonation": "daily at 05:30 UTC",
+    "freshness": "daily at 06:00 UTC",
+    "workflows": {
+      ".github/workflows/update.yml": {
+        "name": "Update",
+        "cron": "0 2 * * *",
+        "schedule": "daily at 02:00 UTC"
+      },
+      ".github/workflows/update_twisted.yml": {
+        "name": "Update Hardening Lists",
+        "cron": "0 4 * * 0,2,4,6",
+        "schedule": "Sunday, Tuesday, Thursday and Saturday at 04:00 UTC"
+      },
+      ".github/workflows/update_active_impersonation.yml": {
+        "name": "Update Active Impersonation Review",
+        "cron": "30 5 * * *",
+        "schedule": "daily at 05:30 UTC"
+      },
+      ".github/workflows/freshness.yml": {
+        "name": "Freshness monitor",
+        "cron": "0 6 * * *",
+        "schedule": "daily at 06:00 UTC"
+      }
     }
   },
   "tools": [

@@ -67,14 +67,32 @@ REPORT_LAYERS: Tuple[Dict[str, str], ...] = (
     },
 )
 
-#: Aggregates with no quality report: counts come from the files themselves.
-HARDENING_AGGREGATES: Tuple[Tuple[str, str], ...] = (
+#: Hardening outputs have no quality report, so they are counted from the files
+#: themselves. The key is the public name ``repo-index.json`` has always used;
+#: the hosts file and its RPZ twin share a stem, so the RPZ one carries a
+#: ``_rpz`` suffix instead of colliding with (and silently overwriting) the
+#: hosts list.
+HARDENING_OUTPUTS: Tuple[Tuple[str, str], ...] = (
     ("brand_impersonation", "hardening/categories/brand_impersonation.txt"),
     (
         "active_impersonation",
         "hardening/active_impersonation/categories/active_impersonation.txt",
     ),
+    (
+        "active_impersonation_rpz",
+        "hardening/active_impersonation/categories/active_impersonation.rpz",
+    ),
 )
+
+#: The stable schedule keys ``repo-index.json`` has always published, mapped to
+#: the workflow that implements them. A workflow not listed here is keyed by its
+#: file stem, so the map grows instead of the published keys disappearing.
+SCHEDULE_ROLES: Dict[str, str] = {
+    "update.yml": "services",
+    "update_twisted.yml": "hardening",
+    "update_active_impersonation.yml": "active_impersonation",
+    "freshness.yml": "freshness",
+}
 
 #: Human names for the layers, so a heading never reads "Rpz".
 LAYER_TITLES: Dict[str, str] = {
@@ -358,22 +376,36 @@ def build_layer(root: Path, spec: Dict[str, str]) -> Dict[str, Any]:
 
 
 def build_other_layers(root: Path) -> Dict[str, Any]:
-    """Describe the two layers that publish without a quality report."""
+    """Describe the two layers that publish without a quality report.
+
+    Their output keys are public API: ``repo-index.json`` has named
+    ``brand_impersonation``, ``active_impersonation`` and
+    ``active_impersonation_rpz`` since the first draft, so the generated file
+    keeps those exact keys and targets. Per-output sizes live beside them under
+    ``outputs`` where the key is repeated, never substituted for the path.
+    """
     hardening: Dict[str, Any] = {
         "description": (
             "Optional DNSTwist-derived lookalike blocking and live "
             "active-impersonation review outputs."
         ),
         "readme": "hardening/README.md",
-        "categories": {
-            name: {
-                "path": relative,
-                "domains": count_host_lines(root / relative),
-                "generated_at": parse_header(root / relative).get("generated"),
-            }
-            for name, relative in HARDENING_AGGREGATES
-        },
     }
+    hardening_outputs: Dict[str, Any] = {}
+    hosts_entries = 0
+    for key, relative in HARDENING_OUTPUTS:
+        entries = count_host_lines(root / relative)
+        if relative.endswith(".txt") and entries is not None:
+            hosts_entries += entries
+        hardening_outputs[key] = {
+            "path": relative,
+            "entries": entries,
+            "generated_at": parse_header(root / relative).get("generated"),
+        }
+        hardening[key] = relative
+    hardening["outputs"] = hardening_outputs
+    hardening["totals"] = {"domains": hosts_entries, "files": len(hardening_outputs)}
+
     tunneling_root = root / "tunneling"
     tunneling_categories: Dict[str, int] = {}
     if tunneling_root.is_dir():
@@ -385,10 +417,34 @@ def build_other_layers(root: Path) -> Dict[str, Any]:
     tunneling = {
         "description": "VPN and proxy-related DNS blocking outputs for bypass reduction.",
         "readme": "tunneling/README.md",
-        "categories": {name: {"files": count} for name, count in sorted(tunneling_categories.items())},
-        "files": tunneling_files,
+        "outputs": {
+            name: {"path": f"tunneling/{name}", "files": count}
+            for name, count in sorted(tunneling_categories.items())
+        },
+        "totals": {"domains": None, "files": tunneling_files},
     }
     return {"hardening": hardening, "tunneling": tunneling}
+
+
+def build_update_schedule(scheduled: List[Dict[str, str]]) -> Dict[str, Any]:
+    """Publish the schedule under its long-standing keys, plus the per-file detail.
+
+    ``repo-index.json`` has always answered ``update_schedule.services`` and
+    friends with a human sentence, so those keys stay; the cron and workflow
+    file each one comes from live under ``workflows``.
+    """
+    schedule: Dict[str, Any] = {}
+    workflows: Dict[str, Any] = {}
+    for entry in scheduled:
+        stem = Path(entry["file"]).name
+        schedule[SCHEDULE_ROLES.get(stem, Path(stem).stem.replace("-", "_"))] = entry["schedule"]
+        workflows[entry["file"]] = {
+            "name": entry["name"],
+            "cron": entry["cron"],
+            "schedule": entry["schedule"],
+        }
+    schedule["workflows"] = workflows
+    return schedule
 
 
 def build_index(root: Path) -> Dict[str, Any]:
@@ -444,14 +500,7 @@ def build_index(root: Path) -> Dict[str, Any]:
         "key_docs": key_docs,
         "recommended_profiles": build_services_profiles(root),
         "layers": layers,
-        "update_schedule": {
-            entry["file"]: {
-                "name": entry["name"],
-                "cron": entry["cron"],
-                "schedule": entry["schedule"],
-            }
-            for entry in scheduled
-        },
+        "update_schedule": build_update_schedule(scheduled),
         "tools": [{"path": path, "purpose": purpose} for path, purpose in KEY_SCRIPTS],
     }
 
@@ -484,14 +533,10 @@ def render_layers_markdown(index: Dict[str, Any]) -> List[str]:
             continue
         # Layers without a quality report are counted from the files themselves,
         # so one of the two columns is legitimately unknown.
-        entries = layer.get("categories") or {}
-        domains = [entry.get("domains") for entry in entries.values() if entry.get("domains") is not None]
-        files = layer.get("files")
-        if files is None:
-            files = sum(entry.get("files") or 0 for entry in entries.values()) or None
+        totals = layer.get("totals") or {}
         lines.append(
-            f"| {LAYER_TITLES.get(name, name)} | {format_count(sum(domains)) if domains else 'n/a'} | "
-            f"{format_count(files)} | none (counted from the tree) |"
+            f"| {LAYER_TITLES.get(name, name)} | {format_count(totals.get('domains'))} | "
+            f"{format_count(totals.get('files'))} | none (counted from the tree) |"
         )
     return lines
 
@@ -546,7 +591,7 @@ def render_llms(index: Dict[str, Any]) -> str:
     ):
         lines.append(f"- {label}: {BLOB_BASE}/{path}")
     lines.extend(["", "## Update cadence", ""])
-    for entry in index["update_schedule"].values():
+    for entry in index["update_schedule"]["workflows"].values():
         lines.append(f"- {entry['name']}: {entry['schedule']} (`{entry['cron']}`)")
     lines.extend(["", "## Search keywords", ""])
     lines.extend(f"- {keyword}" for keyword in index["keywords"])
@@ -608,17 +653,19 @@ def render_llms_full(index: Dict[str, Any]) -> str:
                     "",
                 ]
             )
-        categories = layer["categories"]
-        if isinstance(categories, dict):
+        categories = layer.get("categories") or []
+        outputs = layer.get("outputs") or {}
+        if outputs:
             lines.extend(["Outputs:", ""])
-            for category, detail in categories.items():
+            for output, detail in outputs.items():
                 pieces = []
-                if detail.get("domains") is not None:
-                    pieces.append(f"{format_count(detail['domains'])} domains")
+                if detail.get("entries") is not None:
+                    pieces.append(f"{format_count(detail['entries'])} entries")
                 if detail.get("files") is not None:
                     pieces.append(f"{format_count(detail['files'])} files")
                 suffix = f" ({', '.join(pieces)})" if pieces else ""
-                lines.append(f"- `{detail.get('path', category)}`{suffix}")
+                target = detail.get("path", output)
+                lines.append(f"- `{output}` - `{target}`{suffix}")
             lines.append("")
         elif categories:
             by_category = (counts or {}).get("category_domains") or {}
@@ -680,7 +727,7 @@ def render_llms_full(index: Dict[str, Any]) -> str:
             "",
         ]
     )
-    for path, entry in index["update_schedule"].items():
+    for path, entry in index["update_schedule"]["workflows"].items():
         lines.append(f"- {entry['name']} (`{path}`): {entry['schedule']}, cron `{entry['cron']}`")
     lines.extend(["", "## Docs", ""])
     lines.extend(f"- {BLOB_BASE}/{path}" for path in index["key_docs"])

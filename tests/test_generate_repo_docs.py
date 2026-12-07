@@ -109,9 +109,13 @@ def test_update_schedule_is_read_from_the_workflow_files(tmp_path):
         "name: Extra Publisher\non:\n  schedule:\n    - cron: '30 5 * * *'\n", encoding="utf-8"
     )
     index = generate_repo_docs.build_index(root)
-    assert index["update_schedule"][".github/workflows/update.yml"]["schedule"] == "Monday at 03:15 UTC"
-    assert index["update_schedule"][".github/workflows/extra.yml"]["name"] == "Extra Publisher"
-    assert index["update_schedule"][".github/workflows/extra.yml"]["cron"] == "30 5 * * *"
+    schedule = index["update_schedule"]
+    assert schedule["workflows"][".github/workflows/update.yml"]["schedule"] == "Monday at 03:15 UTC"
+    assert schedule["workflows"][".github/workflows/extra.yml"]["name"] == "Extra Publisher"
+    assert schedule["workflows"][".github/workflows/extra.yml"]["cron"] == "30 5 * * *"
+    # The long-standing keys consumers read stay put, and keep their meaning.
+    assert schedule["services"] == "Monday at 03:15 UTC"
+    assert schedule["extra"] == "daily at 05:30 UTC"
 
 
 def test_humanize_cron_covers_the_expressions_this_repo_uses():
@@ -133,6 +137,64 @@ def test_check_mode_names_each_stale_doc(tmp_path, capsys):
     (root / "llms.txt").write_text("stale\n", encoding="utf-8")
     assert generate_repo_docs.main(["--root", str(root), "--check"]) == 1
     assert "stale: llms.txt" in capsys.readouterr().err
+
+
+def test_optional_layer_outputs_keep_the_published_keys_and_targets():
+    """Regression: a stem collision silently re-pointed a published key.
+
+    ``active_impersonation.txt`` and ``active_impersonation.rpz`` share a stem,
+    so a generator that keys outputs by stem drops ``active_impersonation_rpz``
+    and points ``active_impersonation`` at the RPZ zone. A consumer of the key
+    then gets an RPZ document where a hosts list used to be.
+    """
+    index = generate_repo_docs.build_index(REPO_ROOT)
+    hardening = index["layers"]["hardening"]
+    expected = {
+        "brand_impersonation": "hardening/categories/brand_impersonation.txt",
+        "active_impersonation": "hardening/active_impersonation/categories/active_impersonation.txt",
+        "active_impersonation_rpz": "hardening/active_impersonation/categories/active_impersonation.rpz",
+    }
+    for key, path in expected.items():
+        assert hardening[key] == path, key
+
+
+def test_no_two_published_keys_point_at_the_same_output():
+    index = generate_repo_docs.build_index(REPO_ROOT)
+    hardening = index["layers"]["hardening"]
+    keys = [key for key, _ in generate_repo_docs.HARDENING_OUTPUTS]
+    paths = [hardening[key] for key in keys]
+    assert len(set(paths)) == len(paths), paths
+    for key in keys:
+        assert hardening["outputs"][key]["path"] == hardening[key]
+    # The RPZ twin must not be the only copy of the hosts list's name.
+    assert hardening["active_impersonation"].endswith(".txt")
+    assert hardening["active_impersonation_rpz"].endswith(".rpz")
+
+
+def test_published_schedule_keys_survive_regeneration():
+    index = generate_repo_docs.build_index(REPO_ROOT)
+    schedule = index["update_schedule"]
+    for key in ("services", "hardening", "active_impersonation", "freshness"):
+        assert key in schedule, key
+        assert isinstance(schedule[key], str), key
+        assert schedule[key].endswith("UTC"), schedule[key]
+
+
+def test_every_documented_path_exists():
+    """A doc that names a file the tree does not have is the original defect."""
+    index = generate_repo_docs.build_index(REPO_ROOT)
+    for name, layer in index["layers"].items():
+        if layer.get("readme"):
+            assert (REPO_ROOT / layer["readme"]).is_file(), (name, layer["readme"])
+        if layer.get("quality_report"):
+            assert (REPO_ROOT / layer["quality_report"]).is_file(), name
+        for output, detail in (layer.get("outputs") or {}).items():
+            # A layer's output is a file (hardening) or a directory (tunneling).
+            assert (REPO_ROOT / detail["path"]).exists(), (name, output)
+    for profile in index["recommended_profiles"]:
+        assert (REPO_ROOT / profile["path"]).is_file(), profile["path"]
+    for path in index["key_docs"]:
+        assert (REPO_ROOT / path).is_file(), path
 
 
 def test_missing_quality_report_degrades_instead_of_crashing(tmp_path):
