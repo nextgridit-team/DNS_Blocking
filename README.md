@@ -106,6 +106,7 @@ These are useful, but they are intentionally not the default starting point:
 
 ## Related Docs
 
+- [Publishing policy for generated feeds](PUBLISHING_POLICY.md)
 - [Prevent DNS bypassing](DNS_Bypass.md)
 - [Services README](services/README.md)
 - [Security README](security/README.md)
