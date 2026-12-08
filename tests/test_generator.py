@@ -691,7 +691,7 @@ def test_fetch_with_retry_fails_fast_on_permanent_client_error(monkeypatch, capl
     calls = []
     sleeps = []
 
-    def fake_get(url, timeout=None):  # noqa: ARG001
+    def fake_get(url, timeout=None, headers=None):  # noqa: ARG001
         calls.append(url)
         return make_http_response(410)
 
@@ -718,7 +718,7 @@ def test_fetch_with_retry_still_retries_transient_server_error(monkeypatch):
     calls = []
     sleeps = []
 
-    def fake_get(url, timeout=None):  # noqa: ARG001
+    def fake_get(url, timeout=None, headers=None):  # noqa: ARG001
         calls.append(url)
         return make_http_response(503)
 
@@ -735,7 +735,7 @@ def test_fetch_with_retry_still_retries_transient_server_error(monkeypatch):
 def test_fetch_with_retry_retries_retryable_client_errors(monkeypatch, status_code):
     calls = []
 
-    def fake_get(url, timeout=None):  # noqa: ARG001
+    def fake_get(url, timeout=None, headers=None):  # noqa: ARG001
         calls.append(url)
         return make_http_response(status_code)
 
@@ -750,7 +750,7 @@ def test_fetch_with_retry_retries_retryable_client_errors(monkeypatch, status_co
 def test_fetch_with_retry_still_retries_connection_errors(monkeypatch):
     calls = []
 
-    def fake_get(url, timeout=None):  # noqa: ARG001
+    def fake_get(url, timeout=None, headers=None):  # noqa: ARG001
         calls.append(url)
         raise requests.exceptions.ConnectionError("connection reset")
 
@@ -810,3 +810,47 @@ def test_pipeline_scripts_do_not_call_deprecated_utcnow():
     for script in sorted((REPO_ROOT / "scripts").glob("*.py")):
         source = script.read_text(encoding="utf-8")
         assert ".utcnow(" not in source, f"{script.name} still calls datetime.utcnow()"
+
+
+def test_source_headers_is_empty_without_an_abuse_ch_key(monkeypatch):
+    monkeypatch.delenv(generator.ABUSE_CH_AUTH_KEY_ENV, raising=False)
+    assert generator.source_headers(generator.THREATFOX_URL) == {}
+    assert generator.source_headers(generator.URLHAUS_URL) == {}
+
+
+def test_source_headers_sends_the_key_to_abuse_ch_hosts_only(monkeypatch):
+    monkeypatch.setenv(generator.ABUSE_CH_AUTH_KEY_ENV, "test-key")
+    for url in (
+        generator.THREATFOX_URL,
+        generator.URLHAUS_URL,
+        generator.SSLBL_URL,
+        "https://abuse.ch/some/export",
+    ):
+        assert generator.source_headers(url) == {"Auth-Key": "test-key"}, url
+    # The key must not leak to third-party mirrors or CDNs.
+    for url in (
+        generator.PHISHTANK_URL,
+        generator.ADGUARD_URL,
+        "https://notabuse.ch.example.org/x",
+    ):
+        assert generator.source_headers(url) == {}, url
+
+
+def test_fetch_with_retry_attaches_the_source_headers(monkeypatch):
+    monkeypatch.setenv(generator.ABUSE_CH_AUTH_KEY_ENV, "test-key")
+    seen = {}
+
+    class Response:
+        def raise_for_status(self):
+            return None
+
+        text = "ok"
+
+    def fake_get(url, timeout=None, headers=None):
+        seen["url"] = url
+        seen["headers"] = headers
+        return Response()
+
+    monkeypatch.setattr(generator.requests, "get", fake_get)
+    assert generator.fetch_with_retry(generator.URLHAUS_URL) == "ok"
+    assert seen["headers"] == {"Auth-Key": "test-key"}
