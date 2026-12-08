@@ -7,6 +7,8 @@
 
 Public DNS blocklists for people who want a practical one-stop shop instead of hunting down a dozen separate feeds.
 
+Choose a feed for your resolver and watch a first subscription on the [DNS Blocking product page](https://www.nextgridit.com/products/dns-blocking/).
+
 This repository is built for:
 - Pi-hole blocklists
 - AdGuard Home DNS blocklists
