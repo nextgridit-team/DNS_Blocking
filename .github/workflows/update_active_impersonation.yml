@@ -32,10 +32,14 @@ jobs:
       ACTIVE_IMPERSONATION_CONNECT_TIMEOUT: ${{ vars.ACTIVE_IMPERSONATION_CONNECT_TIMEOUT }}
       ACTIVE_IMPERSONATION_READ_TIMEOUT: ${{ vars.ACTIVE_IMPERSONATION_READ_TIMEOUT }}
       ACTIVE_IMPERSONATION_TARGETS: ${{ vars.ACTIVE_IMPERSONATION_TARGETS }}
-      # Every lookup and connection in this job must go through the build-side
-      # resolver from deploy/build-resolver. Through the LAN filtering resolver a
-      # blocked candidate answers 0.0.0.0/REFUSED and is recorded as OFFLINE.
-      ACTIVE_IMPERSONATION_NAMESERVERS: ${{ vars.ACTIVE_IMPERSONATION_NAMESERVERS || vars.DNSTWIST_NAMESERVERS || '127.0.0.1:5354' }}
+      # Leave empty to probe whatever resolver this runner already uses
+      # (/etc/resolv.conf — the platform resolver on GitHub-hosted, the
+      # container's own DNS on the nexus runner). Through the LAN filtering
+      # resolver a blocked candidate answers 0.0.0.0/REFUSED and the audit
+      # records it as OFFLINE, so the probe below fails the job rather than
+      # publishing a wrong verdict. Set the variable only to point at a
+      # specific resolver.
+      ACTIVE_IMPERSONATION_NAMESERVERS: ${{ vars.ACTIVE_IMPERSONATION_NAMESERVERS || vars.DNSTWIST_NAMESERVERS || '' }}
       VENV_PATH: .venv-active-impersonation
 
     steps:
@@ -59,7 +63,14 @@ jobs:
 
       - name: Verify build resolver
         run: |
-          "$VENV_PATH/bin/python" scripts/build_resolver.py --nameservers "$ACTIVE_IMPERSONATION_NAMESERVERS" --compare-system
+          if [ -n "$ACTIVE_IMPERSONATION_NAMESERVERS" ]; then
+            "$VENV_PATH/bin/python" scripts/build_resolver.py \
+              --nameservers "$ACTIVE_IMPERSONATION_NAMESERVERS" --compare-system
+          else
+            # No resolver configured: prove the runner's own resolver is not
+            # filtering before trusting anything this job resolves.
+            "$VENV_PATH/bin/python" scripts/build_resolver.py --compare-system
+          fi
 
       - name: Generate Active Impersonation Review
         run: |

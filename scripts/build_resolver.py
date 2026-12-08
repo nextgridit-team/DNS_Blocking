@@ -119,6 +119,32 @@ def parse_nameservers(value: Optional[str]) -> List[Nameserver]:
     return parsed
 
 
+def system_nameservers_from_resolv_conf(path: Optional[str] = None) -> List[Nameserver]:
+    """Nameservers this process already resolves through, from ``/etc/resolv.conf``.
+
+    Used when nothing is configured explicitly. On a GitHub-hosted runner that is
+    the platform resolver; inside a container it is Docker's embedded resolver
+    (``127.0.0.11``) forwarding to whatever the container was started with. Either
+    way the caller still has to *prove* the result is unfiltered — a configured
+    address is a claim, the probe is the evidence.
+    """
+    target = path or os.environ.get("BUILD_RESOLVER_RESOLV_CONF") or "/etc/resolv.conf"
+    try:
+        with open(target, encoding="utf-8") as handle:
+            lines = handle.readlines()
+    except OSError as exc:
+        raise ResolverError(f"cannot read {target}: {exc}") from exc
+
+    found: List[Nameserver] = []
+    for line in lines:
+        fields = line.split("#", 1)[0].split()
+        if len(fields) >= 2 and fields[0] == "nameserver":
+            entry = _parse_nameserver_entry(fields[1])
+            if entry not in found:
+                found.append(entry)
+    return found
+
+
 def describe_nameservers(nameservers: Sequence[Nameserver]) -> str:
     """Render nameservers back into the comma-separated form the CLIs accept."""
     parts = []
@@ -385,8 +411,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 2
 
     if not nameservers:
-        LOGGER.error("No build resolver configured; set BUILD_RESOLVER_NAMESERVERS or pass --nameservers")
-        return 2
+        try:
+            nameservers = system_nameservers_from_resolv_conf()
+        except ResolverError as exc:
+            LOGGER.error("%s", exc)
+            return 2
+        if not nameservers:
+            LOGGER.error(
+                "No build resolver configured and /etc/resolv.conf lists no nameserver; "
+                "set BUILD_RESOLVER_NAMESERVERS or pass --nameservers"
+            )
+            return 2
+        LOGGER.info("no resolver configured; probing the system resolver %s", describe_nameservers(nameservers))
 
     result = probe(nameservers, args.probe, args.timeout)
     system: Optional[List[str]] = None
