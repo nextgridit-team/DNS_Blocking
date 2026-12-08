@@ -79,6 +79,40 @@ def test_public_policy_excludes_only_the_github_apex():
         assert service["domains"] == {"fixture.github.com", "other.example"}
 
 
+def test_normalize_domains_applies_exclusion_after_root_collapse(tmp_path):
+    """A listed subdomain must not collapse back into an excluded apex."""
+    domains = {"collector.github.com", "github.com", "other.example"}
+
+    collapsed = generator.normalize_domains(domains, False, {"github.com"})
+    assert collapsed == ["other.example"]
+
+    exact = generator.normalize_domains(domains, True, {"github.com"})
+    assert exact == ["collector.github.com", "other.example"]
+
+    output = tmp_path / "tracking.txt"
+    generator.write_domain_file(output, domains, "header", exclude_exact={"github.com"})
+    published = [line for line in output.read_text().splitlines() if line.startswith("0.0.0.0 ")]
+    assert published == ["0.0.0.0 other.example"]
+
+
+def test_write_output_file_passes_exclusion_to_rpz_writer(tmp_path):
+    profile = {"format": "rpz", "name": "security", "path": "rpz"}
+    output = tmp_path / "security.rpz"
+
+    generator.write_output_file(
+        profile,
+        output,
+        {"collector.github.com", "github.com"},
+        "header",
+        preserve_subdomains=True,
+        exclude_exact={"github.com"},
+    )
+
+    text = output.read_text()
+    assert "collector.github.com" in text
+    assert " github.com " not in text and "CNAME ." in text
+
+
 def test_apply_source_policies_filters_suffixes_and_sets_exact_mode():
     services = make_services()
     services["netflix"]["group"] = "streaming"

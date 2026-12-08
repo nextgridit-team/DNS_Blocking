@@ -1464,6 +1464,7 @@ def write_domain_file(
     domains: Set[str],
     header: Optional[str] = None,
     preserve_subdomains: bool = False,
+    exclude_exact: Optional[Set[str]] = None,
 ) -> tuple:
     """
     Write domains to file with header in Pi-hole/AdGuard compatible format.
@@ -1481,7 +1482,7 @@ def write_domain_file(
         ValueError: If file size exceeds limit
     """
     ensure_dir(path.parent)
-    sorted_domains = normalize_domains(domains, preserve_subdomains)
+    sorted_domains = normalize_domains(domains, preserve_subdomains, exclude_exact)
     
     content = ""
     if header:
@@ -1501,8 +1502,19 @@ def write_domain_file(
     return len(sorted_domains), size_mb
 
 
-def normalize_domains(domains: Set[str], preserve_subdomains: bool = False) -> List[str]:
-    """Normalize domains for an output profile and return a sorted unique list."""
+def normalize_domains(
+    domains: Set[str],
+    preserve_subdomains: bool = False,
+    exclude_exact: Optional[Set[str]] = None,
+) -> List[str]:
+    """Normalize domains for an output profile and return a sorted unique list.
+
+    ``exclude_exact`` is applied to the *published* names, after normalization.
+    A registrable-domain profile collapses ``collector.github.com`` to
+    ``github.com``, so filtering only the pre-normalized set lets an excluded
+    apex back into the file through a listed subdomain.
+    """
+    excluded = {value.lower().strip(".") for value in (exclude_exact or set())}
     normalized_domains = set()
     for domain in domains:
         candidate = domain.lower().strip(".")
@@ -1512,6 +1524,9 @@ def normalize_domains(domains: Set[str], preserve_subdomains: bool = False) -> L
             normalized_domains.add(candidate)
         else:
             normalized_domains.add(get_root_domain(candidate))
+
+    if excluded:
+        normalized_domains = {name for name in normalized_domains if name not in excluded}
 
     return sorted(normalized_domains)
 
@@ -1543,6 +1558,7 @@ def write_rpz_file(
     domains: Set[str],
     header: Optional[str] = None,
     preserve_subdomains: bool = False,
+    exclude_exact: Optional[Set[str]] = None,
 ) -> tuple:
     """
     Write domains to a compact RPZ zone file.
@@ -1552,7 +1568,7 @@ def write_rpz_file(
     resolvers.
     """
     ensure_dir(path.parent)
-    sorted_domains = normalize_domains(domains, preserve_subdomains)
+    sorted_domains = normalize_domains(domains, preserve_subdomains, exclude_exact)
     serial = rpz_serial()
 
     lines = []
@@ -1950,12 +1966,25 @@ def write_output_file(
     domains: Set[str],
     header: Optional[str],
     preserve_subdomains: bool,
+    exclude_exact: Optional[Set[str]] = None,
 ) -> tuple:
     """Dispatch to the correct writer for one output profile."""
     if profile["format"] == "rpz":
-        return write_rpz_file(path, domains, header, preserve_subdomains=preserve_subdomains)
+        return write_rpz_file(
+            path,
+            domains,
+            header,
+            preserve_subdomains=preserve_subdomains,
+            exclude_exact=exclude_exact,
+        )
 
-    return write_domain_file(path, domains, header, preserve_subdomains=preserve_subdomains)
+    return write_domain_file(
+        path,
+        domains,
+        header,
+        preserve_subdomains=preserve_subdomains,
+        exclude_exact=exclude_exact,
+    )
 
 
 def get_raw_url(path: Path) -> str:
@@ -1984,6 +2013,7 @@ def generate_recommended_bundles(
     category_domains: Dict[str, Set[str]],
     category_preserve_subdomains: Dict[str, bool],
     write_failures: Optional[List[str]] = None,
+    policies: Optional[Dict] = None,
 ) -> List[Dict[str, object]]:
     """Generate recommended starter bundles for one output profile."""
     profile = get_output_profile(profile_name)
@@ -2018,6 +2048,10 @@ def generate_recommended_bundles(
             f"{comment_prefix} Original domains (before deduplication): {len(bundle_domains)}"
         )
 
+        bundle_excluded: Set[str] = set()
+        for group in selected_groups:
+            bundle_excluded |= excluded_exact_for(policies, group, "")
+
         try:
             count, size_mb = write_output_file(
                 profile,
@@ -2025,6 +2059,7 @@ def generate_recommended_bundles(
                 bundle_domains,
                 header,
                 preserve_subdomains=preserve_subdomains,
+                exclude_exact=bundle_excluded,
             )
             logger.info("✓ %s — %d entries (%.2fMB)", out_path, count, size_mb)
         except ValueError as e:
@@ -2177,10 +2212,19 @@ def build_profile_readme(
     logger.info("README written to %s", readme_path)
 
 
+def excluded_exact_for(policies: Optional[Dict], group: str, service_id: str) -> Set[str]:
+    """Return the exact names that this output must never publish."""
+    if not policies:
+        return set()
+    effective = get_effective_policy(policies, group, service_id)
+    return {str(value).lower().strip(".") for value in effective.get("exclude_exact", []) if value}
+
+
 def generate_profile_outputs(
     profile_name: str,
     services_by_target: Dict[str, Dict],
     timestamp: str,
+    policies: Optional[Dict] = None,
 ) -> Dict[str, object]:
     """Generate files and README for one output profile."""
     profile = get_output_profile(profile_name)
@@ -2219,6 +2263,7 @@ def generate_profile_outputs(
                 domains,
                 header,
                 preserve_subdomains=preserve_subdomains,
+                exclude_exact=excluded_exact_for(policies, group, service_id),
             )
             logger.info("✓ %s — %d entries (%.2fMB)", out_path, count, size_mb)
         except ValueError as e:
@@ -2268,6 +2313,7 @@ def generate_profile_outputs(
                 domains,
                 header,
                 preserve_subdomains=preserve_subdomains,
+                exclude_exact=excluded_exact_for(policies, group, ""),
             )
             logger.info("✓ %s — %d entries (%.2fMB)", out_path, count, size_mb)
         except ValueError as e:
@@ -2288,6 +2334,7 @@ def generate_profile_outputs(
         category_domains,
         category_preserve_subdomains,
         write_failures=write_failures,
+        policies=policies,
     )
     for bundle in bundle_stats:
         written_paths.add(cast(Path, bundle["path"]))
@@ -2799,6 +2846,7 @@ def main():
             profile_name,
             services_by_target,
             timestamp,
+            policies=source_policies,
         )
 
     write_run_summary(build_run_summary(profile_summaries, SOURCE_FAILURES, below_floor))
