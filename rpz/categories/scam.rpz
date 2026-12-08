@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-08 01:50:23 UTC
+; Generated: 2026-12-08 17:59:29 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 303408
+; Original domains (before deduplication): 303411
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796694737 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796752919 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -14718,6 +14718,7 @@ alleylike.tk CNAME .
 alleyofbaskerville.tk CNAME .
 allfiles.pl CNAME .
 allfontshere.press CNAME .
+allforyourlife.org CNAME .
 allfree.me CNAME .
 allfurryhome.com CNAME .
 allgamesinone.com CNAME .
@@ -22308,7 +22309,6 @@ becausetheir.tk CNAME .
 becchvagab.cyou CNAME .
 becconet.com CNAME .
 bechalk-cuckold.stream CNAME .
-bechic.club CNAME .
 becjksdnlrecve.com CNAME .
 beckconan.shop CNAME .
 becker-boutique.com CNAME .
@@ -51392,6 +51392,7 @@ email-techsupportnumber.com CNAME .
 email-update.net CNAME .
 email-updates.world CNAME .
 email.alternatives.digital CNAME .
+email.bechic.club CNAME .
 email.braced.us CNAME .
 email.decomposing.us CNAME .
 email.lafabveo.site CNAME .
@@ -71734,6 +71735,7 @@ heizoel-lieferung.com CNAME .
 heizoel-tankstelle.de CNAME .
 heizoel24-preise.com CNAME .
 heizoel24.shop CNAME .
+heizoel24h.de CNAME .
 heizoelbp.de CNAME .
 heizoeldeal.de CNAME .
 heizoelhanse.com CNAME .
@@ -76726,7 +76728,6 @@ ibestmmorpg.com CNAME .
 ibet365.biz CNAME .
 ibeyqnjfjgsuob.bid CNAME .
 ibixsupport.com CNAME .
-ibler-elektronik.de CNAME .
 iblereconna.tk CNAME .
 ibletourner.tk CNAME .
 iblinke.com CNAME .
@@ -84750,6 +84751,7 @@ kaiokdoaokdeoaekwr.site CNAME .
 kaiorcollectibles.com CNAME .
 kaiosddksioadks.site CNAME .
 kaiserin.us CNAME .
+kaisermarkt.com CNAME .
 kaiserstuhl-exotengarten.de CNAME .
 kaislogistics.com CNAME .
 kaitransport.com CNAME .
@@ -84813,7 +84815,6 @@ kalyptra.us CNAME .
 kalyroxai.live CNAME .
 kama-kral.cz CNAME .
 kamacite.us CNAME .
-kamagra-4you.online CNAME .
 kamagra-akce.eu CNAME .
 kamagra-cz.cz CNAME .
 kamagra-eshop-cesko.cz CNAME .
@@ -93513,7 +93514,6 @@ lustyvolva.online CNAME .
 lutfisks.stream CNAME .
 luthern.stream CNAME .
 lutie.ru CNAME .
-lutona.de CNAME .
 lutor-corp.ru CNAME .
 lutus-containers-gmbh.de CNAME .
 luuhitjc.shop CNAME .
@@ -113324,6 +113324,7 @@ ozeldersajans.com CNAME .
 ozelguncikolata.com CNAME .
 ozelkucukev.com CNAME .
 ozelsinif.com CNAME .
+ozempic-koupit247.com CNAME .
 ozempicbezreceptu.com CNAME .
 ozessay.com.au CNAME .
 ozfacts.com CNAME .
@@ -118513,6 +118514,7 @@ pedalier.website CNAME .
 pedaling.website CNAME .
 pedaller.website CNAME .
 pedalmossda.com CNAME .
+pedalpalast.de CNAME .
 pedalpushers.org.uk CNAME .
 pedantic.website CNAME .
 pedantry.website CNAME .
@@ -119193,6 +119195,7 @@ pharmacious.com CNAME .
 pharmacy-europe.com CNAME .
 pharmacy-true.com CNAME .
 pharmacy-xl.org CNAME .
+pharmacyeurope24.com CNAME .
 pharmacyinventory.org CNAME .
 pharmacymarketonline.com CNAME .
 pharmagiant.com CNAME .
@@ -126257,7 +126260,6 @@ radrudel.de CNAME .
 radselect.de CNAME .
 radsport-viernheim.de CNAME .
 radteiledeal.com CNAME .
-radtrikotoutlet.de CNAME .
 radtrikottourdefrance.de CNAME .
 radulas.stream CNAME .
 radverkauf.com CNAME .
@@ -154047,6 +154049,7 @@ tgrxxuwpvinoiy.bid CNAME .
 tgtvbngp.ru CNAME .
 tgvedmttabgfvy.bid CNAME .
 tgw.com.pk CNAME .
+th0manns0und.shop CNAME .
 thaeh.ru CNAME .
 thai-it-support.com CNAME .
 thaibizdaily.com CNAME .

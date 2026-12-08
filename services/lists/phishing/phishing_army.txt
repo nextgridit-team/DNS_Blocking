@@ -1,8 +1,8 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-08 01:50:23 UTC
+# Generated: 2026-12-08 17:59:29 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 387040
+# Original domains (before deduplication): 387041
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -279052,6 +279052,7 @@
 0.0.0.0 viuxxgo-ld.mom
 0.0.0.0 vivamaisfelizhoje.fun
 0.0.0.0 vivantis-ro.sbs
+0.0.0.0 vivantis-shoopro.sbs
 0.0.0.0 vivantis.shop
 0.0.0.0 vivantisc.top
 0.0.0.0 vivek-007-bit.github.io

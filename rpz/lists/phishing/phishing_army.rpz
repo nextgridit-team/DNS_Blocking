@@ -1,11 +1,11 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-08 01:50:23 UTC
+; Generated: 2026-12-08 17:59:29 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 387040
+; Original domains (before deduplication): 387041
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796694724 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796752906 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -382826,6 +382826,7 @@ vittorosi.com CNAME .
 viturksars.click CNAME .
 vivacious-melon-sled.glitch.me CNAME .
 vivantis-ro.sbs CNAME .
+vivantis-shoopro.sbs CNAME .
 vivantis.1day-sk.shop CNAME .
 vivantis.cosibellapl-co.com CNAME .
 vivantis.cosmetica-sale.com CNAME .
