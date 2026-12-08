@@ -7,7 +7,14 @@
 
 Public DNS blocklists for people who want a practical one-stop shop instead of hunting down a dozen separate feeds.
 
-Choose a feed for your resolver and watch a first subscription on the [DNS Blocking product page](https://www.nextgridit.com/products/dns-blocking/).
+Choose a feed for your resolver and watch a first subscription on the
+[DNS Blocking product page](https://www.nextgridit.com/products/dns-blocking/) —
+the canonical page for evaluating the profiles before you subscribe.
+
+This guide is written for the **feed operator**: the person who runs the
+resolver, paste one URL and keeps it running. It covers subscription, the result
+you should expect first, how updates arrive, and how to roll back. Editing the
+lists themselves is a separate job (see [Request a Domain Addition](#request-a-domain-addition)).
 
 This repository is built for:
 - Pi-hole blocklists
@@ -47,12 +54,66 @@ One feed, one client, about a minute:
    so only the path changes between profiles.
 2. Paste it into one client: Pi-hole → `Settings` → `Blocklists`; AdGuard Home
    → `Filters` → `DNS blocklists`; Unbound → an RPZ `zone` line.
-3. Confirm it arrived: `curl -fsSL "<url>" | head -3` prints the build date, and
-   `curl -fsSL "<url>" | grep -c '^0\.0\.0\.0 '` counts the entries you are
+3. Confirm it arrived: download the same file once and read it locally —
+   `curl -fsSL "<url>" -o feed.txt`, then `head -3 feed.txt` prints the build
+   date and `grep -c '^0\.0\.0\.0 ' feed.txt` counts the entries you are
    actually serving.
 
 Nothing in this guide writes to a resolver for you, and no step needs write
 access to this repository.
+
+## Expected First Result
+
+A successful subscription shows up in three places within the client's first
+refresh — no restart and no other change:
+
+1. **The feed header.** The first lines name the profile, the build time and the
+   format. For the 2026-12-08 build:
+
+   ```
+   # Home Safe
+   # Generated: 2026-12-08 01:50:23 UTC
+   # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+   ```
+
+2. **The entry count.** Same build: `Home Safe` = 917,560 entries, `Security` =
+   709,696 exact hostnames, `Security RPZ` = 709,696 RPZ records. Counts move a
+   little every day; what matters is that yours is in the same order of
+   magnitude and growing or shrinking slowly, not by thousands overnight.
+
+3. **The answer a blocked name gets.** Hosts-style lists (`services/`,
+   `security/`) make the client answer `0.0.0.0`; the RPZ list makes a
+   policy-enabled resolver answer `NXDOMAIN`. Pick any hostname out of the file
+   you just downloaded and query it — the first blocked name you test should
+   stop resolving, while an ordinary name still resolves:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt -o home_safe.txt
+   head -3 home_safe.txt                  # build date and format
+   grep -c '^0\.0\.0\.0 ' home_safe.txt    # entries you now hold
+   grep -m1 '^0\.0\.0\.0 ' home_safe.txt   # one real entry to test against
+   ```
+
+If count is right but nothing is being blocked, the client has not loaded the
+list yet: run its update step (`gravity` in Pi-hole, a manual refresh in AdGuard
+Home, a reload for Unbound). If the count is zero, the URL is wrong — compare it
+character for character against [Start Here](#start-here).
+
+## Updates
+
+You do not have to do anything after the first subscription.
+
+- **The publisher rebuilds daily.** Each build commits new bytes to `main`
+  (typically around 01:50 UTC) and leaves every published URL unchanged.
+- **Your client refreshes on its own schedule.** Pi-hole re-runs gravity, AdGuard
+  Home has an auto-update interval per list, Unbound reloads the RPZ it
+  includes. Set that interval to daily or slower; there is nothing to gain from
+  fetching a file that changes once a day.
+- **To confirm a new build arrived**, compare the feed's `Generated:` line with
+  the badge at the top of this README, or ask the client how many entries it
+  holds now versus the last time you looked.
+- **If a build ever misbehaves**, roll back with the pinned-URL method below —
+  the previous build stays downloadable forever.
 
 ## Stable URLs And Rollback
 
