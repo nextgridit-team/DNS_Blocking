@@ -88,7 +88,7 @@ For the 2026-12-08 build, the published files read:
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
 ```
 
-`Home Safe` = 917,560 entries, `Security` = 709,696 exact hostnames,
+`Home Safe` = 917,559 entries, `Security` = 709,696 exact hostnames,
 `Security RPZ` = 709,696 RPZ records. Counts move a little every day; yours
 should be in that order of magnitude and change slowly, not by thousands
 overnight. To check a URL before pasting it anywhere:
