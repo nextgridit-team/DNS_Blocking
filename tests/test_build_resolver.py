@@ -159,3 +159,74 @@ def test_nameserver_resolution_requires_a_nameserver():
     with pytest.raises(build_resolver.ResolverError):
         with build_resolver.nameserver_resolution([]):
             pass
+
+
+def test_system_nameservers_are_read_from_resolv_conf(tmp_path):
+    conf = tmp_path / "resolv.conf"
+    conf.write_text(
+        "# generated\n"
+        "nameserver 127.0.0.11\n"
+        "nameserver 10.204.77.53  # comment\n"
+        "search sparksmanor.com\n"
+        "options ndots:0\n",
+        encoding="utf-8",
+    )
+    assert build_resolver.system_nameservers_from_resolv_conf(str(conf)) == [
+        ("127.0.0.11", 53),
+        ("10.204.77.53", 53),
+    ]
+
+
+def test_system_nameservers_dedupe_and_ignore_other_directives(tmp_path):
+    conf = tmp_path / "resolv.conf"
+    conf.write_text("nameserver 1.1.1.1\nnameserver 1.1.1.1\noptions edns0\n", encoding="utf-8")
+    assert build_resolver.system_nameservers_from_resolv_conf(str(conf)) == [("1.1.1.1", 53)]
+
+
+def test_missing_resolv_conf_is_a_resolver_error(tmp_path):
+    with pytest.raises(build_resolver.ResolverError):
+        build_resolver.system_nameservers_from_resolv_conf(str(tmp_path / "absent"))
+
+
+def test_main_falls_back_to_the_system_resolver_when_nothing_is_configured(monkeypatch, tmp_path):
+    """No --nameservers and no env must probe the runner's own resolver.
+
+    Hardcoding an address is what broke the nexus runner: it has no 127.0.0.1:5354
+    sidecar, so the probe timed out and every hardening job failed (#53).
+    """
+    conf = tmp_path / "resolv.conf"
+    conf.write_text("nameserver 10.204.77.53\n", encoding="utf-8")
+    monkeypatch.setenv("BUILD_RESOLVER_RESOLV_CONF", str(conf))
+    monkeypatch.delenv("BUILD_RESOLVER_NAMESERVERS", raising=False)
+    monkeypatch.delenv("DNSTWIST_NAMESERVERS", raising=False)
+
+    probed = {}
+
+    def fake_probe(nameservers, domain, timeout):
+        probed["nameservers"] = nameservers
+        return build_resolver.ProbeResult(
+            domain=domain, nameservers=tuple(nameservers), addresses=("64.233.176.138",)
+        )
+
+    monkeypatch.setattr(build_resolver, "probe", fake_probe)
+    assert build_resolver.main([]) == 0
+    assert probed["nameservers"] == [("10.204.77.53", 53)]
+
+
+def test_main_still_fails_closed_when_the_system_resolver_filters(monkeypatch, tmp_path):
+    conf = tmp_path / "resolv.conf"
+    conf.write_text("nameserver 192.168.100.8\n", encoding="utf-8")
+    monkeypatch.setenv("BUILD_RESOLVER_RESOLV_CONF", str(conf))
+    monkeypatch.delenv("BUILD_RESOLVER_NAMESERVERS", raising=False)
+    monkeypatch.delenv("DNSTWIST_NAMESERVERS", raising=False)
+
+    def fake_probe(nameservers, domain, timeout):
+        return build_resolver.ProbeResult(
+            domain=domain,
+            nameservers=tuple(nameservers),
+            addresses=("0.0.0.0",),
+            reason="answered a sinkhole address",
+        )
+
+    monkeypatch.setattr(build_resolver, "probe", fake_probe)
+    assert build_resolver.main([]) == 1

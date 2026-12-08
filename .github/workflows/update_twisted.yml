@@ -26,10 +26,12 @@ jobs:
     timeout-minutes: 45
     env:
       DNSTWIST_JOBS: ${{ vars.DNSTWIST_JOBS || '3' }}
-      # Must be the build-side resolver from deploy/build-resolver, never the LAN
-      # filtering resolver: blocked lookalikes answer 0.0.0.0 there and DNSTwist
-      # reports them as unregistered.
-      DNSTWIST_NAMESERVERS: ${{ vars.DNSTWIST_NAMESERVERS || '127.0.0.1:5354' }}
+      # Leave empty to use whatever resolver this runner already uses
+      # (/etc/resolv.conf — the platform resolver on GitHub-hosted, the
+      # container's own DNS on the nexus runner). Never the LAN filtering
+      # resolver: blocked lookalikes answer 0.0.0.0 there and DNSTwist reports
+      # them as unregistered, so the probe below fails the job instead.
+      DNSTWIST_NAMESERVERS: ${{ vars.DNSTWIST_NAMESERVERS || '' }}
       DNSTWIST_THREADS: ${{ vars.DNSTWIST_THREADS || '12' }}
       VENV_PATH: .venv-hardening
     steps:
@@ -56,7 +58,14 @@ jobs:
 
       - name: Verify build resolver
         run: |
-          "$VENV_PATH/bin/python" scripts/build_resolver.py --nameservers "$DNSTWIST_NAMESERVERS" --compare-system
+          if [ -n "$DNSTWIST_NAMESERVERS" ]; then
+            "$VENV_PATH/bin/python" scripts/build_resolver.py \
+              --nameservers "$DNSTWIST_NAMESERVERS" --compare-system
+          else
+            # No resolver configured: prove the runner's own resolver is not
+            # filtering before DNSTwist trusts a single lookup.
+            "$VENV_PATH/bin/python" scripts/build_resolver.py --compare-system
+          fi
 
       - name: Generate Hardening Lists
         run: |
