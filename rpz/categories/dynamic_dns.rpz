@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-07 11:17:38 UTC
+; Generated: 2026-12-08 01:50:23 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1461
+; Original domains (before deduplication): 1419
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796642348 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796694734 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -21,7 +21,6 @@ $TTL 300
 1366.co CNAME .
 1866.co CNAME .
 1dumb.com CNAME .
-1qw.us CNAME .
 2288.org CNAME .
 24-7.ro CNAME .
 25u.com CNAME .
@@ -46,7 +45,6 @@ $TTL 300
 4040.idv.tw CNAME .
 416nvr.com CNAME .
 4dq.com CNAME .
-4irc.com CNAME .
 4khdcamera.com CNAME .
 4mydomain.com CNAME .
 4nmn.com CNAME .
@@ -75,7 +73,6 @@ $TTL 300
 9966.org CNAME .
 aa.am CNAME .
 abatek.com CNAME .
-abledns.com CNAME .
 abmetalmecanica.com CNAME .
 abuser.eu CNAME .
 access.ly CNAME .
@@ -99,7 +96,6 @@ alwaraqoon.com CNAME .
 americanunfinished.com CNAME .
 amsprich.com CNAME .
 amurt.org.uk CNAME .
-anal-slavery.com CNAME .
 anastasion.com CNAME .
 aneisa.com CNAME .
 angelcamddns.com CNAME .
@@ -125,7 +121,6 @@ aspiregroup.org CNAME .
 astrabus.ru CNAME .
 astraltech.org CNAME .
 asuscomm.com CNAME .
-atd.hk CNAME .
 atholdinginc.com CNAME .
 atlantatruckdrivingschool.us CNAME .
 auraria.org CNAME .
@@ -135,7 +130,6 @@ autoipset.com CNAME .
 autumnhillsapts.com CNAME .
 avandns.com CNAME .
 avrupa-atakoy.com CNAME .
-avrupa-koru.com CNAME .
 avrupaatakoy.com CNAME .
 awiki.org CNAME .
 ax.lt CNAME .
@@ -166,7 +160,6 @@ biz.tm CNAME .
 blacknapkins.org CNAME .
 blinklab.com CNAME .
 blizzie.net CNAME .
-blogsite.xyz CNAME .
 bloodforthebloodgod.com CNAME .
 bloom.us CNAME .
 bmvl.ru CNAME .
@@ -219,7 +212,6 @@ cmirg.com CNAME .
 cnstefancelmare.ro CNAME .
 co19.kr CNAME .
 coalnet.ru CNAME .
-coccimiglio.net CNAME .
 codns.com CNAME .
 colegiotorrevilano.es CNAME .
 comexe.cn CNAME .
@@ -228,7 +220,6 @@ compress.to CNAME .
 compuinter.com CNAME .
 computersforpeace.net CNAME .
 compy.ca CNAME .
-comsui.com CNAME .
 comxa.com CNAME .
 con-ip.com CNAME .
 conditsis.com CNAME .
@@ -265,7 +256,6 @@ darktech.org CNAME .
 darkworlds.org CNAME .
 darweb.com CNAME .
 daveengineer.com CNAME .
-davidsagar.com CNAME .
 dd-dns.de CNAME .
 ddns-only.xyz CNAME .
 ddns.cam CNAME .
@@ -343,7 +333,6 @@ dnsoray.com CNAME .
 dnsoray.net CNAME .
 dnspod.cn CNAME .
 dnsrd.com CNAME .
-dnyp.com CNAME .
 dob.jp CNAME .
 donandvicki.com CNAME .
 donhoo.com CNAME .
@@ -451,7 +440,6 @@ ehom.cn CNAME .
 eicp.net CNAME .
 eiresol.com CNAME .
 elangtama.com CNAME .
-elaynah.com CNAME .
 elchemi.com CNAME .
 elineddns.com CNAME .
 elitter.net CNAME .
@@ -533,7 +521,6 @@ fortidyndns.com CNAME .
 fpr.net CNAME .
 fragmentary.info CNAME .
 free-ddns.com CNAME .
-freebookspot.es CNAME .
 freeddns.com CNAME .
 freeddns.uk CNAME .
 freedns.io CNAME .
@@ -573,7 +560,6 @@ goldcrestcc.com CNAME .
 got-game.org CNAME .
 gotgeeks.com CNAME .
 govt.hu CNAME .
-gr8domain.biz CNAME .
 gr8name.biz CNAME .
 grandmasgossip.com CNAME .
 green-heroes.com CNAME .
@@ -591,7 +577,6 @@ guthriecontainers.com CNAME .
 gw.lt CNAME .
 gw1.org CNAME .
 h-o-s-t.name CNAME .
-h0stname.net CNAME .
 h1x.com CNAME .
 h4ck.me CNAME .
 h4g3z1-dyndns.web.app CNAME .
@@ -650,7 +635,6 @@ iask.in CNAME .
 ics.tw CNAME .
 id.web.id CNAME .
 ideasciviles.com CNAME .
-idigo.org CNAME .
 idleplay.net CNAME .
 iego.cn CNAME .
 iego.com.cn CNAME .
@@ -678,7 +662,6 @@ imzone.in CNAME .
 inc.gs CNAME .
 independentonline.ro CNAME .
 inflict.us CNAME .
-info.gf CNAME .
 info.tm CNAME .
 inkcat.net CNAME .
 innograph.com CNAME .
@@ -695,7 +678,6 @@ ipnodns.ru CNAME .
 ipq.co CNAME .
 iprowave.com CNAME .
 ipservicios.com CNAME .
-irc-chat.org CNAME .
 is-very.fun CNAME .
 isageek.net CNAME .
 isamotherfucking.ninja CNAME .
@@ -711,7 +693,6 @@ itzzm.com CNAME .
 iu4ever.org CNAME .
 iugaming.com CNAME .
 ivc.cc CNAME .
-ix.tc CNAME .
 iz.rs CNAME .
 jade-hamburg.de CNAME .
 javafaq.nu CNAME .
@@ -727,9 +708,7 @@ jkub.com CNAME .
 joe.dj CNAME .
 jomblo.asia CNAME .
 jonward.com CNAME .
-joo3.com CNAME .
 jpe.gs CNAME .
-jpn.ph CNAME .
 jump2me.com CNAME .
 jumpingcrab.com CNAME .
 jundy.org CNAME .
@@ -813,7 +792,6 @@ mao.fi CNAME .
 marieblazek.com CNAME .
 masdiseno.com CNAME .
 maurinfor.com CNAME .
-mcsoft.org CNAME .
 mcv.kr CNAME .
 mcwrite.net CNAME .
 mecalco.com CNAME .
@@ -886,7 +864,6 @@ myddns.biz CNAME .
 myddns.com CNAME .
 myddns.me CNAME .
 myftp.info CNAME .
-myhome.cx CNAME .
 myhouse.tv CNAME .
 myip.org CNAME .
 mykeenetic.ru CNAME .
@@ -948,7 +925,6 @@ no-ip.com CNAME .
 no-ip.fr CNAME .
 no-ip.me CNAME .
 nodns.ca CNAME .
-noip-monitor.com CNAME .
 noip.at CNAME .
 noip.biz CNAME .
 noip.com CNAME .
@@ -963,11 +939,9 @@ noipdns.com CNAME .
 noipdns.net CNAME .
 noipdns.org CNAME .
 noipfreedns.com CNAME .
-noiptos.com CNAME .
 notici.as CNAME .
 novgaz-rzn.ru CNAME .
 now-dns.com CNAME .
-now.im CNAME .
 nowddns.com CNAME .
 ns01.biz CNAME .
 ns01.info CNAME .
@@ -978,12 +952,9 @@ ns1.name CNAME .
 ns2.name CNAME .
 ns3.name CNAME .
 ns360.info CNAME .
-nstratus.com CNAME .
 nufszone.com CNAME .
-nx.tc CNAME .
 o-r.kr CNAME .
 ocry.com CNAME .
-ods.org CNAME .
 oemdns.com CNAME .
 oganilirkab.go.id CNAME .
 ohbah.com CNAME .
@@ -1039,7 +1010,6 @@ payor.net CNAME .
 pce-cihazlari.com.tr CNAME .
 pchelp-24.com CNAME .
 pciqub.org CNAME .
-pdns.cz CNAME .
 peachyweb.com CNAME .
 peanutbox.com CNAME .
 pedie.info CNAME .
@@ -1061,7 +1031,6 @@ pihpc.com CNAME .
 pihpc.net CNAME .
 pihq.net CNAME .
 pii.at CNAME .
-piii.net CNAME .
 piroge.com CNAME .
 pishell.com CNAME .
 pishell.net CNAME .
@@ -1094,7 +1063,6 @@ psybnc.org CNAME .
 ptchat.net CNAME .
 publicvm.com CNAME .
 pudim.info CNAME .
-punked.us CNAME .
 qc.to CNAME .
 qhigh.com CNAME .
 qicp.net CNAME .
@@ -1131,7 +1099,6 @@ root64.de CNAME .
 roth.ca CNAME .
 route64.de CNAME .
 rpz.su CNAME .
-rr.nu CNAME .
 rtam.net CNAME .
 rum.si CNAME .
 run.place CNAME .
@@ -1153,7 +1120,6 @@ sdp-mos.ru CNAME .
 seahorsenet.com CNAME .
 seburn.net CNAME .
 securityexploits.com CNAME .
-sellclassics.com CNAME .
 semelcgmf.com CNAME .
 sendsmtp.com CNAME .
 seo.id.lv CNAME .
@@ -1214,7 +1180,6 @@ spam-buster.com CNAME .
 spdyn.de CNAME .
 spectrumnet.bg CNAME .
 spelar.se CNAME .
-spottt.com CNAME .
 spr.io CNAME .
 sql01.com CNAME .
 sqlconcepts.com CNAME .
@@ -1255,7 +1220,6 @@ synoserver.com CNAME .
 sysadminetworks.com CNAME .
 system-ns.com CNAME .
 system-ns.net CNAME .
-systes.net CNAME .
 t28.net CNAME .
 tallison.com CNAME .
 tamaragibson.com CNAME .
@@ -1271,11 +1235,9 @@ tempors.com CNAME .
 texasdollies.com CNAME .
 tftpd.net CNAME .
 tgssys.com CNAME .
-thaieasydns.com CNAME .
 thatip.com CNAME .
 thddns.net CNAME .
 the-button.com CNAME .
-theblacklist.org CNAME .
 thehomeserver.net CNAME .
 themcmillans.org CNAME .
 thenest.org CNAME .
@@ -1373,7 +1335,6 @@ voles35.ru CNAME .
 vothea.com CNAME .
 voyez.ca CNAME .
 vpn64.de CNAME .
-vpntraki.com CNAME .
 vpnx.nl CNAME .
 vr.lt CNAME .
 vxe6.net CNAME .
@@ -1410,7 +1371,6 @@ windmillstravel.com CNAME .
 winkel.com.ar CNAME .
 winnity.ro CNAME .
 with.mirkforce.de CNAME .
-wmhelp.com CNAME .
 wolmerica.com CNAME .
 womenclothingtoday.com CNAME .
 work.gd CNAME .
@@ -1450,14 +1410,12 @@ yoursupport.biz CNAME .
 yourtrap.com CNAME .
 z0d.eu CNAME .
 z86.ru CNAME .
-zaantek.net CNAME .
 zaibar.ro CNAME .
 zanity.net CNAME .
 zapto.live CNAME .
 zapto.xyz CNAME .
 ze.am CNAME .
 zeitr.ch CNAME .
-zelslonik.info CNAME .
 zicp.net CNAME .
 zneth.com CNAME .
 zoneedit.com CNAME .

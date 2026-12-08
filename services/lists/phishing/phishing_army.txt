@@ -1,8 +1,8 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-07 11:17:38 UTC
+# Generated: 2026-12-08 01:50:23 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 387031
+# Original domains (before deduplication): 387040
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -72870,6 +72870,7 @@
 0.0.0.0 bmoreferral.com
 0.0.0.0 bmornn.top
 0.0.0.0 bmosecure.co
+0.0.0.0 bmosecuredlogin.com
 0.0.0.0 bmoservice-alert.com
 0.0.0.0 bmosign-inonline.com
 0.0.0.0 bmoverify.com
@@ -95472,6 +95473,8 @@
 0.0.0.0 copier-printers.us
 0.0.0.0 copikew0f47c6c77b3f0bae87fcfd3effc235.dnsabr.com
 0.0.0.0 copilot-eal.pages.dev
+0.0.0.0 copilotcli.co.com
+0.0.0.0 copilotcli.gr.com
 0.0.0.0 copimegatron.com
 0.0.0.0 copinyasociados.com.mx
 0.0.0.0 copium.org
@@ -105020,6 +105023,7 @@
 0.0.0.0 dexari.cfd
 0.0.0.0 dexbinance.in
 0.0.0.0 dexchains.pages.dev
+0.0.0.0 dexcleaner.co.com
 0.0.0.0 dexconnections.tools
 0.0.0.0 dexconnectwork.com
 0.0.0.0 dexconnetsweb.com
@@ -157279,6 +157283,7 @@
 0.0.0.0 in-project.fr
 0.0.0.0 in-public-trezor.webflow.io
 0.0.0.0 in-review-sable.vercel.app
+0.0.0.0 in-spi.com
 0.0.0.0 in-suport.com
 0.0.0.0 in-terac-confirme.com
 0.0.0.0 in-truck.dk
@@ -178956,6 +178961,7 @@
 0.0.0.0 ldfkgri1.top
 0.0.0.0 ldflnds.us
 0.0.0.0 ldforgot.com
+0.0.0.0 ldg-cn.gr.com
 0.0.0.0 ldgar-help-hub-desktop.webflow.io
 0.0.0.0 ldgbtrjdxgojtfng-dot-millinium.ey.r.appspot.com
 0.0.0.0 ldgeer--start--com.webflow.io
@@ -220237,6 +220243,7 @@
 0.0.0.0 official-danaindonesia.biz.id
 0.0.0.0 official-danakaget.my.id
 0.0.0.0 official-dating-world.pages.dev
+0.0.0.0 official-exodus.com
 0.0.0.0 official-for-verification-blue-tick-service-apply.vercel.app
 0.0.0.0 official-for-verified-here-request.vercel.app
 0.0.0.0 official-form-hypesquad-events.com
@@ -248037,6 +248044,7 @@
 0.0.0.0 qwedr432.blogspot.com
 0.0.0.0 qwejhks.vip
 0.0.0.0 qweld.vercel.app
+0.0.0.0 qwencode.co.com
 0.0.0.0 qweqaax.duckdns.org
 0.0.0.0 qweqehdx.com
 0.0.0.0 qweqykfjnzbjuvyi-dot-millinium.ey.r.appspot.com
@@ -274662,6 +274670,7 @@
 0.0.0.0 tropicalgatefoundation.com.ng
 0.0.0.0 trorstartyio.webflow.io
 0.0.0.0 trorzor-login.webflow.io
+0.0.0.0 troscan.co.com
 0.0.0.0 trouble-suspension-trap-artwork.trycloudflare.com
 0.0.0.0 troubleshooting-fb-case-du98.vercel.app
 0.0.0.0 troubleshooting-fb-case-jlcd.vercel.app

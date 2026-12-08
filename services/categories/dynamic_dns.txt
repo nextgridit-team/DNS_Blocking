@@ -1,7 +1,7 @@
 # Dynamic Dns Blocklist
-# Generated: 2026-12-07 11:17:38 UTC
+# Generated: 2026-12-08 01:50:23 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 1461
+# Original domains (before deduplication): 1419
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -17,7 +17,6 @@
 0.0.0.0 1366.co
 0.0.0.0 1866.co
 0.0.0.0 1dumb.com
-0.0.0.0 1qw.us
 0.0.0.0 2288.org
 0.0.0.0 24-7.ro
 0.0.0.0 25u.com
@@ -42,7 +41,6 @@
 0.0.0.0 4040.idv.tw
 0.0.0.0 416nvr.com
 0.0.0.0 4dq.com
-0.0.0.0 4irc.com
 0.0.0.0 4khdcamera.com
 0.0.0.0 4mydomain.com
 0.0.0.0 4nmn.com
@@ -71,7 +69,6 @@
 0.0.0.0 9966.org
 0.0.0.0 aa.am
 0.0.0.0 abatek.com
-0.0.0.0 abledns.com
 0.0.0.0 abmetalmecanica.com
 0.0.0.0 abuser.eu
 0.0.0.0 access.ly
@@ -95,7 +92,6 @@
 0.0.0.0 americanunfinished.com
 0.0.0.0 amsprich.com
 0.0.0.0 amurt.org.uk
-0.0.0.0 anal-slavery.com
 0.0.0.0 anastasion.com
 0.0.0.0 aneisa.com
 0.0.0.0 angelcamddns.com
@@ -121,7 +117,6 @@
 0.0.0.0 astrabus.ru
 0.0.0.0 astraltech.org
 0.0.0.0 asuscomm.com
-0.0.0.0 atd.hk
 0.0.0.0 atholdinginc.com
 0.0.0.0 atlantatruckdrivingschool.us
 0.0.0.0 auraria.org
@@ -131,7 +126,6 @@
 0.0.0.0 autumnhillsapts.com
 0.0.0.0 avandns.com
 0.0.0.0 avrupa-atakoy.com
-0.0.0.0 avrupa-koru.com
 0.0.0.0 avrupaatakoy.com
 0.0.0.0 awiki.org
 0.0.0.0 ax.lt
@@ -162,7 +156,6 @@
 0.0.0.0 blacknapkins.org
 0.0.0.0 blinklab.com
 0.0.0.0 blizzie.net
-0.0.0.0 blogsite.xyz
 0.0.0.0 bloodforthebloodgod.com
 0.0.0.0 bloom.us
 0.0.0.0 bmvl.ru
@@ -215,7 +208,6 @@
 0.0.0.0 cnstefancelmare.ro
 0.0.0.0 co19.kr
 0.0.0.0 coalnet.ru
-0.0.0.0 coccimiglio.net
 0.0.0.0 codns.com
 0.0.0.0 colegiotorrevilano.es
 0.0.0.0 columbia.edu
@@ -225,7 +217,6 @@
 0.0.0.0 compuinter.com
 0.0.0.0 computersforpeace.net
 0.0.0.0 compy.ca
-0.0.0.0 comsui.com
 0.0.0.0 comxa.com
 0.0.0.0 con-ip.com
 0.0.0.0 conditsis.com
@@ -262,7 +253,6 @@
 0.0.0.0 darkworlds.org
 0.0.0.0 darweb.com
 0.0.0.0 daveengineer.com
-0.0.0.0 davidsagar.com
 0.0.0.0 dd-dns.de
 0.0.0.0 ddns-only.xyz
 0.0.0.0 ddns.cam
@@ -339,7 +329,6 @@
 0.0.0.0 dnsoray.net
 0.0.0.0 dnspod.cn
 0.0.0.0 dnsrd.com
-0.0.0.0 dnyp.com
 0.0.0.0 dob.jp
 0.0.0.0 donandvicki.com
 0.0.0.0 donhoo.com
@@ -445,7 +434,6 @@
 0.0.0.0 eicp.net
 0.0.0.0 eiresol.com
 0.0.0.0 elangtama.com
-0.0.0.0 elaynah.com
 0.0.0.0 elchemi.com
 0.0.0.0 elineddns.com
 0.0.0.0 elitter.net
@@ -527,7 +515,6 @@
 0.0.0.0 fpr.net
 0.0.0.0 fragmentary.info
 0.0.0.0 free-ddns.com
-0.0.0.0 freebookspot.es
 0.0.0.0 freeddns.com
 0.0.0.0 freeddns.uk
 0.0.0.0 freedns.io
@@ -567,7 +554,6 @@
 0.0.0.0 got-game.org
 0.0.0.0 gotgeeks.com
 0.0.0.0 govt.hu
-0.0.0.0 gr8domain.biz
 0.0.0.0 gr8name.biz
 0.0.0.0 grandmasgossip.com
 0.0.0.0 green-heroes.com
@@ -585,7 +571,6 @@
 0.0.0.0 gw.lt
 0.0.0.0 gw1.org
 0.0.0.0 h-o-s-t.name
-0.0.0.0 h0stname.net
 0.0.0.0 h1x.com
 0.0.0.0 h4ck.me
 0.0.0.0 h4g3z1-dyndns.web.app
@@ -644,7 +629,6 @@
 0.0.0.0 ics.tw
 0.0.0.0 id.web.id
 0.0.0.0 ideasciviles.com
-0.0.0.0 idigo.org
 0.0.0.0 idleplay.net
 0.0.0.0 iego.cn
 0.0.0.0 iego.com.cn
@@ -672,7 +656,6 @@
 0.0.0.0 inc.gs
 0.0.0.0 independentonline.ro
 0.0.0.0 inflict.us
-0.0.0.0 info.gf
 0.0.0.0 info.tm
 0.0.0.0 inkcat.net
 0.0.0.0 innograph.com
@@ -689,7 +672,6 @@
 0.0.0.0 ipq.co
 0.0.0.0 iprowave.com
 0.0.0.0 ipservicios.com
-0.0.0.0 irc-chat.org
 0.0.0.0 is-very.fun
 0.0.0.0 isageek.net
 0.0.0.0 isamotherfucking.ninja
@@ -705,7 +687,6 @@
 0.0.0.0 iu4ever.org
 0.0.0.0 iugaming.com
 0.0.0.0 ivc.cc
-0.0.0.0 ix.tc
 0.0.0.0 iz.rs
 0.0.0.0 jade-hamburg.de
 0.0.0.0 javafaq.nu
@@ -721,9 +702,7 @@
 0.0.0.0 joe.dj
 0.0.0.0 jomblo.asia
 0.0.0.0 jonward.com
-0.0.0.0 joo3.com
 0.0.0.0 jpe.gs
-0.0.0.0 jpn.ph
 0.0.0.0 jump2me.com
 0.0.0.0 jumpingcrab.com
 0.0.0.0 jundy.org
@@ -807,7 +786,6 @@
 0.0.0.0 marieblazek.com
 0.0.0.0 masdiseno.com
 0.0.0.0 maurinfor.com
-0.0.0.0 mcsoft.org
 0.0.0.0 mcv.kr
 0.0.0.0 mcwrite.net
 0.0.0.0 mecalco.com
@@ -881,7 +859,6 @@
 0.0.0.0 myddns.com
 0.0.0.0 myddns.me
 0.0.0.0 myftp.info
-0.0.0.0 myhome.cx
 0.0.0.0 myhouse.tv
 0.0.0.0 myip.org
 0.0.0.0 mykeenetic.ru
@@ -944,7 +921,6 @@
 0.0.0.0 no-ip.fr
 0.0.0.0 no-ip.me
 0.0.0.0 nodns.ca
-0.0.0.0 noip-monitor.com
 0.0.0.0 noip.at
 0.0.0.0 noip.biz
 0.0.0.0 noip.com
@@ -959,11 +935,9 @@
 0.0.0.0 noipdns.net
 0.0.0.0 noipdns.org
 0.0.0.0 noipfreedns.com
-0.0.0.0 noiptos.com
 0.0.0.0 notici.as
 0.0.0.0 novgaz-rzn.ru
 0.0.0.0 now-dns.com
-0.0.0.0 now.im
 0.0.0.0 nowddns.com
 0.0.0.0 ns01.biz
 0.0.0.0 ns01.info
@@ -974,12 +948,9 @@
 0.0.0.0 ns2.name
 0.0.0.0 ns3.name
 0.0.0.0 ns360.info
-0.0.0.0 nstratus.com
 0.0.0.0 nufszone.com
-0.0.0.0 nx.tc
 0.0.0.0 o-r.kr
 0.0.0.0 ocry.com
-0.0.0.0 ods.org
 0.0.0.0 oemdns.com
 0.0.0.0 oganilirkab.go.id
 0.0.0.0 ohbah.com
@@ -1035,7 +1006,6 @@
 0.0.0.0 pce-cihazlari.com.tr
 0.0.0.0 pchelp-24.com
 0.0.0.0 pciqub.org
-0.0.0.0 pdns.cz
 0.0.0.0 peachyweb.com
 0.0.0.0 peanutbox.com
 0.0.0.0 pedie.info
@@ -1057,7 +1027,6 @@
 0.0.0.0 pihpc.net
 0.0.0.0 pihq.net
 0.0.0.0 pii.at
-0.0.0.0 piii.net
 0.0.0.0 piroge.com
 0.0.0.0 pishell.com
 0.0.0.0 pishell.net
@@ -1090,7 +1059,6 @@
 0.0.0.0 ptchat.net
 0.0.0.0 publicvm.com
 0.0.0.0 pudim.info
-0.0.0.0 punked.us
 0.0.0.0 qc.to
 0.0.0.0 qhigh.com
 0.0.0.0 qicp.net
@@ -1127,7 +1095,6 @@
 0.0.0.0 roth.ca
 0.0.0.0 route64.de
 0.0.0.0 rpz.su
-0.0.0.0 rr.nu
 0.0.0.0 rtam.net
 0.0.0.0 rum.si
 0.0.0.0 run.place
@@ -1149,7 +1116,6 @@
 0.0.0.0 seahorsenet.com
 0.0.0.0 seburn.net
 0.0.0.0 securityexploits.com
-0.0.0.0 sellclassics.com
 0.0.0.0 semelcgmf.com
 0.0.0.0 sendsmtp.com
 0.0.0.0 seo.id.lv
@@ -1211,7 +1177,6 @@
 0.0.0.0 spdyn.de
 0.0.0.0 spectrumnet.bg
 0.0.0.0 spelar.se
-0.0.0.0 spottt.com
 0.0.0.0 spr.io
 0.0.0.0 sql01.com
 0.0.0.0 sqlconcepts.com
@@ -1252,7 +1217,6 @@
 0.0.0.0 sysadminetworks.com
 0.0.0.0 system-ns.com
 0.0.0.0 system-ns.net
-0.0.0.0 systes.net
 0.0.0.0 t28.net
 0.0.0.0 tallison.com
 0.0.0.0 tamaragibson.com
@@ -1268,11 +1232,9 @@
 0.0.0.0 texasdollies.com
 0.0.0.0 tftpd.net
 0.0.0.0 tgssys.com
-0.0.0.0 thaieasydns.com
 0.0.0.0 thatip.com
 0.0.0.0 thddns.net
 0.0.0.0 the-button.com
-0.0.0.0 theblacklist.org
 0.0.0.0 thehomeserver.net
 0.0.0.0 themcmillans.org
 0.0.0.0 thenest.org
@@ -1370,7 +1332,6 @@
 0.0.0.0 vothea.com
 0.0.0.0 voyez.ca
 0.0.0.0 vpn64.de
-0.0.0.0 vpntraki.com
 0.0.0.0 vpnx.nl
 0.0.0.0 vr.lt
 0.0.0.0 vxe6.net
@@ -1406,7 +1367,6 @@
 0.0.0.0 windmillstravel.com
 0.0.0.0 winkel.com.ar
 0.0.0.0 winnity.ro
-0.0.0.0 wmhelp.com
 0.0.0.0 wolmerica.com
 0.0.0.0 womenclothingtoday.com
 0.0.0.0 work.gd
@@ -1446,14 +1406,12 @@
 0.0.0.0 yourtrap.com
 0.0.0.0 z0d.eu
 0.0.0.0 z86.ru
-0.0.0.0 zaantek.net
 0.0.0.0 zaibar.ro
 0.0.0.0 zanity.net
 0.0.0.0 zapto.live
 0.0.0.0 zapto.xyz
 0.0.0.0 ze.am
 0.0.0.0 zeitr.ch
-0.0.0.0 zelslonik.info
 0.0.0.0 zicp.net
 0.0.0.0 zneth.com
 0.0.0.0 zoneedit.com

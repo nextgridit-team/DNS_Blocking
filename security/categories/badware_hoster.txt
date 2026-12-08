@@ -1,14 +1,13 @@
 # Badware Hoster Blocklist
-# Generated: 2026-12-07 11:17:38 UTC
+# Generated: 2026-12-08 01:50:23 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 1360
+# Original domains (before deduplication): 1347
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
 0.0.0.0 000free.us
 0.0.0.0 000nethost.com
 0.0.0.0 000space.com
-0.0.0.0 000webapp.com
 0.0.0.0 000webhost.com
 0.0.0.0 000webhost.info
 0.0.0.0 000webhostapp.com
@@ -161,7 +160,6 @@
 0.0.0.0 aeza.network
 0.0.0.0 ag.gp
 0.0.0.0 ag0rcgwjv5.com
-0.0.0.0 airset.com
 0.0.0.0 al6.de
 0.0.0.0 alavps.com
 0.0.0.0 alboompro.com
@@ -191,7 +189,6 @@
 0.0.0.0 asset-cdn.dev
 0.0.0.0 at.cr
 0.0.0.0 at.st
-0.0.0.0 atsnx.com
 0.0.0.0 atspace.biz
 0.0.0.0 atspace.co.uk
 0.0.0.0 atspace.com
@@ -209,7 +206,6 @@
 0.0.0.0 b.gp
 0.0.0.0 b12sites.com
 0.0.0.0 b2b.lc
-0.0.0.0 bakoweb.com
 0.0.0.0 ballern.de
 0.0.0.0 bandungberita.com
 0.0.0.0 bappy.com
@@ -236,7 +232,6 @@
 0.0.0.0 biz.tc
 0.0.0.0 blackapplehost.com
 0.0.0.0 blackblogs.org
-0.0.0.0 blatnet.com
 0.0.0.0 blink.hirebiz.com
 0.0.0.0 blinkweb.com
 0.0.0.0 blltly.com
@@ -284,8 +279,6 @@
 0.0.0.0 blogspot.cz
 0.0.0.0 blogspot.de
 0.0.0.0 blogspot.dk
-0.0.0.0 blogspot.es
-0.0.0.0 blogspot.eu
 0.0.0.0 blogspot.fi
 0.0.0.0 blogspot.fr
 0.0.0.0 blogspot.gr
@@ -490,7 +483,6 @@
 0.0.0.0 edgeone.dev
 0.0.0.0 edoctransfer.com
 0.0.0.0 edu.eu
-0.0.0.0 educatorpage.com
 0.0.0.0 educatorpages.com
 0.0.0.0 efacturas.net
 0.0.0.0 eg.gp
@@ -525,7 +517,6 @@
 0.0.0.0 euro.lc
 0.0.0.0 europa.lc
 0.0.0.0 ev.de
-0.0.0.0 events-games.com
 0.0.0.0 ewp.live
 0.0.0.0 exactpages.com
 0.0.0.0 ez-sites.ws
@@ -548,7 +539,6 @@
 0.0.0.0 filedropper.com
 0.0.0.0 filelu.com
 0.0.0.0 files.bz
-0.0.0.0 fileurls.com
 0.0.0.0 filme.lc
 0.0.0.0 financecryptoworld.com
 0.0.0.0 firearms.com
@@ -790,7 +780,6 @@
 0.0.0.0 konubinix.eu
 0.0.0.0 kortlink.dk
 0.0.0.0 kr.gp
-0.0.0.0 kraftonevent.com
 0.0.0.0 kre.cc
 0.0.0.0 kro.kr
 0.0.0.0 kulichki.net
@@ -827,6 +816,7 @@
 0.0.0.0 lmy.de
 0.0.0.0 lnk.do
 0.0.0.0 lnk.ink
+0.0.0.0 lnk.ua
 0.0.0.0 lnkz.at
 0.0.0.0 loca.lt
 0.0.0.0 localhost.run
@@ -865,7 +855,6 @@
 0.0.0.0 mightyurl.mightyscripts.xyz
 0.0.0.0 migly.in
 0.0.0.0 mihanblog.com
-0.0.0.0 mindnmagick.com
 0.0.0.0 mirorii.com
 0.0.0.0 mit-wenig-geld.de
 0.0.0.0 mixh.jp
@@ -874,7 +863,6 @@
 0.0.0.0 mobi.ps
 0.0.0.0 mobile.web.tr
 0.0.0.0 mobinteg.com
-0.0.0.0 moneyash.top
 0.0.0.0 moy.kr
 0.0.0.0 mp3.cr
 0.0.0.0 muf.mobi
@@ -944,6 +932,7 @@
 0.0.0.0 o.gp
 0.0.0.0 of-love.de
 0.0.0.0 officialsitebuilder.com
+0.0.0.0 ogj.cc
 0.0.0.0 ohw.tf
 0.0.0.0 omas.in
 0.0.0.0 on-air.de
@@ -1036,8 +1025,6 @@
 0.0.0.0 r-e.kr
 0.0.0.0 r.gp
 0.0.0.0 radiola.club
-0.0.0.0 rapidshare.com
-0.0.0.0 rapidshare.de
 0.0.0.0 rapidshare.se
 0.0.0.0 ravencoinipfs-gateway.com
 0.0.0.0 re2.de
@@ -1159,6 +1146,7 @@
 0.0.0.0 th.gp
 0.0.0.0 thamboli.co.za
 0.0.0.0 thd.cc
+0.0.0.0 the-finance-world.com
 0.0.0.0 thoughtlanes.net
 0.0.0.0 tiiny.host
 0.0.0.0 tiiny.io
@@ -1192,7 +1180,6 @@
 0.0.0.0 tutorial-blog.net
 0.0.0.0 tw.gp
 0.0.0.0 tw1.ru
-0.0.0.0 twilight.ws
 0.0.0.0 twilightparadox.com
 0.0.0.0 u.gp
 0.0.0.0 ua.gp

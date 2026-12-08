@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-07 11:17:38 UTC
+; Generated: 2026-12-08 01:50:23 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1360
+; Original domains (before deduplication): 1347
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796642347 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796694733 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -12,7 +12,6 @@ $TTL 300
 000free.us CNAME .
 000nethost.com CNAME .
 000space.com CNAME .
-000webapp.com CNAME .
 000webhost.com CNAME .
 000webhost.info CNAME .
 000webhostapp.com CNAME .
@@ -165,7 +164,6 @@ aeonjp.shop CNAME .
 aeza.network CNAME .
 ag.gp CNAME .
 ag0rcgwjv5.com CNAME .
-airset.com CNAME .
 al6.de CNAME .
 alavps.com CNAME .
 alboompro.com CNAME .
@@ -195,7 +193,6 @@ asia.gp CNAME .
 asset-cdn.dev CNAME .
 at.cr CNAME .
 at.st CNAME .
-atsnx.com CNAME .
 atspace.biz CNAME .
 atspace.co.uk CNAME .
 atspace.com CNAME .
@@ -213,7 +210,6 @@ azl.one CNAME .
 b.gp CNAME .
 b12sites.com CNAME .
 b2b.lc CNAME .
-bakoweb.com CNAME .
 ballern.de CNAME .
 bandungberita.com CNAME .
 bappy.com CNAME .
@@ -240,7 +236,6 @@ biz.ps CNAME .
 biz.tc CNAME .
 blackapplehost.com CNAME .
 blackblogs.org CNAME .
-blatnet.com CNAME .
 blink.hirebiz.com CNAME .
 blinkweb.com CNAME .
 blltly.com CNAME .
@@ -288,8 +283,6 @@ blogspot.com.uy CNAME .
 blogspot.cz CNAME .
 blogspot.de CNAME .
 blogspot.dk CNAME .
-blogspot.es CNAME .
-blogspot.eu CNAME .
 blogspot.fi CNAME .
 blogspot.fr CNAME .
 blogspot.gr CNAME .
@@ -494,7 +487,6 @@ edgeone.app CNAME .
 edgeone.dev CNAME .
 edoctransfer.com CNAME .
 edu.eu CNAME .
-educatorpage.com CNAME .
 educatorpages.com CNAME .
 efacturas.net CNAME .
 eg.gp CNAME .
@@ -529,7 +521,6 @@ eur.lc CNAME .
 euro.lc CNAME .
 europa.lc CNAME .
 ev.de CNAME .
-events-games.com CNAME .
 ewp.live CNAME .
 exactpages.com CNAME .
 ez-sites.ws CNAME .
@@ -552,7 +543,6 @@ filecache.de CNAME .
 filedropper.com CNAME .
 filelu.com CNAME .
 files.bz CNAME .
-fileurls.com CNAME .
 filme.lc CNAME .
 financecryptoworld.com CNAME .
 firearms.com CNAME .
@@ -794,7 +784,6 @@ klammert.de CNAME .
 konubinix.eu CNAME .
 kortlink.dk CNAME .
 kr.gp CNAME .
-kraftonevent.com CNAME .
 kre.cc CNAME .
 kro.kr CNAME .
 kulichki.net CNAME .
@@ -831,6 +820,7 @@ llink.to CNAME .
 lmy.de CNAME .
 lnk.do CNAME .
 lnk.ink CNAME .
+lnk.ua CNAME .
 lnkz.at CNAME .
 loca.lt CNAME .
 localhost.run CNAME .
@@ -869,7 +859,6 @@ microsoftfiles.live CNAME .
 mightyurl.mightyscripts.xyz CNAME .
 migly.in CNAME .
 mihanblog.com CNAME .
-mindnmagick.com CNAME .
 mirorii.com CNAME .
 mit-wenig-geld.de CNAME .
 mixh.jp CNAME .
@@ -878,7 +867,6 @@ mmm.page CNAME .
 mobi.ps CNAME .
 mobile.web.tr CNAME .
 mobinteg.com CNAME .
-moneyash.top CNAME .
 moy.kr CNAME .
 mp3.cr CNAME .
 muf.mobi CNAME .
@@ -948,6 +936,7 @@ o-r.kr CNAME .
 o.gp CNAME .
 of-love.de CNAME .
 officialsitebuilder.com CNAME .
+ogj.cc CNAME .
 ohw.tf CNAME .
 omas.in CNAME .
 on-air.de CNAME .
@@ -1040,8 +1029,6 @@ quiztionnaire.uk CNAME .
 r-e.kr CNAME .
 r.gp CNAME .
 radiola.club CNAME .
-rapidshare.com CNAME .
-rapidshare.de CNAME .
 rapidshare.se CNAME .
 ravencoinipfs-gateway.com CNAME .
 re2.de CNAME .
@@ -1163,6 +1150,7 @@ testingnow.me CNAME .
 th.gp CNAME .
 thamboli.co.za CNAME .
 thd.cc CNAME .
+the-finance-world.com CNAME .
 thoughtlanes.net CNAME .
 tiiny.host CNAME .
 tiiny.io CNAME .
@@ -1196,7 +1184,6 @@ turkish.lc CNAME .
 tutorial-blog.net CNAME .
 tw.gp CNAME .
 tw1.ru CNAME .
-twilight.ws CNAME .
 twilightparadox.com CNAME .
 u.gp CNAME .
 ua.gp CNAME .

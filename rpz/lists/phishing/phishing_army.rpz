@@ -1,11 +1,11 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-07 11:17:38 UTC
+; Generated: 2026-12-08 01:50:23 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 387031
+; Original domains (before deduplication): 387040
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796642338 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796694724 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -115937,6 +115937,7 @@ bmonametsi.duckdns.org CNAME .
 bmonotes.haloinvesting.com CNAME .
 bmoreferral.com CNAME .
 bmosecure.co CNAME .
+bmosecuredlogin.com CNAME .
 bmoservice-alert.com CNAME .
 bmosign-inonline.com CNAME .
 bmoverify.com CNAME .
@@ -144969,6 +144970,8 @@ copiaecia.com.br CNAME .
 copier-printers.us CNAME .
 copikew0f47c6c77b3f0bae87fcfd3effc235.dnsabr.com CNAME .
 copilot-eal.pages.dev CNAME .
+copilotcli.co.com CNAME .
+copilotcli.gr.com CNAME .
 copimegatron.com CNAME .
 copinyasociados.com.mx CNAME .
 copium.org CNAME .
@@ -156962,6 +156965,7 @@ dexappsresolve.com CNAME .
 dexari.cfd CNAME .
 dexbinance.in CNAME .
 dexchains.pages.dev CNAME .
+dexcleaner.co.com CNAME .
 dexconnections.tools CNAME .
 dexconnectwork.com CNAME .
 dexconnetsweb.com CNAME .
@@ -230602,6 +230606,7 @@ in-out.ru.com CNAME .
 in-project.fr CNAME .
 in-public-trezor.webflow.io CNAME .
 in-review-sable.vercel.app CNAME .
+in-spi.com CNAME .
 in-stagram-lo-gin.000webhostapp.com CNAME .
 in-terac-confirme.com CNAME .
 in-truck.dk CNAME .
@@ -258244,6 +258249,7 @@ ldex.exchange CNAME .
 ldexss.com CNAME .
 ldezodeldez.blogspot.com CNAME .
 ldfhszudetznzrghfcomnsjcot-dot-project2-297402.rj.r.appspot.com CNAME .
+ldg-cn.gr.com CNAME .
 ldgar-help-hub-desktop.webflow.io CNAME .
 ldgbtrjdxgojtfng-dot-millinium.ey.r.appspot.com CNAME .
 ldgeer--start--com.webflow.io CNAME .
@@ -316040,6 +316046,7 @@ official-dating-world.pages.dev CNAME .
 official-debitfree.xyb.my.id CNAME .
 official-debitpay.mithot.com CNAME .
 official-event.mlbb-page.com CNAME .
+official-exodus.com CNAME .
 official-for-verification-blue-tick-service-apply.vercel.app CNAME .
 official-for-verified-here-request.vercel.app CNAME .
 official-form-hypesquad-events.com CNAME .
@@ -351462,6 +351469,7 @@ qwedr432.blogspot.com CNAME .
 qwedr432.blogspot.tw CNAME .
 qwejhks.vip CNAME .
 qweld.vercel.app CNAME .
+qwencode.co.com CNAME .
 qweqaax.duckdns.org CNAME .
 qweqecqww.easy.co CNAME .
 qweqehdx.com CNAME .
@@ -379134,6 +379142,7 @@ trop.starbearingcentre.com CNAME .
 tropicalgatefoundation.com.ng CNAME .
 trorstartyio.webflow.io CNAME .
 trorzor-login.webflow.io CNAME .
+troscan.co.com CNAME .
 trosten.jojurdi.com CNAME .
 trouble-suspension-trap-artwork.trycloudflare.com CNAME .
 troubleshooting-fb-case-du98.vercel.app CNAME .
