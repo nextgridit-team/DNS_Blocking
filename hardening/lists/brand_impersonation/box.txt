@@ -1,11 +1,10 @@
 # Box Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: box.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
-0.0.0.0 1box.com
 0.0.0.0 b-ox.com
 0.0.0.0 b0x.com
 0.0.0.0 b9x.com
@@ -26,12 +25,10 @@
 0.0.0.0 bnx.com
 0.0.0.0 bo-x.com
 0.0.0.0 bo.com
-0.0.0.0 bo8.com
 0.0.0.0 boc.com
 0.0.0.0 bod.com
 0.0.0.0 boh.com
 0.0.0.0 boix.com
-0.0.0.0 bokx.com
 0.0.0.0 bolx.com
 0.0.0.0 boox.com
 0.0.0.0 bop.com
@@ -44,9 +41,9 @@
 0.0.0.0 box3.com
 0.0.0.0 box4.com
 0.0.0.0 box5.com
+0.0.0.0 box6.com
 0.0.0.0 box7.com
 0.0.0.0 box8.com
-0.0.0.0 box9.com
 0.0.0.0 boxa.com
 0.0.0.0 boxb.com
 0.0.0.0 boxc.com
@@ -73,7 +70,6 @@
 0.0.0.0 boxw.com
 0.0.0.0 boxx.com
 0.0.0.0 boxy.com
-0.0.0.0 boxz.com
 0.0.0.0 boy.com
 0.0.0.0 boz.com
 0.0.0.0 bpox.com
@@ -89,8 +85,6 @@
 0.0.0.0 dox.com
 0.0.0.0 fox.com
 0.0.0.0 gbox.com
-0.0.0.0 gox.com
-0.0.0.0 hbox.com
 0.0.0.0 hox.com
 0.0.0.0 ibox.com
 0.0.0.0 jox.com
@@ -100,7 +94,6 @@
 0.0.0.0 llbox.com
 0.0.0.0 nbox.com
 0.0.0.0 nox.com
-0.0.0.0 obx.com
 0.0.0.0 ox.com
 0.0.0.0 rox.com
 0.0.0.0 vbox.com

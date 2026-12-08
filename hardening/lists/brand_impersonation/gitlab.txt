@@ -1,6 +1,6 @@
 # GitLab Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: gitlab.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -8,10 +8,10 @@
 0.0.0.0 bitlab.com
 0.0.0.0 citlab.com
 0.0.0.0 eitlab.com
-0.0.0.0 fgitlab.com
 0.0.0.0 fitlab.com
 0.0.0.0 g.itlab.com
 0.0.0.0 gatlab.com
+0.0.0.0 gbitlab.com
 0.0.0.0 getlab.com
 0.0.0.0 ghtlab.com
 0.0.0.0 gidlab.com
@@ -20,44 +20,33 @@
 0.0.0.0 giglab.com
 0.0.0.0 giitlab.com
 0.0.0.0 gilab.com
-0.0.0.0 giltab.com
 0.0.0.0 giplab.com
 0.0.0.0 girlab.com
 0.0.0.0 girtlab.com
-0.0.0.0 git-lab.com
 0.0.0.0 git.lab.com
 0.0.0.0 git1ab.com
-0.0.0.0 gitalb.com
 0.0.0.0 gitdab.com
 0.0.0.0 gitflab.com
 0.0.0.0 githab.com
 0.0.0.0 gitiab.com
+0.0.0.0 gitkab.com
 0.0.0.0 gitla.com
-0.0.0.0 gitlab0.com
 0.0.0.0 gitlab6.com
 0.0.0.0 gitlab8.com
-0.0.0.0 gitlabb.com
-0.0.0.0 gitlabc.com
 0.0.0.0 gitlabs.com
-0.0.0.0 gitlabx.com
 0.0.0.0 gitlabz.com
 0.0.0.0 gitlad.com
-0.0.0.0 gitlag.com
 0.0.0.0 gitlah.com
 0.0.0.0 gitlan.com
-0.0.0.0 gitlav.com
 0.0.0.0 gitlawb.com
 0.0.0.0 gitlb.com
 0.0.0.0 gitlba.com
 0.0.0.0 gitleb.com
-0.0.0.0 gitlib.com
 0.0.0.0 gitllab.com
-0.0.0.0 gitlob.com
 0.0.0.0 gitlsb.com
 0.0.0.0 gitlub.com
 0.0.0.0 gitslab.com
 0.0.0.0 gittlab.com
-0.0.0.0 giulab.com
 0.0.0.0 givlab.com
 0.0.0.0 gizlab.com
 0.0.0.0 gktlab.com
@@ -77,11 +66,7 @@
 0.0.0.0 oitlab.com
 0.0.0.0 qitiab.com
 0.0.0.0 qitlab.com
-0.0.0.0 titlab.com
 0.0.0.0 vitlab.com
-0.0.0.0 witlab.com
-0.0.0.0 xn--gtlab-5sa.com
-0.0.0.0 xn--gtlab-q81b.com
-0.0.0.0 xn--gtlab-zsa.com
+0.0.0.0 xn--gtlab-m3a.com
 0.0.0.0 yitlab.com
 0.0.0.0 zitlab.com

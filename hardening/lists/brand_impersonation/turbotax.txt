@@ -1,6 +1,6 @@
 # TurboTax Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: turbotax.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -28,7 +28,6 @@
 0.0.0.0 trubotax.com
 0.0.0.0 trurbotax.com
 0.0.0.0 tturbotax.com
-0.0.0.0 tu.rbotax.com
 0.0.0.0 tu2botax.com
 0.0.0.0 tu4botax.com
 0.0.0.0 tu8rbotax.com
@@ -79,22 +78,18 @@
 0.0.0.0 turbotas.com
 0.0.0.0 turbotasx.com
 0.0.0.0 turbotawx.com
-0.0.0.0 turbotax0.com
 0.0.0.0 turbotaxa.com
 0.0.0.0 turbotaxc.com
 0.0.0.0 turbotaxd.com
 0.0.0.0 turbotaxe.com
 0.0.0.0 turbotaxi.com
 0.0.0.0 turbotaxk.com
-0.0.0.0 turbotaxl.com
 0.0.0.0 turbotaxq.com
 0.0.0.0 turbotaxs.com
 0.0.0.0 turbotaxt.com
 0.0.0.0 turbotaxx.com
-0.0.0.0 turbotaxz.com
 0.0.0.0 turbotay.com
 0.0.0.0 turbotaz.com
-0.0.0.0 turbotazx.com
 0.0.0.0 turbotcx.com
 0.0.0.0 turbotex.com
 0.0.0.0 turbotgax.com
@@ -138,7 +133,6 @@
 0.0.0.0 turrbotax.com
 0.0.0.0 turrotax.com
 0.0.0.0 turtbotax.com
-0.0.0.0 turvbotax.com
 0.0.0.0 turvotax.com
 0.0.0.0 tusbotax.com
 0.0.0.0 tutbotax.com
@@ -153,6 +147,5 @@
 0.0.0.0 utrbotax.com
 0.0.0.0 uurbotax.com
 0.0.0.0 vurbotax.com
-0.0.0.0 xn--tubotx-x5c7578c.com
 0.0.0.0 yturbotax.com
 0.0.0.0 yurbotax.com

@@ -1,13 +1,12 @@
 # Salesforce Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: salesforce.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
-0.0.0.0 aalesforce.com
 0.0.0.0 alesforce.com
-0.0.0.0 dalesforce.com
+0.0.0.0 aslesforce.com
 0.0.0.0 s-alesforce.com
 0.0.0.0 s.alesforce.com
 0.0.0.0 sa.lesforce.com
@@ -19,19 +18,16 @@
 0.0.0.0 sakesforce.com
 0.0.0.0 salasforce.com
 0.0.0.0 salcsforce.com
+0.0.0.0 sale-sforce.com
 0.0.0.0 saleaforce.com
-0.0.0.0 saleasforce.com
 0.0.0.0 salecforce.com
 0.0.0.0 saledforce.com
 0.0.0.0 saleesforce.com
 0.0.0.0 saleforce.com
-0.0.0.0 salefsorce.com
 0.0.0.0 salerforce.com
 0.0.0.0 salersforce.com
 0.0.0.0 sales-force.com
-0.0.0.0 salesaforce.com
 0.0.0.0 salescorce.com
-0.0.0.0 salesdforce.com
 0.0.0.0 salesdorce.com
 0.0.0.0 saleseforce.com
 0.0.0.0 salesf0orce.com
@@ -49,55 +45,41 @@
 0.0.0.0 salesfoece.com
 0.0.0.0 salesfoorce.com
 0.0.0.0 salesfor.ce.com
-0.0.0.0 salesforbe.com
 0.0.0.0 salesforc.com
 0.0.0.0 salesforcc.com
 0.0.0.0 salesforcce.com
 0.0.0.0 salesforce1.com
 0.0.0.0 salesforce4.com
-0.0.0.0 salesforcea.com
 0.0.0.0 salesforcec.com
 0.0.0.0 salesforcecom.com
 0.0.0.0 salesforced.com
 0.0.0.0 salesforcee.com
 0.0.0.0 salesforcel.com
-0.0.0.0 salesforcen.com
 0.0.0.0 salesforceo.com
 0.0.0.0 salesforcer.com
 0.0.0.0 salesforces.com
-0.0.0.0 salesforceu.com
 0.0.0.0 salesforcew.com
-0.0.0.0 salesforcex.com
-0.0.0.0 salesforci.com
-0.0.0.0 salesforco.com
 0.0.0.0 salesforcr.com
-0.0.0.0 salesforcs.com
 0.0.0.0 salesforcw.com
-0.0.0.0 salesforde.com
 0.0.0.0 salesfore.com
 0.0.0.0 salesforec.com
 0.0.0.0 salesforece.com
-0.0.0.0 salesforee.com
 0.0.0.0 salesforfe.com
 0.0.0.0 salesforge.com
-0.0.0.0 salesforsce.com
 0.0.0.0 salesforse.com
 0.0.0.0 salesforve.com
 0.0.0.0 salesforxe.com
-0.0.0.0 salesfosce.com
 0.0.0.0 salesfotce.com
 0.0.0.0 salesfprce.com
 0.0.0.0 salesfrce.com
 0.0.0.0 salesfroce.com
 0.0.0.0 salesfrorce.com
-0.0.0.0 salesfsorce.com
 0.0.0.0 salesfurce.com
 0.0.0.0 salesgorce.com
 0.0.0.0 salesofrce.com
 0.0.0.0 salesorce.com
 0.0.0.0 salessforce.com
-0.0.0.0 salestorce.com
-0.0.0.0 salewsforce.com
+0.0.0.0 salesvorce.com
 0.0.0.0 salexforce.com
 0.0.0.0 salezforce.com
 0.0.0.0 salgsforce.com
@@ -110,7 +92,6 @@
 0.0.0.0 salsforce.com
 0.0.0.0 salwsforce.com
 0.0.0.0 saoesforce.com
-0.0.0.0 saylesforce.com
 0.0.0.0 selesforce.com
 0.0.0.0 slaesforce.com
 0.0.0.0 slesforce.com
@@ -118,7 +99,6 @@
 0.0.0.0 ssalesforce.com
 0.0.0.0 walesforce.com
 0.0.0.0 wsalesforce.com
-0.0.0.0 xn--salesfce-znd3169d.com
 0.0.0.0 xn--salesforc-83a.com
 0.0.0.0 xn--salesforc-j4a.com
 0.0.0.0 xn--salesorce-pic.com

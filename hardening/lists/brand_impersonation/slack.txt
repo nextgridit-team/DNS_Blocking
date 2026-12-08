@@ -1,13 +1,12 @@
 # Slack Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: slack.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
 0.0.0.0 3lack.com
 0.0.0.0 alack.com
-0.0.0.0 aslack.com
 0.0.0.0 clack.com
 0.0.0.0 dlack.com
 0.0.0.0 dslack.com
@@ -21,17 +20,17 @@
 0.0.0.0 salack.com
 0.0.0.0 salck.com
 0.0.0.0 sdack.com
-0.0.0.0 selack.com
 0.0.0.0 shack.com
 0.0.0.0 siack.com
 0.0.0.0 skack.com
-0.0.0.0 slaack.com
+0.0.0.0 sl-ack.com
+0.0.0.0 sl1ck.com
 0.0.0.0 slaak.com
-0.0.0.0 slabk.com
 0.0.0.0 slac.com
 0.0.0.0 slacc.com
 0.0.0.0 slacck.com
 0.0.0.0 slaci.com
+0.0.0.0 slacj.com
 0.0.0.0 slack0.com
 0.0.0.0 slack2.com
 0.0.0.0 slacka.com
@@ -68,6 +67,7 @@
 0.0.0.0 slask.com
 0.0.0.0 slavk.com
 0.0.0.0 slawck.com
+0.0.0.0 slaxk.com
 0.0.0.0 slcak.com
 0.0.0.0 slcck.com
 0.0.0.0 sleck.com
@@ -94,4 +94,5 @@
 0.0.0.0 wslack.com
 0.0.0.0 xlack.com
 0.0.0.0 xn--slac-e59b.com
+0.0.0.0 xslack.com
 0.0.0.0 zlack.com

@@ -1,6 +1,6 @@
 # Okta Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: okta.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -22,13 +22,15 @@
 0.0.0.0 o-kta.com
 0.0.0.0 octa.com
 0.0.0.0 oita.com
+0.0.0.0 ojkta.com
 0.0.0.0 ojta.com
+0.0.0.0 ok-ta.com
 0.0.0.0 ok5a.com
 0.0.0.0 oka.com
 0.0.0.0 okat.com
 0.0.0.0 okda.com
 0.0.0.0 okfa.com
-0.0.0.0 okga.com
+0.0.0.0 okfta.com
 0.0.0.0 okgta.com
 0.0.0.0 okita.com
 0.0.0.0 okjta.com
@@ -44,7 +46,6 @@
 0.0.0.0 okt1.com
 0.0.0.0 okta0.com
 0.0.0.0 okta1.com
-0.0.0.0 okta3.com
 0.0.0.0 okta7.com
 0.0.0.0 okta8.com
 0.0.0.0 oktaa.com
@@ -59,14 +60,11 @@
 0.0.0.0 oktai.com
 0.0.0.0 oktak.com
 0.0.0.0 oktal.com
-0.0.0.0 oktam.com
 0.0.0.0 oktan.com
-0.0.0.0 oktao.com
 0.0.0.0 oktap.com
 0.0.0.0 oktar.com
 0.0.0.0 oktas.com
 0.0.0.0 oktat.com
-0.0.0.0 oktau.com
 0.0.0.0 oktav.com
 0.0.0.0 oktaw.com
 0.0.0.0 oktax.com
@@ -74,7 +72,6 @@
 0.0.0.0 oktc.com
 0.0.0.0 okte.com
 0.0.0.0 okti.com
-0.0.0.0 okto.com
 0.0.0.0 oktq.com
 0.0.0.0 oktra.com
 0.0.0.0 okts.com
@@ -82,10 +79,10 @@
 0.0.0.0 oktw.com
 0.0.0.0 okty.com
 0.0.0.0 oktya.com
-0.0.0.0 oktz.com
 0.0.0.0 okua.com
 0.0.0.0 okva.com
 0.0.0.0 okya.com
+0.0.0.0 okyta.com
 0.0.0.0 okza.com
 0.0.0.0 olcta.com
 0.0.0.0 oleta.com
@@ -93,7 +90,6 @@
 0.0.0.0 olta.com
 0.0.0.0 omta.com
 0.0.0.0 ookta.com
-0.0.0.0 oota.com
 0.0.0.0 opkta.com
 0.0.0.0 ota.com
 0.0.0.0 otka.com
@@ -101,17 +97,13 @@
 0.0.0.0 pokta.com
 0.0.0.0 ukta.com
 0.0.0.0 xn--80atlr.com
-0.0.0.0 xn--kt-kla5161a.com
 0.0.0.0 xn--kta-bna.com
 0.0.0.0 xn--kta-fna.com
 0.0.0.0 xn--kta-slz.com
 0.0.0.0 xn--kta-zna.com
 0.0.0.0 xn--oka-bmb.com
-0.0.0.0 xn--oka-i0a.com
 0.0.0.0 xn--okt-gla.com
-0.0.0.0 xn--okt-kla.com
 0.0.0.0 xn--okt-kpa.com
 0.0.0.0 xn--okt-sla.com
 0.0.0.0 xn--okt-ugz.com
-0.0.0.0 xn--ot-kla4s.com
 0.0.0.0 xn--ota-cva.com

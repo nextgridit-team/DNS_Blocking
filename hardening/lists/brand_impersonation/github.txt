@@ -1,6 +1,6 @@
 # GitHub Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: github.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -50,29 +50,25 @@
 0.0.0.0 githbu.com
 0.0.0.0 githbub.com
 0.0.0.0 githeb.com
+0.0.0.0 githgub.com
 0.0.0.0 githhb.com
 0.0.0.0 githhub.com
-0.0.0.0 githib.com
 0.0.0.0 githiub.com
-0.0.0.0 githjb.com
 0.0.0.0 githob.com
 0.0.0.0 githqb.com
 0.0.0.0 githu.com
 0.0.0.0 github0.com
 0.0.0.0 github1.com
 0.0.0.0 github2.com
+0.0.0.0 github3.com
 0.0.0.0 github5.com
 0.0.0.0 github6.com
-0.0.0.0 github7.com
-0.0.0.0 github8.com
-0.0.0.0 github9.com
 0.0.0.0 githuba.com
 0.0.0.0 githubb.com
-0.0.0.0 githubd.com
+0.0.0.0 githubcom.com
 0.0.0.0 githube.com
 0.0.0.0 githubg.com
 0.0.0.0 githubi.com
-0.0.0.0 githubl.com
 0.0.0.0 githubm.com
 0.0.0.0 githubn.com
 0.0.0.0 githubo.com
@@ -95,7 +91,6 @@
 0.0.0.0 githuib.com
 0.0.0.0 githulb.com
 0.0.0.0 githun.com
-0.0.0.0 githur.com
 0.0.0.0 githuub.com
 0.0.0.0 githuv.com
 0.0.0.0 githvb.com
@@ -150,7 +145,6 @@
 0.0.0.0 tithub.com
 0.0.0.0 vgithub.com
 0.0.0.0 vithub.com
-0.0.0.0 withub.com
 0.0.0.0 xn--githb-nva.com
 0.0.0.0 xn--githu-w90b.com
 0.0.0.0 xn--gthub-5sa.com
@@ -158,6 +152,5 @@
 0.0.0.0 xn--gthub-tsa.com
 0.0.0.0 xn--ithub-qmc.com
 0.0.0.0 xn--ithub-v1a.com
-0.0.0.0 yithub.com
+0.0.0.0 ygithub.com
 0.0.0.0 zgithub.com
-0.0.0.0 zithub.com

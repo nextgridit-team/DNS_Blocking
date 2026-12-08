@@ -1,6 +1,6 @@
 # Dropbox Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: dropbox.com, hellosign.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -12,28 +12,14 @@
 0.0.0.0 clropbox.com
 0.0.0.0 cropbox.com
 0.0.0.0 d.ropbox.com
-0.0.0.0 d2opbox.com
-0.0.0.0 d4opbox.com
-0.0.0.0 ddropbox.com
 0.0.0.0 deopbox.com
-0.0.0.0 deropbox.com
-0.0.0.0 diropbox.com
-0.0.0.0 dlropbox.com
+0.0.0.0 dfopbox.com
 0.0.0.0 dopbox.com
 0.0.0.0 dorpbox.com
-0.0.0.0 dpopbox.com
 0.0.0.0 dr.opbox.com
-0.0.0.0 dr0pbox.com
 0.0.0.0 drapbox.com
-0.0.0.0 dreopbox.com
-0.0.0.0 drepbox.com
-0.0.0.0 drgpbox.com
 0.0.0.0 driopbox.com
-0.0.0.0 drkpbox.com
 0.0.0.0 drlopbox.com
-0.0.0.0 drmpbox.com
-0.0.0.0 drnpbox.com
-0.0.0.0 dro0box.com
 0.0.0.0 drobpox.com
 0.0.0.0 droipbox.com
 0.0.0.0 drombox.com
@@ -45,28 +31,23 @@
 0.0.0.0 dropbax.com
 0.0.0.0 dropbbox.com
 0.0.0.0 dropbex.com
-0.0.0.0 dropbgx.com
 0.0.0.0 dropbiox.com
 0.0.0.0 dropbix.com
-0.0.0.0 dropbkx.com
 0.0.0.0 dropblox.com
-0.0.0.0 dropbmx.com
 0.0.0.0 dropbnox.com
 0.0.0.0 dropbo.com
-0.0.0.0 dropbo8.com
 0.0.0.0 dropboc.com
-0.0.0.0 dropboix.com
 0.0.0.0 dropbokx.com
 0.0.0.0 dropboox.com
 0.0.0.0 dropbop.com
 0.0.0.0 dropbopx.com
 0.0.0.0 dropbos.com
 0.0.0.0 dropbow.com
-0.0.0.0 dropbox0.com
 0.0.0.0 dropbox1.com
 0.0.0.0 dropbox2.com
 0.0.0.0 dropboxc.com
-0.0.0.0 dropboxd.com
+0.0.0.0 dropboxcom.com
+0.0.0.0 dropboxi.com
 0.0.0.0 dropboxs.com
 0.0.0.0 dropboxx.com
 0.0.0.0 dropboxy.com
@@ -81,12 +62,10 @@
 0.0.0.0 dropcox.com
 0.0.0.0 dropdox.com
 0.0.0.0 dropfox.com
-0.0.0.0 dropgox.com
 0.0.0.0 drophbox.com
 0.0.0.0 drophox.com
 0.0.0.0 dropibox.com
 0.0.0.0 dropjox.com
-0.0.0.0 droplbox.com
 0.0.0.0 dropmbox.com
 0.0.0.0 dropnbox.com
 0.0.0.0 dropnox.com
@@ -97,36 +76,27 @@
 0.0.0.0 droprox.com
 0.0.0.0 dropsbox.com
 0.0.0.0 droqbox.com
-0.0.0.0 drorbox.com
-0.0.0.0 drotbox.com
 0.0.0.0 droxbox.com
 0.0.0.0 drpbox.com
 0.0.0.0 drpobox.com
 0.0.0.0 drpopbox.com
-0.0.0.0 drppbox.com
 0.0.0.0 drropbox.com
-0.0.0.0 dsopbox.com
 0.0.0.0 dtopbox.com
-0.0.0.0 dvopbox.com
-0.0.0.0 dzopbox.com
 0.0.0.0 edropbox.com
 0.0.0.0 fdropbox.com
 0.0.0.0 fropbox.com
 0.0.0.0 hallosign.com
 0.0.0.0 hel.losign.com
 0.0.0.0 heliosign.com
-0.0.0.0 hello-sign.com
-0.0.0.0 hellosien.com
 0.0.0.0 hellosig.com
 0.0.0.0 hellosigh.com
+0.0.0.0 hellosigna.com
 0.0.0.0 hellosigns.com
 0.0.0.0 hellosin.com
 0.0.0.0 hellosing.com
-0.0.0.0 hellossign.com
 0.0.0.0 hellowsign.com
 0.0.0.0 hellsign.com
 0.0.0.0 helosign.com
-0.0.0.0 lropbox.com
 0.0.0.0 rdopbox.com
 0.0.0.0 rdropbox.com
 0.0.0.0 ropbox.com
@@ -134,6 +104,4 @@
 0.0.0.0 sropbox.com
 0.0.0.0 tropbox.com
 0.0.0.0 xn--dropox-eg7b.com
-0.0.0.0 xn--drpbox-4wa.com
-0.0.0.0 xn--drpbox-cxa.com
 0.0.0.0 xn--drpbox-j15b.com

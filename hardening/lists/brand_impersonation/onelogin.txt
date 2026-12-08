@@ -1,25 +1,19 @@
 # OneLogin Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: onelogin.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
 0.0.0.0 0nelogin.com
 0.0.0.0 0nelogln.com
-0.0.0.0 anelogin.com
-0.0.0.0 lonelogin.com
-0.0.0.0 nelogin.com
-0.0.0.0 olelogin.com
 0.0.0.0 omelogin.com
 0.0.0.0 one-login.com
 0.0.0.0 one1ogin.com
-0.0.0.0 oneiogin.com
+0.0.0.0 one1oqin.com
 0.0.0.0 oneiogln.com
-0.0.0.0 onel.ogin.com
 0.0.0.0 onelgin.com
 0.0.0.0 onelgoin.com
-0.0.0.0 oneligin.com
 0.0.0.0 onelogi.com
 0.0.0.0 onelogiin.com
 0.0.0.0 onelogincom.com
@@ -28,11 +22,6 @@
 0.0.0.0 onelogln.com
 0.0.0.0 onelogn.com
 0.0.0.0 onelogon.com
-0.0.0.0 onelohin.com
-0.0.0.0 oneloin.com
-0.0.0.0 oneloqin.com
 0.0.0.0 onemogin.com
 0.0.0.0 oneogin.com
 0.0.0.0 onlogin.com
-0.0.0.0 onrlogin.com
-0.0.0.0 xn--onlogin-ss4c.com

@@ -1,17 +1,18 @@
 # Adobe Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: adobe.com, acrobat.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
-0.0.0.0 1adobe.com
 0.0.0.0 1dobe.com
+0.0.0.0 2adobe.com
 0.0.0.0 a.crobat.com
 0.0.0.0 aacrobat.com
 0.0.0.0 aadobe.com
 0.0.0.0 abobe.com
 0.0.0.0 abode.com
+0.0.0.0 abolbe.com
 0.0.0.0 ac.robat.com
 0.0.0.0 accrobat.com
 0.0.0.0 acdobe.com
@@ -19,24 +20,24 @@
 0.0.0.0 aclode.com
 0.0.0.0 acobat.com
 0.0.0.0 acobe.com
+0.0.0.0 acorbat.com
 0.0.0.0 acr.obat.com
 0.0.0.0 acrabat.com
 0.0.0.0 acro-bat.com
 0.0.0.0 acroba.com
 0.0.0.0 acrobaat.com
 0.0.0.0 acrobad.com
+0.0.0.0 acrobag.com
 0.0.0.0 acrobar.com
 0.0.0.0 acrobata.com
 0.0.0.0 acrobate.com
 0.0.0.0 acrobath.com
 0.0.0.0 acrobati.com
 0.0.0.0 acrobats.com
-0.0.0.0 acrobatt.com
 0.0.0.0 acrobatx.com
 0.0.0.0 acrobatz.com
 0.0.0.0 acrobau.com
 0.0.0.0 acrobay.com
-0.0.0.0 acrobet.com
 0.0.0.0 acrobit.com
 0.0.0.0 acrobot.com
 0.0.0.0 acrocat.com
@@ -62,6 +63,7 @@
 0.0.0.0 adkobe.com
 0.0.0.0 adlbe.com
 0.0.0.0 adlobe.com
+0.0.0.0 adlode.com
 0.0.0.0 ado-be.com
 0.0.0.0 ado0be.com
 0.0.0.0 ado9be.com
@@ -72,23 +74,22 @@
 0.0.0.0 adobbe.com
 0.0.0.0 adobc.com
 0.0.0.0 adobd.com
-0.0.0.0 adobe0.com
 0.0.0.0 adobe1.com
 0.0.0.0 adobe2.com
 0.0.0.0 adobe3.com
 0.0.0.0 adobe4.com
 0.0.0.0 adobe5.com
-0.0.0.0 adobe6.com
 0.0.0.0 adobe8.com
 0.0.0.0 adobea.com
 0.0.0.0 adobecom.com
 0.0.0.0 adobed.com
 0.0.0.0 adobee.com
 0.0.0.0 adobef.com
-0.0.0.0 adobeh.com
+0.0.0.0 adobek.com
 0.0.0.0 adobel.com
 0.0.0.0 adobem.com
 0.0.0.0 adoben.com
+0.0.0.0 adobeo.com
 0.0.0.0 adober.com
 0.0.0.0 adobes.com
 0.0.0.0 adobet.com
@@ -112,7 +113,6 @@
 0.0.0.0 adobz.com
 0.0.0.0 adoce.com
 0.0.0.0 adodc.com
-0.0.0.0 adode.com
 0.0.0.0 adodle.com
 0.0.0.0 adoe.com
 0.0.0.0 adoeb.com
@@ -125,7 +125,6 @@
 0.0.0.0 adoje.com
 0.0.0.0 adokbe.com
 0.0.0.0 adolbe.com
-0.0.0.0 adollbe.com
 0.0.0.0 adonbe.com
 0.0.0.0 adone.com
 0.0.0.0 adoobe.com
@@ -133,7 +132,6 @@
 0.0.0.0 adore.com
 0.0.0.0 adovbe.com
 0.0.0.0 adove.com
-0.0.0.0 adpbe.com
 0.0.0.0 adpobe.com
 0.0.0.0 adrobat.com
 0.0.0.0 adrobe.com
@@ -157,7 +155,6 @@
 0.0.0.0 ardobe.com
 0.0.0.0 arobat.com
 0.0.0.0 arobe.com
-0.0.0.0 ascrobat.com
 0.0.0.0 asdobe.com
 0.0.0.0 asobe.com
 0.0.0.0 atobe.com
@@ -178,7 +175,6 @@
 0.0.0.0 qdobe.com
 0.0.0.0 sadobe.com
 0.0.0.0 sdobe.com
-0.0.0.0 udobe.com
 0.0.0.0 wadobe.com
 0.0.0.0 wdobe.com
 0.0.0.0 xn--adob-yva.com

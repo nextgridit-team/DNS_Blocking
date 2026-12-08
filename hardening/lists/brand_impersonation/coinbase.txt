@@ -1,6 +1,6 @@
 # Coinbase Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: coinbase.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -49,7 +49,6 @@
 0.0.0.0 coinabse.com
 0.0.0.0 coinase.com
 0.0.0.0 coinb-ase.com
-0.0.0.0 coinb.ase.com
 0.0.0.0 coinb1ase.com
 0.0.0.0 coinb1se.com
 0.0.0.0 coinb2ase.com
@@ -61,6 +60,7 @@
 0.0.0.0 coinbade.com
 0.0.0.0 coinbadse.com
 0.0.0.0 coinbaee.com
+0.0.0.0 coinbaese.com
 0.0.0.0 coinbaqse.com
 0.0.0.0 coinbas-e.com
 0.0.0.0 coinbas.com
@@ -68,19 +68,18 @@
 0.0.0.0 coinbas4.com
 0.0.0.0 coinbasae.com
 0.0.0.0 coinbasde.com
-0.0.0.0 coinbase0.com
 0.0.0.0 coinbase1.com
-0.0.0.0 coinbase2.com
 0.0.0.0 coinbase3.com
 0.0.0.0 coinbase4.com
-0.0.0.0 coinbase5.com
 0.0.0.0 coinbasea.com
 0.0.0.0 coinbaseb.com
 0.0.0.0 coinbasec.com
 0.0.0.0 coinbasecom.com
 0.0.0.0 coinbased.com
 0.0.0.0 coinbasee.com
+0.0.0.0 coinbasef.com
 0.0.0.0 coinbaseg.com
+0.0.0.0 coinbasei.com
 0.0.0.0 coinbasej.com
 0.0.0.0 coinbasek.com
 0.0.0.0 coinbasem.com
@@ -93,6 +92,7 @@
 0.0.0.0 coinbaseu.com
 0.0.0.0 coinbasev.com
 0.0.0.0 coinbasew.com
+0.0.0.0 coinbasex.com
 0.0.0.0 coinbasey.com
 0.0.0.0 coinbasez.com
 0.0.0.0 coinbasi.com
@@ -100,7 +100,6 @@
 0.0.0.0 coinbasqe.com
 0.0.0.0 coinbasr.com
 0.0.0.0 coinbasse.com
-0.0.0.0 coinbasw.com
 0.0.0.0 coinbaswe.com
 0.0.0.0 coinbasxe.com
 0.0.0.0 coinbasye.com
@@ -131,7 +130,6 @@
 0.0.0.0 coinbzase.com
 0.0.0.0 coinbzse.com
 0.0.0.0 coincase.com
-0.0.0.0 coindase.com
 0.0.0.0 coingase.com
 0.0.0.0 coingbase.com
 0.0.0.0 coinhase.com
@@ -147,7 +145,6 @@
 0.0.0.0 coinvbase.com
 0.0.0.0 coionbase.com
 0.0.0.0 coirbase.com
-0.0.0.0 coirnbase.com
 0.0.0.0 coiunbase.com
 0.0.0.0 cojinbase.com
 0.0.0.0 cojnbase.com
@@ -155,11 +152,10 @@
 0.0.0.0 colinbase.com
 0.0.0.0 colmbase.com
 0.0.0.0 colnbase.com
-0.0.0.0 colnlbase.com
+0.0.0.0 colndase.com
 0.0.0.0 conbase.com
 0.0.0.0 conibase.com
 0.0.0.0 cooinbase.com
-0.0.0.0 coonbase.com
 0.0.0.0 copinbase.com
 0.0.0.0 couinbase.com
 0.0.0.0 counbase.com
@@ -172,12 +168,12 @@
 0.0.0.0 doinbase.com
 0.0.0.0 fcoinbase.com
 0.0.0.0 foinbase.com
+0.0.0.0 koinbase.com
 0.0.0.0 ocinbase.com
 0.0.0.0 oinbase.com
 0.0.0.0 soinbase.com
 0.0.0.0 voinbase.com
 0.0.0.0 xcoinbase.com
-0.0.0.0 xn--cinbas-8ua6f.com
 0.0.0.0 xn--cinbase-10a.com
 0.0.0.0 xn--cinbase-2mb.com
 0.0.0.0 xn--cinbase-5lb.com
@@ -186,17 +182,13 @@
 0.0.0.0 xn--cinbase-d0a.com
 0.0.0.0 xn--cinbase-d5b.com
 0.0.0.0 xn--cinbase-e01c.com
-0.0.0.0 xn--cinbase-l0a.com
 0.0.0.0 xn--cinbase-mmb.com
 0.0.0.0 xn--cinbase-q1a.com
 0.0.0.0 xn--cinbase-sx4c.com
 0.0.0.0 xn--cinbase-t0a.com
 0.0.0.0 xn--cinbase-t2c.com
-0.0.0.0 xn--cnbase-wva16l.com
-0.0.0.0 xn--cobase-4va24e.com
 0.0.0.0 xn--coibas-yt7b11b.com
 0.0.0.0 xn--coibase-2kb.com
-0.0.0.0 xn--coibase-4k3z.com
 0.0.0.0 xn--coibase-5jb.com
 0.0.0.0 xn--coibase-6za.com
 0.0.0.0 xn--coibase-713c.com
@@ -205,7 +197,6 @@
 0.0.0.0 xn--coibase-mkb.com
 0.0.0.0 xn--coibase-r13c.com
 0.0.0.0 xn--coibase-rlb.com
-0.0.0.0 xn--coinae-sg7b74a.com
 0.0.0.0 xn--coinase-4rd.com
 0.0.0.0 xn--coinase-5m3c.com
 0.0.0.0 xn--coinase-8l3c.com
@@ -217,15 +208,14 @@
 0.0.0.0 xn--coinbae-ypb.com
 0.0.0.0 xn--coinbas-27a.com
 0.0.0.0 xn--coinbas-g9a.com
+0.0.0.0 xn--coinbas-hya.com
 0.0.0.0 xn--coinbas-j8a.com
 0.0.0.0 xn--coinbas-m1c.com
 0.0.0.0 xn--coinbas-pya.com
 0.0.0.0 xn--coinbas-tr3c.com
 0.0.0.0 xn--coinbas-w9a.com
-0.0.0.0 xn--coinbas-xs4c.com
 0.0.0.0 xn--coinbas-xya.com
 0.0.0.0 xn--coinbas-z8a.com
-0.0.0.0 xn--coinbe-75b4369c.com
 0.0.0.0 xn--coinbse-1wa.com
 0.0.0.0 xn--coinbse-30c.com
 0.0.0.0 xn--coinbse-9wa.com
@@ -236,11 +226,6 @@
 0.0.0.0 xn--coinbse-rgc.com
 0.0.0.0 xn--coinbse-twa.com
 0.0.0.0 xn--coinbse-w3a.com
-0.0.0.0 xn--conase-krb8401d.com
-0.0.0.0 xn--conase-q9a78d.com
-0.0.0.0 xn--conbas-4va45a.com
-0.0.0.0 xn--conbas-nvat.com
-0.0.0.0 xn--conbase-0ya.com
 0.0.0.0 xn--conbase-4gc.com
 0.0.0.0 xn--conbase-cfb.com
 0.0.0.0 xn--conbase-chd.com
@@ -248,15 +233,12 @@
 0.0.0.0 xn--conbase-hza.com
 0.0.0.0 xn--conbase-muc.com
 0.0.0.0 xn--conbase-pza.com
-0.0.0.0 xn--conbase-sfb.com
 0.0.0.0 xn--conbase-veb.com
 0.0.0.0 xn--conbase-vgd.com
 0.0.0.0 xn--conbase-ydb.com
-0.0.0.0 xn--conbse-j8a23r.com
 0.0.0.0 xn--conbse-sta7g.com
 0.0.0.0 xn--oinbase-15a.com
 0.0.0.0 xn--oinbase-i6a.com
 0.0.0.0 xn--oinbase-l5a.com
 0.0.0.0 xn--oinbase-mzb.com
-0.0.0.0 xn--oinbase-ux1c.com
 0.0.0.0 xoinbase.com

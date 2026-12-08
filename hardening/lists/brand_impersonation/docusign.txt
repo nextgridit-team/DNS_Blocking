@@ -1,6 +1,6 @@
 # DocuSign Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: docusign.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -12,8 +12,7 @@
 0.0.0.0 cocusign.com
 0.0.0.0 d.ocusign.com
 0.0.0.0 d0cusign.com
-0.0.0.0 d0cuslgn.com
-0.0.0.0 d0cvsign.com
+0.0.0.0 d0cusiqn.com
 0.0.0.0 dcousign.com
 0.0.0.0 dcusign.com
 0.0.0.0 ddocusign.com
@@ -35,7 +34,6 @@
 0.0.0.0 docuaign.com
 0.0.0.0 docucign.com
 0.0.0.0 docudign.com
-0.0.0.0 docuesign.com
 0.0.0.0 docuign.com
 0.0.0.0 docuisgn.com
 0.0.0.0 docus1gn.com
@@ -49,20 +47,17 @@
 0.0.0.0 docusighn.com
 0.0.0.0 docusigm.com
 0.0.0.0 docusign2.com
-0.0.0.0 docusignd.com
 0.0.0.0 docusigne.com
 0.0.0.0 docusignh.com
-0.0.0.0 docusigni.com
 0.0.0.0 docusignn.com
-0.0.0.0 docusignr.com
 0.0.0.0 docusigns.com
 0.0.0.0 docusignx.com
+0.0.0.0 docusigny.com
 0.0.0.0 docusignz.com
 0.0.0.0 docusihn.com
 0.0.0.0 docusiign.com
 0.0.0.0 docusin.com
 0.0.0.0 docusing.com
-0.0.0.0 docusiogn.com
 0.0.0.0 docusiqn.com
 0.0.0.0 docusiugn.com
 0.0.0.0 docusjgn.com
@@ -73,6 +68,8 @@
 0.0.0.0 docusugn.com
 0.0.0.0 docusuign.com
 0.0.0.0 docuusign.com
+0.0.0.0 docuxign.com
+0.0.0.0 docuxsign.com
 0.0.0.0 docuzign.com
 0.0.0.0 docvsign.com
 0.0.0.0 docysign.com
@@ -89,9 +86,9 @@
 0.0.0.0 ducusign.com
 0.0.0.0 edocusign.com
 0.0.0.0 focusign.com
+0.0.0.0 locusign.com
 0.0.0.0 ocusign.com
 0.0.0.0 socusign.com
 0.0.0.0 xn--docuign-vxc.com
 0.0.0.0 xn--docusgn-cza.com
 0.0.0.0 xn--docusgn-vfb.com
-0.0.0.0 xn--ocusign-sp3c.com

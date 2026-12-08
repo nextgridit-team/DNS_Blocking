@@ -1,13 +1,11 @@
 # USPS Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: usps.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
 0.0.0.0 5sps.com
-0.0.0.0 7sps.com
-0.0.0.0 8sps.com
 0.0.0.0 asps.com
 0.0.0.0 esps.com
 0.0.0.0 hsps.com
@@ -16,7 +14,6 @@
 0.0.0.0 iusps.com
 0.0.0.0 jsps.com
 0.0.0.0 jusps.com
-0.0.0.0 osps.com
 0.0.0.0 qsps.com
 0.0.0.0 sps.com
 0.0.0.0 sups.com
@@ -27,7 +24,6 @@
 0.0.0.0 uasps.com
 0.0.0.0 ucps.com
 0.0.0.0 udps.com
-0.0.0.0 udsps.com
 0.0.0.0 ueps.com
 0.0.0.0 uhsps.com
 0.0.0.0 ujsps.com
@@ -41,7 +37,6 @@
 0.0.0.0 usdps.com
 0.0.0.0 useps.com
 0.0.0.0 usls.com
-0.0.0.0 usmps.com
 0.0.0.0 usms.com
 0.0.0.0 usops.com
 0.0.0.0 usos.com
@@ -58,8 +53,8 @@
 0.0.0.0 uspq.com
 0.0.0.0 uspr.com
 0.0.0.0 usps1.com
+0.0.0.0 usps2.com
 0.0.0.0 usps6.com
-0.0.0.0 usps8.com
 0.0.0.0 uspsa.com
 0.0.0.0 uspsb.com
 0.0.0.0 uspsc.com
@@ -79,8 +74,9 @@
 0.0.0.0 uspsu.com
 0.0.0.0 uspsw.com
 0.0.0.0 uspsx.com
-0.0.0.0 uspsy.com
+0.0.0.0 uspsz.com
 0.0.0.0 uspw.com
+0.0.0.0 uspx.com
 0.0.0.0 uspy.com
 0.0.0.0 uspz.com
 0.0.0.0 usqs.com
@@ -93,7 +89,6 @@
 0.0.0.0 usxs.com
 0.0.0.0 usyps.com
 0.0.0.0 uusps.com
-0.0.0.0 uwps.com
 0.0.0.0 uxps.com
 0.0.0.0 uyps.com
 0.0.0.0 uysps.com
@@ -102,4 +97,3 @@
 0.0.0.0 wsps.com
 0.0.0.0 ysps.com
 0.0.0.0 yusps.com
-0.0.0.0 zsps.com

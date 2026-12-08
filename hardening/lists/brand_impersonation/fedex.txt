@@ -1,32 +1,35 @@
 # FedEx Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: fedex.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
 0.0.0.0 bedex.com
 0.0.0.0 cedex.com
+0.0.0.0 cfedex.com
 0.0.0.0 dedex.com
 0.0.0.0 dfedex.com
 0.0.0.0 edex.com
 0.0.0.0 efdex.com
+0.0.0.0 f3dex.com
+0.0.0.0 f3edex.com
 0.0.0.0 f4dex.com
-0.0.0.0 fcbex.com
+0.0.0.0 f4edex.com
+0.0.0.0 fadex.com
 0.0.0.0 fcdex.com
+0.0.0.0 fcedex.com
 0.0.0.0 fddex.com
 0.0.0.0 fdedex.com
 0.0.0.0 fdeex.com
-0.0.0.0 fdex.com
 0.0.0.0 fe-dex.com
 0.0.0.0 fe3dex.com
-0.0.0.0 fe4dex.com
 0.0.0.0 febcx.com
 0.0.0.0 febex.com
 0.0.0.0 feblex.com
-0.0.0.0 fecdex.com
 0.0.0.0 fecex.com
 0.0.0.0 feciex.com
+0.0.0.0 feclex.com
 0.0.0.0 fed-ex.com
 0.0.0.0 fed.ex.com
 0.0.0.0 fed3x.com
@@ -38,7 +41,9 @@
 0.0.0.0 feddex.com
 0.0.0.0 feddx.com
 0.0.0.0 fede.com
+0.0.0.0 fede3x.com
 0.0.0.0 fede4x.com
+0.0.0.0 fede8.com
 0.0.0.0 fedec.com
 0.0.0.0 feded.com
 0.0.0.0 fededx.com
@@ -54,9 +59,11 @@
 0.0.0.0 fedexa.com
 0.0.0.0 fedexc.com
 0.0.0.0 fedexcom.com
+0.0.0.0 fedexd.com
 0.0.0.0 fedexe.com
 0.0.0.0 fedexi.com
 0.0.0.0 fedexl.com
+0.0.0.0 fedexm.com
 0.0.0.0 fedexo.com
 0.0.0.0 fedexp.com
 0.0.0.0 fedexs.com
@@ -69,7 +76,6 @@
 0.0.0.0 fedezx.com
 0.0.0.0 fedfex.com
 0.0.0.0 fedgx.com
-0.0.0.0 fediex.com
 0.0.0.0 fedix.com
 0.0.0.0 fedlex.com
 0.0.0.0 fedmx.com
@@ -84,18 +90,16 @@
 0.0.0.0 fedx.com
 0.0.0.0 fedxe.com
 0.0.0.0 fedxex.com
-0.0.0.0 fedzx.com
-0.0.0.0 feedex.com
 0.0.0.0 feedx.com
 0.0.0.0 feeex.com
 0.0.0.0 feelex.com
 0.0.0.0 feex.com
 0.0.0.0 fefdex.com
 0.0.0.0 fefex.com
-0.0.0.0 felbex.com
 0.0.0.0 felex.com
 0.0.0.0 ferdex.com
 0.0.0.0 ferex.com
+0.0.0.0 fesdex.com
 0.0.0.0 fesex.com
 0.0.0.0 fetex.com
 0.0.0.0 fewdex.com
@@ -109,8 +113,10 @@
 0.0.0.0 fodex.com
 0.0.0.0 frdex.com
 0.0.0.0 fredex.com
-0.0.0.0 fsdex.com
+0.0.0.0 fsedex.com
+0.0.0.0 ftedex.com
 0.0.0.0 fudex.com
+0.0.0.0 fvedex.com
 0.0.0.0 fwdex.com
 0.0.0.0 fwedex.com
 0.0.0.0 fzdex.com
@@ -120,6 +126,7 @@
 0.0.0.0 redex.com
 0.0.0.0 rfedex.com
 0.0.0.0 tedex.com
+0.0.0.0 tfedex.com
 0.0.0.0 vedex.com
-0.0.0.0 vfedex.com
+0.0.0.0 xn--fdex-bpa.com
 0.0.0.0 xn--fdex-vva.com

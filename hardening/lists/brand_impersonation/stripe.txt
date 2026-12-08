@@ -1,6 +1,6 @@
 # Stripe Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: stripe.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -9,14 +9,15 @@
 0.0.0.0 atripe.com
 0.0.0.0 ctripe.com
 0.0.0.0 dstripe.com
+0.0.0.0 estripe.com
 0.0.0.0 etripe.com
 0.0.0.0 qstripe.com
+0.0.0.0 s-tripe.com
 0.0.0.0 s6ripe.com
 0.0.0.0 spripe.com
 0.0.0.0 sripe.com
 0.0.0.0 srtipe.com
 0.0.0.0 srtripe.com
-0.0.0.0 sstripe.com
 0.0.0.0 st4ipe.com
 0.0.0.0 st5ipe.com
 0.0.0.0 steipe.com
@@ -50,7 +51,6 @@
 0.0.0.0 stripd.com
 0.0.0.0 stripe0.com
 0.0.0.0 stripe3.com
-0.0.0.0 stripec.com
 0.0.0.0 stripecom.com
 0.0.0.0 striped.com
 0.0.0.0 stripee.com
@@ -69,6 +69,7 @@
 0.0.0.0 stripex.com
 0.0.0.0 stripey.com
 0.0.0.0 stripez.com
+0.0.0.0 stripg.com
 0.0.0.0 stripi.com
 0.0.0.0 striple.com
 0.0.0.0 stripme.com
@@ -85,21 +86,17 @@
 0.0.0.0 strope.com
 0.0.0.0 strpe.com
 0.0.0.0 strpie.com
-0.0.0.0 strripe.com
 0.0.0.0 strupe.com
 0.0.0.0 strype.com
-0.0.0.0 sttipe.com
+0.0.0.0 suripe.com
 0.0.0.0 tripe.com
 0.0.0.0 wstripe.com
-0.0.0.0 xn--stipe-rrc.com
 0.0.0.0 xn--strip-8ra.com
 0.0.0.0 xn--strip-fsa.com
 0.0.0.0 xn--strpe-1sa.com
 0.0.0.0 xn--strpe-g81b.com
 0.0.0.0 xn--strpe-o3a.com
 0.0.0.0 xn--strpe-p4a.com
-0.0.0.0 xn--tripe-jq1b.com
-0.0.0.0 xn--tripe-udb.com
 0.0.0.0 xstripe.com
 0.0.0.0 xtripe.com
 0.0.0.0 zstripe.com

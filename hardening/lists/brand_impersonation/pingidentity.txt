@@ -1,20 +1,19 @@
 # Ping Identity Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: pingidentity.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
 0.0.0.0 pigidentity.com
 0.0.0.0 piingidentity.com
-0.0.0.0 pin.gidentity.com
+0.0.0.0 ping-identity.com
 0.0.0.0 ping1dentity.com
 0.0.0.0 pingdientity.com
 0.0.0.0 pinggidentity.com
 0.0.0.0 pingiddentity.com
 0.0.0.0 pingiddntity.com
 0.0.0.0 pingideentity.com
-0.0.0.0 pingiden.tity.com
 0.0.0.0 pingidenity.com
 0.0.0.0 pingidenntity.com
 0.0.0.0 pingident1ty.com
@@ -35,4 +34,3 @@
 0.0.0.0 pngidentity.com
 0.0.0.0 ppingidentity.com
 0.0.0.0 ringidentity.com
-0.0.0.0 xn--pngidentity-zzb.com

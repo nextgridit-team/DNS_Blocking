@@ -1,11 +1,10 @@
 # Atlassian Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: atlassian.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
-0.0.0.0 a.tlassian.com
 0.0.0.0 aatlassian.com
 0.0.0.0 aflassian.com
 0.0.0.0 alassian.com
@@ -15,26 +14,22 @@
 0.0.0.0 at.lassian.com
 0.0.0.0 atalssian.com
 0.0.0.0 atiassiam.com
-0.0.0.0 atiassian.com
 0.0.0.0 atl.assian.com
 0.0.0.0 atla.ssian.com
-0.0.0.0 atlaasian.com
 0.0.0.0 atlaassian.com
 0.0.0.0 atlas.sian.com
 0.0.0.0 atlasaian.com
-0.0.0.0 atlasasian.com
 0.0.0.0 atlasian.com
 0.0.0.0 atlassaian.com
 0.0.0.0 atlassain.com
 0.0.0.0 atlassan.com
-0.0.0.0 atlassean.com
 0.0.0.0 atlassia.com
 0.0.0.0 atlassiab.com
-0.0.0.0 atlassiam.com
 0.0.0.0 atlassian0.com
 0.0.0.0 atlassiann.com
 0.0.0.0 atlassiano.com
 0.0.0.0 atlassians.com
+0.0.0.0 atlassiarn.com
 0.0.0.0 atlassiasn.com
 0.0.0.0 atlassiian.com
 0.0.0.0 atlassin.com
@@ -45,10 +40,8 @@
 0.0.0.0 atlasssian.com
 0.0.0.0 atlassyan.com
 0.0.0.0 atlessian.com
-0.0.0.0 atlissian.com
 0.0.0.0 atllassian.com
 0.0.0.0 atlsasian.com
 0.0.0.0 atlssian.com
+0.0.0.0 atolassian.com
 0.0.0.0 attlassian.com
-0.0.0.0 tlassian.com
-0.0.0.0 xn--atlassan-ykb.com

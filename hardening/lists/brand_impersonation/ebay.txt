@@ -1,6 +1,6 @@
 # eBay Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: ebay.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -13,7 +13,6 @@
 0.0.0.0 bay.com
 0.0.0.0 beay.com
 0.0.0.0 cbay.com
-0.0.0.0 cday.com
 0.0.0.0 clbay.com
 0.0.0.0 dbay.com
 0.0.0.0 debay.com
@@ -22,16 +21,12 @@
 0.0.0.0 e3bay.com
 0.0.0.0 e4bay.com
 0.0.0.0 eaby.com
-0.0.0.0 eay.com
 0.0.0.0 eba.com
 0.0.0.0 eba6.com
-0.0.0.0 eba7.com
 0.0.0.0 ebaa.com
 0.0.0.0 ebaay.com
 0.0.0.0 ebag.com
 0.0.0.0 ebah.com
-0.0.0.0 ebai.com
-0.0.0.0 ebaq.com
 0.0.0.0 ebaqy.com
 0.0.0.0 ebas.com
 0.0.0.0 ebasy.com
@@ -39,35 +34,28 @@
 0.0.0.0 ebau.com
 0.0.0.0 ebawy.com
 0.0.0.0 ebax.com
-0.0.0.0 ebay0.com
 0.0.0.0 ebay1.com
 0.0.0.0 ebay2.com
 0.0.0.0 ebay3.com
-0.0.0.0 ebay5.com
+0.0.0.0 ebay4.com
 0.0.0.0 ebay6.com
 0.0.0.0 ebay7.com
-0.0.0.0 ebay8.com
 0.0.0.0 ebaya.com
-0.0.0.0 ebayb.com
 0.0.0.0 ebayc.com
 0.0.0.0 ebaycom.com
 0.0.0.0 ebayd.com
 0.0.0.0 ebaye.com
-0.0.0.0 ebayf.com
 0.0.0.0 ebayg.com
+0.0.0.0 ebayh.com
 0.0.0.0 ebayi.com
 0.0.0.0 ebayj.com
 0.0.0.0 ebayl.com
 0.0.0.0 ebaym.com
 0.0.0.0 ebayn.com
 0.0.0.0 ebayo.com
-0.0.0.0 ebayp.com
-0.0.0.0 ebayq.com
 0.0.0.0 ebayr.com
 0.0.0.0 ebays.com
 0.0.0.0 ebayt.com
-0.0.0.0 ebayu.com
-0.0.0.0 ebayw.com
 0.0.0.0 ebayx.com
 0.0.0.0 ebayy.com
 0.0.0.0 ebayz.com
@@ -83,7 +71,6 @@
 0.0.0.0 ebqy.com
 0.0.0.0 ebsay.com
 0.0.0.0 ebsy.com
-0.0.0.0 ebuy.com
 0.0.0.0 ebvay.com
 0.0.0.0 ebway.com
 0.0.0.0 ebwy.com
@@ -103,14 +90,12 @@
 0.0.0.0 egay.com
 0.0.0.0 egbay.com
 0.0.0.0 ehay.com
-0.0.0.0 ehbay.com
 0.0.0.0 eibay.com
 0.0.0.0 ejay.com
 0.0.0.0 elbay.com
 0.0.0.0 ellbay.com
 0.0.0.0 enay.com
 0.0.0.0 enbay.com
-0.0.0.0 eray.com
 0.0.0.0 erbay.com
 0.0.0.0 esbay.com
 0.0.0.0 evay.com
@@ -129,6 +114,9 @@
 0.0.0.0 webay.com
 0.0.0.0 xn--bay-9la.com
 0.0.0.0 xn--bay-ema.com
+0.0.0.0 xn--eay-43a.com
+0.0.0.0 xn--eay-qxy.com
 0.0.0.0 xn--eby-jla.com
 0.0.0.0 xn--eby-rla.com
+0.0.0.0 zbay.com
 0.0.0.0 zebay.com

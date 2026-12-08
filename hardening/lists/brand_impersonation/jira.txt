@@ -1,6 +1,6 @@
 # Jira Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: jira.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -17,7 +17,6 @@
 0.0.0.0 jhra.com
 0.0.0.0 ji2a.com
 0.0.0.0 ji4a.com
-0.0.0.0 jia.com
 0.0.0.0 jiar.com
 0.0.0.0 jiba.com
 0.0.0.0 jida.com
@@ -26,10 +25,8 @@
 0.0.0.0 jiera.com
 0.0.0.0 jifa.com
 0.0.0.0 jifra.com
-0.0.0.0 jiira.com
 0.0.0.0 jikra.com
 0.0.0.0 jiora.com
-0.0.0.0 jipa.com
 0.0.0.0 jir.com
 0.0.0.0 jir1.com
 0.0.0.0 jira0.com
@@ -39,7 +36,6 @@
 0.0.0.0 jirac.com
 0.0.0.0 jiracom.com
 0.0.0.0 jirad.com
-0.0.0.0 jirae.com
 0.0.0.0 jiraf.com
 0.0.0.0 jirag.com
 0.0.0.0 jirah.com
@@ -57,27 +53,23 @@
 0.0.0.0 jirat.com
 0.0.0.0 jirau.com
 0.0.0.0 jirav.com
-0.0.0.0 jiraw.com
 0.0.0.0 jirax.com
 0.0.0.0 jiray.com
 0.0.0.0 jiraz.com
 0.0.0.0 jirc.com
 0.0.0.0 jirda.com
 0.0.0.0 jire.com
-0.0.0.0 jirea.com
 0.0.0.0 jirfa.com
 0.0.0.0 jiri.com
 0.0.0.0 jiro.com
 0.0.0.0 jirq.com
 0.0.0.0 jirra.com
-0.0.0.0 jirs.com
 0.0.0.0 jirta.com
 0.0.0.0 jiru.com
 0.0.0.0 jirw.com
 0.0.0.0 jiry.com
 0.0.0.0 jirz.com
 0.0.0.0 jisa.com
-0.0.0.0 jita.com
 0.0.0.0 jitra.com
 0.0.0.0 jiura.com
 0.0.0.0 jiva.com
@@ -88,11 +80,9 @@
 0.0.0.0 jlra.com
 0.0.0.0 jmira.com
 0.0.0.0 jmra.com
-0.0.0.0 jnira.com
 0.0.0.0 joira.com
 0.0.0.0 jora.com
 0.0.0.0 jra.com
-0.0.0.0 jria.com
 0.0.0.0 juira.com
 0.0.0.0 jura.com
 0.0.0.0 jyra.com

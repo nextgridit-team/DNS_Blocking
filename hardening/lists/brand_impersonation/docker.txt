@@ -1,6 +1,6 @@
 # Docker Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: docker.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -8,14 +8,13 @@
 0.0.0.0 blocker.com
 0.0.0.0 bocker.com
 0.0.0.0 boeker.com
-0.0.0.0 cdocker.com
 0.0.0.0 cllocker.com
 0.0.0.0 clocker.com
 0.0.0.0 cocker.com
 0.0.0.0 d0cker.com
 0.0.0.0 dacker.com
 0.0.0.0 dcker.com
-0.0.0.0 dcoker.com
+0.0.0.0 ddocker.com
 0.0.0.0 decker.com
 0.0.0.0 dicker.com
 0.0.0.0 dkcker.com
@@ -24,10 +23,8 @@
 0.0.0.0 dncker.com
 0.0.0.0 doaker.com
 0.0.0.0 doccer.com
-0.0.0.0 docer.com
 0.0.0.0 docier.com
 0.0.0.0 docjer.com
-0.0.0.0 dock3r.com
 0.0.0.0 dockar.com
 0.0.0.0 dockcr.com
 0.0.0.0 dockdr.com
@@ -37,9 +34,8 @@
 0.0.0.0 dockeer.com
 0.0.0.0 dockep.com
 0.0.0.0 docker1.com
-0.0.0.0 docker2.com
-0.0.0.0 docker8.com
 0.0.0.0 dockera.com
+0.0.0.0 dockerb.com
 0.0.0.0 dockerd.com
 0.0.0.0 dockeri.com
 0.0.0.0 dockerk.com
@@ -48,12 +44,9 @@
 0.0.0.0 dockerp.com
 0.0.0.0 dockerr.com
 0.0.0.0 dockers.com
-0.0.0.0 dockerv.com
 0.0.0.0 dockerx.com
 0.0.0.0 dockery.com
 0.0.0.0 dockerz.com
-0.0.0.0 dockes.com
-0.0.0.0 docket.com
 0.0.0.0 dockev.com
 0.0.0.0 dockez.com
 0.0.0.0 dockgr.com
@@ -76,7 +69,6 @@
 0.0.0.0 doocker.com
 0.0.0.0 dosker.com
 0.0.0.0 doxker.com
-0.0.0.0 dpcker.com
 0.0.0.0 drocker.com
 0.0.0.0 ducker.com
 0.0.0.0 edocker.com
@@ -84,11 +76,10 @@
 0.0.0.0 focker.com
 0.0.0.0 locker.com
 0.0.0.0 ocker.com
+0.0.0.0 rdocker.com
 0.0.0.0 rocker.com
-0.0.0.0 sdocker.com
 0.0.0.0 socker.com
 0.0.0.0 tocker.com
-0.0.0.0 xdocker.com
 0.0.0.0 xn--bcker-jua.com
 0.0.0.0 xn--dcker-m29a.com
 0.0.0.0 xocker.com

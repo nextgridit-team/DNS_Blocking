@@ -1,6 +1,6 @@
 # Figma Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: figma.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -10,11 +10,10 @@
 0.0.0.0 dfigma.com
 0.0.0.0 digma.com
 0.0.0.0 f1gma.com
-0.0.0.0 fagma.com
 0.0.0.0 fegma.com
-0.0.0.0 ffigma.com
 0.0.0.0 fgima.com
 0.0.0.0 fgma.com
+0.0.0.0 fhgma.com
 0.0.0.0 fibma.com
 0.0.0.0 ficma.com
 0.0.0.0 fiema.com
@@ -23,34 +22,29 @@
 0.0.0.0 fig-ma.com
 0.0.0.0 figa.com
 0.0.0.0 figam.com
+0.0.0.0 figea.com
 0.0.0.0 figgma.com
 0.0.0.0 figia.com
 0.0.0.0 figja.com
-0.0.0.0 figka.com
 0.0.0.0 figla.com
 0.0.0.0 figm.com
-0.0.0.0 figma0.com
-0.0.0.0 figma5.com
 0.0.0.0 figmac.com
 0.0.0.0 figmacom.com
 0.0.0.0 figmad.com
-0.0.0.0 figmae.com
+0.0.0.0 figmaf.com
 0.0.0.0 figmag.com
 0.0.0.0 figmah.com
 0.0.0.0 figmai.com
-0.0.0.0 figmal.com
 0.0.0.0 figman.com
-0.0.0.0 figmao.com
-0.0.0.0 figmap.com
 0.0.0.0 figmar.com
 0.0.0.0 figmas.com
 0.0.0.0 figmat.com
 0.0.0.0 figmau.com
 0.0.0.0 figmax.com
 0.0.0.0 figmay.com
+0.0.0.0 figmaz.com
 0.0.0.0 figme.com
 0.0.0.0 figmi.com
-0.0.0.0 figmma.com
 0.0.0.0 figmna.com
 0.0.0.0 figmo.com
 0.0.0.0 figms.com
@@ -58,7 +52,6 @@
 0.0.0.0 figmy.com
 0.0.0.0 figna.com
 0.0.0.0 fignma.com
-0.0.0.0 fignna.com
 0.0.0.0 figoa.com
 0.0.0.0 figpa.com
 0.0.0.0 figra.com
@@ -68,13 +61,12 @@
 0.0.0.0 fimga.com
 0.0.0.0 fioma.com
 0.0.0.0 fiqma.com
-0.0.0.0 fiqna.com
 0.0.0.0 fitma.com
+0.0.0.0 fivma.com
 0.0.0.0 fiyma.com
 0.0.0.0 fizma.com
-0.0.0.0 fjgma.com
-0.0.0.0 fkigma.com
 0.0.0.0 flgma.com
+0.0.0.0 fmgma.com
 0.0.0.0 fogma.com
 0.0.0.0 frigma.com
 0.0.0.0 fugma.com

@@ -1,6 +1,6 @@
 # Intuit Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: intuit.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -12,16 +12,12 @@
 0.0.0.0 antuit.com
 0.0.0.0 entuit.com
 0.0.0.0 hntuit.com
-0.0.0.0 ibntuit.com
 0.0.0.0 ibtuit.com
-0.0.0.0 iftuit.com
-0.0.0.0 ihtuit.com
 0.0.0.0 iintuit.com
 0.0.0.0 ijntuit.com
 0.0.0.0 ijtuit.com
 0.0.0.0 iltuit.com
 0.0.0.0 imntuit.com
-0.0.0.0 imtu1t.com
 0.0.0.0 imtuit.com
 0.0.0.0 in4uit.com
 0.0.0.0 in5tuit.com
@@ -34,7 +30,6 @@
 0.0.0.0 inhtuit.com
 0.0.0.0 injtuit.com
 0.0.0.0 inmtuit.com
-0.0.0.0 inntuit.com
 0.0.0.0 inpuit.com
 0.0.0.0 inrtuit.com
 0.0.0.0 inruit.com
@@ -50,15 +45,15 @@
 0.0.0.0 intit.com
 0.0.0.0 intiuit.com
 0.0.0.0 intiut.com
-0.0.0.0 intjit.com
 0.0.0.0 intjuit.com
 0.0.0.0 intoit.com
-0.0.0.0 intqit.com
 0.0.0.0 intruit.com
 0.0.0.0 inttit.com
 0.0.0.0 inttuit.com
 0.0.0.0 intu-it.com
+0.0.0.0 intu9it.com
 0.0.0.0 intuat.com
+0.0.0.0 intuet.com
 0.0.0.0 intuhit.com
 0.0.0.0 intuht.com
 0.0.0.0 intui.com
@@ -81,14 +76,13 @@
 0.0.0.0 intuite.com
 0.0.0.0 intuitf.com
 0.0.0.0 intuitg.com
-0.0.0.0 intuiti.com
+0.0.0.0 intuith.com
 0.0.0.0 intuitj.com
 0.0.0.0 intuitk.com
 0.0.0.0 intuitl.com
 0.0.0.0 intuitm.com
 0.0.0.0 intuitn.com
 0.0.0.0 intuito.com
-0.0.0.0 intuitq.com
 0.0.0.0 intuitr.com
 0.0.0.0 intuits.com
 0.0.0.0 intuitt.com
@@ -110,7 +104,6 @@
 0.0.0.0 intuoit.com
 0.0.0.0 intuot.com
 0.0.0.0 intut.com
-0.0.0.0 intuti.com
 0.0.0.0 intuuit.com
 0.0.0.0 intuut.com
 0.0.0.0 intuyit.com
@@ -133,8 +126,6 @@
 0.0.0.0 jintuit.com
 0.0.0.0 kintuit.com
 0.0.0.0 kntuit.com
-0.0.0.0 lntuit.com
-0.0.0.0 lntult.com
 0.0.0.0 mntuit.com
 0.0.0.0 nituit.com
 0.0.0.0 ntuit.com
@@ -142,6 +133,4 @@
 0.0.0.0 ontuit.com
 0.0.0.0 uintuit.com
 0.0.0.0 untuit.com
-0.0.0.0 xn--intut-q4a.com
-0.0.0.0 xn--intut-wsa.com
 0.0.0.0 yntuit.com

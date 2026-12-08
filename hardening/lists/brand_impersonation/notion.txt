@@ -1,6 +1,6 @@
 # Notion Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: notion.so
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -9,11 +9,6 @@
 0.0.0.0 motion.so
 0.0.0.0 nation.so
 0.0.0.0 noiton.so
-0.0.0.0 noteon.so
 0.0.0.0 notio.so
 0.0.0.0 notions.so
 0.0.0.0 notionso.com
-0.0.0.0 notlon.so
-0.0.0.0 notoin.so
-0.0.0.0 xn--nion-vqa21i.so
-0.0.0.0 xn--noti-oqa84c.so

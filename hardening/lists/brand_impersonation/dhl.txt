@@ -1,6 +1,6 @@
 # DHL Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: dhl.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -45,7 +45,6 @@
 0.0.0.0 dhlcom.com
 0.0.0.0 dhld.com
 0.0.0.0 dhle.com
-0.0.0.0 dhlf.com
 0.0.0.0 dhlg.com
 0.0.0.0 dhli.com
 0.0.0.0 dhlj.com
@@ -53,16 +52,12 @@
 0.0.0.0 dhll.com
 0.0.0.0 dhlm.com
 0.0.0.0 dhln.com
-0.0.0.0 dhlo.com
 0.0.0.0 dhlp.com
-0.0.0.0 dhlq.com
 0.0.0.0 dhlr.com
 0.0.0.0 dhlt.com
 0.0.0.0 dhlu.com
 0.0.0.0 dhlv.com
-0.0.0.0 dhlw.com
 0.0.0.0 dhlx.com
-0.0.0.0 dhly.com
 0.0.0.0 dhlz.com
 0.0.0.0 dhm.com
 0.0.0.0 dhn.com
@@ -70,7 +65,6 @@
 0.0.0.0 dho.com
 0.0.0.0 dhp.com
 0.0.0.0 dhul.com
-0.0.0.0 dhyl.com
 0.0.0.0 dhzl.com
 0.0.0.0 dihl.com
 0.0.0.0 dil.com
@@ -82,17 +76,13 @@
 0.0.0.0 dlhl.com
 0.0.0.0 dll.com
 0.0.0.0 dnhl.com
-0.0.0.0 dnl.com
 0.0.0.0 drhl.com
 0.0.0.0 dshl.com
 0.0.0.0 duhl.com
 0.0.0.0 dul.com
 0.0.0.0 dxhl.com
 0.0.0.0 dxl.com
-0.0.0.0 dyhl.com
 0.0.0.0 dyl.com
-0.0.0.0 dzhl.com
-0.0.0.0 dzl.com
 0.0.0.0 edhl.com
 0.0.0.0 ehl.com
 0.0.0.0 elhl.com
@@ -107,6 +97,6 @@
 0.0.0.0 sdhl.com
 0.0.0.0 shl.com
 0.0.0.0 thl.com
-0.0.0.0 xdhl.com
 0.0.0.0 xhl.com
+0.0.0.0 xn--dh-zoa.com
 0.0.0.0 xn--hl-pss.com

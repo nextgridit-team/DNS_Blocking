@@ -1,6 +1,6 @@
 # Zendesk Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: zendesk.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -17,22 +17,18 @@
 0.0.0.0 sendesk.com
 0.0.0.0 tendesk.com
 0.0.0.0 xendesk.com
-0.0.0.0 xn--endesk-opb.com
 0.0.0.0 xn--zedesk-xt7b.com
-0.0.0.0 xn--zendes-1bb.com
-0.0.0.0 xn--zendes-ui8d.com
 0.0.0.0 xn--zendsk-eva.com
 0.0.0.0 z.endesk.com
-0.0.0.0 zandesk.com
 0.0.0.0 zcndesk.com
 0.0.0.0 zebdesk.com
 0.0.0.0 zedesk.com
+0.0.0.0 zednesk.com
 0.0.0.0 zeendesk.com
 0.0.0.0 zeldesk.com
 0.0.0.0 zemdesk.com
 0.0.0.0 zen-desk.com
 0.0.0.0 zenbesk.com
-0.0.0.0 zendask.com
 0.0.0.0 zendcsk.com
 0.0.0.0 zenddesk.com
 0.0.0.0 zendeck.com
@@ -40,26 +36,23 @@
 0.0.0.0 zendek.com
 0.0.0.0 zendeks.com
 0.0.0.0 zendes.com
-0.0.0.0 zendesc.com
 0.0.0.0 zendesj.com
 0.0.0.0 zendesk3.com
+0.0.0.0 zendeske.com
 0.0.0.0 zendesks.com
-0.0.0.0 zendesl.com
+0.0.0.0 zendeskz.com
 0.0.0.0 zendessk.com
+0.0.0.0 zendexk.com
 0.0.0.0 zendezk.com
 0.0.0.0 zendisk.com
-0.0.0.0 zendrsk.com
 0.0.0.0 zendsk.com
 0.0.0.0 zendusk.com
 0.0.0.0 zenedsk.com
 0.0.0.0 zenesk.com
 0.0.0.0 zenfesk.com
-0.0.0.0 zenndesk.com
-0.0.0.0 zensesk.com
 0.0.0.0 zeodesk.com
+0.0.0.0 zerdesk.com
 0.0.0.0 zindesk.com
 0.0.0.0 zndesk.com
-0.0.0.0 znedesk.com
 0.0.0.0 zondesk.com
 0.0.0.0 zundesk.com
-0.0.0.0 zzendesk.com

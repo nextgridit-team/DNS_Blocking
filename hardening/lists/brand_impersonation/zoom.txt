@@ -1,17 +1,18 @@
 # Zoom Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: zoom.us
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
+0.0.0.0 2oom.us
 0.0.0.0 2zoom.us
 0.0.0.0 3oom.us
-0.0.0.0 3zoom.us
 0.0.0.0 aoom.us
 0.0.0.0 azoom.us
 0.0.0.0 eoom.us
 0.0.0.0 ezoom.us
+0.0.0.0 goom.us
 0.0.0.0 gzoom.us
 0.0.0.0 hoom.us
 0.0.0.0 hzoom.us
@@ -31,45 +32,38 @@
 0.0.0.0 z.oom.us
 0.0.0.0 z00m.us
 0.0.0.0 z0om.us
-0.0.0.0 z0oom.us
 0.0.0.0 z9om.us
 0.0.0.0 zaoom.us
 0.0.0.0 zhoom.us
 0.0.0.0 ziom.us
 0.0.0.0 zioom.us
-0.0.0.0 zo-om.us
+0.0.0.0 zloom.us
 0.0.0.0 zo0m.us
-0.0.0.0 zo0om.us
 0.0.0.0 zoem.us
 0.0.0.0 zogm.us
+0.0.0.0 zoim.us
 0.0.0.0 zom.us
 0.0.0.0 zomm.us
 0.0.0.0 zomo.us
 0.0.0.0 zoo.us
-0.0.0.0 zoo0m.us
 0.0.0.0 zooim.us
 0.0.0.0 zook.us
 0.0.0.0 zookm.us
 0.0.0.0 zool.us
 0.0.0.0 zoom-us.com
 0.0.0.0 zoom1.us
-0.0.0.0 zoom2.us
 0.0.0.0 zooma.us
 0.0.0.0 zoome.us
 0.0.0.0 zoomi.us
 0.0.0.0 zoomk.us
-0.0.0.0 zooml.us
 0.0.0.0 zoomm.us
-0.0.0.0 zoomn.us
 0.0.0.0 zoomo.us
-0.0.0.0 zoomr.us
 0.0.0.0 zooms.us
 0.0.0.0 zoomu.us
 0.0.0.0 zoomus.com
 0.0.0.0 zoomus.us
 0.0.0.0 zoomv.us
 0.0.0.0 zoomx.us
-0.0.0.0 zoomy.us
 0.0.0.0 zoomz.us
 0.0.0.0 zoon.us
 0.0.0.0 zoonm.us
@@ -79,10 +73,10 @@
 0.0.0.0 zoop.us
 0.0.0.0 zoopm.us
 0.0.0.0 zoor.us
-0.0.0.0 zoorm.us
-0.0.0.0 zoorn.us
+0.0.0.0 zopm.us
 0.0.0.0 zopom.us
 0.0.0.0 zoum.us
 0.0.0.0 zpom.us
 0.0.0.0 zsoom.us
+0.0.0.0 zxoom.us
 0.0.0.0 zzoom.us

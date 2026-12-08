@@ -1,6 +1,6 @@
 # Venmo Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: venmo.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -8,13 +8,12 @@
 0.0.0.0 cenmo.com
 0.0.0.0 cvenmo.com
 0.0.0.0 enmo.com
-0.0.0.0 fenmo.com
 0.0.0.0 genmo.com
-0.0.0.0 renmo.com
 0.0.0.0 tenmo.com
 0.0.0.0 uemmo.com
 0.0.0.0 uenmo.com
 0.0.0.0 uenno.com
+0.0.0.0 v3nmo.com
 0.0.0.0 vanmo.com
 0.0.0.0 vcmmo.com
 0.0.0.0 ve.nmo.com
@@ -31,32 +30,34 @@
 0.0.0.0 venko.com
 0.0.0.0 venlo.com
 0.0.0.0 venm.com
+0.0.0.0 venm0.com
 0.0.0.0 venma.com
 0.0.0.0 venme.com
 0.0.0.0 venmi.com
+0.0.0.0 venmk.com
+0.0.0.0 venml.com
 0.0.0.0 venmmo.com
 0.0.0.0 venmno.com
-0.0.0.0 venmo0.com
 0.0.0.0 venmob.com
 0.0.0.0 venmoc.com
 0.0.0.0 venmocom.com
 0.0.0.0 venmoe.com
 0.0.0.0 venmoh.com
+0.0.0.0 venmoi.com
 0.0.0.0 venmom.com
 0.0.0.0 venmon.com
 0.0.0.0 venmoo.com
 0.0.0.0 venmor.com
 0.0.0.0 venmos.com
 0.0.0.0 venmou.com
+0.0.0.0 venmow.com
 0.0.0.0 venmox.com
 0.0.0.0 venmp.com
-0.0.0.0 venmu.com
 0.0.0.0 vennmo.com
 0.0.0.0 vennno.com
 0.0.0.0 venno.com
 0.0.0.0 veno.com
 0.0.0.0 venom.com
-0.0.0.0 venoo.com
 0.0.0.0 venpo.com
 0.0.0.0 venrno.com
 0.0.0.0 venro.com
@@ -66,15 +67,12 @@
 0.0.0.0 vernno.com
 0.0.0.0 verno.com
 0.0.0.0 verro.com
-0.0.0.0 vinmo.com
 0.0.0.0 vnemo.com
 0.0.0.0 vnmo.com
-0.0.0.0 vonmo.com
 0.0.0.0 vrnmo.com
 0.0.0.0 vunmo.com
 0.0.0.0 vvenmo.com
 0.0.0.0 vwnmo.com
-0.0.0.0 wenmo.com
 0.0.0.0 xn--vemo-m2a.com
 0.0.0.0 xn--venm-oqa.com
 0.0.0.0 xn--venn-jra.com

@@ -1,29 +1,25 @@
 # PayPal Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-06-07 07:58:35 UTC
+# Generated: 2026-12-08 15:20:01 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: paypal.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
 0.0.0.0 0aypal.com
-0.0.0.0 0paypal.com
 0.0.0.0 apypal.com
 0.0.0.0 aypal.com
 0.0.0.0 laypal.com
 0.0.0.0 lpaypal.com
 0.0.0.0 maypal.com
-0.0.0.0 mpaypal.com
 0.0.0.0 oaypal.com
 0.0.0.0 opaypal.com
 0.0.0.0 p.aypal.com
 0.0.0.0 p0aypal.com
-0.0.0.0 pa6pal.com
 0.0.0.0 pa7pal.com
 0.0.0.0 pa9pal.com
 0.0.0.0 paapal.com
 0.0.0.0 paaypal.com
 0.0.0.0 pagpal.com
-0.0.0.0 pagypal.com
 0.0.0.0 pahpal.com
 0.0.0.0 pahypal.com
 0.0.0.0 paipal.com
@@ -36,16 +32,13 @@
 0.0.0.0 patypal.com
 0.0.0.0 paupal.com
 0.0.0.0 pauypal.com
-0.0.0.0 pawypal.com
 0.0.0.0 paxpal.com
 0.0.0.0 pay-pal.com
 0.0.0.0 pay.pal.com
 0.0.0.0 pay0al.com
-0.0.0.0 pay6pal.com
 0.0.0.0 payal.com
 0.0.0.0 payapal.com
 0.0.0.0 payapl.com
-0.0.0.0 paygpal.com
 0.0.0.0 payhpal.com
 0.0.0.0 paylal.com
 0.0.0.0 paylpal.com
@@ -61,19 +54,18 @@
 0.0.0.0 paypad.com
 0.0.0.0 paypah.com
 0.0.0.0 paypak.com
-0.0.0.0 paypal0.com
 0.0.0.0 paypal1.com
 0.0.0.0 paypal3.com
-0.0.0.0 paypal8.com
-0.0.0.0 paypal9.com
 0.0.0.0 paypala.com
 0.0.0.0 paypalb.com
 0.0.0.0 paypalc.com
+0.0.0.0 paypalcom.com
 0.0.0.0 paypale.com
 0.0.0.0 paypali.com
 0.0.0.0 paypalk.com
 0.0.0.0 paypall.com
 0.0.0.0 paypalm.com
+0.0.0.0 paypaln.com
 0.0.0.0 paypalo.com
 0.0.0.0 paypalp.com
 0.0.0.0 paypals.com
@@ -81,6 +73,7 @@
 0.0.0.0 paypalv.com
 0.0.0.0 paypalx.com
 0.0.0.0 paypaly.com
+0.0.0.0 paypalz.com
 0.0.0.0 paypam.com
 0.0.0.0 paypan.com
 0.0.0.0 paypao.com
@@ -95,7 +88,6 @@
 0.0.0.0 paypl.com
 0.0.0.0 paypla.com
 0.0.0.0 payplal.com
-0.0.0.0 paypoal.com
 0.0.0.0 paypol.com
 0.0.0.0 payppal.com
 0.0.0.0 paypqal.com
@@ -103,10 +95,8 @@
 0.0.0.0 paypsal.com
 0.0.0.0 paypsl.com
 0.0.0.0 paypul.com
-0.0.0.0 paypwal.com
 0.0.0.0 paypwl.com
 0.0.0.0 paypyal.com
-0.0.0.0 paypyl.com
 0.0.0.0 paypzl.com
 0.0.0.0 payqal.com
 0.0.0.0 payral.com
@@ -117,9 +107,9 @@
 0.0.0.0 payxal.com
 0.0.0.0 payxpal.com
 0.0.0.0 payypal.com
+0.0.0.0 pcypal.com
 0.0.0.0 peypal.com
 0.0.0.0 piypal.com
-0.0.0.0 playpal.com
 0.0.0.0 poaypal.com
 0.0.0.0 poypal.com
 0.0.0.0 ppaypal.com
@@ -130,11 +120,9 @@
 0.0.0.0 puypal.com
 0.0.0.0 pwaypal.com
 0.0.0.0 pwypal.com
-0.0.0.0 pyapal.com
 0.0.0.0 pyaypal.com
 0.0.0.0 pypal.com
 0.0.0.0 pyypal.com
-0.0.0.0 pzaypal.com
 0.0.0.0 pzypal.com
 0.0.0.0 qaypal.com
 0.0.0.0 raypal.com
@@ -150,7 +138,6 @@
 0.0.0.0 xn--papal-ouc.com
 0.0.0.0 xn--papal-rva.com
 0.0.0.0 xn--papal-wec.com
-0.0.0.0 xn--papal-yg2b.com
 0.0.0.0 xn--papl-2na8p.com
 0.0.0.0 xn--papl-doa6o.com
 0.0.0.0 xn--payal-1tb.com
