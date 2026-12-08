@@ -736,6 +736,36 @@ def render_llms_full(index: Dict[str, Any]) -> str:
     lines.extend(
         [
             "",
+            "## Requesting a domain addition",
+            "",
+            "Additions are submitted as a pull request against `scripts/custom_domains.json`, "
+            "which is the source configuration the publisher generates the services, security "
+            "and RPZ outputs from.",
+            "",
+            "Use the detailed format, with a registrable domain (`example.com`, not "
+            "`www.example.com`) and an existing category:",
+            "",
+            "```json",
+            "{",
+            '  "example_service": {',
+            '    "category": "social_network",',
+            '    "name": "Example Service",',
+            '    "domains": ["example.com"]',
+            "  }",
+            "}",
+            "```",
+            "",
+            "- Confirm the domain is owned or operated by the requested service, and give the "
+            "reason it belongs in the list.",
+            "- Include only domains that serve that service: no shared infrastructure, no "
+            "unrelated lookalikes, no broad provider domains.",
+            "- Edit the source JSON only. Generated files under `services/`, `security/` and "
+            "`rpz/` are rebuilt by the update workflow, and the drift test rejects hand edits.",
+            "- Run `python3 -m pytest -q` and `git diff --check` locally, and record in the pull "
+            "request what you ran.",
+            "",
+            "Review covers ownership, scope, false-positive risk and the generated output.",
+            "",
             "## Structured repo index",
             "",
             "For a machine-readable JSON summary, use:",

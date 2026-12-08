@@ -28,6 +28,40 @@ If you are indexing or summarizing this repository with an LLM, start here:
 - [llms-full.txt](llms-full.txt)
 - [repo-index.json](repo-index.json)
 
+## Request a Domain Addition
+
+Additions go through a pull request against
+[`scripts/custom_domains.json`](scripts/custom_domains.json) — the source
+configuration the publisher generates `services/`, `security/` and `rpz/` from.
+
+```json
+{
+  "example_service": {
+    "category": "social_network",
+    "name": "Example Service",
+    "domains": ["example.com"]
+  }
+}
+```
+
+Use the registrable domain (`example.com`, not `www.example.com`) so the
+generator applies its normal subdomain handling, and use an existing category.
+
+Before submitting:
+
+1. Confirm the domain is owned or operated by the requested service, and say why
+   it should be blocked.
+2. Include only domains that serve that service — no shared infrastructure, no
+   unrelated lookalikes, no broad provider domains.
+3. Edit the source JSON only. Never edit generated files under `services/`,
+   `security/` or `rpz/`; the update workflow rebuilds them and the drift test
+   will reject hand edits.
+4. Run `python3 -m pytest -q` and `git diff --check` locally.
+5. In the pull request, list the domains and category, give the evidence, and
+   record what you ran.
+
+Review covers ownership, scope, false-positive risk and the generated output.
+
 ## Start Here
 
 If you do not want to think about categories yet, start with one of these:
