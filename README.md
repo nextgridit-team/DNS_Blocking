@@ -20,6 +20,74 @@ This repo now ships:
 - Unbound-ready RPZ zone files
 - optional brand-impersonation and live-impersonation hardening layers
 
+## Watch The Walkthrough
+
+A 21-second screen recording of a real shell session against these published
+feeds: read the build date, add the URL once, check a host, roll back. It uses
+only reserved `example.*` hostnames and read-only requests.
+
+[![Terminal walkthrough: subscribe, verify, roll back](docs/media/walkthrough-poster.png)](docs/media/walkthrough.mp4)
+
+- Video: [`docs/media/walkthrough.mp4`](docs/media/walkthrough.mp4) — H.264,
+  1024×600, 21 s, 56 KB. Silent by design: every instruction is on-screen text,
+  light grey on a near-black background (about 15:1 contrast).
+- Diagram: [`docs/media/subscription-flow.svg`](docs/media/subscription-flow.svg)
+  — scalable, with a `<title>`/`<desc>` summary for screen readers and a written
+  text alternative in [Subscription Flow](#subscription-flow).
+
+## Quick Start
+
+One feed, one client, about a minute:
+
+1. Pick a single recommended URL from [Start Here](#start-here). Every feed
+   lives under the same stable base,
+   `https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main`,
+   so only the path changes between profiles.
+2. Paste it into one client: Pi-hole → `Settings` → `Blocklists`; AdGuard Home
+   → `Filters` → `DNS blocklists`; Unbound → an RPZ `zone` line.
+3. Confirm it arrived: `curl -fsSL "<url>" | head -3` prints the build date, and
+   `curl -fsSL "<url>" | grep -c '^0\.0\.0\.0 '` counts the entries you are
+   actually serving.
+
+Nothing in this guide writes to a resolver for you, and no step needs write
+access to this repository.
+
+## Stable URLs And Rollback
+
+Two shapes, one tree:
+
+| Mode | URL shape | Serves |
+|------|-----------|--------|
+| Latest | the base above plus `<layer>/<path>` | whatever the last daily build published |
+| Frozen | the same path with `main` replaced by a commit SHA | exactly one build, unchanged forever |
+
+- **Nothing moves.** Published URLs stay valid; a new daily build changes the
+  bytes behind the `main` URL, never its address. Subscribers keep working
+  without any action.
+- **Roll back by pinning.** Swap the client's URL for the previous commit's
+  version of the same path (for example
+  [url_shortener.txt at 715050669](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/715050669/services/categories/url_shortener.txt))
+  and update the client. That copy keeps serving after any later rebuild.
+- **Unsubscribe.** Remove the URL from the client and run its update step once
+  (gravity, in Pi-hole). Nothing else on the client changes.
+
+## Subscription Flow
+
+Text alternative for the diagram above:
+
+1. **Publisher** — GitHub Actions builds and validates `services/`, `security/`
+   and `rpz/` daily on the `main` branch. The feed is committed, not served
+   live.
+2. **Stable URLs** — the `main` URL always points at the newest build; a
+   commit-pinned URL points at one frozen build. Neither address ever changes.
+3. **Resolver** — Pi-hole, AdGuard Home or Unbound subscribes to one of those
+   URLs and refreshes it on its own schedule.
+4. **Verify** — the feed header carries its generation date, and any hostname
+   can be checked against the downloaded file with a single `grep`.
+5. **Roll back** — switch to a pinned URL, or remove the URL and refresh once.
+   Clients keep seeing the resolver's current answer throughout.
+
+
 ## Machine-Readable Docs
 
 If you are indexing or summarizing this repository with an LLM, start here:
@@ -87,22 +155,16 @@ Quality and validation reports:
 - [security/quality_report.json](security/quality_report.json)
 - [rpz/quality_report.json](rpz/quality_report.json)
 
-## Install In 60 Seconds
+## Per-Client Details
 
-### Pi-hole
-1. Go to `Settings` → `Blocklists`
-2. Paste one of the raw URLs above
-3. Save and run gravity
+The three-step path is in [Quick Start](#quick-start); these are the exact
+screens and files each client wants.
 
-### AdGuard Home
-1. Go to `Filters` → `DNS blocklists`
-2. Add a custom blocklist
-3. Paste one of the raw URLs above
-
-### Unbound
-1. Use the RPZ profile or category file under [rpz](rpz/README.md)
-2. Include it from your RPZ config
-3. Reload Unbound
+- **Pi-hole** — `Settings` → `Blocklists` → add the URL → save → run gravity.
+- **AdGuard Home** — `Filters` → `DNS blocklists` → add a custom list → paste
+  the URL → save.
+- **Unbound** — take the RPZ profile or category file from [rpz](rpz/README.md),
+  include it from your RPZ config as a `zone`, and reload.
 
 ## What’s Included
 

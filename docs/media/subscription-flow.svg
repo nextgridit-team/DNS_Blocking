@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470"
+     role="img" aria-labelledby="flowTitle flowDesc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <title id="flowTitle">How a DNS Blocking feed reaches your resolver, and how to roll back</title>
+  <desc id="flowDesc">Left to right: the daily publisher builds and validates the lists on GitHub Actions and commits them.
+  Two stable raw URLs point at the same tree: the main branch URL always serves the latest build, and a commit-pinned URL
+  serves one frozen build forever. A resolver such as Pi-hole, AdGuard Home or Unbound subscribes to one of those URLs.
+  Rolling back means either swapping to the pinned URL or removing the URL and updating gravity once.</desc>
+
+  <rect x="0" y="0" width="860" height="470" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrowDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Publisher -->
+  <rect x="20" y="55" width="200" height="160" rx="10" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+  <text x="34" y="83" font-size="14" font-weight="700" fill="#1e1b4b">1. Publisher</text>
+  <text x="34" y="108" font-size="12" fill="#1e1b4b">GitHub Actions, daily</text>
+  <text x="34" y="128" font-size="12" fill="#1e1b4b">builds and validates</text>
+  <text x="34" y="148" font-size="12" fill="#1e1b4b">services/ security/ rpz/</text>
+  <text x="34" y="176" font-size="11" fill="#4338ca">commits the result</text>
+  <text x="34" y="192" font-size="11" fill="#4338ca">to the main branch</text>
+
+  <!-- 2. Stable URLs -->
+  <rect x="290" y="55" width="290" height="160" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="304" y="83" font-size="14" font-weight="700" fill="#14532d">2. Stable feed URLs</text>
+  <text x="304" y="108" font-size="12" fill="#14532d">latest build:</text>
+  <text x="304" y="126" font-size="11" fill="#166534">.../DNS_Blocking/main/&lt;path&gt;</text>
+  <text x="304" y="152" font-size="12" fill="#14532d">frozen build:</text>
+  <text x="304" y="170" font-size="11" fill="#166534">.../DNS_Blocking/&lt;commit&gt;/&lt;path&gt;</text>
+  <text x="304" y="196" font-size="11" fill="#166534">URLs never change; only the</text>
+  <text x="304" y="210" font-size="11" fill="#166534">bytes behind them do.</text>
+
+  <!-- 3. Resolver -->
+  <rect x="640" y="55" width="200" height="160" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="654" y="83" font-size="14" font-weight="700" fill="#7c2d12">3. Your resolver</text>
+  <text x="654" y="108" font-size="12" fill="#7c2d12">Pi-hole</text>
+  <text x="654" y="128" font-size="12" fill="#7c2d12">AdGuard Home</text>
+  <text x="654" y="148" font-size="12" fill="#7c2d12">Unbound (RPZ)</text>
+  <text x="654" y="176" font-size="11" fill="#9a3412">subscribe once, then</text>
+  <text x="654" y="192" font-size="11" fill="#9a3412">refresh on a schedule</text>
+
+  <line x1="220" y1="135" x2="284" y2="135" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="135" x2="634" y2="135" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4. Verify -->
+  <rect x="20" y="285" width="270" height="125" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="34" y="313" font-size="14" font-weight="700" fill="#0f172a">4. Verify before you trust it</text>
+  <text x="34" y="337" font-size="12" fill="#0f172a">curl -fsSL "$FEED" | head -4</text>
+  <text x="34" y="357" font-size="12" fill="#0f172a">grep -c '^0.0.0.0 ' feed.txt</text>
+  <text x="34" y="381" font-size="11" fill="#475569">the header carries the build</text>
+  <text x="34" y="397" font-size="11" fill="#475569">date; any host is one grep away.</text>
+  <line x1="230" y1="285" x2="352" y2="219" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+
+  <!-- 5. Roll back -->
+  <rect x="330" y="285" width="300" height="125" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="344" y="313" font-size="14" font-weight="700" fill="#78350f">5. Roll back</text>
+  <text x="344" y="337" font-size="12" fill="#78350f">pin the previous commit URL, or</text>
+  <text x="344" y="357" font-size="12" fill="#78350f">remove the URL, run gravity once</text>
+  <text x="344" y="381" font-size="11" fill="#92400e">no other state changes; the pinned</text>
+  <text x="344" y="397" font-size="11" fill="#92400e">copy keeps serving after rollback.</text>
+  <line x1="480" y1="285" x2="447" y2="219" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowDash)"/>
+
+  <!-- Clients -->
+  <rect x="660" y="285" width="180" height="125" rx="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="674" y="313" font-size="14" font-weight="700" fill="#4c1d95">Clients</text>
+  <text x="674" y="337" font-size="12" fill="#4c1d95">see the resolver's</text>
+  <text x="674" y="357" font-size="12" fill="#4c1d95">current answer,</text>
+  <text x="674" y="377" font-size="12" fill="#4c1d95">never the feed.</text>
+  <line x1="740" y1="219" x2="740" y2="279" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="20" y="445" font-size="11" fill="#475569">Feeds are plain text; nothing in this flow writes to a resolver. Text alternative: README.md, "Subscription flow".</text>
+</svg>
