@@ -67,6 +67,18 @@ def test_extract_domains_from_urlhaus_skips_comment_banner():
     assert generator.extract_domains_from_urlhaus(csv_text) == {"innercoupon.foam-take.in.net"}
 
 
+def test_public_policy_excludes_only_the_github_apex():
+    services = make_services()
+    for name, group in (("urlhaus", "malware"), ("blp_tracking", "tracking")):
+        services[name]["group"] = group
+        services[name]["domains"].update({"github.com", "fixture.github.com", "other.example"})
+
+    generator.apply_source_policies(services, generator.load_source_policies())
+
+    for service in services.values():
+        assert service["domains"] == {"fixture.github.com", "other.example"}
+
+
 def test_apply_source_policies_filters_suffixes_and_sets_exact_mode():
     services = make_services()
     services["netflix"]["group"] = "streaming"

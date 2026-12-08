@@ -9,7 +9,7 @@
     "min_baseline_count_for_delta": 5,
     "required": true,
     "min_entries": 0,
-    "exclude_exact": [],
+    "exclude_exact": ["github.com"],
     "exclude_suffix": [],
     "required_domains": []
   },
