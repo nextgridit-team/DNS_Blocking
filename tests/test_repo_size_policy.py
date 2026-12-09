@@ -37,6 +37,16 @@ MAX_AUTHORED_BYTES = 2 * 1024 * 1024
 #: Roots the pipeline writes. Everything else counts as authored content.
 GENERATED_ROOTS = ("services/", "security/", "rpz/", "tunneling/", "hardening/")
 
+#: Generated files that live at the repo root rather than inside a layer root.
+#: They are written by the build, so they are held to a size ceiling instead of
+#: the authored-content budget.
+GENERATED_FILES = ("feed_inventory.json",)
+
+#: Ceiling for one generated root-level report. The per-feed inventory lists
+#: every published feed with its checksum (~0.6 MiB at 1,400 feeds); a jump past
+#: this means someone dumped a tree into it.
+MAX_GENERATED_FILE_BYTES = 2 * 1024 * 1024
+
 #: Raw-URL shape the README hands to Pi-hole, AdGuard and Unbound users.
 RAW_URL = re.compile(r"https://raw\.githubusercontent\.com/[^/\s]+/[^/\s]+/[^/\s]+/([^\s)\]]+)")
 
@@ -86,7 +96,7 @@ def test_authored_content_stays_within_budget():
     authored = {
         path: size
         for path, size in _tracked_files().items()
-        if not path.startswith(GENERATED_ROOTS)
+        if not path.startswith(GENERATED_ROOTS) and path not in GENERATED_FILES
     }
     total = sum(authored.values())
     assert total <= MAX_AUTHORED_BYTES, (
@@ -114,3 +124,13 @@ def test_generated_feeds_are_still_tracked():
 def test_readme_raw_urls_resolve_to_tracked_files(url_path: str):
     tracked = _tracked_files()
     assert url_path in tracked, f"README publishes {url_path}, which is not in the tree"
+
+
+def test_generated_root_reports_stay_within_their_ceiling():
+    tracked = _tracked_files()
+    oversized = {
+        path: tracked[path]
+        for path in GENERATED_FILES
+        if path in tracked and tracked[path] > MAX_GENERATED_FILE_BYTES
+    }
+    assert not oversized, f"generated report too large: {oversized}"

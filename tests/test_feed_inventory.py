@@ -1,0 +1,372 @@
+"""Offline fixtures for the published-feed inventory.
+
+These tests never touch the network or the live tree: every feed, quality report
+and previous inventory is synthesised under ``tmp_path`` so the behaviour that
+matters on a bad upstream day is reproducible.
+"""
+
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import hashlib
+import json
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import feed_inventory  # noqa: E402
+
+
+NOW = datetime(2026, 12, 9, 1, 55, tzinfo=timezone.utc)
+
+
+def write_feed(root: Path, relative: str, *, generated: datetime, domains) -> Path:
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# Title: synthetic fixture",
+        f"# Generated: {generated.strftime('%Y-%m-%d %H:%M:%S')} UTC",
+        "# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains",
+        "",
+    ]
+    lines.extend(f"0.0.0.0 {domain}" for domain in domains)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def report_for(files, *, profile="services", unavailable=None):
+    return {
+        "generated_at": "2026-12-09T01:50:00+00:00",
+        "profile": profile,
+        "status": "passed",
+        "unavailable_sources": unavailable or [],
+        "summary": {"files_checked": len(files), "issues": 0, "total_domains": 0},
+        "files": files,
+        "issues": [],
+    }
+
+
+def file_entry(relative, *, group, service, count):
+    return {
+        "path": relative,
+        "profile": "services",
+        "kind": "service",
+        "group": group,
+        "service": service,
+        "domain_count": count,
+        "baseline_count": count,
+        "delta_pct": 0.0,
+    }
+
+
+def build(root, reports, *, previous=None, required=None, max_age_days=1.0):
+    return feed_inventory.build_inventory(
+        reports,
+        root=root,
+        previous=previous,
+        now=NOW,
+        max_age_days=max_age_days,
+        required_by_service=required or {},
+    )
+
+
+def rows_by_path(payload):
+    return {row["path"]: row for row in payload["feeds"]}
+
+
+def test_one_stale_required_feed_is_visible_while_its_sibling_succeeds(tmp_path):
+    write_feed(
+        tmp_path,
+        "services/lists/tracking/frozen.txt",
+        generated=NOW - timedelta(days=184),
+        domains=["example-frozen.invalid"],
+    )
+    write_feed(
+        tmp_path,
+        "services/lists/tracking/live.txt",
+        generated=NOW - timedelta(minutes=5),
+        domains=["example-live.invalid", "example-live-2.invalid"],
+    )
+    reports = [
+        report_for(
+            [
+                file_entry("services/lists/tracking/frozen.txt", group="tracking", service="frozen", count=1),
+                file_entry("services/lists/tracking/live.txt", group="tracking", service="live", count=2),
+            ]
+        )
+    ]
+
+    payload = build(tmp_path, reports, required={"frozen": True, "live": True})
+    rows = rows_by_path(payload)
+
+    frozen = rows["services/lists/tracking/frozen.txt"]
+    live = rows["services/lists/tracking/live.txt"]
+
+    assert frozen["status"] == "published"
+    assert frozen["freshness"] == "stale"
+    assert frozen["fresh"] is False
+    assert frozen["required"] is True
+    assert frozen["age_days"] > 180
+
+    assert live["freshness"] == "fresh"
+    assert live["fresh"] is True
+    assert live["entries"] == 2
+
+    summary = payload["summary"]
+    assert summary["feeds"] == 2
+    assert summary["stale"] == 1
+    assert summary["stale_required"] == 1
+    assert summary["stale_required_paths"] == ["services/lists/tracking/frozen.txt"]
+    assert summary["all_fresh"] is False
+
+
+def test_failed_optional_provider_keeps_last_good_bytes_and_retrieval_date(tmp_path):
+    relative = "services/lists/security/optional.txt"
+    feed = write_feed(
+        tmp_path,
+        relative,
+        generated=NOW - timedelta(days=3),
+        domains=["example-retained.invalid"],
+    )
+    good_checksum = feed_inventory.sha256_file(feed)
+    good_bytes = feed.stat().st_size
+
+    previous = {
+        "schema_version": 1,
+        "feeds": [
+            {
+                "path": relative,
+                "profile": "services",
+                "kind": "service",
+                "group": "security",
+                "service": "optional",
+                "entries": 1,
+                "bytes": good_bytes,
+                "sha256": good_checksum,
+                "published_at": "2026-12-06 01:50:00 UTC",
+                "retrieved_at": "2026-12-06 01:50:00 UTC",
+                "freshness": "fresh",
+                "fresh": True,
+                "required": False,
+                "status": "published",
+                "source_urls": [],
+            }
+        ],
+    }
+    reports = [
+        report_for(
+            [file_entry(relative, group="security", service="optional", count=1)],
+            unavailable=[
+                {
+                    "service": "optional",
+                    "url": "https://feeds.example.invalid/optional.txt?auth=super-secret",
+                    "reason": "Read timed out",
+                }
+            ],
+        )
+    ]
+
+    payload = build(tmp_path, reports, previous=previous, required={"optional": False})
+    row = rows_by_path(payload)[relative]
+
+    assert row["status"] == "retained"
+    assert row["sha256"] == good_checksum, "retained row must describe the bytes on disk"
+    assert row["bytes"] == good_bytes
+    assert row["retrieved_at"] == "2026-12-06 01:50:00 UTC", "retrieval must not advance"
+    assert row["retained_since"] == "2026-12-06 01:50:00 UTC"
+    assert row["retained_reason"] == "Read timed out"
+    assert row["freshness"] == "stale"
+    assert row["required"] is False
+    assert row["source_urls"] == ["https://feeds.example.invalid/optional.txt"]
+    assert payload["summary"]["retained"] == 1
+    assert "super-secret" not in json.dumps(payload)
+
+
+def test_recovery_is_reported_on_the_next_successful_update(tmp_path):
+    relative = "services/lists/security/optional.txt"
+    write_feed(
+        tmp_path,
+        relative,
+        generated=NOW - timedelta(days=3),
+        domains=["example-retained.invalid"],
+    )
+    reports = [
+        report_for(
+            [file_entry(relative, group="security", service="optional", count=1)],
+            unavailable=[
+                {
+                    "service": "optional",
+                    "url": "https://feeds.example.invalid/optional.txt",
+                    "reason": "Read timed out",
+                }
+            ],
+        )
+    ]
+    retained_payload = build(
+        tmp_path, reports, required={"optional": False}, max_age_days=1.0
+    )
+    maintained = rows_by_path(retained_payload)[relative]
+    assert maintained["status"] == "retained"
+
+    # The provider comes back: the file is rewritten this run.
+    feed = write_feed(
+        tmp_path,
+        relative,
+        generated=NOW - timedelta(minutes=4),
+        domains=["example-retained.invalid", "example-new.invalid"],
+    )
+    recovered_reports = [
+        report_for([file_entry(relative, group="security", service="optional", count=2)])
+    ]
+    recovered_payload = build(
+        tmp_path,
+        recovered_reports,
+        previous=retained_payload,
+        required={"optional": False},
+    )
+    recovered = rows_by_path(recovered_payload)[relative]
+
+    assert recovered["status"] == "published"
+    assert recovered["entries"] == 2
+    assert recovered["sha256"] == feed_inventory.sha256_file(feed)
+    assert recovered["sha256"] != maintained["sha256"]
+    assert recovered["retrieved_at"] == "2026-12-09 01:55:00 UTC"
+    assert "retained_since" not in recovered
+    assert "retained_reason" not in recovered
+    assert recovered["freshness"] == "fresh"
+    assert recovered_payload["summary"]["retained"] == 0
+    assert recovered_payload["summary"]["published"] == 1
+
+
+def test_feed_that_vanished_is_listed_as_missing(tmp_path):
+    previous = {
+        "schema_version": 1,
+        "feeds": [
+            {
+                "path": "services/lists/gone/feed.txt",
+                "profile": "services",
+                "kind": "service",
+                "group": "gone",
+                "service": "gone",
+                "entries": 10,
+                "bytes": 100,
+                "sha256": "0" * 64,
+                "published_at": "2026-12-06 01:50:00 UTC",
+                "retrieved_at": "2026-12-06 01:50:00 UTC",
+                "freshness": "fresh",
+                "fresh": True,
+                "required": True,
+                "status": "published",
+                "source_urls": [],
+            }
+        ],
+    }
+    payload = build(tmp_path, [report_for([])], previous=previous)
+    row = rows_by_path(payload)["services/lists/gone/feed.txt"]
+
+    assert row["status"] == "missing"
+    assert row["sha256"] is None
+    assert row["fresh"] is False
+    assert payload["summary"]["missing"] == 1
+
+
+def test_checksum_matches_published_bytes(tmp_path):
+    relative = "services/lists/tracking/live.txt"
+    feed = write_feed(
+        tmp_path, relative, generated=NOW, domains=["example-live.invalid"]
+    )
+    payload = build(
+        tmp_path,
+        [report_for([file_entry(relative, group="tracking", service="live", count=1)])],
+    )
+    row = rows_by_path(payload)[relative]
+
+    assert row["sha256"] == hashlib.sha256(feed.read_bytes()).hexdigest()
+    assert row["bytes"] == feed.stat().st_size
+    assert row["published_at"] == NOW.strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
+def test_retained_feed_without_previous_inventory_dates_from_its_own_bytes(tmp_path):
+    """First run under the inventory: a retained feed still reports its real age."""
+    relative = "services/lists/malware/frozen.txt"
+    write_feed(
+        tmp_path,
+        relative,
+        generated=NOW - timedelta(days=48),
+        domains=["example-frozen.invalid"],
+    )
+    reports = [
+        report_for(
+            [file_entry(relative, group="malware", service="frozen", count=1)],
+            unavailable=[
+                {
+                    "service": "frozen",
+                    "url": "https://feeds.example.invalid/frozen.txt",
+                    "reason": "410 Client Error: Gone",
+                }
+            ],
+        )
+    ]
+
+    payload = build(tmp_path, reports, previous=None, required={"frozen": False})
+    row = rows_by_path(payload)[relative]
+
+    assert row["status"] == "retained"
+    assert row["retrieved_at"] == row["published_at"]
+    assert row["retained_since"] == row["published_at"]
+    assert row["retrieved_at"] != "2026-12-09 01:55:00 UTC"
+    assert row["freshness"] == "stale"
+
+
+def test_scrub_url_drops_credentials_query_and_fragment():
+    assert (
+        feed_inventory.scrub_url(
+            "https://user:pw@feeds.example.invalid/export.txt?auth=key#frag"
+        )
+        == "https://feeds.example.invalid/export.txt"
+    )
+    assert feed_inventory.scrub_url(None) == ""
+
+
+def test_missing_generated_header_is_reported_as_unknown(tmp_path):
+    relative = "services/lists/tracking/headerless.txt"
+    path = tmp_path / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("0.0.0.0 example.invalid\n", encoding="utf-8")
+
+    payload = build(
+        tmp_path,
+        [report_for([file_entry(relative, group="tracking", service="headerless", count=1)])],
+    )
+    row = rows_by_path(payload)[relative]
+
+    assert row["freshness"] == "unknown"
+    assert row["fresh"] is False
+    assert row["published_at"] is None
+
+
+def test_update_workflow_stages_the_inventory():
+    """The inventory only helps a subscriber if it lands in the commit."""
+    workflow = (REPO_ROOT / ".github" / "workflows" / "update.yml").read_text(
+        encoding="utf-8"
+    )
+    assert "feed_inventory.json" in workflow
+
+
+def test_update_script_refreshes_the_inventory_after_the_reports():
+    script = (REPO_ROOT / "update.sh").read_text(encoding="utf-8")
+    assert script.index("scripts/generate_repo_docs.py") < script.index(
+        "scripts/feed_inventory.py"
+    )
+
+
+def test_write_inventory_is_minified_and_atomic(tmp_path):
+    payload = build(tmp_path, [])
+    target = tmp_path / "feed_inventory.json"
+    feed_inventory.write_inventory(target, payload)
+
+    text = target.read_text(encoding="utf-8")
+    assert text.endswith("\n")
+    assert len(text.strip().splitlines()) == 1, "the committed inventory is one line"
+    assert json.loads(text) == payload
+    assert not (tmp_path / "feed_inventory.json.tmp").exists()

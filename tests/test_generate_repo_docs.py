@@ -204,3 +204,9 @@ def test_missing_quality_report_degrades_instead_of_crashing(tmp_path):
     index = json.loads(documents["repo-index.json"])
     assert index["layers"]["rpz"]["counts"]["domains"] is None
     assert "n/a" in documents["llms.txt"]
+
+
+def test_repo_index_points_at_the_feed_inventory():
+    """A per-feed inventory nobody can find is not machine-readable docs."""
+    index = generate_repo_docs.build_index(REPO_ROOT)
+    assert index["machine_readable_docs"]["feed_inventory"] == "feed_inventory.json"
