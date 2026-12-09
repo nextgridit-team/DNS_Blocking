@@ -16,6 +16,7 @@ plain list), parse them with the real extractors, and then assert over every fil
 the profile writes — so a new output path cannot quietly reintroduce the apex.
 """
 
+import ast
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -219,3 +220,55 @@ def test_a_synthetic_policy_exclusion_is_honoured_the_same_way(tmp_path, monkeyp
         names.update(published_names(path))
 
     assert names == {"keep.example"}, names
+
+
+def test_omitting_the_policy_publishes_the_apex_which_is_why_main_passes_it(tmp_path, monkeypatch):
+    """The failure mode the guard below exists for, reproduced on purpose.
+
+    ``generate_profile_outputs`` defaults ``policies`` to None, and a None policy
+    silently means "no exclusion". The 2026-12-08 run published the apex through
+    exactly this shape, so the two calls are asserted side by side: the shape
+    without policies leaks it, the shape main() uses does not.
+    """
+    (tmp_path / "without").mkdir()
+    (tmp_path / "with").mkdir()
+    monkeypatch.chdir(tmp_path / "without")
+    policies = generator.load_source_policies()
+    services = services_from_feeds(policies)
+
+    generator.generate_profile_outputs("services", services, TIMESTAMP)
+    leaked = published_names(tmp_path / "without" / "services/lists/tracking/blp_tracking.txt")
+    assert "github.com" in leaked, (
+        "if this stops leaking, generate_profile_outputs now loads a default policy "
+        "on its own — update the docstring and this test"
+    )
+
+    monkeypatch.chdir(tmp_path / "with")
+    generator.generate_profile_outputs("services", services, TIMESTAMP, policies=policies)
+    filtered = published_names(tmp_path / "with" / "services/lists/tracking/blp_tracking.txt")
+    assert "github.com" not in filtered
+
+
+def test_every_call_site_passes_the_policy():
+    """`policies=` is the difference between a filtered tree and a leaky one."""
+    tree = ast.parse((REPO_ROOT / "scripts" / "generator.py").read_text(encoding="utf-8"))
+    calls = []
+
+    class Visitor(ast.NodeVisitor):
+        def visit_Call(self, node):
+            if isinstance(node.func, ast.Name) and node.func.id == "generate_profile_outputs":
+                calls.append(node)
+            self.generic_visit(node)
+
+    Visitor().visit(tree)
+    assert calls, "the builder must generate the profiles somewhere"
+
+    missing = [
+        node.lineno
+        for node in calls
+        if not any(keyword.arg == "policies" for keyword in node.keywords) and len(node.args) < 4
+    ]
+    assert missing == [], (
+        f"scripts/generator.py:{missing} call generate_profile_outputs without policies; "
+        "that publishes an unfiltered tree"
+    )

@@ -2230,7 +2230,15 @@ def generate_profile_outputs(
     timestamp: str,
     policies: Optional[Dict] = None,
 ) -> Dict[str, object]:
-    """Generate files and README for one output profile."""
+    """Generate files and README for one output profile.
+
+    ``policies`` carries the per-service ``exclude_exact`` / ``exclude_suffix``
+    sets that are applied to the *published* names. Omitting it does not fail —
+    it silently writes an unfiltered tree, which is how the excluded apex
+    reached a published list on 2026-12-08. ``main()`` passes the loaded
+    policies; ``tests/test_published_exclusion.py`` fails if a call site stops
+    doing so.
+    """
     profile = get_output_profile(profile_name)
 
     logger.info("Writing %s outputs...", profile_name)
