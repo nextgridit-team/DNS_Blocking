@@ -1,0 +1,77 @@
+name: Report a wrongly blocked domain
+description: A domain you need is blocked by one of the published feeds
+title: "False positive: <domain>"
+labels: ["area:feeds"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks — a wrongly blocked domain breaks real work, so this is treated as a bug.
+
+        **Run this first.** It reads the published feeds offline and tells you which file
+        blocks the name, and whether the entry is one this repository authors or one that
+        arrives from an upstream list:
+
+        ```
+        python3 scripts/explain_domain.py <domain> --ref origin/main
+        ```
+
+        Paste its output below. If it says *not in any published feed*, the block is coming
+        from a list you added to your own resolver, or from a wildcard above the name — that
+        is not something this repository can change.
+
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      description: The registrable domain, e.g. `example.com` (not `www.example.com`, not a URL).
+      placeholder: example.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: explain-output
+    attributes:
+      label: Output of scripts/explain_domain.py
+      description: |
+        The full output, including the `origin:` line. Without it the report cannot be
+        routed to the right owner.
+      render: text
+      placeholder: |
+        example.com (in origin/main)
+          blocked by 2 published entries:
+          - services/lists/malware/urlhaus.txt
+              0.0.0.0 example.com   (URLhaus / malware)
+          origin: an upstream list — fix it at the source, or except it in your own resolver
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: What breaks
+      description: The site or service that stops working, and what you expected instead.
+      placeholder: |
+        docs.example.com is our documentation host; on the family profile every request
+        fails with NXDOMAIN. Expected it to resolve.
+    validations:
+      required: true
+
+  - type: input
+    id: resolver
+    attributes:
+      label: Resolver and profile
+      description: Which resolver you run and which profile or list you subscribed to (e.g. Pi-hole + family).
+      placeholder: Pi-hole v6, services/recommended/family.txt
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran `scripts/explain_domain.py` and pasted its output above.
+          required: true
+        - label: I am not asking for a domain to be blocked — that is the addition path in README.md.
+          required: true
