@@ -1,0 +1,249 @@
+{
+  "drill_utc": "2026-12-09T01:08:22Z",
+  "exception_address": "198.51.100.7",
+  "feeds": {
+    "hosts": {
+      "generations": {
+        "revert": {
+          "fixture": "tests/fixtures/rollback/hosts/v1.txt",
+          "fixture_sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2",
+          "sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2"
+        },
+        "v1": {
+          "fixture": "tests/fixtures/rollback/hosts/v1.txt",
+          "fixture_sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2",
+          "sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2"
+        },
+        "v2": {
+          "fixture": "tests/fixtures/rollback/hosts/v2.txt",
+          "fixture_sha256": "d0149d63b74fa98d4ec63086cac53a8b60e809bb1f9f5c1f32bfc434c03dbc14",
+          "sha256": "d0149d63b74fa98d4ec63086cac53a8b60e809bb1f9f5c1f32bfc434c03dbc14"
+        }
+      },
+      "path": "services/recommended/home_safe.txt"
+    },
+    "rpz": {
+      "generations": {
+        "revert": {
+          "fixture": "tests/fixtures/rollback/rpz/v1.zone",
+          "fixture_sha256": "aa3a2d2aba1138aae00e2352cba8ffc5bf29e9db92664fc3592d0b072e8101d3",
+          "sha256": "aa3a2d2aba1138aae00e2352cba8ffc5bf29e9db92664fc3592d0b072e8101d3"
+        },
+        "v1": {
+          "fixture": "tests/fixtures/rollback/rpz/v1.zone",
+          "fixture_sha256": "aa3a2d2aba1138aae00e2352cba8ffc5bf29e9db92664fc3592d0b072e8101d3",
+          "sha256": "aa3a2d2aba1138aae00e2352cba8ffc5bf29e9db92664fc3592d0b072e8101d3"
+        },
+        "v2": {
+          "fixture": "tests/fixtures/rollback/rpz/v2.zone",
+          "fixture_sha256": "26bb82012ad7f94a3044452d0378a94fe88b170adb2453a06170a6d0bba5fc80",
+          "sha256": "26bb82012ad7f94a3044452d0378a94fe88b170adb2453a06170a6d0bba5fc80"
+        }
+      },
+      "path": "rpz/recommended/security.rpz"
+    }
+  },
+  "local_exception_copy_sha256": {
+    "hosts": {
+      "revert": {
+        "sha256": "ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9"
+      },
+      "v1": {
+        "sha256": "ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9"
+      },
+      "v2": {
+        "sha256": "93f46512524bf9e85d676da362ee546b20c21eb8a152685a0cf472d0750a48fc"
+      }
+    },
+    "rpz": {}
+  },
+  "queries": [
+    {
+      "backend": "hosts",
+      "generation": "v1",
+      "observed": "0.0.0.0",
+      "probe": "blocked-one"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v1",
+      "observed": "0.0.0.0",
+      "probe": "blocked-two"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v1",
+      "observed": "93.184.216.34",
+      "probe": "blocked-three"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v1",
+      "observed": "93.184.216.34",
+      "probe": "unrelated"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v1",
+      "observed": "93.184.216.34",
+      "probe": "excepted"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v2",
+      "observed": "0.0.0.0",
+      "probe": "blocked-one"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v2",
+      "observed": "93.184.216.34",
+      "probe": "blocked-two"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v2",
+      "observed": "0.0.0.0",
+      "probe": "blocked-three"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v2",
+      "observed": "93.184.216.34",
+      "probe": "unrelated"
+    },
+    {
+      "backend": "hosts",
+      "generation": "v2",
+      "observed": "93.184.216.34",
+      "probe": "excepted"
+    },
+    {
+      "backend": "hosts",
+      "generation": "revert",
+      "observed": "0.0.0.0",
+      "probe": "blocked-one"
+    },
+    {
+      "backend": "hosts",
+      "generation": "revert",
+      "observed": "0.0.0.0",
+      "probe": "blocked-two"
+    },
+    {
+      "backend": "hosts",
+      "generation": "revert",
+      "observed": "93.184.216.34",
+      "probe": "blocked-three"
+    },
+    {
+      "backend": "hosts",
+      "generation": "revert",
+      "observed": "93.184.216.34",
+      "probe": "unrelated"
+    },
+    {
+      "backend": "hosts",
+      "generation": "revert",
+      "observed": "93.184.216.34",
+      "probe": "excepted"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v1",
+      "observed": "NXDOMAIN/none",
+      "probe": "blocked-one"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v1",
+      "observed": "NXDOMAIN/none",
+      "probe": "blocked-two"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v1",
+      "observed": "NOERROR/93.184.216.34",
+      "probe": "blocked-three"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v1",
+      "observed": "NOERROR/93.184.216.34",
+      "probe": "unrelated"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v1",
+      "observed": "NOERROR/198.51.100.7",
+      "probe": "excepted"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v2",
+      "observed": "NXDOMAIN/none",
+      "probe": "blocked-one"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v2",
+      "observed": "NOERROR/93.184.216.34",
+      "probe": "blocked-two"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v2",
+      "observed": "NXDOMAIN/none",
+      "probe": "blocked-three"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v2",
+      "observed": "NOERROR/93.184.216.34",
+      "probe": "unrelated"
+    },
+    {
+      "backend": "rpz",
+      "generation": "v2",
+      "observed": "NOERROR/198.51.100.7",
+      "probe": "excepted"
+    },
+    {
+      "backend": "rpz",
+      "generation": "revert",
+      "observed": "NXDOMAIN/none",
+      "probe": "blocked-one"
+    },
+    {
+      "backend": "rpz",
+      "generation": "revert",
+      "observed": "NXDOMAIN/none",
+      "probe": "blocked-two"
+    },
+    {
+      "backend": "rpz",
+      "generation": "revert",
+      "observed": "NOERROR/93.184.216.34",
+      "probe": "blocked-three"
+    },
+    {
+      "backend": "rpz",
+      "generation": "revert",
+      "observed": "NOERROR/93.184.216.34",
+      "probe": "unrelated"
+    },
+    {
+      "backend": "rpz",
+      "generation": "revert",
+      "observed": "NOERROR/198.51.100.7",
+      "probe": "excepted"
+    }
+  ],
+  "repo_revision": "98e1559f55a5e0c4da3e762b967cb588c65cc9c2",
+  "resolvers": {
+    "hosts": "Dnsmasq version 2.93  Copyright (c) 2000-2026 Simon Kelley",
+    "rpz": "mvance/unbound:1.22.0 (container, --network=host, respip iterator)"
+  },
+  "schema_version": 1,
+  "stub_upstream": "dnsmasq on 127.0.0.1:5390 answering every A with 93.184.216.34"
+}

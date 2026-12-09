@@ -1,0 +1,7 @@
+# Synthetic rollback drill feed - hosts generation 2
+# Generated: 2026-12-09 04:00:00 UTC
+# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+
+0.0.0.0 blocked-one.rollback.example.com
+0.0.0.0 blocked-three.rollback.example.com
+0.0.0.0 excepted.rollback.example.com
