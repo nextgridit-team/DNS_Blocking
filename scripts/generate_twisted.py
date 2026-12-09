@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 import build_resolver
 
 
-REPO = "sparksbenjamin/DNS_Blocking"
+REPO = "nextgridit-team/DNS_Blocking"
 BRANCH = "main"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
