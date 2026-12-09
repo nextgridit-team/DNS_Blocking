@@ -16,9 +16,22 @@ from pathlib import Path
 from typing import Iterable, List, Optional, Sequence, Tuple
 
 
-#: Trees the daily publisher owns, plus the hardening trees. Every file in them
-#: is written by a generator that stamps a ``Generated:`` header.
-DEFAULT_PATHS: Tuple[str, ...] = ("services", "security", "rpz")
+#: Who writes each published tree. Three scheduled workflows publish here, and
+#: every one of them can be disabled, queued forever or failing without changing
+#: anything a reader sees — the 46-day silent failure this gate exists for was a
+#: stopped *daily* run, and the two hardening jobs can stop just as quietly.
+TREE_OWNERS: dict = {
+    "services": ".github/workflows/update.yml",
+    "security": ".github/workflows/update.yml",
+    "rpz": ".github/workflows/update.yml",
+    "hardening/lists": ".github/workflows/update_twisted.yml",
+    "hardening/active_impersonation": ".github/workflows/update_active_impersonation.yml",
+}
+
+#: Trees checked when no ``--path`` is given. The first three are rewritten every
+#: day; the two hardening trees run on their own schedules (twisted every other
+#: day), so the default limit has to tolerate a skipped run of either.
+DEFAULT_PATHS: Tuple[str, ...] = tuple(TREE_OWNERS)
 
 #: ``# Generated: ...``, ``; Generated: ...`` and ``**Generated:** ...`` are all
 #: in use. The value is either the generator's UTC stamp or an ISO 8601 stamp.
@@ -102,8 +115,10 @@ def check_paths(
 
     for raw in paths:
         root = Path(raw)
+        owner = TREE_OWNERS.get(str(raw))
+        owner_note = f" (written by {owner})" if owner else ""
         if not root.exists():
-            messages.append(f"{root}: path does not exist")
+            messages.append(f"{root}: path does not exist{owner_note}")
             fresh = False
             continue
 
@@ -118,7 +133,7 @@ def check_paths(
         if age_seconds > limit:
             messages.append(
                 f"{newest_path}: newest 'Generated:' header is {age_days:.1f} days old "
-                f"({newest.isoformat()}), older than the {max_age_days:g}-day limit"
+                f"({newest.isoformat()}), older than the {max_age_days:g}-day limit{owner_note}"
             )
             fresh = False
         else:

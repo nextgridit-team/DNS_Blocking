@@ -70,7 +70,13 @@ jobs:
         # A run that exits 0 but writes nothing is exactly the silent failure
         # this issue is about: the committed trees stayed at 2026-10-21 while
         # every scheduled run reported "No changes to commit".
-        run: python3 scripts/check_freshness.py --max-age-days 1 --output "$GITHUB_STEP_SUMMARY"
+        # Only the trees this job just rewrote: the hardening trees have their
+        # own schedulers (update_twisted, update_active_impersonation) and the
+        # freshness monitor watches all five on a daily cadence.
+        run: >-
+          python3 scripts/check_freshness.py
+          --path services --path security --path rpz
+          --max-age-days 1 --output "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update the failure tracking issue
         if: failure()
