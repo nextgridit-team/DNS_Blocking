@@ -99,6 +99,62 @@ def test_the_gate_names_are_the_real_policy_keys():
         assert key in DOC, f"{key} is a documented gate but not mentioned"
 
 
+STAMP_RE = re.compile(r"Generated: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})")
+
+
+def published_stamp(relative: str) -> str:
+    text = (REPO_ROOT / relative).read_text(encoding="utf-8")
+    match = STAMP_RE.search(text)
+    assert match, f"{relative} has no Generated: stamp"
+    return match.group(1)
+
+
+def test_the_frozen_dates_quoted_match_the_published_files():
+    """A quoted date that drifts from the file is how a status page lies.
+
+    Editing a date in the table used to change nothing: the page kept claiming
+    a freeze date the files no longer carried.
+    """
+    rows = exception_rows()
+    for service in ("threatfox", "urlhaus"):
+        row = " ".join(rows[service])
+        quoted = set(re.findall(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", row))
+        assert len(quoted) == 1, f"{service}: the row should quote exactly one date, got {quoted}"
+        quoted_date = quoted.pop()
+        for relative in re.findall(r"`([a-z0-9_/.]+\.(?:txt|rpz))`", row):
+            if service not in relative:
+                continue
+            assert published_stamp(relative) == quoted_date, (
+                f"{relative} carries {published_stamp(relative)}, the page says {quoted_date}"
+            )
+
+
+def test_the_amazon_row_matches_the_hardening_report():
+    """The policy-quarantine row must agree with the report that records the skip."""
+    row = " ".join(exception_rows()["amazon brand impersonation"])
+    report = json.loads((REPO_ROOT / "hardening" / "report.json").read_text(encoding="utf-8"))
+    amazon = next(t for t in report["targets"] if t["service_id"] == "amazon")
+    assert amazon["had_skipped_seed"] is True
+    assert amazon["published"] is False
+    variants = max(seed["count"] for seed in amazon["seed_results"] if seed["skipped"])
+    assert str(variants) in row, f"the page does not quote the live variant count ({variants})"
+    assert "skipped" in row.lower()
+    assert published_stamp(amazon["path"]) in row, "the page does not quote the frozen file's own stamp"
+
+
+def test_the_page_does_not_claim_the_stamp_equals_generated_at():
+    """The two timestamps differ by construction; the page used to say they match."""
+    assert "and again under `generated_at`" not in DOC
+    assert "validated" in DOC and "generated_at" in DOC
+
+
+def test_the_page_names_every_quarantine_gate():
+    row = " ".join(exception_rows()["amazon brand impersonation"])
+    assert "max_variants_per_seed" in row or "max_variants_per_seed" in DOC
+    for key in ("min_entries", "max_delta_pct", "max_variants_per_seed"):
+        assert key in DOC, f"the gate {key} is not named on the page"
+
+
 def test_the_page_documents_pinning_and_reverting():
     assert "raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main" in DOC
     assert "<commit-sha>" in DOC, "pinning to a build is not shown"

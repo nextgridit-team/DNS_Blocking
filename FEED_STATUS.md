@@ -16,15 +16,23 @@ tree stays live untouched.
 | --- | --- | --- | --- |
 | **fresh** | read and rewritten in this build | `# Generated:` stamp is this build's; the layer's `quality_report.json` lists no failure for it | the list is current |
 | **retained** | could not be read, or produced nothing usable | the `# Generated:` stamp stops advancing while its siblings move; the layer's `quality_report.json` lists it under `unavailable_sources` | still blocking what it knew, no longer learning new names |
-| **quarantined** | read, but the result failed a gate | the run fails and nothing publishes; the working tree is discarded, the last good commit stays live | your pinned URL is unchanged; the update silently did not happen |
+| **quarantined** | read, but the result failed a gate | **no new build appears at all**: no new `# Generated:` stamp anywhere, and the scheduled run goes red instead of committing; the previous tree stays live | your pinned URL is unchanged; the update did not happen |
 | **retired** | the endpoint itself is gone (permanent 4xx such as `410 Gone`) | it looks retained, but the recorded reason is a 4xx and repeats on every build | frozen until the provider restores the endpoint; only the provider can fix it |
 
-Two gates decide *quarantined*: a per-source `min_entries` floor (a gate or
-error page served with HTTP 200 parses into a handful of entries) and
-`max_delta_pct` drift against the previously committed generation (a list that
-halves is treated as an upstream bug, not as news). Both live in
-`scripts/source_policies.json`; a required feed failing either one stops the
-whole build rather than publishing a shrinking list.
+Three gates can quarantine output, and each one refuses to publish rather than
+publishing less:
+
+- `min_entries` — a per-source floor. A gate or error page served with HTTP 200
+  parses into a handful of entries, which would replace a good list with junk.
+- `max_delta_pct` — drift against the previously committed generation. A list
+  that halves is treated as an upstream bug, not as news.
+- `max_variants_per_seed` — on the hardening trees, a typo-squatting seed that
+  returns more variants than the cap is skipped instead of truncated.
+
+The first two live in `scripts/source_policies.json`; the third is set by the
+hardening generator. A required feed failing one of them stops the whole build,
+so "quarantined" is the one state you notice by the *absence* of a build rather
+than by looking at a file.
 
 ## Tell them apart in one command
 
@@ -47,12 +55,14 @@ neighbours was carried over, not rebuilt.
 | --- | --- | --- | --- | --- | --- |
 | ThreatFox | `services/lists/malware/threatfox.txt`, `security/lists/malware/threatfox.txt`, `rpz/lists/malware/threatfox.rpz` | retired | `https://threatfox.abuse.ch/export/json/domains/recent/` | `410 Client Error: Gone`; frozen at `2026-10-21 07:24:52 UTC` | abuse.ch (provider); tracked in #55 and #6 |
 | URLhaus | `services/lists/malware/urlhaus.txt`, `security/lists/malware/urlhaus.txt`, `rpz/lists/malware/urlhaus.rpz` | retired | `https://urlhaus.abuse.ch/downloads/csv_recent/` | `410 Client Error: Gone`; frozen at `2026-10-21 07:24:52 UTC` | abuse.ch (provider); tracked in #55 and #6 |
-| Amazon brand impersonation | `hardening/lists/brand_impersonation/amazon.txt` | quarantined by policy, previous file kept | seed `amazon.com` | the live variant count exceeds `max_variants_per_seed`, so the seed is skipped each build; frozen at `2026-06-07 07:58:35 UTC` | repo policy; tracked in #61 |
+| Amazon brand impersonation | `hardening/lists/brand_impersonation/amazon.txt` | quarantined by policy, previous file kept | seed `amazon.com` | `hardening/report.json` records the seed as `skipped` at 311 variants against a 300 cap, `published: false`, "keeping the previously published list"; frozen at `2026-06-07 07:58:35 UTC` | repo policy; tracked in #61 |
 
-An Auth-Key cannot fix the two retired endpoints — they answer `410` to an
-unauthenticated request and to any credential alike. The sibling abuse.ch feed
-(`sslbl.abuse.ch`) still answers `200` and still updates, which is why only
-these two paths are frozen.
+An Auth-Key cannot fix the two retired endpoints: they answer `410` on the
+export paths themselves, which is why the credential fix in #55 was rejected.
+The sibling abuse.ch endpoint (`sslbl.abuse.ch`) still answers `200`, but that is
+not evidence of health for these two — the generator skips SSLBL as an
+IP-and-certificate feed rather than a domain list, so nothing published here
+derives from it.
 
 ## Correcting a wrong entry
 
@@ -87,12 +97,15 @@ https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/<commit-sha>/serv
 ```
 
 Every publish is a single commit, so a SHA is a complete, immutable snapshot.
-The build it belongs to is named by the `# Generated:` stamp inside the file,
-and again under `generated_at` in the layer's `quality_report.json`. To revert, point the subscription back at the previous
-SHA and reload the resolver; keep the old copy on disk until the new one has
-been verified, and verify with `sha256sum <file>` rather than by eye.
+The build it belongs to is named by the `# Generated:` stamp inside the file;
+the layer's `quality_report.json` records when that build was *validated* under
+`generated_at`, a few minutes later, so the two timestamps are close but never
+equal. To revert, point the subscription back at the previous SHA and reload the
+resolver; keep the old copy on disk until the new one has been verified, and
+verify with `sha256sum <file>` rather than by eye.
 
-The five recommended profiles are the stable entry points:
+The five recommended profiles are the stable entry points — they are written on
+every build:
 
 | profile | stable path |
 | --- | --- |
@@ -102,8 +115,11 @@ The five recommended profiles are the stable entry points:
 | Security (exact-host phishing) | `security/recommended/security.txt` |
 | Security RPZ (Unbound and RPZ resolvers) | `rpz/recommended/security.rpz` |
 
-Per-service and per-category files next to them (`services/lists/<group>/<service>.txt`,
-`services/categories/<group>.txt`, and the matching `security/` and `rpz/` trees)
-are as stable as the recommended profiles: a build adds paths, it does not move
-them. See `PUBLISHING_POLICY.md` for what the build guarantees and `README.md`
-for installation.
+Per-service and per-category files next to them
+(`services/lists/<group>/<service>.txt`, `services/categories/<group>.txt`, and
+the matching `security/` and `rpz/` trees) stay at the same path for as long as
+the source keeps publishing. A service that disappears upstream is pruned, and
+only a source the build could not read is protected from pruning — so pin a
+recommended profile, or a per-service path you have confirmed, rather than a
+deep path you have not. See `PUBLISHING_POLICY.md` for what the build
+guarantees and `README.md` for installation.
