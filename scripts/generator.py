@@ -2099,6 +2099,10 @@ def build_profile_readme(
     profile = get_output_profile(profile_name)
     base_dir = profile["base_dir"]
     readme_path = profile["readme_path"]
+    # A profile whose every service is empty publishes an empty tree; the README
+    # is still part of that tree, so its directory cannot depend on a list
+    # having been written first.
+    ensure_dir(readme_path.parent)
     count_label = "Root Domains" if profile_name == "services" else "Entries"
     lines = []
 
@@ -2208,7 +2212,7 @@ def build_profile_readme(
     lines.append("- Exact-host security and RPZ layers are more aggressive than the standard services layer")
     lines.append("- Source feeds change over time, so entry counts will drift\n")
 
-    readme_path.write_text("\n".join(lines), encoding="utf-8")
+    atomic_write_text(readme_path, "\n".join(lines))
     logger.info("README written to %s", readme_path)
 
 
