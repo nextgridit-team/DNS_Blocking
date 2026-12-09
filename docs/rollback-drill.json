@@ -239,7 +239,8 @@
       "probe": "excepted"
     }
   ],
-  "repo_revision": "98e1559f55a5e0c4da3e762b967cb588c65cc9c2",
+  "recorded_on_note": "tree revision the drill ran in, an ancestor of the PR head: the fixtures and harness it exercised are pinned by the SHA-256 values recorded in this file, not by the revision",
+  "recorded_on_revision": "98e1559f55a5e0c4da3e762b967cb588c65cc9c2",
   "resolvers": {
     "hosts": "Dnsmasq version 2.93  Copyright (c) 2000-2026 Simon Kelley",
     "rpz": "mvance/unbound:1.22.0 (container, --network=host, respip iterator)"

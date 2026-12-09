@@ -92,9 +92,15 @@ reproducible rather than a one-off observation.
   `local-data`) allows it. Dnsmasq's `--address=` does **not** override an
   `--addn-hosts` entry, which is why the hosts half filters its own local copy
   and records that copy's checksum separately.
-- **RPZ needs the respip module.** A zonefile with `module-config` left at
-  default loads without error and blocks nothing. The drill config pins
-  `"respip iterator"`; a silent no-op RPZ is its own failure mode.
+- **RPZ needs the respip module, and the failure is quiet.** `unbound-checkconf`
+  validates a config without `respip` and exits 0; the daemon then refuses to
+  start with `fatal error: RPZ requires the respip module` and exits 1. Under
+  the default logging that line goes to syslog, so the visible symptom is a
+  resolver that answers nothing rather than a config error. Measured on
+  `mvance/unbound:1.22.0`: checkconf `no errors`, daemon exit 1, and the message
+  only captured after pinning `logfile:`. The drill config pins
+  `module-config: "respip iterator"` and refuses to record a step until a
+  blocked name answers `0.0.0.0`.
 - **`.invalid` is not neutral.** Unbound carries an RFC 6761 `local-zone` for
   `invalid.`, so a blocked name and a never-mentioned `.invalid` name both come
   back `NXDOMAIN` from the local resolver and cannot be told apart. The fixtures
