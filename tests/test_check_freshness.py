@@ -6,7 +6,6 @@ that turns a silently ageing output tree into a failed run.
 """
 
 import sys
-import yaml
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -172,25 +171,30 @@ def test_one_quarantined_file_does_not_fail_a_live_tree(tmp_path, monkeypatch):
     assert "zoom.txt" in messages[0]
 
 
-def workflow_commands(relative):
-    document = yaml.safe_load((REPO_ROOT / relative).read_text(encoding="utf-8"))
-    commands = []
-    for job in document["jobs"].values():
-        for step in job.get("steps", []):
-            run = step.get("run") or ""
-            if "check_freshness.py" in run:
-                commands.append(run)
-    return commands
+def workflow_text(name: str) -> str:
+    return (REPO_ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+
+
+def freshness_step(name: str, step: str) -> str:
+    """The one step that runs the gate, whitespace-collapsed so a folded block reads as one line."""
+    text = workflow_text(name)
+    start = text.index(f"- name: {step}")
+    end = text.find("- name: ", start + 1)
+    body = text[start:] if end == -1 else text[start:end]
+    return " ".join(body.split())
 
 
 def test_the_publish_job_gates_only_the_trees_it_just_wrote():
-    (command,) = workflow_commands(".github/workflows/update.yml")
-    assert "--max-age-days 1" in command
-    assert command.count("--path") == 3
-    assert "hardening" not in command
+    step = freshness_step("update.yml", "Verify outputs are fresh")
+    assert "--max-age-days 1" in step
+    assert step.count("--path ") == 3
+    # The step's comment explains why the hardening trees are absent; the
+    # command must not contradict it.
+    assert "--path hardening" not in step
 
 
 def test_the_freshness_monitor_covers_every_scheduled_tree():
     """The monitor is the only thing watching the two hardening schedulers."""
-    (command,) = workflow_commands(".github/workflows/freshness.yml")
-    assert "--path" not in command, "the monitor must use the defaults, i.e. all five trees"
+    step = freshness_step("freshness.yml", "Fail when published outputs go stale")
+    assert "check_freshness.py" in step
+    assert "--path" not in step, "the monitor must use the defaults, i.e. all five trees"
