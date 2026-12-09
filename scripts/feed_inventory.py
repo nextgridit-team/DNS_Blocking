@@ -29,12 +29,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import os
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+logger = logging.getLogger(__name__)
 from urllib.parse import urlsplit, urlunsplit
 
 #: Bumped when a consumer would have to change its parsing.
@@ -101,6 +104,26 @@ def scrub_url(url: Optional[str]) -> str:
     if parts.port:
         host = f"{host}:{parts.port}"
     return urlunsplit((parts.scheme, host, parts.path, "", ""))
+
+
+_URL_IN_TEXT = re.compile(r"https?://[^\s\"'<>]+")
+_CREDENTIAL_PAIR = re.compile(
+    r"(?i)\b(api[_-]?key|auth[_-]?key|auth|token|password|secret|signature|sig|key)=[^&\s\"'<>]*"
+)
+
+
+def scrub_text(text: Optional[str]) -> str:
+    """Scrub URLs and query-style credentials out of a free-form reason.
+
+    A quality report's ``reason`` comes from the HTTP layer, and that string can
+    quote the failing URL verbatim (``401 ... for url: https://host/f.txt?key=
+    SECRET``). Rows published from a gated upstream would then carry the key
+    into a public file, so the reason is scrubbed the same way the URL field is.
+    """
+    if not text:
+        return ""
+    cleaned = _URL_IN_TEXT.sub(lambda match: scrub_url(match.group(0)), str(text))
+    return _CREDENTIAL_PAIR.sub(r"\1=[redacted]", cleaned)
 
 
 def parse_timestamp(value: Optional[str]) -> Optional[datetime]:
@@ -250,7 +273,7 @@ def build_row(
             or (previous or {}).get("retrieved_at")
             or published_at
         )
-        retained_reason = outage.get("reason")
+        retained_reason = scrub_text(outage.get("reason"))
     else:
         status = PUBLISHED
         retrieved_at = run_retrieved_at
@@ -403,19 +426,40 @@ def write_inventory(path: Path, payload: Dict) -> None:
 
 
 def required_services(policies_path: Optional[Path] = None) -> Dict[str, bool]:
-    """Map every service in the source policies to its required flag."""
+    """Map every service in the source policies to its effective required flag.
+
+    Read straight from ``source_policies.json`` instead of importing the
+    generator: an import failure used to swallow every flag and return ``{}``,
+    which silently turned stale *required* feeds into "optional provider down".
+    Resolution order matches the generator's own layering (defaults, then the
+    service's category, then the service).
+    """
+    path = (
+        Path(policies_path)
+        if policies_path is not None
+        else Path(__file__).resolve().parent / "source_policies.json"
+    )
     try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import generator  # noqa: PLC0415 - local import keeps tests light
-    except Exception:  # pragma: no cover - generator imports requests and PSL
+        policies = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        logger.warning(
+            "source policies unreadable at %s (%s); treating every feed as required",
+            path,
+            error,
+        )
         return {}
-    try:
-        policies = generator.load_source_policies()
-    except Exception:  # pragma: no cover
-        return {}
+    defaults = policies.get("defaults") or {}
+    categories = policies.get("categories") or {}
     flags: Dict[str, bool] = {}
-    for service_id in (policies.get("services") or {}):
-        flags[str(service_id)] = generator.is_source_required(str(service_id), policies)
+    for service_id, policy in (policies.get("services") or {}).items():
+        policy = policy or {}
+        group = policy.get("group")
+        effective = policy.get("required")
+        if effective is None:
+            effective = (categories.get(group) or {}).get("required")
+        if effective is None:
+            effective = defaults.get("required", True)
+        flags[str(service_id)] = bool(effective)
     return flags
 
 

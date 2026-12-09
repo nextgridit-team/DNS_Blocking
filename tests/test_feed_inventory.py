@@ -328,6 +328,76 @@ def test_scrub_url_drops_credentials_query_and_fragment():
     assert feed_inventory.scrub_url(None) == ""
 
 
+def test_scrub_text_removes_a_key_quoted_inside_a_reason():
+    """The reason string quotes the failing URL, so it needs the same scrub."""
+    leaked = (
+        "401 Client Error: Unauthorized for url: "
+        "https://gated.example.invalid/f.txt?auth=SECRETKEY123"
+    )
+    cleaned = feed_inventory.scrub_text(leaked)
+    assert "SECRETKEY123" not in cleaned
+    assert cleaned.endswith("https://gated.example.invalid/f.txt")
+    assert feed_inventory.scrub_text("token=hunter2 rejected") == "token=[redacted] rejected"
+    assert feed_inventory.scrub_text(None) == ""
+
+
+def test_a_retained_reason_cannot_carry_a_credential_into_the_report(tmp_path):
+    relative = "services/lists/security/gated.txt"
+    feed = write_feed(
+        tmp_path,
+        relative,
+        generated=NOW - timedelta(days=2),
+        domains=["gated-retained.invalid"],
+    )
+    reports = [
+        report_for(
+            [file_entry(relative, group="security", service="gated", count=1)],
+            unavailable=[
+                {
+                    "service": "gated",
+                    "url": "https://gated.example.invalid/f.txt?auth=SECRETKEY123",
+                    "reason": (
+                        "401 Client Error: Unauthorized for url: "
+                        "https://gated.example.invalid/f.txt?auth=SECRETKEY123"
+                    ),
+                }
+            ],
+        )
+    ]
+    payload = build(tmp_path, reports, required={"gated": False})
+    row = rows_by_path(payload)[relative]
+    assert row["status"] == "retained"
+    assert "SECRETKEY123" not in json.dumps(payload)
+    assert row["retained_reason"].startswith("401 Client Error")
+    assert feed_inventory.sha256_file(feed) == row["sha256"]
+
+
+def test_required_flags_follow_the_policy_file_without_importing_the_generator(tmp_path):
+    """An import failure used to empty the map, hiding stale required feeds."""
+    policies = tmp_path / "policies.json"
+    policies.write_text(
+        json.dumps(
+            {
+                "defaults": {"required": True},
+                "categories": {"malware": {"required": False}},
+                "services": {
+                    "plain": {"group": "abuse"},
+                    "optional_group": {"group": "malware"},
+                    "pinned": {"group": "malware", "required": True},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    flags = feed_inventory.required_services(policies)
+    assert flags == {"plain": True, "optional_group": False, "pinned": True}
+
+
+def test_an_unreadable_policy_file_fails_safe(tmp_path):
+    flags = feed_inventory.required_services(tmp_path / "missing.json")
+    assert flags == {}
+
+
 def test_missing_generated_header_is_reported_as_unknown(tmp_path):
     relative = "services/lists/tracking/headerless.txt"
     path = tmp_path / relative

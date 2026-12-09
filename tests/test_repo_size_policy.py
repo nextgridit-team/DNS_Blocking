@@ -126,8 +126,15 @@ def test_readme_raw_urls_resolve_to_tracked_files(url_path: str):
     assert url_path in tracked, f"README publishes {url_path}, which is not in the tree"
 
 
-def test_generated_root_reports_stay_within_their_ceiling():
+def test_generated_root_reports_are_tracked_and_within_their_ceiling():
+    """An untracked inventory would skip the ceiling and silently unpublish evidence."""
     tracked = _tracked_files()
+    missing = [path for path in GENERATED_FILES if path not in tracked]
+    assert not missing, (
+        "generated report(s) missing from the tree: "
+        + ", ".join(missing)
+        + " - add them in update.sh or the ceiling below never applies"
+    )
     oversized = {
         path: tracked[path]
         for path in GENERATED_FILES
