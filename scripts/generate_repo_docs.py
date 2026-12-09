@@ -132,6 +132,7 @@ PROFILE_LAYER: Dict[str, str] = {
 PROFILE_DOCUMENTS: Tuple[str, ...] = (
     "README.md",
     "PUBLISHING_POLICY.md",
+    "FEED_STATUS.md",
     "services/README.md",
     "security/README.md",
     "rpz/README.md",
