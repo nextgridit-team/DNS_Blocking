@@ -51,9 +51,9 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 279,
-      "delta_pct": 2.15,
-      "domain_count": 273,
+      "baseline_count": 273,
+      "delta_pct": 0.37,
+      "domain_count": 272,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/openphish.rpz",
@@ -61,7 +61,7 @@
       "service": "openphish"
     },
     {
-      "baseline_count": 387040,
+      "baseline_count": 387041,
       "delta_pct": 0.0,
       "domain_count": 387041,
       "group": "phishing",
@@ -71,9 +71,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15534,
-      "delta_pct": 0.21,
-      "domain_count": 15502,
+      "baseline_count": 15502,
+      "delta_pct": 0.84,
+      "domain_count": 15632,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/phishtank.rpz",
@@ -101,9 +101,9 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 10103,
-      "delta_pct": 0.03,
-      "domain_count": 10106,
+      "baseline_count": 10106,
+      "delta_pct": 0.02,
+      "domain_count": 10108,
       "group": "scam",
       "kind": "service",
       "path": "rpz/lists/scam/hagezi_fake.rpz",
@@ -141,9 +141,9 @@
       "service": null
     },
     {
-      "baseline_count": 401886,
-      "delta_pct": 0.01,
-      "domain_count": 401862,
+      "baseline_count": 401862,
+      "delta_pct": 0.03,
+      "domain_count": 401972,
       "group": "phishing",
       "kind": "category",
       "path": "rpz/categories/phishing.rpz",
@@ -151,9 +151,9 @@
       "service": null
     },
     {
-      "baseline_count": 303408,
+      "baseline_count": 303411,
       "delta_pct": 0.0,
-      "domain_count": 303411,
+      "domain_count": 303413,
       "group": "scam",
       "kind": "category",
       "path": "rpz/categories/scam.rpz",
@@ -161,14 +161,14 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-08T18:02:50.360648+00:00",
+  "generated_at": "2026-12-09T01:53:56.691302+00:00",
   "issues": [],
   "profile": "rpz",
   "status": "passed",
   "summary": {
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1422811
+    "total_domains": 1423054
   },
   "unavailable_sources": [
     {

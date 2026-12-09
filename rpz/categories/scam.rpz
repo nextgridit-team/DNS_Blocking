@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-08 17:59:29 UTC
+; Generated: 2026-12-09 01:50:17 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 303411
+; Original domains (before deduplication): 303413
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796752919 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796781168 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -15728,6 +15728,7 @@ amputees.stream CNAME .
 amreetas.stream CNAME .
 amrelio.shop CNAME .
 amritamaz.me CNAME .
+amsanda.com CNAME .
 amsglobalhub.com CNAME .
 amsmmdorwprwsdkalsr.site CNAME .
 amsorry.tk CNAME .
@@ -25521,7 +25522,6 @@ bmnr.pw CNAME .
 bmonfep.pltqbcgsq.biz CNAME .
 bmpool.org CNAME .
 bmpx.pw CNAME .
-bms-promaschinen.com CNAME .
 bms-prosupport.com CNAME .
 bmsendverify1.com CNAME .
 bmsols.com CNAME .
@@ -25602,7 +25602,6 @@ bobostore.de CNAME .
 bobpool.cc CNAME .
 bobshypersonicdonuts.com CNAME .
 bocageeks.com CNAME .
-bocancilowa.com CNAME .
 bocapital.com CNAME .
 bochinachocho.b-cdn.net CNAME .
 bochinafly.b-cdn.net CNAME .
@@ -44779,6 +44778,7 @@ de-pornhub.com CNAME .
 de-rai-login-privat-kunden-sid23412123.ru CNAME .
 de-rai-login-privat-umstellung-id3242343.ru CNAME .
 de-rai-login-privat-zertifikat-id32312187.ru CNAME .
+de-sachwerk.com CNAME .
 de-search-login.com CNAME .
 de-session-login-validation-id84925132.accountant CNAME .
 de-session-login-validation-id84925132.online CNAME .
@@ -45667,6 +45667,7 @@ depositbtc.com CNAME .
 depositcompany.com CNAME .
 depositonline-account.com CNAME .
 depositplaza.com CNAME .
+depot-official-store.com CNAME .
 depot-sale.top CNAME .
 depoxtra.com CNAME .
 depoz.company CNAME .
@@ -45945,7 +45946,6 @@ deutschesgourmet.de CNAME .
 deutschesholzwerk.de CNAME .
 deutschezeltwelt.com CNAME .
 deutschfollowup.cc CNAME .
-deutschjobs.xyz CNAME .
 deutschland-heizoelpreis.de CNAME .
 deutschland.com CNAME .
 deutschlandinvest-de.live CNAME .
@@ -49209,6 +49209,7 @@ drspanrntac66.club CNAME .
 drtarikakkoc.com CNAME .
 drtispictac106.club CNAME .
 drtqfejznjnl.com CNAME .
+druckerbedar.com CNAME .
 druckerpratonen.de CNAME .
 druckerzubbehoer.de CNAME .
 druga-rzeczpospolitapolska.pl CNAME .
@@ -49393,6 +49394,7 @@ duettist.us CNAME .
 dueybqnkkhzdh.bid CNAME .
 dufonmobilya.com CNAME .
 duft-blumen.de CNAME .
+duftmond.com CNAME .
 duftspraysale.com CNAME .
 dufuses.stream CNAME .
 dufyleap.stream CNAME .
@@ -63184,7 +63186,6 @@ fornialegnaaccessori.com CNAME .
 fornicekicks.com CNAME .
 fornotwishing.tk CNAME .
 foro.cpcempower.com CNAME .
-foronhausgeraete.de CNAME .
 fororbitals.com CNAME .
 foros.cpcempower.com CNAME .
 forpc-defencesupport.xyz CNAME .
@@ -66133,7 +66134,6 @@ german-audio-equipment.com CNAME .
 german-machinery-and-equipment-gmbh.business.site CNAME .
 german-pet-shop.com CNAME .
 german-soundbox.com CNAME .
-german.zeelool.com CNAME .
 germandepartmentstore.com CNAME .
 germangusto.com CNAME .
 germanhelplinenumber.blogspot.com CNAME .
@@ -69662,6 +69662,7 @@ groupeburrus-technologies.org CNAME .
 groupeburrus-technologies.tech CNAME .
 groupeburrus-technologies.xyz CNAME .
 groupefacebook.com CNAME .
+groupetivoli.com CNAME .
 groupguest3230.com CNAME .
 groupguest53520.com CNAME .
 groupwise.cpcempower.com CNAME .
@@ -70912,6 +70913,7 @@ hardtoreconcile.tk CNAME .
 hardtoreconcilemy.tk CNAME .
 hardwagalery.com CNAME .
 hardware-support.org CNAME .
+hardwaretoolzone.de CNAME .
 hardwarewelt.com CNAME .
 hardwarewerkzeugshop.com CNAME .
 hardwatches.com CNAME .
@@ -73428,10 +73430,12 @@ holzliefer.com CNAME .
 holzliefernexpress.de CNAME .
 holzmoebelkaufen.de CNAME .
 holznotenpulte.de CNAME .
+holzofensauna.com CNAME .
 holzpelletshop.com CNAME .
 holzpro24.com CNAME .
 holzqualitat.de CNAME .
 holzregional.de CNAME .
+holzspielzeugbillig.com CNAME .
 holzundheizungkontor.de CNAME .
 holzundkunststueble.de CNAME .
 holzundpellets.com CNAME .
@@ -92935,7 +92939,6 @@ lowa-de.com CNAME .
 lowa-schuhe.net CNAME .
 lowa202606.myshoplaza.com CNAME .
 lowaapavi.com CNAME .
-lowabootsaustralia.net CNAME .
 lowabootsmexico.com CNAME .
 lowapoland.com CNAME .
 lowaschuhefabrikverkauf.de CNAME .
@@ -94061,7 +94064,6 @@ macrepairprogram.next-page-redirect.com CNAME .
 macreview.online CNAME .
 macro-filenzo.live CNAME .
 macro-pool.com CNAME .
-macro1wo-rks.digital CNAME .
 macrobanking.com CNAME .
 macrofilenzo.live CNAME .
 macrofix.com CNAME .
@@ -94179,7 +94181,6 @@ madduxnine.stream CNAME .
 made-with-code.com CNAME .
 madeartemdf.com.br CNAME .
 madegslly.com CNAME .
-madegsly.com CNAME .
 madehis-way.tk CNAME .
 madeiran.stream CNAME .
 madeleine-issing.com CNAME .
@@ -97448,6 +97449,7 @@ mexicotabs.com CNAME .
 mextrilo.shop CNAME .
 mexxsale.top CNAME .
 meyer-handel.de CNAME .
+meyerenergie.com CNAME .
 meyergoodz.com CNAME .
 meyerpoolwelt.com CNAME .
 meylayeninesil.com CNAME .
@@ -112581,6 +112583,7 @@ oticalbany.host CNAME .
 otifyspotify.com CNAME .
 otilxyzygagam.eu CNAME .
 otisjacinth.host CNAME .
+otiumvr.com CNAME .
 otizmleyasam.com CNAME .
 otkph.com CNAME .
 otli4nik-spb.ru CNAME .
@@ -126145,6 +126148,7 @@ rabatttiffanyschmuck.com CNAME .
 rabattwerkzeuge.com CNAME .
 rabattzelte.com CNAME .
 rabatydom.shop CNAME .
+rabbce.com CNAME .
 rabbeatsvapes.com CNAME .
 rabbetout.host CNAME .
 rabbistombu.icu CNAME .
@@ -126260,6 +126264,7 @@ radrudel.de CNAME .
 radselect.de CNAME .
 radsport-viernheim.de CNAME .
 radteiledeal.com CNAME .
+radteilewahl.com CNAME .
 radtrikottourdefrance.de CNAME .
 radulas.stream CNAME .
 radverkauf.com CNAME .
@@ -132555,7 +132560,6 @@ schwarze-nutten.com CNAME .
 schwarze-schlampen.com CNAME .
 schwarzgold-de.live CNAME .
 schwarzgold.live CNAME .
-schwarzmarktwaffenhandler.de CNAME .
 schwedler-apotheken.de CNAME .
 schweibenprofi.com CNAME .
 schwesterherz-maedchenflohmarkt.de CNAME .
@@ -137297,7 +137301,6 @@ slotmafia-online.de CNAME .
 sloto-gamesonline.com CNAME .
 slotoportal.com CNAME .
 slotoroaktionscode.de CNAME .
-slotshoppercasino.de CNAME .
 slovakpress.com CNAME .
 slovenska-lekaren.com CNAME .
 slovenskolekaren.com CNAME .
@@ -138150,6 +138153,7 @@ snathone.us CNAME .
 snavik.shop CNAME .
 snaxynuo.space CNAME .
 snazymall.com CNAME .
+snazzyfabric.online CNAME .
 snazzyfour.us CNAME .
 snbt.fun CNAME .
 snc9d.clearrmail.com CNAME .
@@ -139761,7 +139765,6 @@ spin-brake.tk CNAME .
 spin2winbig.com CNAME .
 spinadesign.co.uk CNAME .
 spinanga-no-online.com CNAME .
-spinbara-online.de CNAME .
 spinbonus.top CNAME .
 spineliteclub.info CNAME .
 spinisgrig.cyou CNAME .
@@ -147186,7 +147189,6 @@ synthalora.live CNAME .
 synthaloraki-bot.live CNAME .
 synthesisk.com CNAME .
 syntheticincenseonline.com CNAME .
-synthplatformtrust.click CNAME .
 synthsciat.cyou CNAME .
 syntmood.biz CNAME .
 synvort.live CNAME .

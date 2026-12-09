@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-08 17:59:29 UTC
+; Generated: 2026-12-09 01:50:17 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Original domains (before deduplication): 1347
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796752915 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796781164 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -937,6 +937,7 @@ o.gp CNAME .
 of-love.de CNAME .
 officialsitebuilder.com CNAME .
 ogj.cc CNAME .
+ohv.cc CNAME .
 ohw.tf CNAME .
 omas.in CNAME .
 on-air.de CNAME .
@@ -1172,7 +1173,6 @@ topurl.cc CNAME .
 totalh.net CNAME .
 toutbox.fr CNAME .
 tr.gp CNAME .
-trackfinanceworld.com CNAME .
 transfer.sh CNAME .
 trend.in CNAME .
 tribalpages.com CNAME .

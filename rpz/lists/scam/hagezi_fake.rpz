@@ -1,11 +1,11 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-08 17:59:29 UTC
+; Generated: 2026-12-09 01:50:17 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 10106
+; Original domains (before deduplication): 10108
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796752914 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796781163 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -376,6 +376,7 @@ amoora.de CNAME .
 amouravienna.com CNAME .
 amp-finance.com CNAME .
 amprisiaenergies.com CNAME .
+amsanda.com CNAME .
 amsglobalhub.com CNAME .
 amsterdam-nl.com CNAME .
 amsterdamout.store CNAME .
@@ -1258,7 +1259,6 @@ blumenstudioottilia.de CNAME .
 bluttestzuhause.com CNAME .
 bmgebaeudereinigung.de CNAME .
 bmn-online.de CNAME .
-bms-promaschinen.com CNAME .
 bmwadvent.com CNAME .
 bmwmt2026online.com CNAME .
 bnp-otc.com CNAME .
@@ -1270,7 +1270,6 @@ boardfreude.com CNAME .
 boatswassersport.com CNAME .
 boatworkssupply.com CNAME .
 bobostore.de CNAME .
-bocancilowa.com CNAME .
 bocapital.com CNAME .
 bodenverlegung-wien.at CNAME .
 boekerrabatt.com CNAME .
@@ -2064,6 +2063,7 @@ de-cnovapaymoney.org CNAME .
 de-fahrradshop.com CNAME .
 de-flex-job.pro CNAME .
 de-lumelia.com CNAME .
+de-sachwerk.com CNAME .
 de-tonies.com CNAME .
 de-toy.com CNAME .
 de-vivobarefoots.com CNAME .
@@ -2181,6 +2181,7 @@ demoniajapan.com CNAME .
 denaturkosmetik.com CNAME .
 denuppad.com CNAME .
 denuvostore.com CNAME .
+depot-official-store.com CNAME .
 depot-sale.top CNAME .
 depoz.company CNAME .
 der-einblick.de CNAME .
@@ -2235,7 +2236,6 @@ deutschesgourmet.de CNAME .
 deutschesholzwerk.de CNAME .
 deutschezeltwelt.com CNAME .
 deutschfollowup.cc CNAME .
-deutschjobs.xyz CNAME .
 deutschland-heizoelpreis.de CNAME .
 deutschland.com CNAME .
 deutschlandticket.website CNAME .
@@ -2421,6 +2421,7 @@ drohnenbewilligung.at CNAME .
 drohnenfreak.de CNAME .
 drohnenhero.de CNAME .
 drosselberg-apotheke.de CNAME .
+druckerbedar.com CNAME .
 druckerpratonen.de CNAME .
 druckerzubbehoer.de CNAME .
 drugs-1.com CNAME .
@@ -2435,6 +2436,7 @@ dtabauto.de CNAME .
 ducherower.de CNAME .
 duckflix.de CNAME .
 duckoid.com CNAME .
+duftmond.com CNAME .
 duftspraysale.com CNAME .
 dugshop.de CNAME .
 duhm-motorgerate.de CNAME .
@@ -3211,7 +3213,6 @@ forgeboxcontainers.com CNAME .
 formalot.com CNAME .
 formeri.shop CNAME .
 fornialegnaaccessori.com CNAME .
-foronhausgeraete.de CNAME .
 forsaleinthebahamas.com CNAME .
 forstbetriebstarkholz.de CNAME .
 forstbrennholz.de CNAME .
@@ -3549,7 +3550,6 @@ german-apotheke.de CNAME .
 german-audio-equipment.com CNAME .
 german-pet-shop.com CNAME .
 german-soundbox.com CNAME .
-german.zeelool.com CNAME .
 germandepartmentstore.com CNAME .
 germangusto.com CNAME .
 germaniatool.com CNAME .
@@ -3824,6 +3824,7 @@ groundiesdeutschland.com CNAME .
 group-investment.com CNAME .
 group-rwe.de CNAME .
 groupebinary.com CNAME .
+groupetivoli.com CNAME .
 grow-dutch.com CNAME .
 growano.com CNAME .
 growthline.ltd CNAME .
@@ -3959,6 +3960,7 @@ happyfoodjourney.com CNAME .
 happyhun.de CNAME .
 happykidtoys.ru CNAME .
 harderex.com CNAME .
+hardwaretoolzone.de CNAME .
 hardwarewelt.com CNAME .
 hardwarewerkzeugshop.com CNAME .
 harithasolar.com CNAME .
@@ -4306,10 +4308,12 @@ holzliefer.com CNAME .
 holzliefernexpress.de CNAME .
 holzmoebelkaufen.de CNAME .
 holznotenpulte.de CNAME .
+holzofensauna.com CNAME .
 holzpelletshop.com CNAME .
 holzpro24.com CNAME .
 holzqualitat.de CNAME .
 holzregional.de CNAME .
+holzspielzeugbillig.com CNAME .
 holzundheizungkontor.de CNAME .
 holzundkunststueble.de CNAME .
 holzundpellets.com CNAME .
@@ -5574,7 +5578,6 @@ lowa--schuhe.com CNAME .
 lowa-de.com CNAME .
 lowa-schuhe.net CNAME .
 lowaapavi.com CNAME .
-lowabootsaustralia.net CNAME .
 lowabootsmexico.com CNAME .
 lowaschuhefabrikverkauf.de CNAME .
 lowawandelschoenen.com CNAME .
@@ -5646,9 +5649,7 @@ ma-parapharmacie-fr.net CNAME .
 macausauna-booking.com CNAME .
 machineland.de CNAME .
 machinerypartsmarket.com CNAME .
-macro1wo-rks.digital CNAME .
 madegslly.com CNAME .
-madegsly.com CNAME .
 madeleine-issing.com CNAME .
 madelor.com CNAME .
 madgamings.de CNAME .
@@ -5954,6 +5955,7 @@ metoliussale.com CNAME .
 meukit.com CNAME .
 mexicotabs.com CNAME .
 meyer-handel.de CNAME .
+meyerenergie.com CNAME .
 meyerpoolwelt.com CNAME .
 mf-versandhandel-gmbh.myshopify.com CNAME .
 mfdbqzwn.shop CNAME .
@@ -6853,6 +6855,7 @@ ostyro.myshopify.com CNAME .
 osuraring.com CNAME .
 ot-living.de CNAME .
 otfknife.at CNAME .
+otiumvr.com CNAME .
 otkph.com CNAME .
 otomotif-online.com CNAME .
 otto-kauf.de CNAME .
@@ -7397,6 +7400,7 @@ rabattstoves.de CNAME .
 rabattswix.de CNAME .
 rabattwerkzeuge.com CNAME .
 rabattzelte.com CNAME .
+rabbce.com CNAME .
 rabbeatsvapes.com CNAME .
 rabbit-fitness.de CNAME .
 racedaypool.com CNAME .
@@ -7418,6 +7422,7 @@ radrudel.de CNAME .
 radselect.de CNAME .
 radsport-viernheim.de CNAME .
 radteiledeal.com CNAME .
+radteilewahl.com CNAME .
 radtrikottourdefrance.de CNAME .
 radverkauf.com CNAME .
 radzeit.com CNAME .
@@ -7929,7 +7934,6 @@ schutzhals.com CNAME .
 schutzhand.com CNAME .
 schwabenholz-brenholzhandeldienstleistungen.de CNAME .
 schwanhaus.de CNAME .
-schwarzmarktwaffenhandler.de CNAME .
 schwedler-apotheken.de CNAME .
 schweibenprofi.com CNAME .
 schwesterherz-maedchenflohmarkt.de CNAME .
@@ -8192,7 +8196,6 @@ slimvitax.com CNAME .
 slotmafia-online.de CNAME .
 sloto-gamesonline.com CNAME .
 slotoroaktionscode.de CNAME .
-slotshoppercasino.de CNAME .
 slovenska-lekaren.com CNAME .
 slovenskolekaren.com CNAME .
 slovenskolekaren.sk CNAME .
@@ -8225,6 +8228,7 @@ smileclothing.com CNAME .
 smitdeals.de CNAME .
 smokerland.net CNAME .
 snap-sell.de CNAME .
+snazzyfabric.online CNAME .
 sneak-r.de CNAME .
 sneakerfee.com CNAME .
 sneakers-metzingen.de CNAME .
@@ -8397,7 +8401,6 @@ spielzeugautosrabatt.com CNAME .
 spielzeugeneu.de CNAME .
 spigendeutschlandshop.com CNAME .
 spinanga-no-online.com CNAME .
-spinbara-online.de CNAME .
 spinline-casino-online.de CNAME .
 spitzhunde.de CNAME .
 spl-energie.com CNAME .
@@ -8688,7 +8691,6 @@ sydneypools1.net CNAME .
 sydpark.de CNAME .
 synizesis.com CNAME .
 synthalora-ai.fr CNAME .
-synthplatformtrust.click CNAME .
 syselforst.cz CNAME .
 system-capital.org CNAME .
 systemgram.com CNAME .

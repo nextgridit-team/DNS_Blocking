@@ -1,7 +1,7 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-08 17:59:29 UTC
+# Generated: 2026-12-09 01:50:17 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9394
+# Original domains (before deduplication): 9393
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -847,6 +847,7 @@
 0.0.0.0 avl.mx
 0.0.0.0 avlne.ws
 0.0.0.0 avlr.co
+0.0.0.0 avtk.io
 0.0.0.0 avtub.pw
 0.0.0.0 avyc.io
 0.0.0.0 avydn.co
@@ -6566,7 +6567,6 @@
 0.0.0.0 share.goingsocial.gr
 0.0.0.0 share.uplifted.ai
 0.0.0.0 share2.io
-0.0.0.0 shareease.link
 0.0.0.0 sharein.com
 0.0.0.0 sharelinkpro.com
 0.0.0.0 sharem.tech
@@ -8004,7 +8004,6 @@
 0.0.0.0 tt.gt
 0.0.0.0 tt.vg
 0.0.0.0 ttad.me
-0.0.0.0 ttbad.com
 0.0.0.0 ttc.is
 0.0.0.0 ttcclear.io
 0.0.0.0 ttco.io
