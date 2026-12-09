@@ -5,6 +5,8 @@ notified: no badge change, no issue, no notification. These tests pin the gate
 that turns a silently ageing output tree into a failed run.
 """
 
+import os
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -198,3 +200,148 @@ def test_the_freshness_monitor_covers_every_scheduled_tree():
     step = freshness_step("freshness.yml", "Fail when published outputs go stale")
     assert "check_freshness.py" in step
     assert "--path" not in step, "the monitor must use the defaults, i.e. all five trees"
+
+
+# --- issue #71: the gate must be able to answer for the *published* tree, and
+# --- must not let a behind checkout pass itself off as a dead publisher.
+
+GIT_ENV = {
+    "GIT_AUTHOR_NAME": "Freshness Test",
+    "GIT_AUTHOR_EMAIL": "freshness@example.invalid",
+    "GIT_COMMITTER_NAME": "Freshness Test",
+    "GIT_COMMITTER_EMAIL": "freshness@example.invalid",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null",
+}
+
+
+def git(repo: Path, *arguments: str) -> str:
+    done = subprocess.run(
+        ["git", *arguments],
+        cwd=str(repo),
+        capture_output=True,
+        text=True,
+        env={**os.environ, **GIT_ENV},
+        check=True,
+    )
+    return done.stdout.strip()
+
+
+def commit_lists(repo: Path, stamp: str, name: str = "services/lists/demo.txt") -> str:
+    path = repo / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"# Generated: {stamp}\n0.0.0.0 example.com\n", encoding="utf-8")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", f"lists at {stamp}")
+    return git(repo, "rev-parse", "HEAD")
+
+
+def init_repo(tmp_path: Path) -> Path:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git(repo, "init", "-q", "-b", "main")
+    (repo / "README.md").write_text("demo\n", encoding="utf-8")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "initial")
+    return repo
+
+
+def test_ref_mode_reads_the_headers_inside_a_revision(tmp_path):
+    repo = init_repo(tmp_path)
+    old = commit_lists(repo, "2026-11-01 02:00:00 UTC")
+    new = commit_lists(repo, "2026-12-05 02:00:00 UTC")
+
+    fresh_at_new, messages = check_freshness.check_paths(
+        ["services"], 3.0, NOW, ref="HEAD", cwd=repo
+    )
+    fresh_at_old, old_messages = check_freshness.check_paths(
+        ["services"], 3.0, NOW, ref=old[:12], cwd=repo
+    )
+
+    assert fresh_at_new is True
+    assert any(f"{new[:12]}:services/lists/demo.txt" in m for m in messages) or any(
+        "services/lists/demo.txt" in m for m in messages
+    )
+    assert fresh_at_old is False
+    # The failure names the revision it was asked about, not a path on disk.
+    assert any(old[:12] in m for m in old_messages)
+    assert "2026-11-01T02:00:00" in old_messages[0]
+
+
+def test_ref_mode_fails_when_the_revision_has_no_headers(tmp_path):
+    repo = init_repo(tmp_path)
+    fresh, messages = check_freshness.check_paths(["services"], 3.0, NOW, ref="HEAD", cwd=repo)
+    assert fresh is False
+    assert "no 'Generated:' header found" in messages[0]
+
+
+def test_ref_mode_reports_an_unknown_revision_instead_of_tracing_back(tmp_path):
+    repo = init_repo(tmp_path)
+    fresh, messages = check_freshness.check_paths(
+        ["services"], 3.0, NOW, ref="origin/nope", cwd=repo
+    )
+    assert fresh is False
+    assert "cannot read headers" in messages[0] and "origin/nope" in messages[0]
+
+
+def behind_repo(tmp_path: Path) -> Path:
+    """A clone whose origin/main is one commit ahead of HEAD (issue #71's shape)."""
+    origin = tmp_path / "origin.git"
+    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    repo = tmp_path / "clone"
+    git(tmp_path, "clone", "-q", str(origin), str(repo))
+    commit_lists(repo, "2026-12-05 02:00:00 UTC")
+    git(repo, "push", "-q", "-u", "origin", "main")
+    # A publish lands upstream; this checkout does not have it.
+    commit_lists(repo, "2026-12-06 02:00:00 UTC")
+    git(repo, "push", "-q", "origin", "main")
+    git(repo, "reset", "-q", "--hard", "HEAD~1")
+    return repo
+
+
+def test_a_behind_checkout_says_so_instead_of_looking_like_a_dead_publisher(tmp_path):
+    repo = behind_repo(tmp_path)
+    note = check_freshness.checkout_behind(repo)
+    assert note is not None
+    assert "1 commit behind" in note
+    assert "--ref" in note
+
+
+def test_an_up_to_date_checkout_has_no_warning(tmp_path):
+    repo = behind_repo(tmp_path)
+    git(repo, "pull", "-q", "--ff-only", "origin", "main")
+    assert check_freshness.checkout_behind(repo) is None
+
+
+def test_the_warning_compares_against_the_published_branch_not_the_feature_upstream(tmp_path):
+    """A feature branch is up to date with itself and still behind the release."""
+    repo = behind_repo(tmp_path)
+    git(repo, "checkout", "-q", "-b", "feature")
+    git(repo, "push", "-q", "-u", "origin", "feature")
+    note = check_freshness.checkout_behind(repo)
+    assert note is not None, "upstream of a feature branch is not the published tree"
+    assert "origin/main" in note
+
+
+def test_cli_ref_mode_passes_and_names_the_revision(tmp_path, capsys, monkeypatch):
+    repo = init_repo(tmp_path)
+    commit_lists(repo, "2026-12-05 02:00:00 UTC")
+    summary = tmp_path / "summary.md"
+    # The CLI answers for the repository it is run in, so run it in this one.
+    monkeypatch.chdir(repo)
+
+    code = check_freshness.main(
+        ["--path", "services", "--ref", "HEAD", "--now", NOW.isoformat(), "--output", str(summary)]
+    )
+
+    assert code == 0
+    assert "HEAD:services/lists/demo.txt" in capsys.readouterr().out
+    assert "within the 3-day limit" in summary.read_text(encoding="utf-8")
+
+
+def test_the_summary_does_not_label_the_warning_as_a_pass(tmp_path):
+    rendered = check_freshness.render_summary(
+        True, ["warning: this checkout is 4 commits behind origin/main"], 3.0
+    )
+    assert "- warning: this checkout" in rendered
+    assert "OK: warning:" not in rendered
