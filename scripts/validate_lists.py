@@ -322,10 +322,27 @@ def expected_service_paths(
     return paths
 
 
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` without ever destroying the previous file.
+
+    The content is rendered to a sibling temporary file and then swapped in with
+    ``os.replace``, which is atomic on POSIX. A published feed is fetched straight
+    from the repository, so a writer that truncates in place serves a half-written
+    list for as long as the write takes, and forever if the run is killed midway.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+
 def write_report(path: Path, report: Dict) -> None:
     """Persist one validation report next to the generated output tree."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    atomic_write_text(path, json.dumps(report, indent=2, sort_keys=True) + "\n")
 
 
 def validate_profile(profile_name: str, policies: Dict) -> Tuple[Dict, List[Dict]]:

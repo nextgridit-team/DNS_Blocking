@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import logging
 import os
@@ -864,6 +865,24 @@ def build_promotion_summary(
     return summary
 
 
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` without ever destroying the previous file.
+
+    The content is rendered to a sibling temporary file and then swapped in with
+    ``os.replace``, which is atomic on POSIX. A published feed is fetched straight
+    from the repository, so a writer that truncates in place serves a half-written
+    list for as long as the write takes, and forever if the run is killed midway.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+
 def write_hosts_blocklist(
     path: Path,
     domains: Sequence[str],
@@ -884,7 +903,7 @@ def write_hosts_blocklist(
         lines.append(f"# {empty_note}")
     lines.append("")
     lines.extend(f"{HOSTS_PREFIX}{domain}" for domain in unique_domains)
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    atomic_write_text(path, "\n".join(lines) + "\n")
 
 
 def write_rpz_blocklist(
@@ -907,7 +926,7 @@ def write_rpz_blocklist(
         lines.append(f"; {empty_note}")
     lines.append("")
     lines.extend(f"{domain} CNAME ." for domain in unique_domains)
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    atomic_write_text(path, "\n".join(lines) + "\n")
 
 
 def write_blocklist_outputs(
@@ -1006,55 +1025,57 @@ def write_blocklist_outputs(
 
 def write_results_tsv(path: Path, results: Sequence[AuditResult]) -> None:
     """Write a flat TSV report for spreadsheet-friendly review."""
-    path.parent.mkdir(parents=True, exist_ok=True)
+    buffer = io.StringIO()
 
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle, delimiter="\t")
+    writer = csv.writer(buffer, delimiter="\t")
+    writer.writerow(
+        [
+            "TARGET",
+            "DOMAIN",
+            "STATUS",
+            "SCORE",
+            "MATCHED_SEED",
+            "MATCHED_REDIRECT_HOST",
+            "IP",
+            "SCHEME",
+            "HTTP_STATUS",
+            "REDIRECT_HOST",
+            "TITLE_SIMILARITY",
+            "CONTENT_SIMILARITY",
+            "SSL_ISSUER",
+            "SERVER_BANNER",
+            "NOTE",
+        ]
+    )
+    for result in results:
         writer.writerow(
             [
-                "TARGET",
-                "DOMAIN",
-                "STATUS",
-                "SCORE",
-                "MATCHED_SEED",
-                "MATCHED_REDIRECT_HOST",
-                "IP",
-                "SCHEME",
-                "HTTP_STATUS",
-                "REDIRECT_HOST",
-                "TITLE_SIMILARITY",
-                "CONTENT_SIMILARITY",
-                "SSL_ISSUER",
-                "SERVER_BANNER",
-                "NOTE",
+                result.target_name,
+                result.domain,
+                result.status,
+                result.score,
+                result.matched_seed,
+                result.matched_redirect_host,
+                result.ip,
+                result.scheme,
+                result.http_status,
+                result.redirect_host,
+                result.title_similarity,
+                result.content_similarity,
+                result.issuer,
+                result.banner,
+                result.note,
             ]
         )
-        for result in results:
-            writer.writerow(
-                [
-                    result.target_name,
-                    result.domain,
-                    result.status,
-                    result.score,
-                    result.matched_seed,
-                    result.matched_redirect_host,
-                    result.ip,
-                    result.scheme,
-                    result.http_status,
-                    result.redirect_host,
-                    result.title_similarity,
-                    result.content_similarity,
-                    result.issuer,
-                    result.banner,
-                    result.note,
-                ]
-            )
+
+    atomic_write_text(path, buffer.getvalue())
+
 
 
 def write_json_report(path: Path, report: Dict) -> None:
     """Write a machine-readable JSON report."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    atomic_write_text(path, json.dumps(report, indent=2, sort_keys=True) + "\n")
 
 
 def write_readme(path: Path, report: Dict, results: Sequence[AuditResult]) -> None:
@@ -1227,7 +1248,7 @@ def write_readme(path: Path, report: Dict, results: Sequence[AuditResult]) -> No
     )
     lines.append("5. Re-run the report when you regenerate hardening lists or change target coverage\n")
 
-    path.write_text("\n".join(lines), encoding="utf-8")
+    atomic_write_text(path, "\n".join(lines))
 
 
 def build_target_list(
@@ -1427,12 +1448,12 @@ def ensure_placeholder_readme(path: Path) -> None:
     if path.exists():
         return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
+    atomic_write_text(
+        path,
         "# Active Impersonation Review\n\n"
         "Run `python3 scripts/generate_active_impersonation.py` after generating hardening lists "
         "or trigger the `Update Active Impersonation Review` workflow to populate this directory "
         "with review reports.\n",
-        encoding="utf-8",
     )
 
 
