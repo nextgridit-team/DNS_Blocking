@@ -28,7 +28,7 @@ The repository is meant to be a one-stop source instead of requiring users to co
 | Services | 2,131,327 | 1,409 | 2026-12-09T14:39:09.521520+00:00 (passed) |
 | Security | 1,423,029 | 16 | 2026-12-09T14:39:21.979994+00:00 (passed) |
 | RPZ | 1,423,029 | 16 | 2026-12-09T14:39:36.569434+00:00 (passed) |
-| Hardening | 5,344 | 3 | none (counted from the tree) |
+| Hardening | 5,345 | 3 | none (counted from the tree) |
 | Tunneling | n/a | 7,123 | none (counted from the tree) |
 
 Domain counts are per-file sums before cross-file deduplication, exactly as the validator reports them in `summary.total_domains`.
@@ -133,8 +133,8 @@ Optional DNSTwist-derived lookalike blocking and live active-impersonation revie
 Outputs:
 
 - `brand_impersonation` - `hardening/categories/brand_impersonation.txt` (5,312 entries)
-- `active_impersonation` - `hardening/active_impersonation/categories/active_impersonation.txt` (32 entries)
-- `active_impersonation_rpz` - `hardening/active_impersonation/categories/active_impersonation.rpz` (32 entries)
+- `active_impersonation` - `hardening/active_impersonation/categories/active_impersonation.txt` (33 entries)
+- `active_impersonation_rpz` - `hardening/active_impersonation/categories/active_impersonation.rpz` (33 entries)
 
 Docs:
 
