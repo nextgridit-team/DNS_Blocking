@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-09 01:50:17 UTC
+; Generated: 2026-12-09 14:36:41 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Original domains (before deduplication): 303413
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796781168 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796827121 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
