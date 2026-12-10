@@ -1,7 +1,7 @@
 ; Active Impersonation Blocklist
-; Generated: 2026-12-09T19:30:47.552245+00:00
+; Generated: 2026-12-10T21:26:15.157858+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 33
+; Entries: 32
 
 coinhase.com CNAME .
 cuinbase.com CNAME .
@@ -15,7 +15,6 @@ microasoft.com CNAME .
 microsgft.com CNAME .
 microsof5.com CNAME .
 microsof6.com CNAME .
-microsofct.com CNAME .
 microsoft8.com CNAME .
 microsoftfonline.com CNAME .
 microsofti.com CNAME .
