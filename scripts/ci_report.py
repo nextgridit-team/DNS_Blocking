@@ -130,15 +130,62 @@ def source_fingerprint(summary: Optional[Dict[str, Any]]) -> str:
     return "|".join(sorted(failed)) or "no-source-detail"
 
 
+def load_required_rule() -> Optional[Callable[[Optional[str]], bool]]:
+    """Return the generator's required-source rule, or None if it cannot load.
+
+    The publish refusal is decided by ``generator.is_source_required`` against
+    ``scripts/source_policies.json``; the issue body has to describe the same
+    rule, so it imports the same function instead of re-deriving it. When the
+    import fails the caller falls back to treating every failure as required,
+    which is the conservative reading: it cannot then claim a publish was
+    unaffected when it cannot prove it.
+    """
+    try:
+        import generator  # noqa: PLC0415 — imported here so rendering never needs it
+
+        policies = generator.load_source_policies()
+    except Exception:  # pragma: no cover — exercised through the fallback test
+        return None
+    return lambda service_id: generator.is_source_required(service_id, policies)
+
+
+def split_failures(
+    summary: Optional[Dict[str, Any]],
+    is_required: Optional[Callable[[Optional[str]], bool]] = None,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Split this run's failed sources into the ones that refused the publish.
+
+    A required failure aborts the run before any output is written; an optional
+    one leaves the previous file in place and the publish continues. Reporting
+    both as "Failing sources" made a transient resolver outage look identical to
+    two long-dead malware feeds (#86), so the two are separated here.
+    """
+    failed = [item for item in _sources(summary) if (item.get("status") or "ok") == "failed"]
+    if not failed:
+        return [], []
+    rule = is_required if is_required is not None else load_required_rule()
+    if rule is None:
+        return failed, []
+    required, optional = [], []
+    for source in failed:
+        try:
+            needed = rule(source.get("service"))
+        except Exception:  # pragma: no cover — a broken rule must not hide a failure
+            needed = True
+        (required if needed else optional).append(source)
+    return required, optional
+
+
 def render_issue_body(
     summary: Optional[Dict[str, Any]],
     workflow: str,
     run_url: Optional[str],
     conclusion: str = "failure",
+    is_required: Optional[Callable[[Optional[str]], bool]] = None,
 ) -> str:
     """Render the tracking-issue body naming what broke in this run."""
     counts = _counts(summary)
-    failed = [item for item in _sources(summary) if (item.get("status") or "ok") == "failed"]
+    required, optional = split_failures(summary, is_required)
 
     lines = [
         f"The `{workflow}` run finished **{conclusion}**.",
@@ -148,21 +195,48 @@ def render_issue_body(
         lines.append(f"Run: {run_url}")
         lines.append("")
 
-    if failed:
-        lines.append(f"Failing sources ({len(failed)}):")
-        for source in failed:
+    if required:
+        lines.append(
+            f"Required failures ({len(required)}) — the run refused to write outputs:"
+        )
+        for source in required:
             name = source.get("service") or source.get("url") or "unknown"
             reason = source.get("reason") or "no reason recorded"
             lines.append(f"- `{name}` — {reason}")
         lines.append("")
-    elif summary is not None:
-        lines.append("No individual source failed; the run stopped after the source stage.")
-        lines.append("")
-    else:
+    if optional:
         lines.append(
-            "No per-source run report was produced. Check the failing step in the run log."
+            f"Optional failures ({len(optional)}) — their previous files were kept:"
+        )
+        for source in optional:
+            name = source.get("service") or source.get("url") or "unknown"
+            reason = source.get("reason") or "no reason recorded"
+            lines.append(f"- `{name}` — {reason}")
+        lines.append("")
+
+    if required:
+        lines.append(
+            "Verdict: a required source could not be read, so this run stopped before "
+            "writing any output and the published feeds are unchanged."
         )
         lines.append("")
+    elif optional:
+        lines.append(
+            "Verdict: no required source failed — the failures above are optional, their "
+            "last good files are still being served, and the run decided the rest on its "
+            "own gates."
+        )
+        lines.append("")
+
+    if not required and not optional:
+        if summary is not None:
+            lines.append("No individual source failed; the run stopped after the source stage.")
+            lines.append("")
+        else:
+            lines.append(
+                "No per-source run report was produced. Check the failing step in the run log."
+            )
+            lines.append("")
 
     if summary is not None:
         lines.append(
