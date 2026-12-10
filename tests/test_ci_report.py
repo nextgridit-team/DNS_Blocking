@@ -72,6 +72,8 @@ def test_issue_body_names_the_failing_sources_and_links_the_run():
 
     assert "`Update` run finished **failure**" in body
     assert "Optional failures (2) — their previous files were kept:" in body
+    # summary_payload() also carries a floor-dropped row, which the rule marks required
+    assert "Required failures (1)" in body
     assert "`threatfox` — 410 Client Error" in body
     assert "`urlhaus` — 410 Client Error" in body
     assert "actions/runs/42" in body
@@ -213,13 +215,24 @@ def test_a_required_failure_is_named_apart_from_the_optional_ones():
 
     assert "Required failures (1) — the run refused to write outputs:" in body
     assert "Optional failures (2) — their previous files were kept:" in body
+    # summary_payload() also carries a floor-dropped row, which the rule marks required
+    assert "Required failures (1)" in body
     assert "StevenBlack" in body
     assert "Verdict: a required source could not be read" in body
     assert "published feeds are unchanged" in body
 
 
+def two_optional_payload():
+    """Only the retained 410s — no source dropped by a policy floor."""
+    payload = summary_payload()
+    payload["sources"] = [
+        row for row in payload["sources"] if row["status"] != "skipped"
+    ]
+    return payload
+
+
 def test_an_all_optional_failure_does_not_claim_the_publish_was_refused():
-    body = ci_report.render_issue_body(summary_payload(), "Update", None)
+    body = ci_report.render_issue_body(two_optional_payload(), "Update", None)
 
     assert "Required failures" not in body
     assert "Optional failures (2)" in body
@@ -243,7 +256,7 @@ def test_a_rule_that_cannot_load_treats_every_failure_as_required(monkeypatch):
 
     body = ci_report.render_issue_body(summary_payload(), "Update", None)
 
-    assert "Required failures (2)" in body
+    assert "Required failures (3)" in body
     assert "Optional failures" not in body
     assert "a required source could not be read" in body
 
@@ -253,13 +266,147 @@ def test_a_broken_rule_cannot_hide_a_failure():
         raise RuntimeError("policy file is unreadable")
 
     required, optional = ci_report.split_failures(summary_payload(), is_required=explode)
-    assert len(required) == 2 and optional == []
+    assert len(required) == 3 and optional == []
 
 
 def test_classification_does_not_change_the_deduplication_fingerprint():
-    """De-duplication keys on what failed, so re-rendering must not respam."""
+    """De-duplication keys on what failed, so re-rendering must not respam.
+
+    The body has to carry the marker, not merely compute the same string twice:
+    an earlier version of this case compared the fingerprint to itself and would
+    have passed even if the marker were dropped from the body entirely.
+    """
     summary = outage_payload()
     before = ci_report.source_fingerprint(summary)
-    ci_report.render_issue_body(summary, "Update", None)
+    body = ci_report.render_issue_body(summary, "Update", None)
     assert ci_report.source_fingerprint(summary) == before
+    assert f"<!-- dnsb-failure-tracking sources={before} -->" in body
+    assert ci_report.source_fingerprint_line(body).endswith(f"sources={before} -->")
     assert "threatfox:410 Client Error: Gone" in before
+
+
+# --- The report must model every way the generator refuses to write outputs,
+# not just the one that bit us in #86. An independent review of the first
+# version found two more: a source dropped by its min_entries floor keeps the
+# status "skipped" in the run summary, and a run with more optional outages than
+# the generator tolerates aborts without any required failure at all.
+
+
+def floor_drop_payload(service, reason="parsed 12 entries, below min_entries 50000"):
+    return {
+        "status": "failed",
+        "error": "1 required source(s) could not be read",
+        "sources": [
+            {"service": service, "status": "skipped", "reason": reason, "entries": 0},
+            {"status": "ok", "service": "sibling", "entries": 900},
+        ],
+    }
+
+
+def test_a_required_source_dropped_by_its_floor_is_reported_as_a_refusal():
+    body = ci_report.render_issue_body(
+        floor_drop_payload("blp_abuse"),
+        "Update",
+        None,
+        is_required=lambda service: service == "blp_abuse",
+        optional_limit=3,
+    )
+
+    assert "Required failures (1) — the run refused to write outputs:" in body
+    assert "blp_abuse` — parsed 12 entries, below min_entries 50000" in body
+    assert "Verdict: a required source could not be read" in body
+    assert "no required source failed" not in body
+
+
+def test_a_floor_drop_on_an_optional_source_is_reported_as_retained():
+    body = ci_report.render_issue_body(
+        floor_drop_payload("urlhaus", "parsed 0 entries, below min_entries 150"),
+        "Update",
+        None,
+        is_required=lambda service: service != "urlhaus",
+        optional_limit=3,
+    )
+
+    assert "Optional failures (1) — their previous files were kept:" in body
+    assert "urlhaus` — parsed 0 entries, below min_entries 150" in body
+    assert "Required failures" not in body
+
+
+def test_too_many_optional_failures_is_reported_as_a_refusal():
+    payload = {
+        "status": "failed",
+        "error": "4 optional source(s) could not be read, more than the 3 this run tolerates",
+        "sources": [
+            {"service": f"optional_{n}", "status": "failed", "reason": "timeout"}
+            for n in range(4)
+        ],
+    }
+    body = ci_report.render_issue_body(
+        payload, "Update", None, is_required=lambda service: False, optional_limit=3
+    )
+
+    assert "Optional failures (4)" in body
+    assert "more than the 3 a run tolerates" in body
+    assert "Verdict: 4 optional sources were unreadable, more than the 3 a run tolerates" in body
+    assert "no required source failed" not in body
+    assert "published feeds are unchanged" in body
+
+
+def test_the_optional_limit_is_read_from_the_generator():
+    import generator  # noqa: PLC0415
+
+    assert ci_report.load_optional_failure_limit() == generator.MAX_OPTIONAL_SOURCE_FAILURES == 3
+
+
+def test_an_unloadable_limit_never_claims_a_refusal(monkeypatch):
+    monkeypatch.setattr(ci_report, "load_optional_failure_limit", lambda: None)
+    payload = {
+        "status": "failed",
+        "sources": [
+            {"service": f"optional_{n}", "status": "failed", "reason": "timeout"}
+            for n in range(4)
+        ],
+    }
+    body = ci_report.render_issue_body(payload, "Update", None, is_required=lambda service: False)
+
+    assert "no required source failed" in body
+    assert "a run tolerates" not in body
+
+
+def test_a_real_floor_drop_renders_the_way_the_generator_aborted():
+    """End-to-end: run the generator's own gate and summary, then the report.
+
+    The two halves have to agree on the same run. Building the summary here from
+    the real ``enforce_min_entries`` output — not from a hand-written fixture —
+    is what caught the status-precedence bug: the generator aborted on a required
+    source whose summary row said "skipped", and the report used to print
+    "no required source failed" for exactly that run.
+    """
+    import generator  # noqa: PLC0415
+
+    policies = generator.load_source_policies()
+    generator.SOURCE_FAILURES = []
+    services = {"blp_abuse": {"group": "abuse", "domains": {"only.example"}}}
+    dropped = generator.enforce_min_entries(services, policies)
+    assert dropped == ["blp_abuse"], "the floor gate did not drop the thin source"
+
+    aborted = None
+    try:
+        generator.assert_no_source_failures(policies=policies)
+    except generator.SourceUnavailableError as exc:  # the publish really would stop
+        aborted = str(exc)
+    assert aborted and "required source(s) could not be read" in aborted
+
+    summary = generator.build_run_summary(
+        failures=generator.SOURCE_FAILURES, skipped=dropped, status="failed", error=aborted
+    )
+    body = ci_report.render_issue_body(summary, "Update", None, optional_limit=3)
+
+    assert "Required failures (1) — the run refused to write outputs:" in body
+    assert "`blp_abuse` — dropped below its min_entries floor" in body
+    # the generator's own message carries the numbers, so the body quotes it too
+    assert "Generator error: `1 required source(s) could not be read" in body
+    assert "parsed 1 entries, below min_entries 50000" in body
+    assert "Verdict: a required source could not be read" in body
+    assert "no required source failed" not in body
+    generator.SOURCE_FAILURES = []

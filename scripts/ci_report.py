@@ -121,11 +121,17 @@ def render_summary(summary: Optional[Dict[str, Any]], generated_at: Optional[str
 
 
 def source_fingerprint(summary: Optional[Dict[str, Any]]) -> str:
-    """Stable fingerprint of what failed, so repeat failures do not spam."""
+    """Stable fingerprint of what failed, so repeat failures do not spam.
+
+    ``skipped`` rows are part of the key: a source dropped by its policy floor is
+    a source failure, and leaving it out made a floor-only run fingerprint as
+    ``no-source-detail`` — so the next run with the same cause looked like new
+    information, or a different cause looked like the same old one.
+    """
     failed = [
         f"{item.get('service')}:{item.get('reason')}"
         for item in _sources(summary)
-        if (item.get("status") or "ok") == "failed"
+        if (item.get("status") or "ok") in ("failed", "skipped")
     ]
     return "|".join(sorted(failed)) or "no-source-detail"
 
@@ -149,6 +155,21 @@ def load_required_rule() -> Optional[Callable[[Optional[str]], bool]]:
     return lambda service_id: generator.is_source_required(service_id, policies)
 
 
+def load_optional_failure_limit() -> Optional[int]:
+    """Return the generator's tolerated number of optional failures, or None.
+
+    A run with more optional outages than the generator tolerates refuses to
+    write outputs too (``assert_no_source_failures``). The issue body has to be
+    able to say that, so it reads the same constant instead of guessing.
+    """
+    try:
+        import generator  # noqa: PLC0415
+
+        return int(generator.MAX_OPTIONAL_SOURCE_FAILURES)
+    except Exception:  # pragma: no cover — exercised through the fallback test
+        return None
+
+
 def split_failures(
     summary: Optional[Dict[str, Any]],
     is_required: Optional[Callable[[Optional[str]], bool]] = None,
@@ -159,8 +180,19 @@ def split_failures(
     one leaves the previous file in place and the publish continues. Reporting
     both as "Failing sources" made a transient resolver outage look identical to
     two long-dead malware feeds (#86), so the two are separated here.
+
+    ``skipped`` rows are included: the only thing that marks a source skipped is
+    the ``min_entries`` floor (``enforce_min_entries``), which records a real
+    source failure and aborts the run when that source is required. The generator
+    keeps such a row's status as ``skipped`` so the job summary can say *why* it
+    was dropped, so filtering on ``failed`` alone hid the exact case this report
+    exists to explain.
     """
-    failed = [item for item in _sources(summary) if (item.get("status") or "ok") == "failed"]
+    failed = [
+        item
+        for item in _sources(summary)
+        if (item.get("status") or "ok") in ("failed", "skipped")
+    ]
     if not failed:
         return [], []
     rule = is_required if is_required is not None else load_required_rule()
@@ -182,10 +214,14 @@ def render_issue_body(
     run_url: Optional[str],
     conclusion: str = "failure",
     is_required: Optional[Callable[[Optional[str]], bool]] = None,
+    optional_limit: Optional[int] = None,
 ) -> str:
     """Render the tracking-issue body naming what broke in this run."""
     counts = _counts(summary)
     required, optional = split_failures(summary, is_required)
+    if optional_limit is None and optional:
+        optional_limit = load_optional_failure_limit()
+    over_budget = bool(optional) and optional_limit is not None and len(optional) > optional_limit
 
     lines = [
         f"The `{workflow}` run finished **{conclusion}**.",
@@ -193,6 +229,10 @@ def render_issue_body(
     ]
     if run_url:
         lines.append(f"Run: {run_url}")
+        lines.append("")
+    error = (summary or {}).get("error")
+    if error:
+        lines.append(f"Generator error: `{error}`")
         lines.append("")
 
     if required:
@@ -218,6 +258,13 @@ def render_issue_body(
         lines.append(
             "Verdict: a required source could not be read, so this run stopped before "
             "writing any output and the published feeds are unchanged."
+        )
+        lines.append("")
+    elif over_budget:
+        lines.append(
+            f"Verdict: {len(optional)} optional sources were unreadable, more than the "
+            f"{optional_limit} a run tolerates, so this run stopped before writing any "
+            "output and the published feeds are unchanged."
         )
         lines.append("")
     elif optional:
