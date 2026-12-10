@@ -230,7 +230,10 @@ def test_recovery_is_reported_on_the_next_successful_update(tmp_path):
     assert recovered["entries"] == 2
     assert recovered["sha256"] == feed_inventory.sha256_file(feed)
     assert recovered["sha256"] != maintained["sha256"]
-    assert recovered["retrieved_at"] == "2026-12-09 01:55:00 UTC"
+    # The retrieval stamp is the report's own generated_at, not the inventory
+    # script's clock: the bytes were fetched when the tree was written, which is
+    # minutes before this script runs (and hours before it, on a slow run).
+    assert recovered["retrieved_at"] == "2026-12-09 01:50:00 UTC"
     assert "retained_since" not in recovered
     assert "retained_reason" not in recovered
     assert recovered["freshness"] == "fresh"
@@ -440,3 +443,139 @@ def test_write_inventory_is_minified_and_atomic(tmp_path):
     assert len(text.strip().splitlines()) == 1, "the committed inventory is one line"
     assert json.loads(text) == payload
     assert not (tmp_path / "feed_inventory.json.tmp").exists()
+
+
+def test_a_malformed_upstream_port_cannot_take_down_the_publish():
+    """``urlsplit`` accepts ``h:abc``; only the ``port`` accessor raises."""
+    assert feed_inventory.scrub_url("https://feeds.example.invalid:abc/export.txt") == (
+        "https://feeds.example.invalid/export.txt"
+    )
+    assert feed_inventory.scrub_url("https://user:pw@h.example.invalid:abc/x.txt?k=v") == (
+        "https://h.example.invalid/x.txt"
+    )
+    assert feed_inventory.scrub_url("https://[::1]:99999/x.txt") in {
+        "https://[::1]:99999/x.txt",
+        "https://[::1]/x.txt",
+    }
+
+
+def test_a_missing_report_keeps_its_feeds_visible_as_unreported(tmp_path):
+    """A report that failed to load must not delete its profile from the page."""
+    wanted = "rpz/lists/malware/threatfox.rpz"
+    kept = "services/lists/abuse/blp_abuse.txt"
+    write_feed(tmp_path, wanted, generated=NOW - timedelta(hours=2), domains=["a.invalid"])
+    write_feed(tmp_path, kept, generated=NOW - timedelta(hours=2), domains=["b.invalid"])
+
+    previous = {
+        "feeds": [
+            {"path": wanted, "profile": "rpz", "status": "published", "retrieved_at": "2026-12-08 01:00:00 UTC"},
+            {"path": kept, "profile": "services", "status": "published", "retrieved_at": "2026-12-08 01:00:00 UTC"},
+        ]
+    }
+    payload = build(tmp_path, [], previous=previous, required={})
+
+    rows = rows_by_path(payload)
+    assert wanted in rows, "an unreported feed used to vanish from the inventory"
+    assert rows[wanted]["status"] == "unreported"
+    assert rows[wanted]["fresh"] is False
+    assert rows[wanted]["freshness"] == "unknown"
+    assert rows[wanted]["sha256"] == feed_inventory.sha256_file(tmp_path / wanted)
+    assert payload["summary"]["unreported"] == 2
+    assert payload["summary"]["all_fresh"] is False
+
+
+def test_incomplete_reports_are_recorded_and_never_call_the_tree_fresh(tmp_path):
+    relative = "services/lists/tracking/live.txt"
+    write_feed(tmp_path, relative, generated=NOW - timedelta(minutes=5), domains=["c.invalid"])
+    reports = [report_for([file_entry(relative, group="tracking", service="live", count=1)])]
+
+    complete = build(tmp_path, reports)
+    assert complete["summary"]["complete"] is True
+    assert complete["summary"]["incomplete_reports"] == []
+
+    partial = feed_inventory.build_inventory(
+        reports,
+        root=tmp_path,
+        now=NOW,
+        max_age_days=1.0,
+        incomplete_reports=["rpz/quality_report.json"],
+    )
+    assert partial["summary"]["complete"] is False
+    assert partial["summary"]["incomplete_reports"] == ["rpz/quality_report.json"]
+    assert partial["summary"]["all_fresh"] is False
+
+
+def test_an_empty_inventory_is_never_reported_fresh():
+    summary = feed_inventory.summarize([])
+    assert summary["feeds"] == 0
+    assert summary["all_fresh"] is False, "'0 feeds, all fresh' is the silent-green case"
+
+
+def test_main_refuses_to_publish_an_inventory_it_could_not_build(tmp_path, capsys):
+    """Exit non-zero so `set -e` aborts the publish instead of committing it."""
+    write_feed(
+        tmp_path,
+        "services/recommended/home_safe.txt",
+        generated=NOW - timedelta(minutes=5),
+        domains=["g.invalid"],
+    )
+    output = tmp_path / "feed_inventory.json"
+    code = feed_inventory.main(
+        ["--output", str(output), "--root", str(tmp_path), "--report", str(tmp_path / "nope.json")]
+    )
+    assert code == 1
+    assert "missing quality report" in capsys.readouterr().err
+
+
+def test_the_headline_lists_the_readme_advertises_are_in_the_inventory(tmp_path):
+    """The aggregated recommended lists are the product's URLs; they must appear."""
+    write_feed(
+        tmp_path,
+        "services/recommended/home_safe.txt",
+        generated=NOW - timedelta(minutes=5),
+        domains=["d.invalid"],
+    )
+    write_feed(
+        tmp_path,
+        "rpz/recommended/security.rpz",
+        generated=NOW - timedelta(minutes=5),
+        domains=["e.invalid"],
+    )
+
+    payload = build(tmp_path, [report_for([])])
+    rows = rows_by_path(payload)
+
+    assert "services/recommended/home_safe.txt" in rows
+    assert rows["services/recommended/home_safe.txt"]["kind"] == "recommended"
+    assert rows["services/recommended/home_safe.txt"]["required"] is True
+    assert rows["services/recommended/home_safe.txt"]["fresh"] is True
+    assert rows["rpz/recommended/security.rpz"]["profile"] == "rpz"
+
+
+def test_a_no_op_rerun_does_not_age_a_feed_forward(tmp_path):
+    """Same bytes mean nothing was retrieved; the old timestamp is the honest one."""
+    relative = "services/lists/tracking/steady.txt"
+    feed = write_feed(tmp_path, relative, generated=NOW - timedelta(minutes=5), domains=["f.invalid"])
+    reports = [report_for([file_entry(relative, group="tracking", service="steady", count=1)])]
+
+    first = build(tmp_path, reports)
+    previous = {"feeds": [{"path": relative, "sha256": feed_inventory.sha256_file(feed), "retrieved_at": "2026-12-01 09:00:00 UTC"}]}
+
+    rerun = rows_by_path(build(tmp_path, reports, previous=previous))[relative]
+    assert rerun["retrieved_at"] == "2026-12-01 09:00:00 UTC"
+
+
+def test_the_committed_inventory_covers_the_urls_the_readme_hands_out():
+    """A guard on the shipped artifact: the headline lists must be in it."""
+    committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    paths = {row["path"] for row in committed["feeds"]}
+    for expected in (
+        "services/recommended/home_safe.txt",
+        "services/recommended/family.txt",
+        "services/recommended/aggressive.txt",
+        "security/recommended/security.txt",
+        "rpz/recommended/security.rpz",
+    ):
+        assert expected in paths, expected
+    assert committed["schema_version"] == feed_inventory.SCHEMA_VERSION
+    assert committed["summary"]["complete"] is True

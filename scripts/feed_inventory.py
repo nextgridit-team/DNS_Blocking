@@ -41,7 +41,10 @@ logger = logging.getLogger(__name__)
 from urllib.parse import urlsplit, urlunsplit
 
 #: Bumped when a consumer would have to change its parsing.
-SCHEMA_VERSION = 1
+#: 2 adds the ``unreported`` status and the ``complete`` summary flag: a run
+#: that could not read one of its quality reports now says so instead of
+#: quietly dropping every feed that report covered.
+SCHEMA_VERSION = 2
 
 #: The profiles the daily publisher owns and the validator reports on. The
 #: hardening and tunneling trees are written by their own workflows and are not
@@ -61,6 +64,20 @@ DEFAULT_MAX_AGE_DAYS = 1.0
 PUBLISHED = "published"
 RETAINED = "retained"
 MISSING = "missing"
+#: The feed is on disk but this run had no quality report covering it, so it
+#: could be neither vouched for nor written off. It is not dropped from the
+#: inventory: an operator reading the page still needs to see the URL exists.
+UNREPORTED = "unreported"
+
+#: The profiles whose head lists are the ones the README tells a subscriber to
+#: fetch. They are aggregated rather than per-source, so the per-file quality
+#: reports do not list them; without this glob the inventory would leave out the
+#: five URLs the product actually advertises.
+RECOMMENDED_GLOBS: Tuple[str, ...] = (
+    "services/recommended/*.txt",
+    "security/recommended/*.txt",
+    "rpz/recommended/*.rpz",
+)
 
 FRESH = "fresh"
 STALE = "stale"
@@ -100,9 +117,16 @@ def scrub_url(url: Optional[str]) -> str:
         parts = urlsplit(url)
     except ValueError:
         return ""
-    host = parts.hostname or ""
-    if parts.port:
-        host = f"{host}:{parts.port}"
+    try:
+        host = parts.hostname or ""
+        port = parts.port
+    except ValueError:
+        # ``urlsplit`` accepts a non-numeric port and only the ``port``
+        # accessor rejects it. A malformed upstream URL must not take the whole
+        # publish down with it, so keep the host and drop the port.
+        host, port = parts.netloc.rsplit(":", 1)[0].rsplit("@", 1)[-1], None
+    if port:
+        host = f"{host}:{port}"
     return urlunsplit((parts.scheme, host, parts.path, "", ""))
 
 
@@ -155,6 +179,47 @@ def parse_stamp_text(text: str) -> Optional[datetime]:
     if not match:
         return None
     return parse_timestamp(f"{match.group(1)}T{match.group(2)}Z")
+
+
+def header_entry_count(path: Path, header_lines: int = 20) -> Optional[int]:
+    """Read the ``Entries:`` count a generated feed declares in its header.
+
+    The aggregated recommended lists do not declare one, so fall back to
+    counting the data lines: an operator comparing two publishes of ``home_safe``
+    needs a number, and the line count is the same number the file means.
+    """
+    marker = "entries:"
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for _ in range(header_lines):
+                line = handle.readline()
+                if not line:
+                    break
+                index = line.lower().find(marker)
+                if index == -1:
+                    continue
+                rest = line[index + len(marker):].strip()
+                digits = rest.split()[0] if rest else ""
+                if digits.isdigit():
+                    return int(digits)
+    except OSError:
+        return None
+    return count_data_lines(path)
+
+
+def count_data_lines(path: Path) -> Optional[int]:
+    """Count published entries: every line that is neither blank nor a comment."""
+    counted = 0
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                stripped = line.strip()
+                if not stripped or stripped[0] in "#;":
+                    continue
+                counted += 1
+    except OSError:
+        return None
+    return counted
 
 
 def read_generated_stamp(path: Path, header_lines: int = 20) -> Optional[datetime]:
@@ -211,6 +276,7 @@ def report_rows(reports: Sequence[Dict]) -> List[Dict]:
     """Flatten the per-file summaries out of the quality reports."""
     rows: List[Dict] = []
     for report in reports:
+        report_stamp = report.get("generated_at")
         for item in report.get("files") or []:
             path = item.get("path")
             if not path:
@@ -224,6 +290,11 @@ def report_rows(reports: Sequence[Dict]) -> List[Dict]:
                     "service": item.get("service"),
                     "entries": int(item.get("domain_count") or 0),
                     "baseline_entries": item.get("baseline_count"),
+                    # When the report says the tree was validated, which is the
+                    # closest thing to "when these bytes were fetched" - the
+                    # clock of this script is minutes to hours later.
+                    # Kept as a string: reports write ISO 8601, rows carry UTC.
+                    "report_generated_at": report_stamp,
                 }
             )
     return rows
@@ -299,6 +370,13 @@ def build_row(
         "status": status,
         "source_urls": [scrub_url(outage.get("url"))] if outage and outage.get("url") else [],
     }
+    # A re-run that changed nothing did not retrieve anything: the bytes are the
+    # same bytes, so the last real retrieval is still the previous row's. Without
+    # this a no-op rerun ages every feed forward to "retrieved today".
+    previous_sha = (previous or {}).get("sha256")
+    previous_retrieved = (previous or {}).get("retrieved_at")
+    if status == PUBLISHED and previous_sha and previous_sha == built["sha256"] and previous_retrieved:
+        built["retrieved_at"] = previous_retrieved
     if retained_since:
         built["retained_since"] = retained_since
     if retained_reason:
@@ -325,12 +403,83 @@ def missing_rows(
     return rows
 
 
-def summarize(rows: Sequence[Dict]) -> Dict:
+def unreported_rows(
+    known: Dict[str, Dict], seen_paths: Iterable[str], root: Path
+) -> List[Dict]:
+    """Rows for feeds that exist on disk but no report in this run described.
+
+    A report that failed to load used to take its whole profile with it: the
+    feeds vanished from the published inventory, which reads as "this URL is not
+    part of the product" rather than "this run could not check it".
+    """
+    present = set(seen_paths)
+    rows: List[Dict] = []
+    for path, previous in sorted(known.items()):
+        if path in present or not (root / path).exists():
+            continue
+        row = dict(previous)
+        row["status"] = UNREPORTED
+        row["freshness"] = UNKNOWN
+        row["fresh"] = False
+        row["bytes"] = file_size(root / path)
+        row["sha256"] = sha256_file(root / path)
+        rows.append(row)
+    return rows
+
+
+def recommended_rows(
+    root: Path,
+    previous: Dict[str, Dict],
+    run_retrieved_at: str,
+    *,
+    now: datetime,
+    max_age_days: float,
+) -> List[Dict]:
+    """Rows for the headline lists the README tells a subscriber to fetch.
+
+    These are aggregated from the same sources as the per-feed lists, so they
+    have no entry in the per-file quality report, but they are the URLs the
+    product is actually judged on.
+    """
+    rows: List[Dict] = []
+    seen = set()
+    for pattern in RECOMMENDED_GLOBS:
+        for path in sorted(root.glob(pattern)):
+            relative = path.relative_to(root).as_posix()
+            if relative in seen:
+                continue
+            seen.add(relative)
+            stamp = read_generated_stamp(path)
+            rows.append(
+                build_row(
+                    {
+                        "path": relative,
+                        "profile": relative.split("/", 1)[0],
+                        "kind": "recommended",
+                        "group": None,
+                        "service": None,
+                        "entries": header_entry_count(path),
+                        "baseline_entries": None,
+                    },
+                    root=root,
+                    previous=previous.get(relative),
+                    outage=None,
+                    run_retrieved_at=(stamp.strftime("%Y-%m-%d %H:%M:%S UTC") if stamp else run_retrieved_at),
+                    now=now,
+                    max_age_days=max_age_days,
+                    required=True,
+                )
+            )
+    return rows
+
+
+def summarize(rows: Sequence[Dict], incomplete_reports: Sequence[str] = ()) -> Dict:
     """Summarise the inventory for quick inspection and for a CI summary line."""
     counts = {
         PUBLISHED: 0,
         RETAINED: 0,
         MISSING: 0,
+        UNREPORTED: 0,
     }
     stale: List[str] = []
     stale_required: List[str] = []
@@ -347,11 +496,21 @@ def summarize(rows: Sequence[Dict]) -> Dict:
         "published": counts[PUBLISHED],
         "retained": counts[RETAINED],
         "missing": counts[MISSING],
+        "unreported": counts[UNREPORTED],
         "stale": len(stale),
         "stale_required": len(stale_required),
         "stale_paths": stale,
         "stale_required_paths": stale_required,
-        "all_fresh": not stale,
+        # A run that could not read one of its reports, that left feeds
+        # unreported, or that found no feed at all, has not established that
+        # anything is fresh. Saying "all fresh" there is the failure mode this
+        # flag exists to stop.
+        "all_fresh": not stale
+        and not incomplete_reports
+        and not counts[UNREPORTED]
+        and bool(rows),
+        "complete": not incomplete_reports,
+        "incomplete_reports": list(incomplete_reports),
     }
 
 
@@ -364,6 +523,7 @@ def build_inventory(
     max_age_days: float = DEFAULT_MAX_AGE_DAYS,
     required_by_service: Optional[Dict[str, bool]] = None,
     run_retrieved_at: Optional[str] = None,
+    incomplete_reports: Sequence[str] = (),
 ) -> Dict:
     """Build the inventory payload from quality reports plus the published tree."""
     reference = now or datetime.now(timezone.utc)
@@ -387,7 +547,7 @@ def build_inventory(
                 root=root,
                 previous=prior.get(item["path"]),
                 outage=outage,
-                run_retrieved_at=retrieved_stamp,
+                run_retrieved_at=report_stamp_or_default(item, retrieved_stamp),
                 now=reference,
                 max_age_days=max_age_days,
                 required=required,
@@ -395,6 +555,10 @@ def build_inventory(
         )
 
     rows.extend(missing_rows(prior, (row["path"] for row in rows), root))
+    rows.extend(
+        recommended_rows(root, prior, retrieved_stamp, now=reference, max_age_days=max_age_days)
+    )
+    rows.extend(unreported_rows(prior, {row["path"] for row in rows}, root))
     rows.sort(key=lambda row: str(row["path"]))
 
     payload: Dict = {
@@ -402,7 +566,7 @@ def build_inventory(
         "generated_at": reference.strftime("%Y-%m-%d %H:%M:%S UTC"),
         "max_age_days": max_age_days,
         "profiles": sorted({str(row.get("profile")) for row in rows if row.get("profile")}),
-        "summary": summarize(rows),
+        "summary": summarize(rows, incomplete_reports),
         "feeds": rows,
     }
     run_id = os.environ.get("GITHUB_RUN_ID")
@@ -463,6 +627,14 @@ def required_services(policies_path: Optional[Path] = None) -> Dict[str, bool]:
     return flags
 
 
+def report_stamp_or_default(item: Dict, default: str) -> str:
+    """The retrieval stamp for a row: when its report ran, else the run clock."""
+    parsed = parse_timestamp(item.get("report_generated_at"))
+    if parsed is None:
+        return default
+    return parsed.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
 def load_reports(paths: Sequence[str]) -> List[Dict]:
     """Load quality reports that exist; a missing report is not fatal here."""
     reports: List[Dict] = []
@@ -475,6 +647,17 @@ def load_reports(paths: Sequence[str]) -> List[Dict]:
     return reports
 
 
+def missing_reports(paths: Sequence[str]) -> List[str]:
+    """The reports this run was asked to read but could not."""
+    missing: List[str] = []
+    for raw in paths:
+        try:
+            json.loads(Path(raw).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            missing.append(str(raw))
+    return missing
+
+
 def render_summary(payload: Dict) -> str:
     """Render a compact markdown summary for a CI job summary."""
     summary = payload.get("summary") or {}
@@ -484,7 +667,8 @@ def render_summary(payload: Dict) -> str:
         f"- feeds: {summary.get('feeds', 0)} "
         f"(published {summary.get('published', 0)}, "
         f"retained {summary.get('retained', 0)}, "
-        f"missing {summary.get('missing', 0)})",
+        f"missing {summary.get('missing', 0)}, "
+        f"unreported {summary.get('unreported', 0)})",
         f"- stale: {summary.get('stale', 0)} "
         f"(required {summary.get('stale_required', 0)})",
     ]
@@ -515,6 +699,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     output = Path(args.output)
     previous_path = Path(args.previous) if args.previous else output
     previous = load_inventory(previous_path)
+    report_paths = args.reports or list(DEFAULT_REPORTS)
+    missing = missing_reports(report_paths)
 
     reference = None
     if args.now:
@@ -524,12 +710,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 2
 
     payload = build_inventory(
-        load_reports(args.reports or list(DEFAULT_REPORTS)),
+        load_reports(report_paths),
         root=Path(args.root),
         previous=previous,
         now=reference,
         max_age_days=args.max_age_days,
         required_by_service=required_services(),
+        incomplete_reports=missing,
     )
     write_inventory(output, payload)
 
@@ -537,8 +724,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(
         f"feed inventory: {summary['feeds']} feeds, "
         f"{summary['published']} published, {summary['retained']} retained, "
-        f"{summary['missing']} missing, {summary['stale']} stale "
-        f"({summary['stale_required']} required)"
+        f"{summary['missing']} missing, {summary['unreported']} unreported, "
+        f"{summary['stale']} stale ({summary['stale_required']} required)"
     )
     for path in summary["stale_required_paths"]:
         print(f"STALE REQUIRED: {path}", file=sys.stderr)
@@ -547,6 +734,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         with open(args.summary_output, "a", encoding="utf-8") as handle:
             handle.write(render_summary(payload) + "\n")
 
+    # A run that saw no feeds, or that is missing a report, has published an
+    # inventory it cannot vouch for. Failing here aborts `update.sh` before it
+    # commits, so the previously good inventory stays in place and the freshness
+    # gate raises the alarm - instead of "0 feeds, all fresh" going green.
+    if not summary["feeds"]:
+        print("feed inventory: no feeds found; refusing to publish an empty inventory", file=sys.stderr)
+        return 1
+    if missing:
+        print(
+            "feed inventory: missing quality report(s): " + ", ".join(missing),
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
