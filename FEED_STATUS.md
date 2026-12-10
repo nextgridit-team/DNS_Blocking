@@ -55,7 +55,7 @@ neighbours was carried over, not rebuilt.
 | --- | --- | --- | --- | --- | --- |
 | ThreatFox | `services/lists/malware/threatfox.txt`, `security/lists/malware/threatfox.txt`, `rpz/lists/malware/threatfox.rpz` | retired | `https://threatfox.abuse.ch/export/json/domains/recent/` | `410 Client Error: Gone`; frozen at `2026-10-21 07:24:52 UTC` | abuse.ch (provider); tracked in #55 and #6 |
 | URLhaus | `services/lists/malware/urlhaus.txt`, `security/lists/malware/urlhaus.txt`, `rpz/lists/malware/urlhaus.rpz` | retired | `https://urlhaus.abuse.ch/downloads/csv_recent/` | `410 Client Error: Gone`; frozen at `2026-10-21 07:24:52 UTC` | abuse.ch (provider); tracked in #55 and #6 |
-| Amazon brand impersonation | `hardening/lists/brand_impersonation/amazon.txt` | quarantined by policy, previous file kept | seed `amazon.com` | `hardening/report.json` records the seed as `skipped` at 311 variants against a 300 cap, `published: false`, "keeping the previously published list"; frozen at `2026-06-07 07:58:35 UTC` | repo policy; tracked in #61 |
+| Amazon brand impersonation | `hardening/lists/brand_impersonation/amazon.txt` | quarantined by policy, previous file kept | seed `amazon.com` | `hardening/report.json` records the seed as `skipped` for returning more variants than the 300-variant `max_variants_per_seed` cap (the count moves every run, so this page does not quote it), `published: false`, "keeping the previously published list"; frozen at `2026-06-07 07:58:35 UTC` | repo policy; tracked in #61 |
 
 An Auth-Key cannot fix the two retired endpoints: they answer `410` on the
 export paths themselves, which is why the credential fix in #55 was rejected.

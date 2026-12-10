@@ -130,14 +130,27 @@ def test_the_frozen_dates_quoted_match_the_published_files():
 
 
 def test_the_amazon_row_matches_the_hardening_report():
-    """The policy-quarantine row must agree with the report that records the skip."""
+    """The policy-quarantine row must agree with the report that records the skip.
+
+    It must *not* quote the live variant count: that number moves on every
+    hardening run (311 when this page was written, 309 the next day), so quoting
+    it turns a true page into a false one and a green build into a red one. The
+    row argues from the cap, which is code, and the test derives the cap from the
+    same place the generator does.
+    """
+    from generate_twisted import DEFAULT_MAX_VARIANTS_PER_SEED as CAP  # noqa: PLC0415
+
     row = " ".join(exception_rows()["amazon brand impersonation"])
     report = json.loads((REPO_ROOT / "hardening" / "report.json").read_text(encoding="utf-8"))
     amazon = next(t for t in report["targets"] if t["service_id"] == "amazon")
     assert amazon["had_skipped_seed"] is True
     assert amazon["published"] is False
     variants = max(seed["count"] for seed in amazon["seed_results"] if seed["skipped"])
-    assert str(variants) in row, f"the page does not quote the live variant count ({variants})"
+    assert str(CAP) in row, f"the page does not quote the {CAP}-variant cap"
+    assert variants > CAP, f"the seed was skipped at {variants}, which is not over the cap"
+    assert f"{variants} variants" not in row, (
+        f"the page pins the live variant count ({variants}); it moves every run"
+    )
     assert "skipped" in row.lower()
     assert published_stamp(amazon["path"]) in row, "the page does not quote the frozen file's own stamp"
 
