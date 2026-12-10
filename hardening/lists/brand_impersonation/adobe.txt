@@ -1,13 +1,12 @@
 # Adobe Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-08 15:20:01 UTC
+# Generated: 2026-12-10 19:26:17 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: adobe.com, acrobat.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 
 0.0.0.0 1dobe.com
 0.0.0.0 2adobe.com
-0.0.0.0 a.crobat.com
 0.0.0.0 aacrobat.com
 0.0.0.0 aadobe.com
 0.0.0.0 abobe.com
@@ -26,7 +25,6 @@
 0.0.0.0 acro-bat.com
 0.0.0.0 acroba.com
 0.0.0.0 acrobaat.com
-0.0.0.0 acrobad.com
 0.0.0.0 acrobag.com
 0.0.0.0 acrobar.com
 0.0.0.0 acrobata.com
@@ -164,7 +162,6 @@
 0.0.0.0 azdobe.com
 0.0.0.0 carobat.com
 0.0.0.0 cdobe.com
-0.0.0.0 crobat.com
 0.0.0.0 daobe.com
 0.0.0.0 dobe.com
 0.0.0.0 ecrobat.com

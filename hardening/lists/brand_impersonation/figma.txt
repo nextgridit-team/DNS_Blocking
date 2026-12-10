@@ -1,6 +1,6 @@
 # Figma Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-08 15:20:01 UTC
+# Generated: 2026-12-10 19:26:17 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: figma.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -26,6 +26,7 @@
 0.0.0.0 figgma.com
 0.0.0.0 figia.com
 0.0.0.0 figja.com
+0.0.0.0 figka.com
 0.0.0.0 figla.com
 0.0.0.0 figm.com
 0.0.0.0 figmac.com
@@ -35,6 +36,7 @@
 0.0.0.0 figmag.com
 0.0.0.0 figmah.com
 0.0.0.0 figmai.com
+0.0.0.0 figmal.com
 0.0.0.0 figman.com
 0.0.0.0 figmar.com
 0.0.0.0 figmas.com

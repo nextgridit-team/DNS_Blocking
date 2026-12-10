@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-08 15:20:01 UTC
+# Generated: 2026-12-10 19:26:17 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -54,10 +54,10 @@
 0.0.0.0 9ntuit.com
 0.0.0.0 9office.com
 0.0.0.0 9okta.com
+0.0.0.0 9outlook.com
 0.0.0.0 9utlook.com
 0.0.0.0 a-pple.com
 0.0.0.0 a-uth0.com
-0.0.0.0 a.crobat.com
 0.0.0.0 a.pple.com
 0.0.0.0 a0ple.com
 0.0.0.0 a5th0.com
@@ -88,7 +88,6 @@
 0.0.0.0 acro-bat.com
 0.0.0.0 acroba.com
 0.0.0.0 acrobaat.com
-0.0.0.0 acrobad.com
 0.0.0.0 acrobag.com
 0.0.0.0 acrobar.com
 0.0.0.0 acrobata.com
@@ -722,7 +721,6 @@
 0.0.0.0 cloudfllare.com
 0.0.0.0 cloudflore.com
 0.0.0.0 cloudflqre.com
-0.0.0.0 cloudflrae.com
 0.0.0.0 cloudflre.com
 0.0.0.0 cloudflsre.com
 0.0.0.0 cloudflure.com
@@ -904,7 +902,6 @@
 0.0.0.0 cpinbase.com
 0.0.0.0 cpoinbase.com
 0.0.0.0 cpple.com
-0.0.0.0 crobat.com
 0.0.0.0 cropbox.com
 0.0.0.0 ctripe.com
 0.0.0.0 cuinbase.com
@@ -1523,6 +1520,7 @@
 0.0.0.0 figgma.com
 0.0.0.0 figia.com
 0.0.0.0 figja.com
+0.0.0.0 figka.com
 0.0.0.0 figla.com
 0.0.0.0 figm.com
 0.0.0.0 figmac.com
@@ -1532,6 +1530,7 @@
 0.0.0.0 figmag.com
 0.0.0.0 figmah.com
 0.0.0.0 figmai.com
+0.0.0.0 figmal.com
 0.0.0.0 figman.com
 0.0.0.0 figmar.com
 0.0.0.0 figmas.com
@@ -1685,7 +1684,6 @@
 0.0.0.0 gith5b.com
 0.0.0.0 gith7b.com
 0.0.0.0 gith8b.com
-0.0.0.0 githab.com
 0.0.0.0 githb.com
 0.0.0.0 githbu.com
 0.0.0.0 githbub.com
@@ -1750,6 +1748,7 @@
 0.0.0.0 gitlad.com
 0.0.0.0 gitlah.com
 0.0.0.0 gitlan.com
+0.0.0.0 gitlar.com
 0.0.0.0 gitlawb.com
 0.0.0.0 gitlb.com
 0.0.0.0 gitlba.com
@@ -3306,6 +3305,7 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
+0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3634,6 +3634,7 @@
 0.0.0.0 quickbookz.com
 0.0.0.0 quickboolks.com
 0.0.0.0 quickbools.com
+0.0.0.0 quickbooms.com
 0.0.0.0 quickboooks.com
 0.0.0.0 quickboopks.com
 0.0.0.0 quickboos.com
@@ -3806,6 +3807,7 @@
 0.0.0.0 salesorce.com
 0.0.0.0 salessforce.com
 0.0.0.0 salesvorce.com
+0.0.0.0 salewsforce.com
 0.0.0.0 salexforce.com
 0.0.0.0 salezforce.com
 0.0.0.0 salgsforce.com
@@ -4312,6 +4314,7 @@
 0.0.0.0 uenno.com
 0.0.0.0 ueps.com
 0.0.0.0 uffice.com
+0.0.0.0 uhps.com
 0.0.0.0 uhsps.com
 0.0.0.0 uickbooks.com
 0.0.0.0 uintuit.com
@@ -4615,7 +4618,6 @@
 0.0.0.0 xn--aypal-to1b.com
 0.0.0.0 xn--aypal-ytb.com
 0.0.0.0 xn--bay-9la.com
-0.0.0.0 xn--bay-ema.com
 0.0.0.0 xn--bcker-jua.com
 0.0.0.0 xn--bu-6ja.com
 0.0.0.0 xn--bx-fka.com
@@ -4693,7 +4695,6 @@
 0.0.0.0 xn--coinbse-30c.com
 0.0.0.0 xn--coinbse-9wa.com
 0.0.0.0 xn--coinbse-d4a.com
-0.0.0.0 xn--coinbse-dwa.com
 0.0.0.0 xn--coinbse-ixa.com
 0.0.0.0 xn--coinbse-lwa.com
 0.0.0.0 xn--coinbse-rgc.com

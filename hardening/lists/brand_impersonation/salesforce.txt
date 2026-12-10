@@ -1,6 +1,6 @@
 # Salesforce Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-08 15:20:01 UTC
+# Generated: 2026-12-10 19:26:17 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: salesforce.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -80,6 +80,7 @@
 0.0.0.0 salesorce.com
 0.0.0.0 salessforce.com
 0.0.0.0 salesvorce.com
+0.0.0.0 salewsforce.com
 0.0.0.0 salexforce.com
 0.0.0.0 salezforce.com
 0.0.0.0 salgsforce.com

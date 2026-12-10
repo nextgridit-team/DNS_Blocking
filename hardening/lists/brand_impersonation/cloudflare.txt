@@ -1,6 +1,6 @@
 # Cloudflare Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-08 15:20:01 UTC
+# Generated: 2026-12-10 19:26:17 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: cloudflare.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -92,7 +92,6 @@
 0.0.0.0 cloudfllare.com
 0.0.0.0 cloudflore.com
 0.0.0.0 cloudflqre.com
-0.0.0.0 cloudflrae.com
 0.0.0.0 cloudflre.com
 0.0.0.0 cloudflsre.com
 0.0.0.0 cloudflure.com

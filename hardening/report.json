@@ -2,18 +2,18 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5312,
+      "count": 5313,
       "path": "hardening/categories/brand_impersonation.txt",
       "published": true
     }
   ],
-  "generated_at": "2026-12-08T15:28:55.426298+00:00",
+  "generated_at": "2026-12-10T19:36:07.893790+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
     {
       "category": "brand_impersonation",
-      "count": 177,
+      "count": 174,
       "had_skipped_seed": false,
       "name": "Adobe",
       "path": "hardening/lists/brand_impersonation/adobe.txt",
@@ -29,7 +29,7 @@
           "skipped": false
         },
         {
-          "count": 42,
+          "count": 39,
           "seed_domain": "acrobat.com",
           "skipped": false
         }
@@ -48,7 +48,7 @@
       ],
       "seed_results": [
         {
-          "count": 311,
+          "count": 309,
           "seed_domain": "amazon.com",
           "skipped": true
         }
@@ -151,7 +151,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 149,
+      "count": 148,
       "had_skipped_seed": false,
       "name": "GitHub",
       "path": "hardening/lists/brand_impersonation/github.txt",
@@ -161,7 +161,7 @@
       ],
       "seed_results": [
         {
-          "count": 149,
+          "count": 148,
           "seed_domain": "github.com",
           "skipped": false
         }
@@ -284,7 +284,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 885,
+      "count": 887,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -313,7 +313,7 @@
           "skipped": false
         },
         {
-          "count": 167,
+          "count": 169,
           "seed_domain": "outlook.com",
           "skipped": false
         },
@@ -365,7 +365,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 99,
+      "count": 100,
       "had_skipped_seed": false,
       "name": "Salesforce",
       "path": "hardening/lists/brand_impersonation/salesforce.txt",
@@ -375,7 +375,7 @@
       ],
       "seed_results": [
         {
-          "count": 99,
+          "count": 100,
           "seed_domain": "salesforce.com",
           "skipped": false
         }
@@ -441,7 +441,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 237,
+      "count": 236,
       "had_skipped_seed": false,
       "name": "Coinbase",
       "path": "hardening/lists/brand_impersonation/coinbase.txt",
@@ -451,7 +451,7 @@
       ],
       "seed_results": [
         {
-          "count": 237,
+          "count": 236,
           "seed_domain": "coinbase.com",
           "skipped": false
         }
@@ -479,7 +479,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 163,
+      "count": 164,
       "had_skipped_seed": false,
       "name": "QuickBooks",
       "path": "hardening/lists/brand_impersonation/quickbooks.txt",
@@ -489,7 +489,7 @@
       ],
       "seed_results": [
         {
-          "count": 163,
+          "count": 164,
           "seed_domain": "quickbooks.com",
           "skipped": false
         }
@@ -555,7 +555,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 150,
+      "count": 149,
       "had_skipped_seed": false,
       "name": "Cloudflare",
       "path": "hardening/lists/brand_impersonation/cloudflare.txt",
@@ -565,7 +565,7 @@
       ],
       "seed_results": [
         {
-          "count": 150,
+          "count": 149,
           "seed_domain": "cloudflare.com",
           "skipped": false
         }
@@ -650,7 +650,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 73,
+      "count": 75,
       "had_skipped_seed": false,
       "name": "Figma",
       "path": "hardening/lists/brand_impersonation/figma.txt",
@@ -660,7 +660,7 @@
       ],
       "seed_results": [
         {
-          "count": 73,
+          "count": 75,
           "seed_domain": "figma.com",
           "skipped": false
         }
@@ -688,7 +688,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 92,
+      "count": 93,
       "had_skipped_seed": false,
       "name": "UPS",
       "path": "hardening/lists/brand_impersonation/ups.txt",
@@ -698,7 +698,7 @@
       ],
       "seed_results": [
         {
-          "count": 92,
+          "count": 93,
           "seed_domain": "ups.com",
           "skipped": false
         }
@@ -764,7 +764,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 115,
+      "count": 114,
       "had_skipped_seed": false,
       "name": "eBay",
       "path": "hardening/lists/brand_impersonation/ebay.txt",
@@ -774,7 +774,7 @@
       ],
       "seed_results": [
         {
-          "count": 115,
+          "count": 114,
           "seed_domain": "ebay.com",
           "skipped": false
         }
@@ -822,7 +822,7 @@
   ],
   "thread_override": 12,
   "warnings": [
-    "amazon seed amazon.com produced 311 live variants, exceeding the limit of 300; skipping that seed",
+    "amazon seed amazon.com produced 309 live variants, exceeding the limit of 300; skipping that seed",
     "amazon produced no live lookalike domains; keeping the previously published list instead of an empty one"
   ]
 }
