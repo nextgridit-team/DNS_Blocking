@@ -202,3 +202,57 @@ def test_too_many_optional_failures_is_systemic(published_tree):
         generator.assert_no_source_failures(policies=policies)
 
     assert "optional source(s) could not be read" in str(excinfo.value)
+
+
+def test_main_wires_the_protection_to_the_run_that_actually_failed():
+    """The call site is the part that cannot be exercised without running main().
+
+    Independent review of the first version found that deleting the
+    ``protect_retained_outputs(...)`` call inside ``main()`` — or passing ``[]`` —
+    left the whole suite green, so "proven end to end" only held from
+    ``protect_retained_outputs`` onward. main() writes to the repository and
+    reads the network, so the wiring is pinned structurally instead: an AST walk
+    over the module source asserts the call exists inside ``main``, after the
+    refusal check, and receives that check's return value. This fails if the hop
+    is deleted, moved before the check, or handed a hard-coded empty list.
+    """
+    import ast
+    from pathlib import Path
+
+    source = (Path(__file__).resolve().parents[1] / "scripts" / "generator.py").read_text()
+    tree = ast.parse(source)
+
+    main_fn = next(
+        node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main"
+    )
+    assert_calls, protect_calls = [], []
+    for node in ast.walk(main_fn):
+        if not isinstance(node, ast.Call):
+            continue
+        name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+        if name == "assert_no_source_failures":
+            assert_calls.append(node)
+        if name == "protect_retained_outputs":
+            protect_calls.append(node)
+
+    assert len(assert_calls) == 1, "main() must refuse exactly once, at one place"
+    assert len(protect_calls) == 1, "main() must protect the retained outputs exactly once"
+    check, protect = assert_calls[0], protect_calls[0]
+    assert check.lineno < protect.lineno, "protection must run after the refusal check"
+
+    assert len(protect.args) == 1, "protection takes exactly the failed sources"
+    passed = protect.args[0]
+    assert isinstance(passed, ast.Name) and passed.id == "optional_failures", (
+        "the protection must receive the value returned by the refusal check, "
+        f"not {type(passed).__name__}"
+    )
+    assigned_from_check = any(
+        isinstance(node, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == passed.id for t in node.targets)
+        and isinstance(node.value, ast.Call)
+        and (getattr(node.value.func, "id", None) == "assert_no_source_failures")
+        for node in ast.walk(main_fn)
+    )
+    assert assigned_from_check, (
+        "optional_failures must come from assert_no_source_failures(), not be built by hand"
+    )
