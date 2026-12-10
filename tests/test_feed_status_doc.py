@@ -14,6 +14,7 @@ gate names it uses must still exist in `source_policies.json`.
 from pathlib import Path
 import json
 import re
+import pytest
 import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -181,3 +182,28 @@ def test_relative_links_resolve():
         if target.startswith(("http://", "https://", "#", "mailto:")):
             continue
         assert (REPO_ROOT / target.split("#")[0]).exists(), f"broken link: {target}"
+
+
+def test_the_page_points_at_the_inventory_instead_of_asking_for_arithmetic():
+    """The four-state table is a fallback; the file is the answer."""
+    assert "feed_inventory.json" in DOC
+    assert "raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/feed_inventory.json" in DOC
+    # The example must filter on the field the inventory actually carries.
+    assert 'if not r["fresh"]' in DOC
+
+
+def test_every_status_the_inventory_emits_is_named_on_the_page():
+    if not (REPO_ROOT / "scripts" / "feed_inventory.py").is_file():
+        pytest.skip("feed_inventory.py ships with the per-feed evidence lane (#65)")
+    import feed_inventory
+
+    emitted = {feed_inventory.PUBLISHED, feed_inventory.RETAINED, feed_inventory.MISSING, feed_inventory.UNREPORTED}
+    documented = set(re.findall(r"\| `(\w+)` \|", DOC))
+    assert emitted <= documented, emitted - documented
+
+
+def test_the_page_states_that_a_refused_build_is_not_a_green_one():
+    """An empty or incomplete run must read as 'no update', not 'all fresh'."""
+    assert "summary.complete" in DOC
+    assert "summary.all_fresh" in DOC
+    assert "no feeds at all" in DOC

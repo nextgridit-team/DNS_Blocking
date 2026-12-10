@@ -34,6 +34,41 @@ hardening generator. A required feed failing one of them stops the whole build,
 so "quarantined" is the one state you notice by the *absence* of a build rather
 than by looking at a file.
 
+## The machine-readable version: `feed_inventory.json`
+
+Everything the four-state table asks you to infer by comparing stamps is also
+published as data. The daily publisher writes `feed_inventory.json` at the repo
+root, one row per published feed, and commits it with the same build:
+
+```bash
+curl -s https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/feed_inventory.json \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); [print(r["status"], r["freshness"], r["published_at"], r["path"]) for r in d["feeds"] if not r["fresh"]]'
+```
+
+Each row carries the feed path, its profile, entry count, byte size, a SHA-256
+of the exact published bytes, the `# Generated:` stamp as `published_at`, when
+those bytes were last actually retrieved as `retrieved_at`, and the two status
+fields. `sha256` is the same number `sha256sum` gives you on the file you
+downloaded, so a subscription and the inventory can be compared directly.
+
+| inventory `status` | meaning |
+| --- | --- |
+| `published` | written and validated in this build |
+| `retained` | not written; the last good bytes are still being served, and `retained_since` / `retained_reason` say since when and why |
+| `missing` | the previous inventory listed it and the path is not on disk |
+| `unreported` | the file is on disk but this run had no quality report covering it, so nothing could be vouched for; treat it as unknown, not as fresh |
+
+An `unreported` row appears when a report itself is missing; the run then exits
+non-zero, `summary.complete` is `false`, and `summary.incomplete_reports` names
+the report. The build refuses to publish rather than commit a page that quietly
+drops a whole profile, and it refuses the same way if it sees no feeds at all —
+so a green commit always means the inventory describes the whole tree.
+
+`summary.all_fresh` is the one-number answer, and it is only true when there is
+no stale row, no `unreported` row, no missing report and at least one feed. The
+five recommended profiles are rows in here like any other, so you can check the
+list you actually subscribe to rather than a category it is built from.
+
 ## Tell them apart in one command
 
 ```bash
