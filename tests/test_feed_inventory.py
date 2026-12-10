@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import hashlib
 import json
+import pytest
 import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -579,3 +580,35 @@ def test_the_committed_inventory_covers_the_urls_the_readme_hands_out():
         assert expected in paths, expected
     assert committed["schema_version"] == feed_inventory.SCHEMA_VERSION
     assert committed["summary"]["complete"] is True
+
+
+def test_the_inventory_file_is_replaced_atomically(tmp_path, monkeypatch):
+    """A reader must never see a half-written inventory, and no temp may survive."""
+    target = tmp_path / "feed_inventory.json"
+    target.write_text('{"feeds":[],"summary":{}}\n', encoding="utf-8")
+
+    def explode(*args, **kwargs):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(feed_inventory.json, "dumps", explode)
+    with pytest.raises(OSError):
+        feed_inventory.write_inventory(target, {"feeds": [], "summary": {}})
+    monkeypatch.undo()
+
+    assert target.read_text(encoding="utf-8") == '{"feeds":[],"summary":{}}\n'
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_an_unknown_service_defaults_to_required(tmp_path):
+    """A policy that cannot be consulted must not quietly relax the gate."""
+    relative = "services/lists/tracking/mystery.txt"
+    write_feed(tmp_path, relative, generated=NOW - timedelta(days=9), domains=["h.invalid"])
+    payload = feed_inventory.build_inventory(
+        [report_for([file_entry(relative, group="tracking", service="mystery", count=1)])],
+        root=tmp_path,
+        now=NOW,
+        max_age_days=1.0,
+        required_by_service=None,
+    )
+    assert rows_by_path(payload)[relative]["required"] is True
+    assert payload["summary"]["stale_required"] == 1
