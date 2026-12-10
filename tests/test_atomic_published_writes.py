@@ -13,6 +13,7 @@ other write path in the scripts that publish.
 
 import ast
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -107,9 +108,49 @@ def test_a_successful_write_replaces_the_whole_file_and_leaves_no_temporary(rela
     assert not list(target.parent.glob(".*.tmp"))
 
 
-def writes_in(relative: str) -> list:
-    """Return (function, line) for every direct write call outside the swap."""
-    tree = ast.parse((REPO_ROOT / "scripts" / relative).read_text(encoding="utf-8"))
+#: Calls that replace a file's contents in place, whatever they are spelled.
+WRITE_METHODS = {"write_text", "write_bytes"}
+#: ``shutil`` helpers copy over the destination rather than swapping it in.
+COPY_FUNCTIONS = {"copy", "copy2", "copyfile", "move", "copytree"}
+#: Any of these in an open mode truncates or appends to the live file.
+WRITING_MODE_CHARS = {"w", "a", "x", "+"}
+#: ``os.open`` flags that produce a writable descriptor.
+WRITING_OS_FLAGS = ("O_WRONLY", "O_RDWR", "O_CREAT", "O_TRUNC", "O_APPEND")
+
+
+def _constant_string(node):
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _open_modes(node: ast.Call, function: str) -> list:
+    """The mode strings passed to an open call, positional or keyword."""
+    modes = [
+        _constant_string(keyword.value)
+        for keyword in node.keywords
+        if keyword.arg == "mode"
+    ]
+    # ``open(path, "w")`` takes the mode second; ``path.open("w")`` first.
+    positional = node.args[1:] if function == "open" else node.args
+    modes += [_constant_string(argument) for argument in positional]
+    return [mode for mode in modes if mode]
+
+
+def _is_os_writing_open(node: ast.Call) -> bool:
+    for argument in ast.walk(node):
+        if isinstance(argument, ast.Attribute) and argument.attr.startswith(WRITING_OS_FLAGS):
+            return True
+    return False
+
+
+def write_calls_in_source(source: str) -> list:
+    """Return (function, line) for every in-place write call in ``source``.
+
+    Mutating a published file is a bug however it is spelled, so the detector
+    covers the spellings that reach a file without going through the swap:
+    ``Path.write_text``/``write_bytes``, builtin and ``Path.open`` with a
+    truncating mode, ``shutil`` copy helpers, and raw ``os`` writes.
+    """
+    tree = ast.parse(source)
     offenders = []
 
     class Visitor(ast.NodeVisitor):
@@ -123,22 +164,66 @@ def writes_in(relative: str) -> list:
             self.function = previous
 
         def visit_Call(self, node):
-            attribute = node.func.attr if isinstance(node.func, ast.Attribute) else ""
-            if attribute in {"write_text", "write_bytes"}:
+            target = node.func
+            attribute = target.attr if isinstance(target, ast.Attribute) else ""
+            name = attribute or (target.id if isinstance(target, ast.Name) else "")
+            receiver = target.value.id if isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) else ""
+            hit = False
+            if attribute in WRITE_METHODS or name in COPY_FUNCTIONS:
+                hit = True
+            elif name == "open":
+                if receiver == "os":
+                    hit = _is_os_writing_open(node)
+                else:
+                    modes = _open_modes(node, "open" if not receiver else "method")
+                    hit = any(set(mode) & WRITING_MODE_CHARS for mode in modes)
+            elif receiver == "os" and name in {"write", "pwrite", "truncate"}:
+                hit = True
+            if hit:
                 offenders.append((self.function, node.lineno))
-            elif attribute == "open":
-                modes = [
-                    keyword.value.value
-                    for keyword in node.keywords
-                    if keyword.arg == "mode" and isinstance(keyword.value, ast.Constant)
-                ]
-                modes += [arg.value for arg in node.args[1:] if isinstance(arg, ast.Constant)]
-                if any(isinstance(mode, str) and set(mode) & {"w", "a", "x"} for mode in modes):
-                    offenders.append((self.function, node.lineno))
             self.generic_visit(node)
 
     Visitor().visit(tree)
     return offenders
+
+
+def writes_in(relative: str) -> list:
+    """Return (function, line) for every direct write call outside the swap."""
+    return write_calls_in_source((REPO_ROOT / "scripts" / relative).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "def f(p):\n    p.write_text('x')\n",
+        "def f(p):\n    p.write_bytes(b'x')\n",
+        "def f(p):\n    with open(p, 'w') as handle:\n        handle.write('x')\n",
+        "def f(p):\n    with open(p, mode='a') as handle:\n        handle.write('x')\n",
+        "def f(p):\n    with p.open('r+') as handle:\n        handle.write('x')\n",
+        "def f(p):\n    with p.open(mode='w+b') as handle:\n        handle.write('x')\n",
+        "def f(p):\n    shutil.copyfile(src, p)\n",
+        "def f(p):\n    shutil.copy(src, p)\n",
+        "def f(p):\n    os.write(handle, b'x')\n",
+        "def f(p):\n    handle = os.open(p, os.O_WRONLY | os.O_CREAT)\n",
+    ],
+)
+def test_the_detector_sees_every_way_to_clobber_a_published_file(source):
+    assert write_calls_in_source(source), source
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "def f(p):\n    return p.read_text()\n",
+        "def f(p):\n    with open(p) as handle:\n        return handle.read()\n",
+        "def f(p):\n    with p.open('rb') as handle:\n        return handle.read()\n",
+        "def f(p):\n    return atomic_write_text(p, 'x')\n",
+        "def f(p):\n    return os.path.exists(p)\n",
+    ],
+)
+def test_the_detector_leaves_reads_alone(source):
+    assert not write_calls_in_source(source), source
+
 
 
 @pytest.mark.parametrize("relative", PUBLISHING_MODULES)
@@ -175,3 +260,106 @@ def test_the_tunnel_outputs_are_written_through_the_swap(tmp_path, monkeypatch):
     tunneling.write_aggregated(tmp_path / "tunneling" / "vpns.txt", {"b.example", "a.example"})
 
     assert calls == [("vpns.txt", "a.example\nb.example\n")]
+
+
+def test_a_row_with_no_domains_keeps_its_published_paths_live(tmp_path):
+    """A skipped target must not take its previously published files with it."""
+    base = tmp_path / "hardening" / "active_impersonation"
+    (base / "lists").mkdir(parents=True)
+    keep = base / "lists" / "coinbase.txt"
+    keep.write_text("previous\n", encoding="utf-8")
+
+    module = generate_active_impersonation
+    calls = []
+    original = module.prune_stale_published_files
+
+    def record(directories, keep_paths):
+        calls.append((tuple(directories), set(keep_paths)))
+        return original(directories, keep_paths)
+
+    module.prune_stale_published_files = record
+    try:
+        module.write_blocklist_outputs(
+            base,
+            "2026-12-10 00:00:00 UTC",
+            [{"name": "Coinbase", "service_id": "coinbase", "blocklist_domains": [], "review_queue_domains": []}],
+        )
+    finally:
+        module.prune_stale_published_files = original
+
+    assert calls, "the run must prune rather than delete the tree up front"
+    written = calls[0][1]
+    assert keep not in {path.resolve() for path in written}
+
+
+def test_the_published_tree_is_never_emptied_before_the_writes(tmp_path, monkeypatch):
+    """A kill between the old rmtree and the writes committed empty feed dirs."""
+    base = tmp_path / "hardening" / "active_impersonation"
+    published = base / "lists" / "coinbase.txt"
+    published.parent.mkdir(parents=True)
+    published.write_text("previous\n", encoding="utf-8")
+    seen = []
+
+    def explode(*args, **kwargs):
+        seen.append(published.exists())
+        raise OSError("killed mid-run")
+
+    module = generate_active_impersonation
+    monkeypatch.setattr(module, "write_hosts_blocklist", explode)
+    with pytest.raises(OSError):
+        module.write_blocklist_outputs(
+            base,
+            "2026-12-10 00:00:00 UTC",
+            [{"name": "Coinbase", "service_id": "coinbase", "blocklist_domains": ["a.example"], "review_queue_domains": []}],
+        )
+
+    assert seen == [True], "the previous file was deleted before the replacement was rendered"
+    assert published.read_text(encoding="utf-8") == "previous\n"
+
+
+def test_a_crashed_run_leaves_nothing_the_publisher_would_commit(tmp_path):
+    """The workflows stage their trees with `git add <dir>/`; a temp must not ride along."""
+    root = tmp_path
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    (root / ".gitignore").write_text((REPO_ROOT / ".gitignore").read_text(encoding="utf-8"), encoding="utf-8")
+
+    target = root / "services" / "recommended" / "home_safe.txt"
+    generator.atomic_write_text(target, "0.0.0.0 example.com\n")
+    stale = target.with_name(f".{target.name}.tmp")
+    stale.write_text("half", encoding="utf-8")
+
+    result = subprocess.run(
+        ["git", "-C", str(root), "status", "--porcelain", "--untracked-files=all"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert ".home_safe.txt.tmp" not in result.stdout, result.stdout
+    check = subprocess.run(
+        ["git", "-C", str(root), "check-ignore", "-q", str(stale)],
+        capture_output=True,
+        text=True,
+    )
+    assert check.returncode == 0, "a leftover swap file must be ignored by git"
+
+
+def test_pruning_after_the_writes_does_not_eat_the_writes(tmp_path):
+    """Prune must be handed the paths it just produced, not an empty set."""
+    base = tmp_path / "hardening" / "active_impersonation"
+    base.mkdir(parents=True)
+    stale = base / "lists" / "retired.txt"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("retired\n", encoding="utf-8")
+
+    module = generate_active_impersonation
+    module.write_blocklist_outputs(
+        base,
+        "2026-12-10 00:00:00 UTC",
+        [{"name": "Microsoft", "service_id": "microsoft", "blocklist_domains": ["m.example"], "review_queue_domains": []}],
+    )
+
+    assert (base / "lists" / "microsoft.txt").read_text(encoding="utf-8").count("m.example") == 1
+    assert (base / "lists" / "microsoft.rpz").exists()
+    assert (base / "categories" / "active_impersonation.txt").exists()
+    assert (base / "review_queue" / "review_candidates.txt").exists()
+    assert not stale.exists(), "a file the run no longer produces must still be pruned"
