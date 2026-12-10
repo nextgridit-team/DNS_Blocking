@@ -1,4 +1,3 @@
-alb-onemap-haproxy-1697331389.ap-northeast-1.elb.amazonaws.com
 analytics-proxy-production-72829403.us-west-2.elb.amazonaws.com
 apiproxy-api-fast-vpc0-nlb-103017a815808492.elb.us-west-2.amazonaws.com
 apiproxy-api-fast-vpc0-nlb-41a65773b29b9841.elb.us-east-2.amazonaws.com
@@ -28,7 +27,6 @@ apiproxy-ftl-http-nlb-0a6bdb9ef5cdd17e.elb.us-east-2.amazonaws.com
 apiproxy-ftl-http-nlb-38738ca310a7b66b.elb.us-west-2.amazonaws.com
 apiproxy-ftl-http-nlb-9ca76ece395fe934.elb.us-east-1.amazonaws.com
 apiproxy-ftl-http-nlb-cc971c97dfc340e4.elb.eu-west-1.amazonaws.com
-apiproxy-island-prod-nlb-d0597974a2822a9e.elb.us-east-1.amazonaws.com
 apiproxy-log-nlb-0dbe90394fe752bf.elb.us-west-2.amazonaws.com
 apiproxy-log-nlb-1f304af4d3ac01a4.elb.us-east-2.amazonaws.com
 apiproxy-log-nlb-72c5f7ae51b322e8.elb.us-east-1.amazonaws.com
@@ -110,13 +108,12 @@ brave-production-proxy-238320562.us-west-2.elb.amazonaws.com
 brazil-proxy-6dd3fa02e902f93c.elb.sa-east-1.amazonaws.com
 cf-proxy-cf-ca10-blue-0a9ca5600059de2d.elb.ca-central-1.amazonaws.com
 cf-proxy-cf-eu10-004-blue-e4d250dbe63ce81b.elb.eu-central-1.amazonaws.com
-cf-proxy-cf-eu10-004-ca8ff5b93d5f2e9b.elb.eu-central-1.amazonaws.com
-cf-proxy-cf-eu10-005-ba611c4138a7f4f7.elb.eu-central-1.amazonaws.com
 cf-proxy-cf-eu10-005-blue-f87047f2423f3807.elb.eu-central-1.amazonaws.com
 cf-proxy-cf-eu11-4382b16c98f5d402.elb.eu-central-1.amazonaws.com
 cf-proxy-cf-us10-001-blue-f3d427d33a0b6ad9.elb.us-east-1.amazonaws.com
 cf-proxy-hcp-live-eu10-blue-6246c0d093c7b379.elb.eu-central-1.amazonaws.com
 cf-proxy-hcp-live-us10-blue-87d58119e57036b6.elb.us-east-1.amazonaws.com
+cname-proxy.console-geo.us-east-1.amazonaws.com
 collector-proxy-alb-1167645830.eu-central-1.elb.amazonaws.com
 collector-proxy-alb-1422516912.ap-southeast-1.elb.amazonaws.com
 collector-proxy-alb-1947005326.ap-south-1.elb.amazonaws.com
@@ -176,7 +173,6 @@ proxy-nlb-prod-eu-west-1-v5-8da84ce7881a88cc.elb.eu-west-1.amazonaws.com
 proxy-nlb-prod-us-west-2-v5-ac4e52c97755301b.elb.us-west-2.amazonaws.com
 proxy-uni-login-cigna-prod-1630199742.us-east-1.elb.amazonaws.com
 proxy-universal-login-prod-1779027556.us-east-1.elb.amazonaws.com
-proxy2-bf01a6e27add9c48.elb.ap-east-1.amazonaws.com
 proxybox-lb-250966913.us-east-1.elb.amazonaws.com
 proxys-ecscl-fy0oi8jdxdki-295572098.us-east-2.elb.amazonaws.com
 registry-proxy-134442355.us-east-1.elb.amazonaws.com

@@ -17,11 +17,11 @@ Canonical repository: https://github.com/nextgridit-team/DNS_Blocking
 
 | Layer | Domains | Files | Quality report |
 |-------|---------|-------|----------------|
-| Services | 2,131,327 | 1,409 | 2026-12-09T14:39:09.521520+00:00 (passed) |
-| Security | 1,423,029 | 16 | 2026-12-09T14:39:21.979994+00:00 (passed) |
-| RPZ | 1,423,029 | 16 | 2026-12-09T14:39:36.569434+00:00 (passed) |
+| Services | 2,131,263 | 1,409 | 2026-12-10T16:43:00.453376+00:00 (passed) |
+| Security | 1,422,941 | 16 | 2026-12-10T16:43:06.515503+00:00 (passed) |
+| RPZ | 1,422,941 | 16 | 2026-12-10T16:43:38.615293+00:00 (passed) |
 | Hardening | 5,345 | 3 | none (counted from the tree) |
-| Tunneling | n/a | 7,123 | none (counted from the tree) |
+| Tunneling | n/a | 7,138 | none (counted from the tree) |
 
 Counts are the `summary` block of each generated `quality_report.json`, so they describe the tree as it was last validated, not an older snapshot.
 

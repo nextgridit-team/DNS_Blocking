@@ -77,6 +77,7 @@ at.windscribe.com
 ath-247-ike.windscribe.com
 ath-247.windscribe.com
 atl-109-ike.windscribe.com
+atl-109.windscribe.com
 atl-156-ike.windscribe.com
 atl-156.windscribe.com
 atl-331-ike.windscribe.com
@@ -84,9 +85,11 @@ atl-331-wg.windscribe.com
 atl-331.windscribe.com
 au-005.windscribe.com
 au-007.windscribe.com
+au-008.windscribe.com
 au-011.windscribe.com
 au-015.windscribe.com
 au-016.windscribe.com
+au-017.windscribe.com
 au-018.windscribe.com
 au-019.windscribe.com
 au-020.windscribe.com
@@ -228,6 +231,7 @@ cu-dev.int.windscribe.com
 cy-002.windscribe.com
 cy-005.windscribe.com
 cy-006.windscribe.com
+cy.windscribe.com
 cz-007.windscribe.com
 cz-008.windscribe.com
 cz.windscribe.com
@@ -267,8 +271,6 @@ dk-006.windscribe.com
 dk-007.windscribe.com
 dk.windscribe.com
 docs.windscribe.com
-dtw-368-ike.windscribe.com
-dtw-368.windscribe.com
 du-dev.int.windscribe.com
 du.int.windscribe.com
 dub-370-ike.windscribe.com
@@ -309,7 +311,6 @@ files-core.windscribe.com
 fly-checkip.windscribe.com
 focus.meet-backup.int.windscribe.com
 fr-017.windscribe.com
-fr-023.windscribe.com
 fr-024.windscribe.com
 fr-025.windscribe.com
 fr-026.windscribe.com
@@ -338,6 +339,7 @@ gitlab.prd.ca1.int.windscribe.com
 go.int.windscribe.com
 gr-009.windscribe.com
 gr-010.windscribe.com
+gr.windscribe.com
 graf.int.windscribe.com
 grafana-ca1.int.windscribe.com
 grafana-ca3.int.windscribe.com
@@ -456,6 +458,7 @@ jpn-staging.windscribe.com
 jpn.windscribe.com
 kbp-383-ike.windscribe.com
 kbp-383.windscribe.com
+ke.windscribe.com
 kef-121-ike.windscribe.com
 kef-121-wg.windscribe.com
 kef-121.windscribe.com
@@ -499,6 +502,7 @@ lhr-335-ike.windscribe.com
 lhr-335.windscribe.com
 lhr-341-ike.windscribe.com
 lhr-341.windscribe.com
+lim-367-ike.windscribe.com
 lim-367.windscribe.com
 lis-249-ike.windscribe.com
 lis-249.windscribe.com
@@ -513,7 +517,6 @@ lu.windscribe.com
 lux-152-ike.windscribe.com
 lux-152.windscribe.com
 lv-015.windscribe.com
-lv.windscribe.com
 mad-115-ike.windscribe.com
 mad-115.windscribe.com
 mad-427-ike.windscribe.com
@@ -524,6 +527,7 @@ man-126-ike.windscribe.com
 man-126.windscribe.com
 man-450-ike.windscribe.com
 man-450.windscribe.com
+maven.int.windscribe.com
 mci-371-ike.windscribe.com
 mci-371.windscribe.com
 mci-444-ike.windscribe.com
@@ -598,6 +602,7 @@ mxp-318-wg.windscribe.com
 mxp-318.windscribe.com
 my-014.windscribe.com
 my-015.windscribe.com
+my.windscribe.com
 n8n-001.dev.ca3.int.windscribe.com
 n8n.int.windscribe.com
 nautobot.dev2.ca1.int.windscribe.com
@@ -633,11 +638,13 @@ ns1.windscribe.com
 ns2.windscribe.com
 ns98.windscribe.com
 ns99.windscribe.com
+nz-003.windscribe.com
 nz-004.windscribe.com
 nz.windscribe.com
 office.nextcloud.int.windscribe.com
 onboarding-test-vm-0001.dev2.ca1.int.windscribe.com
 opentalk.int.windscribe.com
+ord-323-ike.windscribe.com
 ord-323.windscribe.com
 ord-63-ike.windscribe.com
 ord-63.windscribe.com
@@ -719,9 +726,8 @@ redirect-checkip.windscribe.com
 registry.gitlab.int.windscribe.com
 res-staging.windscribe.com
 res.windscribe.com
-rix-398-ike.windscribe.com
-rix-398.windscribe.com
 ro-015.windscribe.com
+ro-017.windscribe.com
 ro-018.windscribe.com
 ro-019.windscribe.com
 ro-020.windscribe.com
@@ -820,6 +826,7 @@ sv-001.windscribe.com
 sv.windscribe.com
 swag.windscribe.com
 swe-staging.windscribe.com
+swe.windscribe.com
 syd-226-ike.windscribe.com
 syd-226.windscribe.com
 syd-243-ike.windscribe.com
@@ -863,6 +870,7 @@ tr-023.windscribe.com
 tur-staging.windscribe.com
 tur.windscribe.com
 turn-meet-backup.int.windscribe.com
+turn-meet.int.windscribe.com
 turn.int.windscribe.com
 turn.meet-backup.windscribe.com
 typesense-dev.windscribe.com
@@ -879,6 +887,7 @@ uk-020.windscribe.com
 uk-021.windscribe.com
 uk-022.windscribe.com
 uk-028.windscribe.com
+uk-029.windscribe.com
 uk-036.windscribe.com
 uk-039.windscribe.com
 uk-040.windscribe.com
@@ -993,6 +1002,7 @@ was-324.windscribe.com
 waw-237-ike.windscribe.com
 waw-237-wg.windscribe.com
 waw-237.windscribe.com
+waw-309-ike.windscribe.com
 waw-309-wg.windscribe.com
 waw-309.windscribe.com
 waw-85-ike.windscribe.com
@@ -1017,6 +1027,8 @@ yhz-386-wg.windscribe.com
 yhz-386.windscribe.com
 yul-316-ike.windscribe.com
 yul-316.windscribe.com
+yul-359-ike.windscribe.com
+yul-359.windscribe.com
 yvr-124-ike.windscribe.com
 yvr-124.windscribe.com
 yvr-187-ike.windscribe.com

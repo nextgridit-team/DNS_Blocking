@@ -24,13 +24,13 @@ maxis-file-service-prod-dub.dub.proxy.amazon.com
 origin-dcapsproxy-na.amazon.com
 pact-proxy.amazon.com
 pact-proxy.amazon.eu
-pdx.proxy.amazon.com
 prod.gdps-proxy.geospatial.amazon.dev
 prod.proxy.live.amazon.com
 proxy.amazon.com
 proxy.live.amazon.com
 quicksight.cname-proxy.amazon.com
 ringffsproxy.amazon.com
+sa-east-1.console.cname-proxy.amazon.com
 target.cname-proxy.amazon.com
 us-east-1.cname-proxy.amazon.com
 us-east-1.console.cname-proxy.amazon.com

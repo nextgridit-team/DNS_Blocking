@@ -1,5 +1,6 @@
 account.nordvpn.com
 admin.nordvpn.com
+affiliate-manager.nordvpn.com
 aio-hapr.nordvpn.com
 anycast-as-sgp3.nordvpn.com
 anycast-eu-fra1.nordvpn.com
@@ -33,6 +34,7 @@ at161.nordvpn.com
 at161.proxy.nordvpn.com
 at162.nordvpn.com
 at80.nordvpn.com
+at86.nordvpn.com
 at88.nordvpn.com
 at89.nordvpn.com
 at89.proxy.nordvpn.com
@@ -58,6 +60,7 @@ au742.nordvpn.com
 au743.nordvpn.com
 au744.nordvpn.com
 au744.proxy.nordvpn.com
+au745.nordvpn.com
 au753.nordvpn.com
 au754.nordvpn.com
 au755.nordvpn.com
@@ -96,6 +99,7 @@ au813.nordvpn.com
 au814.nordvpn.com
 au814.proxy.nordvpn.com
 au815.nordvpn.com
+au815.proxy.nordvpn.com
 au816.nordvpn.com
 au817.nordvpn.com
 au818.nordvpn.com
@@ -126,10 +130,12 @@ ba18.nordvpn.com
 ba19.nordvpn.com
 be228.nordvpn.com
 be228.proxy.nordvpn.com
+be229.nordvpn.com
 be230.nordvpn.com
 be231.nordvpn.com
 be232.nordvpn.com
 be233.nordvpn.com
+be233.proxy.nordvpn.com
 be234.nordvpn.com
 be235.nordvpn.com
 br53.nordvpn.com
@@ -169,6 +175,7 @@ ca-us114.nordvpn.com
 ca-us115.nordvpn.com
 ca-us116.nordvpn.com
 ca-us117.nordvpn.com
+ca-us118.nordvpn.com
 ca-us119.nordvpn.com
 ca-us120.nordvpn.com
 ca-us64.nordvpn.com
@@ -184,6 +191,7 @@ ca-us93.nordvpn.com
 ca-us94.nordvpn.com
 ca-us95.nordvpn.com
 ca-us96.nordvpn.com
+ca1530.nordvpn.com
 ca1531.nordvpn.com
 ca1690.nordvpn.com
 ca1691.nordvpn.com
@@ -243,6 +251,7 @@ ca1767.nordvpn.com
 ca1831.nordvpn.com
 ca1843.nordvpn.com
 ca1844.nordvpn.com
+ca1847.proxy.nordvpn.com
 ch-fr03.nordvpn.com
 ch-fr1.nordvpn.com
 ch-fr2.nordvpn.com
@@ -317,7 +326,6 @@ ch362.proxy.nordvpn.com
 ch363.nordvpn.com
 ch363.proxy.nordvpn.com
 ch364.nordvpn.com
-ch365.nordvpn.com
 ch366.nordvpn.com
 ch367.nordvpn.com
 ch368.nordvpn.com
@@ -364,6 +372,8 @@ ch431.nordvpn.com
 ch432.nordvpn.com
 ch432.proxy.nordvpn.com
 ch433.nordvpn.com
+ch434.nordvpn.com
+ch435.nordvpn.com
 checkout.nordvpn.com
 cm.nordvpn.com
 content.nordvpn.com
@@ -385,10 +395,10 @@ cz102.nordvpn.com
 cz103.nordvpn.com
 cz108.nordvpn.com
 cz109.nordvpn.com
-cz110.nordvpn.com
 cz112.nordvpn.com
 cz114.nordvpn.com
 cz115.nordvpn.com
+cz116.nordvpn.com
 cz117.nordvpn.com
 cz118.nordvpn.com
 cz119.nordvpn.com
@@ -420,6 +430,7 @@ de1108.nordvpn.com
 de1119.nordvpn.com
 de1120.nordvpn.com
 de1121.nordvpn.com
+de1122.nordvpn.com
 de1122.proxy.nordvpn.com
 de1123.nordvpn.com
 de1124.nordvpn.com
@@ -452,6 +463,7 @@ de1156.nordvpn.com
 de1157.nordvpn.com
 de1158.nordvpn.com
 de1158.proxy.nordvpn.com
+de1159.nordvpn.com
 de1160.nordvpn.com
 de1197.nordvpn.com
 de1198.nordvpn.com
@@ -547,6 +559,7 @@ dk210.nordvpn.com
 dk211.nordvpn.com
 dk212.nordvpn.com
 dk213.nordvpn.com
+dk214.nordvpn.com
 dk215.nordvpn.com
 dk218.nordvpn.com
 dk219.nordvpn.com
@@ -574,6 +587,7 @@ dk277.proxy.nordvpn.com
 dk278.nordvpn.com
 dk279.nordvpn.com
 dk280.nordvpn.com
+dk281.nordvpn.com
 dk282.nordvpn.com
 dk283.nordvpn.com
 dns-as-sgp2.nordvpn.com
@@ -632,6 +646,7 @@ es215.nordvpn.com
 es215.proxy.nordvpn.com
 es216.nordvpn.com
 es217.nordvpn.com
+es218.nordvpn.com
 es219.nordvpn.com
 es244.nordvpn.com
 es245.nordvpn.com
@@ -663,6 +678,7 @@ fr1012.nordvpn.com
 fr1013.nordvpn.com
 fr1013.proxy.nordvpn.com
 fr439.nordvpn.com
+fr440.nordvpn.com
 fr577.nordvpn.com
 fr577.proxy.nordvpn.com
 fr578.nordvpn.com
@@ -679,6 +695,7 @@ fr899.nordvpn.com
 fr900.nordvpn.com
 fr901.nordvpn.com
 fr902.nordvpn.com
+fr903.nordvpn.com
 fr904.nordvpn.com
 fr905.nordvpn.com
 fr906.nordvpn.com
@@ -716,6 +733,7 @@ fr949.nordvpn.com
 fr950.nordvpn.com
 fr950.proxy.nordvpn.com
 fr951.nordvpn.com
+fr952.nordvpn.com
 fr953.nordvpn.com
 fr954.nordvpn.com
 fr955.nordvpn.com
@@ -725,6 +743,7 @@ fr958.nordvpn.com
 fr958.proxy.nordvpn.com
 fr959.nordvpn.com
 fr959.proxy.nordvpn.com
+fr960.nordvpn.com
 fr960.proxy.nordvpn.com
 fr961.nordvpn.com
 fr962.nordvpn.com
@@ -785,6 +804,7 @@ hu63.nordvpn.com
 hu64.nordvpn.com
 hu65.nordvpn.com
 ie132.nordvpn.com
+ie133.nordvpn.com
 ie134.nordvpn.com
 ie135.nordvpn.com
 ie136.nordvpn.com
@@ -818,6 +838,7 @@ ie192.nordvpn.com
 it209.nordvpn.com
 it241.nordvpn.com
 it242.nordvpn.com
+it243.nordvpn.com
 it244.nordvpn.com
 it245.nordvpn.com
 it246.nordvpn.com
@@ -951,6 +972,7 @@ nl1058.nordvpn.com
 nl1059.nordvpn.com
 nl1059.proxy.nordvpn.com
 nl1060.nordvpn.com
+nl1061.nordvpn.com
 nl1062.nordvpn.com
 nl1063.nordvpn.com
 nl1064.nordvpn.com
@@ -1046,10 +1068,12 @@ no178.proxy.nordvpn.com
 no179.nordvpn.com
 no180.nordvpn.com
 no181.nordvpn.com
+no182.nordvpn.com
 no183.nordvpn.com
 no184.nordvpn.com
 no185.nordvpn.com
 no186.nordvpn.com
+no187.nordvpn.com
 no188.nordvpn.com
 no189.nordvpn.com
 no190.nordvpn.com
@@ -1065,6 +1089,7 @@ no198.nordvpn.com
 no199.nordvpn.com
 no200.nordvpn.com
 no201.nordvpn.com
+no202.nordvpn.com
 no203.nordvpn.com
 no204.nordvpn.com
 no205.nordvpn.com
@@ -1091,6 +1116,7 @@ nz106.nordvpn.com
 nz107.nordvpn.com
 nz92.nordvpn.com
 nz93.nordvpn.com
+nz94.nordvpn.com
 nz95.nordvpn.com
 nz96.nordvpn.com
 nz97.nordvpn.com
@@ -1237,6 +1263,7 @@ se536.nordvpn.com
 se537.nordvpn.com
 se569.nordvpn.com
 se570.nordvpn.com
+se571.nordvpn.com
 se572.nordvpn.com
 se573.nordvpn.com
 se574.nordvpn.com
@@ -1283,6 +1310,7 @@ sg605.nordvpn.com
 sg606.nordvpn.com
 sg607.nordvpn.com
 si16.nordvpn.com
+si16.proxy.nordvpn.com
 si17.nordvpn.com
 si18.nordvpn.com
 si19.nordvpn.com
@@ -1293,6 +1321,7 @@ sk42.proxy.nordvpn.com
 sk43.nordvpn.com
 sk47.nordvpn.com
 sk48.nordvpn.com
+sk49.nordvpn.com
 sk50.nordvpn.com
 sk51.nordvpn.com
 sk53.nordvpn.com
@@ -1386,6 +1415,7 @@ uk1604.nordvpn.com
 uk1612.nordvpn.com
 uk1613.nordvpn.com
 uk1614.nordvpn.com
+uk1615.nordvpn.com
 uk1616.nordvpn.com
 uk1617.nordvpn.com
 uk1618.nordvpn.com
@@ -1437,6 +1467,7 @@ uk1658.nordvpn.com
 uk1659.nordvpn.com
 uk1660.nordvpn.com
 uk1661.nordvpn.com
+uk1662.nordvpn.com
 uk1663.nordvpn.com
 uk1664.nordvpn.com
 uk1665.nordvpn.com
@@ -1476,6 +1507,7 @@ uk1737.nordvpn.com
 uk1738.nordvpn.com
 uk1739.nordvpn.com
 uk1740.nordvpn.com
+uk1741.nordvpn.com
 uk1742.nordvpn.com
 uk1743.nordvpn.com
 uk1744.nordvpn.com
@@ -1501,6 +1533,7 @@ uk1811.nordvpn.com
 uk1811.proxy.nordvpn.com
 uk1812.nordvpn.com
 uk1813.nordvpn.com
+uk1814.nordvpn.com
 uk1815.nordvpn.com
 uk1816.nordvpn.com
 uk1821.nordvpn.com
@@ -1567,6 +1600,7 @@ uk2052.nordvpn.com
 uk2069.nordvpn.com
 uk2070.nordvpn.com
 uk2071.nordvpn.com
+uk2072.nordvpn.com
 uk2072.proxy.nordvpn.com
 uk2073.nordvpn.com
 uk2073.proxy.nordvpn.com
@@ -1575,6 +1609,7 @@ uk2075.nordvpn.com
 uk2076.nordvpn.com
 uk2077.nordvpn.com
 uk2078.nordvpn.com
+uk2079.nordvpn.com
 uk2080.nordvpn.com
 uk2081.nordvpn.com
 uk2082.nordvpn.com
@@ -1652,10 +1687,12 @@ uk2192.nordvpn.com
 uk2192.proxy.nordvpn.com
 uk2224.nordvpn.com
 uk2225.nordvpn.com
+uk2225.proxy.nordvpn.com
 uk2226.nordvpn.com
 uk2227.nordvpn.com
 uk2228.nordvpn.com
 uk2229.nordvpn.com
+uk2229.proxy.nordvpn.com
 uk2230.nordvpn.com
 uk2231.nordvpn.com
 uk2232.nordvpn.com
@@ -1686,7 +1723,6 @@ uk2269.nordvpn.com
 uk2270.nordvpn.com
 uk2271.nordvpn.com
 uk2271.proxy.nordvpn.com
-uk2272.nordvpn.com
 uk2273.nordvpn.com
 uk2274.nordvpn.com
 uk2275.nordvpn.com
@@ -1699,12 +1735,14 @@ uk2280.nordvpn.com
 uk2281.nordvpn.com
 uk2282.nordvpn.com
 uk2283.nordvpn.com
+uk2284.nordvpn.com
 uk2285.nordvpn.com
 uk2286.nordvpn.com
 uk2287.nordvpn.com
 uk2288.nordvpn.com
 uk2289.nordvpn.com
 uk2290.nordvpn.com
+uk2291.nordvpn.com
 uk2292.nordvpn.com
 uk2293.nordvpn.com
 uk2296.nordvpn.com
@@ -1791,6 +1829,7 @@ uk2446.nordvpn.com
 uk2447.nordvpn.com
 uk2448.nordvpn.com
 uk2449.nordvpn.com
+uk2450.nordvpn.com
 uk2451.nordvpn.com
 uk2452.nordvpn.com
 uk2453.nordvpn.com
@@ -1802,6 +1841,7 @@ uk2458.nordvpn.com
 uk2459.nordvpn.com
 uk2460.nordvpn.com
 uk2461.nordvpn.com
+uk2462.nordvpn.com
 uk2463.nordvpn.com
 uk2464.nordvpn.com
 uk2465.nordvpn.com
@@ -1850,6 +1890,7 @@ uk2574.nordvpn.com
 uk2574.proxy.nordvpn.com
 uk2575.nordvpn.com
 uk2576.nordvpn.com
+uk2577.nordvpn.com
 uk2578.nordvpn.com
 uk2579.nordvpn.com
 uk2580.nordvpn.com
@@ -1872,8 +1913,10 @@ uk2594.nordvpn.com
 uk2595.nordvpn.com
 uk2596.nordvpn.com
 uk2596.proxy.nordvpn.com
+uk2597.nordvpn.com
 uk2598.nordvpn.com
 uk2599.nordvpn.com
+uk2600.nordvpn.com
 uk2601.nordvpn.com
 uk2602.nordvpn.com
 uk2603.nordvpn.com
@@ -1940,6 +1983,7 @@ uk2749.nordvpn.com
 uk2750.nordvpn.com
 uk2751.nordvpn.com
 uk2751.proxy.nordvpn.com
+uk2752.nordvpn.com
 uk2753.nordvpn.com
 uk2754.nordvpn.com
 uk2755.nordvpn.com
@@ -1980,6 +2024,7 @@ uk875.nordvpn.com
 uk877.nordvpn.com
 uk879.nordvpn.com
 uk884.nordvpn.com
+uk886.nordvpn.com
 uk892.nordvpn.com
 uk894.nordvpn.com
 uk894.proxy.nordvpn.com
@@ -2072,7 +2117,9 @@ us10190.nordvpn.com
 us10191.nordvpn.com
 us10192.nordvpn.com
 us10193.nordvpn.com
+us10194.nordvpn.com
 us10195.nordvpn.com
+us10196.nordvpn.com
 us10197.nordvpn.com
 us10198.nordvpn.com
 us10198.proxy.nordvpn.com
@@ -2080,11 +2127,13 @@ us10252.nordvpn.com
 us10253.nordvpn.com
 us10254.nordvpn.com
 us10255.nordvpn.com
+us10256.nordvpn.com
 us10257.nordvpn.com
 us10258.nordvpn.com
 us10259.nordvpn.com
 us10260.nordvpn.com
 us10261.nordvpn.com
+us10262.nordvpn.com
 us10263.nordvpn.com
 us10264.nordvpn.com
 us10265.nordvpn.com
@@ -2102,7 +2151,6 @@ us10276.nordvpn.com
 us10277.nordvpn.com
 us10278.nordvpn.com
 us10279.nordvpn.com
-us10280.nordvpn.com
 us10281.nordvpn.com
 us10282.nordvpn.com
 us10283.nordvpn.com
@@ -2112,6 +2160,7 @@ us10286.nordvpn.com
 us10287.nordvpn.com
 us10288.nordvpn.com
 us10289.nordvpn.com
+us10290.nordvpn.com
 us10291.nordvpn.com
 us10292.nordvpn.com
 us10293.nordvpn.com
@@ -2139,6 +2188,7 @@ us10311.nordvpn.com
 us10311.proxy.nordvpn.com
 us10312.nordvpn.com
 us10313.nordvpn.com
+us10314.nordvpn.com
 us10314.proxy.nordvpn.com
 us10315.nordvpn.com
 us10316.nordvpn.com
@@ -2180,6 +2230,7 @@ us10442.nordvpn.com
 us10443.nordvpn.com
 us10444.nordvpn.com
 us10444.proxy.nordvpn.com
+us10445.nordvpn.com
 us10446.nordvpn.com
 us10446.proxy.nordvpn.com
 us10447.nordvpn.com
@@ -2230,6 +2281,7 @@ us10486.nordvpn.com
 us10487.nordvpn.com
 us10488.nordvpn.com
 us10489.nordvpn.com
+us10490.nordvpn.com
 us10491.nordvpn.com
 us10492.nordvpn.com
 us10493.nordvpn.com
@@ -2317,12 +2369,15 @@ us10583.nordvpn.com
 us10583.proxy.nordvpn.com
 us10584.nordvpn.com
 us10585.nordvpn.com
+us10586.nordvpn.com
 us10587.nordvpn.com
+us10588.nordvpn.com
 us10589.nordvpn.com
 us10590.nordvpn.com
 us10590.proxy.nordvpn.com
 us10591.nordvpn.com
 us10592.nordvpn.com
+us10593.nordvpn.com
 us10594.nordvpn.com
 us10594.proxy.nordvpn.com
 us10595.nordvpn.com
@@ -2462,6 +2517,7 @@ us11703.proxy.nordvpn.com
 us11704.nordvpn.com
 us11705.nordvpn.com
 us11706.nordvpn.com
+us11707.nordvpn.com
 us11708.nordvpn.com
 us11709.nordvpn.com
 us11710.nordvpn.com
@@ -2588,10 +2644,10 @@ us5846.proxy.nordvpn.com
 us5847.nordvpn.com
 us5847.proxy.nordvpn.com
 us5848.nordvpn.com
+us5849.nordvpn.com
 us5849.proxy.nordvpn.com
 us5850.nordvpn.com
 us5851.nordvpn.com
-us5852.nordvpn.com
 us5853.nordvpn.com
 us5854.nordvpn.com
 us5855.nordvpn.com
@@ -2656,6 +2712,7 @@ us8137.nordvpn.com
 us8138.nordvpn.com
 us8139.nordvpn.com
 us8139.proxy.nordvpn.com
+us8140.nordvpn.com
 us8141.nordvpn.com
 us8208.nordvpn.com
 us8209.nordvpn.com
@@ -2677,6 +2734,7 @@ us8223.nordvpn.com
 us8224.nordvpn.com
 us8225.nordvpn.com
 us8226.nordvpn.com
+us8226.proxy.nordvpn.com
 us8342.nordvpn.com
 us8342.proxy.nordvpn.com
 us8343.nordvpn.com
@@ -2734,6 +2792,7 @@ us8557.nordvpn.com
 us8558.nordvpn.com
 us8559.nordvpn.com
 us8560.nordvpn.com
+us8561.nordvpn.com
 us8649.nordvpn.com
 us8649.proxy.nordvpn.com
 us8650.nordvpn.com
@@ -2761,7 +2820,7 @@ us8800.nordvpn.com
 us8801.nordvpn.com
 us9143.nordvpn.com
 us9144.nordvpn.com
-us9145.nordvpn.com
+us9145.proxy.nordvpn.com
 us9146.nordvpn.com
 us9147.nordvpn.com
 us9148.nordvpn.com
@@ -2778,6 +2837,7 @@ us9158.nordvpn.com
 us9158.proxy.nordvpn.com
 us9159.nordvpn.com
 us9160.nordvpn.com
+us9161.nordvpn.com
 us9162.nordvpn.com
 us9163.nordvpn.com
 us9164.nordvpn.com
@@ -2794,6 +2854,7 @@ us9174.nordvpn.com
 us9175.nordvpn.com
 us9176.nordvpn.com
 us9177.nordvpn.com
+us9178.nordvpn.com
 us9179.nordvpn.com
 us9180.nordvpn.com
 us9181.nordvpn.com
@@ -2833,6 +2894,7 @@ us9547.nordvpn.com
 us9548.nordvpn.com
 us9549.nordvpn.com
 us9550.nordvpn.com
+us9550.proxy.nordvpn.com
 us9551.nordvpn.com
 us9552.nordvpn.com
 us9553.nordvpn.com
@@ -2897,7 +2959,6 @@ vm-ca907.prod.nordvpn.com
 vm-ca911.prod.nordvpn.com
 vm-ca918.prod.nordvpn.com
 vm-ca922.prod.nordvpn.com
-vm-ca934.prod.nordvpn.com
 vm-ca951.prod.nordvpn.com
 vm-ca964.prod.nordvpn.com
 vm-ch130.prod.nordvpn.com
@@ -2915,6 +2976,7 @@ vm-cz1.prod.nordvpn.com
 vm-cz3.prod.nordvpn.com
 vm-cz32.prod.nordvpn.com
 vm-cz4.prod.nordvpn.com
+vm-cz69.prod.nordvpn.com
 vm-de300.prod.nordvpn.com
 vm-de370.prod.nordvpn.com
 vm-de371.prod.nordvpn.com
@@ -2963,6 +3025,7 @@ vm-it143.prod.nordvpn.com
 vm-it153.prod.nordvpn.com
 vm-it157.prod.nordvpn.com
 vm-jp184.prod.nordvpn.com
+vm-mx52.prod.nordvpn.com
 vm-mx62.prod.nordvpn.com
 vm-mx76.prod.nordvpn.com
 vm-mx79.prod.nordvpn.com
@@ -3034,7 +3097,6 @@ vm-uk1054.prod.nordvpn.com
 vm-uk1079.prod.nordvpn.com
 vm-uk1140.prod.nordvpn.com
 vm-uk1154.prod.nordvpn.com
-vm-uk1163.prod.nordvpn.com
 vm-uk1183.prod.nordvpn.com
 vm-uk1189.prod.nordvpn.com
 vm-uk1198.prod.nordvpn.com
@@ -3072,6 +3134,7 @@ vm-uk458.prod.nordvpn.com
 vm-uk476.prod.nordvpn.com
 vm-uk477.prod.nordvpn.com
 vm-uk484.prod.nordvpn.com
+vm-uk530.prod.nordvpn.com
 vm-uk553.prod.nordvpn.com
 vm-uk703.prod.nordvpn.com
 vm-uk729.prod.nordvpn.com
@@ -3113,6 +3176,7 @@ vm-us2847.prod.nordvpn.com
 vm-us2854.prod.nordvpn.com
 vm-us2867.prod.nordvpn.com
 vm-us2869.prod.nordvpn.com
+vm-us2870.prod.nordvpn.com
 vm-us2994.prod.nordvpn.com
 vm-us3046.prod.nordvpn.com
 vm-us3051.prod.nordvpn.com
@@ -3124,6 +3188,7 @@ vm-us3163.prod.nordvpn.com
 vm-us3184.prod.nordvpn.com
 vm-us345.prod.nordvpn.com
 vm-us3588.prod.nordvpn.com
+vm-us3593.prod.nordvpn.com
 vm-us3645.prod.nordvpn.com
 vm-us3649.prod.nordvpn.com
 vm-us3654.prod.nordvpn.com

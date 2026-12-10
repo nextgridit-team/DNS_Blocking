@@ -2,8 +2,8 @@
   "files": [
     {
       "baseline_count": 1347,
-      "delta_pct": 0.0,
-      "domain_count": 1347,
+      "delta_pct": 0.07,
+      "domain_count": 1348,
       "group": "badware_hoster",
       "kind": "service",
       "path": "rpz/lists/badware_hoster/hagezi_hoster.rpz",
@@ -12,8 +12,8 @@
     },
     {
       "baseline_count": 1419,
-      "delta_pct": 0.0,
-      "domain_count": 1419,
+      "delta_pct": 0.14,
+      "domain_count": 1421,
       "group": "dynamic_dns",
       "kind": "service",
       "path": "rpz/lists/dynamic_dns/hagezi_dyndns.rpz",
@@ -51,9 +51,9 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 272,
-      "delta_pct": 6.25,
-      "domain_count": 289,
+      "baseline_count": 289,
+      "delta_pct": 1.04,
+      "domain_count": 286,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/openphish.rpz",
@@ -63,7 +63,7 @@
     {
       "baseline_count": 387041,
       "delta_pct": 0.0,
-      "domain_count": 387041,
+      "domain_count": 387043,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/phishing_army.rpz",
@@ -71,9 +71,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15632,
-      "delta_pct": 0.26,
-      "domain_count": 15592,
+      "baseline_count": 15592,
+      "delta_pct": 0.13,
+      "domain_count": 15612,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/phishtank.rpz",
@@ -102,8 +102,8 @@
     },
     {
       "baseline_count": 10108,
-      "delta_pct": 0.0,
-      "domain_count": 10108,
+      "delta_pct": 0.69,
+      "domain_count": 10038,
       "group": "scam",
       "kind": "service",
       "path": "rpz/lists/scam/hagezi_fake.rpz",
@@ -112,8 +112,8 @@
     },
     {
       "baseline_count": 1347,
-      "delta_pct": 0.0,
-      "domain_count": 1347,
+      "delta_pct": 0.07,
+      "domain_count": 1348,
       "group": "badware_hoster",
       "kind": "category",
       "path": "rpz/categories/badware_hoster.rpz",
@@ -122,8 +122,8 @@
     },
     {
       "baseline_count": 1419,
-      "delta_pct": 0.0,
-      "domain_count": 1419,
+      "delta_pct": 0.14,
+      "domain_count": 1421,
       "group": "dynamic_dns",
       "kind": "category",
       "path": "rpz/categories/dynamic_dns.rpz",
@@ -141,9 +141,9 @@
       "service": null
     },
     {
-      "baseline_count": 401972,
-      "delta_pct": 0.0,
-      "domain_count": 401970,
+      "baseline_count": 401970,
+      "delta_pct": 0.01,
+      "domain_count": 401997,
       "group": "phishing",
       "kind": "category",
       "path": "rpz/categories/phishing.rpz",
@@ -152,8 +152,8 @@
     },
     {
       "baseline_count": 303413,
-      "delta_pct": 0.0,
-      "domain_count": 303413,
+      "delta_pct": 0.02,
+      "domain_count": 303343,
       "group": "scam",
       "kind": "category",
       "path": "rpz/categories/scam.rpz",
@@ -161,14 +161,14 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-09T14:39:36.569434+00:00",
+  "generated_at": "2026-12-10T16:43:38.615293+00:00",
   "issues": [],
   "profile": "rpz",
   "status": "passed",
   "summary": {
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1423029
+    "total_domains": 1422941
   },
   "unavailable_sources": [
     {

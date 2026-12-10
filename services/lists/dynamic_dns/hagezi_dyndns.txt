@@ -1,8 +1,8 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-09 14:36:41 UTC
+# Generated: 2026-12-10 16:41:52 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 1419
+# Original domains (before deduplication): 1421
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -626,6 +626,7 @@
 0.0.0.0 humorvisite.eu
 0.0.0.0 hunnur.com
 0.0.0.0 hyperhost.icu
+0.0.0.0 iamgr.com
 0.0.0.0 iask.in
 0.0.0.0 ics.tw
 0.0.0.0 id.web.id
@@ -839,7 +840,6 @@
 0.0.0.0 mrface.com
 0.0.0.0 mrnorris.com
 0.0.0.0 mrslove.com
-0.0.0.0 msof.us
 0.0.0.0 mtrstore.com
 0.0.0.0 mudchute.com
 0.0.0.0 musterihizmetleri.com
@@ -1012,6 +1012,7 @@
 0.0.0.0 pedie.info
 0.0.0.0 peiseler.us
 0.0.0.0 pendulumaudio.com
+0.0.0.0 peoplepower.hk
 0.0.0.0 peregrineair.com
 0.0.0.0 perezsecurity.com
 0.0.0.0 petrimex.com
@@ -1178,6 +1179,7 @@
 0.0.0.0 spdyn.de
 0.0.0.0 spectrumnet.bg
 0.0.0.0 spelar.se
+0.0.0.0 spottt.com
 0.0.0.0 spr.io
 0.0.0.0 sql01.com
 0.0.0.0 sqlconcepts.com

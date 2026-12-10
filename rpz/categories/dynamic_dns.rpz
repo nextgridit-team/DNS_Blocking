@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-09 14:36:41 UTC
+; Generated: 2026-12-10 16:41:52 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1419
+; Original domains (before deduplication): 1421
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796827118 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796920972 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -631,6 +631,7 @@ humboldtoils.com CNAME .
 humorvisite.eu CNAME .
 hunnur.com CNAME .
 hyperhost.icu CNAME .
+iamgr.com CNAME .
 iask.in CNAME .
 ics.tw CNAME .
 id.web.id CNAME .
@@ -843,7 +844,6 @@ mrbonus.com CNAME .
 mrface.com CNAME .
 mrnorris.com CNAME .
 mrslove.com CNAME .
-msof.us CNAME .
 mtrstore.com CNAME .
 mudchute.com CNAME .
 musterihizmetleri.com CNAME .
@@ -1015,6 +1015,7 @@ peanutbox.com CNAME .
 pedie.info CNAME .
 peiseler.us CNAME .
 pendulumaudio.com CNAME .
+peoplepower.hk CNAME .
 peregrineair.com CNAME .
 perezsecurity.com CNAME .
 petrimex.com CNAME .
@@ -1180,6 +1181,7 @@ spam-buster.com CNAME .
 spdyn.de CNAME .
 spectrumnet.bg CNAME .
 spelar.se CNAME .
+spottt.com CNAME .
 spr.io CNAME .
 sql01.com CNAME .
 sqlconcepts.com CNAME .
