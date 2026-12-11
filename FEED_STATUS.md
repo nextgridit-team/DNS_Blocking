@@ -52,6 +52,13 @@ those bytes were last actually retrieved as `retrieved_at`, and the two status
 fields. `sha256` is the same number `sha256sum` gives you on the file you
 downloaded, so a subscription and the inventory can be compared directly.
 
+`source_urls` holds the upstream the publisher fetched this feed from, so a feed
+that stops moving can be checked at its source instead of ours. It is scrubbed of
+any credentials in the URL, and a `retained` row keeps the URL of the fetch that
+failed, which is the one worth looking at. If the field is empty the run did not
+record provenance for that feed - empty means unknown, never "this feed has no
+source".
+
 | inventory `status` | meaning |
 | --- | --- |
 | `published` | written and validated in this build |
