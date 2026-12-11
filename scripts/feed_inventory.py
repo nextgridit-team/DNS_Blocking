@@ -23,6 +23,11 @@ This script builds ``feed_inventory.json`` from the three committed
   still names where its last good bytes came from. Empty when the run that
   produced the report did not record provenance - absence means unknown, never
   "no source".
+* ``recovered_at`` / ``outage_started_at`` / ``outage_days``: present on a feed
+  that was retained and then came back. The recovery run is the only run that can
+  measure the outage, so the window is recorded there and carried forward
+  unchanged, instead of vanishing with ``retained_since`` the moment the row turns
+  healthy.
 
 The previous inventory is read before the new one is written, so a retention
 window survives across builds: a feed that has been serving the same bytes since
@@ -399,7 +404,54 @@ def build_row(
         built["retained_since"] = retained_since
     if retained_reason:
         built["retained_reason"] = retained_reason
+    if status == PUBLISHED:
+        built.update(recovery_report(previous, published_at or run_retrieved_at))
     return built
+
+
+RECOVERED_FIELDS = ("recovered_at", "outage_started_at", "outage_days")
+"""A recovered feed's outage window, carried on the row that proves the recovery.
+
+A retained row says "the file on disk was fetched N days ago". The run where the
+upstream answers again is the only moment that outage can be measured — the row
+returns to ``published``, ``retained_since`` and ``retained_reason`` disappear
+with it, and an operator reading the inventory afterwards cannot tell a feed that
+was frozen for fifty days from one that never missed a fetch. These fields keep
+that visible: when it came back, when the outage began, and how long it lasted.
+
+They are reported from the row's own stamps, never this script's clock, and they
+are carried forward unchanged on later runs so "when did this last recover" does
+not depend on which build you happen to read.
+"""
+
+
+def elapsed_days(start: Optional[str], end: Optional[str]) -> Optional[float]:
+    """Days between two inventory stamps, or ``None`` if either cannot be read."""
+    begin = parse_stamp_text(f" {start}") if start else None
+    finish = parse_stamp_text(f" {end}") if end else None
+    if begin is None or finish is None:
+        return None
+    return round(max((finish - begin).total_seconds() / 86400.0, 0.0), 2)
+
+
+def recovery_report(previous: Optional[Dict], recovered_at: Optional[str]) -> Dict:
+    """Fields describing the outage a just-recovered feed came back from."""
+    if not previous:
+        return {}
+    if previous.get("status") == RETAINED:
+        started = previous.get("retained_since") or previous.get("retrieved_at")
+        fields: Dict = {"recovered_at": recovered_at}
+        if started:
+            fields["outage_started_at"] = started
+            days = elapsed_days(started, recovered_at)
+            if days is not None:
+                fields["outage_days"] = days
+        return fields
+    return {
+        field: previous[field]
+        for field in RECOVERED_FIELDS
+        if previous.get(field) is not None
+    }
 
 
 def missing_rows(
