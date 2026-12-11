@@ -130,3 +130,62 @@ def test_an_rpz_wildcard_claim_is_backed_by_wildcard_records(path):
         assert not WILDCARD_RECORD.search(text), (
             f"{path.relative_to(REPO_ROOT)} claims exact hostnames but ships wildcard records"
         )
+
+
+# --- the writer, not just the shipped files ---------------------------------
+#
+# The label a file carries is a promise about what the writer emits. Both of the
+# RPZ labels are live code paths, and today every shipped RPZ is the exact-host
+# one, so nothing would notice if the wildcard branch broke. These cases call the
+# writers directly with synthetic inputs and assert the bytes each label promises.
+
+
+def _written(tmp_path, func, label, **kwargs):
+    path = tmp_path / "out"
+    func(path, {"example.com", "tracker.test", "www.example.com"}, header=label, **kwargs)
+    return path.read_text(encoding="utf-8")
+
+
+def test_a_hosts_file_writes_exact_records_and_cannot_express_a_wildcard(tmp_path):
+    """A hosts list is the reason the old promise was false: there is no wildcard here."""
+    text = _written(tmp_path, generator.write_domain_file, generator.format_output_label("hosts", False))
+    records = [line for line in text.splitlines() if line and not line.startswith("#")]
+    assert records == ["0.0.0.0 example.com", "0.0.0.0 tracker.test"], records
+    assert not any("*" in line for line in records), "a hosts record gained a wildcard"
+
+
+def test_the_registrable_rpz_writer_emits_the_wildcard_rule_it_advertises(tmp_path):
+    text = _written(tmp_path, generator.write_rpz_file, generator.format_output_label("rpz", False))
+    assert "example.com CNAME ." in text
+    assert "*.example.com CNAME ." in text
+    assert "*.tracker.test CNAME ." in text
+    # www.example.com collapses into example.com, which is why the wildcard matters.
+    assert "www.example.com CNAME ." not in text
+    assert "; Format: RPZ (registrable domains plus wildcard subdomains)" in text
+
+
+def test_the_exact_hostname_rpz_writer_emits_no_wildcard_and_keeps_hosts(tmp_path):
+    text = _written(tmp_path, generator.write_rpz_file, generator.format_output_label("rpz", True), preserve_subdomains=True)
+    assert "www.example.com CNAME ." in text
+    assert not [line for line in text.splitlines() if line.startswith("*.")]
+    assert "; Format: RPZ (exact hostnames preserved)" in text
+
+
+def test_an_rpz_zone_has_the_records_a_secondary_needs(tmp_path):
+    """$TTL, an SOA and an NS, and a serial that moves between writes."""
+    path = tmp_path / "one.rpz"
+    generator.write_rpz_file(path, {"example.com"}, header="; x", preserve_subdomains=False)
+    first = path.read_text(encoding="utf-8")
+    assert first.startswith("; x")
+    assert "$TTL 300" in first
+    assert re.search(r"^@ 300 IN SOA localhost\. root\.localhost\. \d+ 3600 900 1209600 300$", first, re.M)
+    assert "@ 300 IN NS localhost." in first
+    serial_one = int(re.search(r"root\.localhost\. (\d+) ", first).group(1))
+
+    second_path = tmp_path / "two.rpz"
+    generator.write_rpz_file(second_path, {"tracker.test"}, header="; x", preserve_subdomains=False)
+    serial_two = int(re.search(r"root\.localhost\. (\d+) ", second_path.read_text(encoding="utf-8")).group(1))
+    assert serial_two > serial_one, (
+        "two zones written in the same second share a serial, so a secondary would not "
+        "reload the second one"
+    )
