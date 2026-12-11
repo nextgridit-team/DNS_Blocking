@@ -612,3 +612,36 @@ def test_an_unknown_service_defaults_to_required(tmp_path):
     )
     assert rows_by_path(payload)[relative]["required"] is True
     assert payload["summary"]["stale_required"] == 1
+
+
+def test_the_committed_inventory_describes_the_bytes_it_ships_with():
+    """The artifact is a promise about the tree, so the tree has to keep it.
+
+    `feed_inventory.json` publishes a sha256 for every feed and the guide tells
+    subscribers to compare it with `sha256sum` on their own copy. That only
+    works if the committed inventory was generated from the committed feeds, and
+    nothing else in the pipeline checks it: a branch that adds the inventory and
+    then lands on a newer main ships a page that misdescribes every published
+    file. Regenerating is `python scripts/feed_inventory.py`; this test is what
+    makes it non-optional.
+    """
+    committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    mismatched, phantom = [], []
+    for row in committed["feeds"]:
+        path = REPO_ROOT / row["path"]
+        if row["status"] in (feed_inventory.PUBLISHED, feed_inventory.RETAINED):
+            if not path.is_file():
+                phantom.append(f"{row['path']} ({row['status']}, no file)")
+                continue
+        if not path.is_file() or not isinstance(row.get("sha256"), str):
+            continue
+        payload = path.read_bytes()
+        if len(payload) != row["bytes"]:
+            mismatched.append(f"{row['path']}: {row['bytes']} bytes recorded, {len(payload)} on disk")
+        elif hashlib.sha256(payload).hexdigest() != row["sha256"]:
+            mismatched.append(f"{row['path']}: sha256 recorded {row['sha256'][:12]}, file is {hashlib.sha256(payload).hexdigest()[:12]}")
+    assert not phantom, "inventory claims a published feed that is not in the tree: " + "; ".join(phantom[:5])
+    assert not mismatched, (
+        "committed inventory does not describe the committed feeds; "
+        "run `python scripts/feed_inventory.py` and commit the result: " + "; ".join(mismatched[:5])
+    )
