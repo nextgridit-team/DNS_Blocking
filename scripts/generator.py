@@ -1807,6 +1807,30 @@ def permanent_http_status(exc: requests.exceptions.RequestException) -> Optional
     return None
 
 
+#: abuse.ch file exports have required a free Auth-Key since 2026-10-21: the
+#: legacy export URLs answer 410 and the API answers 401 (issue #6). The key is
+#: read from the environment so it can arrive as a repo secret without ever
+#: living in git; without it those feeds fail as optional sources and their
+#: previously published files are kept.
+ABUSE_CH_AUTH_KEY_ENV = "ABUSE_CH_AUTH_KEY"
+
+
+def source_headers(url: str) -> Dict[str, str]:
+    """Per-source request headers. Currently only abuse.ch needs any.
+
+    Sending the header to a host that does not want it is harmless, but scoping
+    it to abuse.ch keeps the credential out of every other request this build
+    makes (some of those hosts are third-party mirrors).
+    """
+    key = os.environ.get(ABUSE_CH_AUTH_KEY_ENV, "").strip()
+    if not key:
+        return {}
+    host = (urlparse(url).hostname or "").lower()
+    if host == "abuse.ch" or host.endswith(".abuse.ch"):
+        return {"Auth-Key": key}
+    return {}
+
+
 def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIMEOUT) -> Optional[any]:
     """
     Fetch URL with retry logic.
@@ -1824,7 +1848,7 @@ def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIM
     for attempt in range(MAX_RETRIES):
         try:
             logger.debug(f"Fetching {url} (attempt {attempt + 1}/{MAX_RETRIES})")
-            resp = requests.get(url, timeout=timeout)
+            resp = requests.get(url, timeout=timeout, headers=source_headers(url))
             resp.raise_for_status()
             
             if is_json:
@@ -2370,6 +2394,15 @@ def main():
     print("=" * 70)
 
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+    if not os.environ.get(ABUSE_CH_AUTH_KEY_ENV, "").strip():
+        logger.warning(
+            "ABUSE_CH_AUTH_KEY is not set: abuse.ch exports (threatfox, urlhaus, "
+            "sslbl) answer HTTP 410 without a free key. Register one at "
+            "https://auth.abuse.ch/ and store it as the repo secret "
+            "ABUSE_CH_AUTH_KEY to restore those feeds; until then their last "
+            "published files are kept as optional sources (issue #6)."
+        )
 
     # Dictionary to collect domains by target service/platform
     # Key: service name (e.g., "facebook", "tiktok", "emotet")
