@@ -11,9 +11,18 @@ It reads the working tree by default, which is the wrong tree to read when the
 checkout is behind: with ``--ref origin/main`` the same question is answered from
 the published revision, and a behind checkout warns instead of quietly looking
 like a dead publisher.
+
+The newest header per tree answers "is a publisher alive"; it cannot answer "is
+this particular feed still being fetched". A single dead optional source keeps
+serving its last good file forever, and the tree still looks fresh because its
+siblings move. ``--retained-max-days`` reads ``feed_inventory.json`` for that:
+every ``retained`` row carries ``retained_since`` and the reason, so the age is
+exact rather than inferred. It is opt-in, because it judges a policy decision
+(replace the source, or retire the feed) rather than a broken pipeline.
 """
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -270,7 +279,83 @@ def check_paths(
     return fresh, messages
 
 
-def render_summary(fresh: bool, messages: Sequence[str], max_age_days: float) -> str:
+#: The committed per-feed inventory. The publisher writes it with the same build
+#: as the feeds, so ``retained_since`` is the age the subscriber is actually served.
+INVENTORY_PATH = "feed_inventory.json"
+
+#: Row status the publisher uses for a feed whose upstream failed and whose last
+#: good bytes are still being served.
+RETAINED_STATUS = "retained"
+
+
+def retained_rows(
+    inventory: Path, max_days: float, now: datetime
+) -> Tuple[bool, List[str]]:
+    """Return (ok, messages) for feeds retained longer than ``max_days``.
+
+    Fail-closed: when this check is requested, an inventory that cannot be read
+    means the age of every feed is unknown, and unknown is not fine.
+    """
+    if not inventory.exists():
+        return False, [
+            f"{inventory}: per-feed inventory is missing, so retained feeds cannot be judged"
+        ]
+    try:
+        data = json.loads(inventory.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return False, [f"{inventory}: cannot read the per-feed inventory ({error})"]
+    rows = data.get("feeds") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        return False, [f"{inventory}: the per-feed inventory has no 'feeds' list"]
+
+    over: List[str] = []
+    undated: List[str] = []
+    retained = 0
+    limit = max_days * 86400
+    for row in rows:
+        if not isinstance(row, dict) or row.get("status") != RETAINED_STATUS:
+            continue
+        retained += 1
+        since = parse_generated_timestamp(str(row.get("retained_since") or ""))
+        if since is None:
+            undated.append(str(row.get("path")))
+            continue
+        age_seconds = (now - since).total_seconds()
+        if age_seconds <= limit:
+            continue
+        reason = row.get("retained_reason") or "no reason recorded"
+        urls = row.get("source_urls") or []
+        source = f"; source {urls[0]}" if urls else ""
+        over.append(
+            f"{row.get('path')}: retained for {max(0.0, age_seconds) / 86400:.1f} days "
+            f"(since {row.get('retained_since')}) — {reason}{source}"
+        )
+
+    messages = list(over)
+    if undated:
+        messages.append(
+            "retained feeds with no usable retained_since, age unknown: "
+            + ", ".join(sorted(undated))
+        )
+    if not retained:
+        messages.append(
+            f"{inventory}: no feed is retained — every published row was rewritten"
+        )
+    elif not over:
+        messages.append(
+            f"{inventory}: {retained} retained feed(s), none older than the "
+            f"{max_days:g}-day retention limit"
+        )
+    return not over, messages
+
+
+def render_summary(
+    fresh: bool,
+    messages: Sequence[str],
+    max_age_days: float,
+    retention: Optional[Tuple[bool, Sequence[str]]] = None,
+    retained_max_days: Optional[float] = None,
+) -> str:
     """Render the gate result as markdown for a CI job summary."""
     lines = ["## Output freshness", ""]
     for message in messages:
@@ -286,6 +371,24 @@ def render_summary(fresh: bool, messages: Sequence[str], max_age_days: float) ->
             f"**FAILED:** published outputs are older than the {max_age_days:g}-day limit. "
             "The publisher has stopped writing usable output."
         )
+    if retention is not None:
+        retention_ok, retention_messages = retention
+        lines.extend(["", "## Retained feeds", ""])
+        for message in retention_messages:
+            lines.append(f"- {'OK' if retention_ok else 'STALE'}: {message}")
+        lines.append("")
+        if retention_ok:
+            lines.append(
+                "No feed is serving bytes older than the "
+                f"{retained_max_days:g}-day retention limit."
+            )
+        else:
+            lines.append(
+                f"**FAILED:** a feed has been serving the same bytes for longer than the "
+                f"{retained_max_days:g}-day retention limit. Its upstream has been failing "
+                "for that long. This is a source decision — replace the source or retire "
+                "the feed — not a broken publisher."
+            )
     return "\n".join(lines)
 
 
@@ -312,6 +415,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         ),
     )
     parser.add_argument(
+        "--retained-max-days",
+        type=float,
+        default=None,
+        help=(
+            "also fail when a feed in feed_inventory.json has been serving its last good "
+            "bytes for longer than this many days (opt-in: judges a source decision)"
+        ),
+    )
+    parser.add_argument(
+        "--inventory",
+        help=f"per-feed inventory to read with --retained-max-days (default: {INVENTORY_PATH})",
+    )
+    parser.add_argument(
         "--now",
         help="reference time for the age calculation (ISO 8601), for tests",
     )
@@ -329,18 +445,48 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 2
 
     paths = args.paths or list(DEFAULT_PATHS)
-    fresh, messages = check_paths(paths, args.max_age_days, now, ref=args.ref)
+    tree_ok, messages = check_paths(paths, args.max_age_days, now, ref=args.ref)
+    retention = None
+    if args.retained_max_days is not None:
+        inventory = Path(args.inventory or INVENTORY_PATH)
+        reference = now or datetime.now(timezone.utc)
+        retention = retained_rows(inventory, args.retained_max_days, reference)
+        # Label with this check's own result: a fresh tree does not make an
+        # over-limit feed fresh, and an over-limit feed does not make the tree
+        # stale. Printing one global verdict against both lines said both.
+        for message in retention[1]:
+            print(("OK: " if retention[0] else "STALE: ") + message)
+    fresh = tree_ok and (retention is None or retention[0])
     behind = None if args.ref else checkout_behind()
     if behind:
         messages = [f"warning: {behind}", *messages]
     for message in messages:
-        print(message if message.startswith("warning:") else ("OK: " if fresh else "STALE: ") + message)
+        print(
+            message
+            if message.startswith("warning:")
+            else ("OK: " if tree_ok else "STALE: ") + message
+        )
     if args.output:
         with open(args.output, "a", encoding="utf-8") as handle:
-            handle.write(render_summary(fresh, messages, args.max_age_days) + "\n")
+            handle.write(
+                render_summary(
+                    tree_ok,
+                    messages,
+                    args.max_age_days,
+                    retention=retention,
+                    retained_max_days=args.retained_max_days,
+                )
+                + "\n"
+            )
     if not fresh:
         print(
-            f"Freshness gate failed: published outputs are older than {args.max_age_days:g} day(s).",
+            f"Freshness gate failed: published outputs are older than {args.max_age_days:g} day(s)"
+            + (
+                f", or a feed has outlived the {args.retained_max_days:g}-day retention limit"
+                if args.retained_max_days is not None
+                else ""
+            )
+            + ".",
             file=sys.stderr,
         )
         return 1
