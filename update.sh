@@ -6,7 +6,12 @@ set -euo pipefail
 # stale-but-good list survives until the feed returns.
 DNSB_UNAVAILABLE_SOURCES="$(mktemp -t dnsb-unavailable-XXXXXX.json)"
 export DNSB_UNAVAILABLE_SOURCES
-trap 'rm -f "$DNSB_UNAVAILABLE_SOURCES"' EXIT
+# Where each service's bytes came from this run. The generator records it, the
+# validator folds it into the quality reports, and the inventory publishes it so
+# a subscriber can tell which upstream a stale feed follows.
+DNSB_SERVICE_SOURCES="$(mktemp -t dnsb-sources-XXXXXX.json)"
+export DNSB_SERVICE_SOURCES
+trap 'rm -f "$DNSB_UNAVAILABLE_SOURCES" "$DNSB_SERVICE_SOURCES"' EXIT
 
 
 echo "Run Generator"

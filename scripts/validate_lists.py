@@ -292,6 +292,28 @@ def load_unavailable_sources() -> Dict[str, Dict]:
     }
 
 
+def load_service_sources() -> Dict[str, str]:
+    """Read the upstream URL each service was fetched from on this run."""
+    location = os.environ.get("DNSB_SERVICE_SOURCES")
+    if not location:
+        return {}
+    path = Path(location)
+    if not path.exists():
+        return {}
+    try:
+        sources = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"Could not read service-source report {path}: {e}", file=sys.stderr)
+        return {}
+    if not isinstance(sources, dict):
+        return {}
+    return {
+        str(service_id): str(url)
+        for service_id, url in sources.items()
+        if isinstance(service_id, str) and isinstance(url, str) and url
+    }
+
+
 def expected_service_paths(
     policies: Dict,
     profile: Dict[str, object],
@@ -335,6 +357,7 @@ def validate_profile(profile_name: str, policies: Dict) -> Tuple[Dict, List[Dict
     file_summaries: List[Dict] = []
 
     unavailable = load_unavailable_sources()
+    service_sources = load_service_sources()
     for group, service_id, expected_path in expected_service_paths(policies, profile, unavailable):
         if not expected_path.exists():
             issues.append(
@@ -353,6 +376,8 @@ def validate_profile(profile_name: str, policies: Dict) -> Tuple[Dict, List[Dict
     )
     for path in generated_files:
         summary, file_issues = validate_file(path, profile_name, profile, policies)
+        if summary.get("service"):
+            summary["source_url"] = service_sources.get(summary["service"])
         file_summaries.append(summary)
         issues.extend(file_issues)
 

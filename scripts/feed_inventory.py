@@ -16,8 +16,13 @@ This script builds ``feed_inventory.json`` from the three committed
 * ``retrieved_at``: the last time this feed's bytes were fetched successfully.
   A feed whose upstream failed keeps its last good file, so the timestamp stops
   advancing and the row is marked ``retained`` while its siblings keep moving,
-* ``source_urls`` for feeds whose upstream is known to be down (credentials are
-  scrubbed; nothing is written for URLs that were not fetched).
+* ``source_urls``: the upstream locator(s) for the row's source. The generator
+  records the URL it fetched each service from, the validator carries it into the
+  quality report, and it lands here scrubbed of credentials. For a feed whose
+  upstream is known to be down the outage URL is included, so a retained row
+  still names where its last good bytes came from. Empty when the run that
+  produced the report did not record provenance - absence means unknown, never
+  "no source".
 
 The previous inventory is read before the new one is written, so a retention
 window survives across builds: a feed that has been serving the same bytes since
@@ -295,6 +300,11 @@ def report_rows(reports: Sequence[Dict]) -> List[Dict]:
                     # clock of this script is minutes to hours later.
                     # Kept as a string: reports write ISO 8601, rows carry UTC.
                     "report_generated_at": report_stamp,
+                    # The validator records the URL the generator fetched this
+                    # service from. Absent when the run that produced the report
+                    # predates provenance recording, so readers must treat it as
+                    # optional rather than as a claim about every row.
+                    "source_url": item.get("source_url"),
                 }
             )
     return rows
@@ -328,6 +338,14 @@ def build_row(
         published_at = stamp.strftime("%Y-%m-%d %H:%M:%S UTC")
     else:
         published_at = None
+
+    urls: List[str] = []
+    for candidate in (row.get("source_url"), (outage or {}).get("url")):
+        if not candidate:
+            continue
+        scrubbed = scrub_url(str(candidate))
+        if scrubbed and scrubbed not in urls:
+            urls.append(scrubbed)
 
     if outage:
         status = RETAINED
@@ -368,7 +386,7 @@ def build_row(
         "fresh": freshness == FRESH,
         "required": required,
         "status": status,
-        "source_urls": [scrub_url(outage.get("url"))] if outage and outage.get("url") else [],
+        "source_urls": urls,
     }
     # A re-run that changed nothing did not retrieve anything: the bytes are the
     # same bytes, so the last real retrieval is still the previous row's. Without
