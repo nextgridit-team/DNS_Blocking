@@ -660,6 +660,28 @@ def extract_domains_from_urlhaus(csv_text: str) -> Set[str]:
     return domains
 
 
+def ingest_urlhaus(csv_text: str, services_by_target: Dict) -> int:
+    """Store the URLhaus feed, even when the payload parses to nothing.
+
+    The target has to exist before the entry count is judged: ``min_entries`` is
+    what turns a gate page served with HTTP 200 into a recorded optional failure
+    that keeps the previously published file. Skipping the target instead made
+    the source vanish from the run report - not a fetch failure, not retained -
+    and let ``prune_stale_outputs`` delete the feed subscribers were pointed at.
+    """
+    domains = extract_domains_from_urlhaus(csv_text)
+    services_by_target["urlhaus"]["group"] = "malware"
+    services_by_target["urlhaus"]["name"] = "URLhaus"
+    services_by_target["urlhaus"]["domains"].update(domains)
+    if domains:
+        logger.info(f"URLhaus: {len(domains)} domains")
+    else:
+        logger.warning(
+            "URLhaus returned no usable domains; its min_entries floor keeps the previous output"
+        )
+    return len(domains)
+
+
 def extract_domains_from_openphish(text: str) -> Set[str]:
     """Extract domains from OpenPhish feed."""
     domains = set()
@@ -1641,6 +1663,35 @@ def tag_source_failure(url: str, service: str) -> None:
             return
 
 
+def attribute_source_failure(url: str, service: str, reason: str = "unavailable") -> None:
+    """Attach a failure to a service, recording one when the fetch layer made none.
+
+    Only the services marked ``required: false`` in ``source_policies.json`` may
+    fail without stopping the run, and that decision keys off the service id
+    (``is_source_required(None)`` is deliberately true). A fallback URL that
+    records its own untagged failure therefore reads as required and aborts the
+    publish for a feed that is allowed to be missing.
+    """
+    for entry in SOURCE_FAILURES:
+        if entry["url"] == url:
+            entry["service"] = service
+            return
+    SOURCE_FAILURES.append({"url": url, "reason": reason, "service": service})
+
+
+
+def record_phishtank_outage() -> None:
+    """Attribute a PhishTank outage to the feed, across both of its URLs.
+
+    The primary endpoint and the curl gzip fallback are the same optional feed.
+    Leaving the fallback's failure untagged made ``is_source_required`` read a
+    survivable outage as required, and one optional feed then stopped the whole
+    publish.
+    """
+    attribute_source_failure(PHISHTANK_URL, "phishtank")
+    attribute_source_failure(PHISHTANK_GZ_URL, "phishtank")
+
+
 def clear_source_failure(url: str) -> None:
     """Forget a recorded failure, for sources with a successful fallback path."""
     SOURCE_FAILURES[:] = [entry for entry in SOURCE_FAILURES if entry["url"] != url]
@@ -2530,7 +2581,7 @@ def main():
         logger.info(f"PhishTank: {len(pt_domains)} domains")
     else:
         logger.error("Failed to fetch PhishTank data")
-        tag_source_failure(PHISHTANK_URL, "phishtank")
+        record_phishtank_outage()
 
     # -----------------------------
     # MALWARE FEEDS (per-source + aggregated)
@@ -2574,14 +2625,7 @@ def main():
     # URLhaus - malware distribution
     urlhaus_csv = fetch_text(URLHAUS_URL)
     if urlhaus_csv:
-        uh_domains = extract_domains_from_urlhaus(urlhaus_csv)
-        if uh_domains:
-            services_by_target["urlhaus"]["group"] = "malware"
-            services_by_target["urlhaus"]["name"] = "URLhaus"
-            services_by_target["urlhaus"]["domains"].update(uh_domains)
-            logger.info(f"URLhaus: {len(uh_domains)} domains")
-        else:
-            logger.warning("URLhaus returned no valid domains after parsing")
+        ingest_urlhaus(urlhaus_csv, services_by_target)
     else:
         logger.error("Failed to fetch URLhaus data")
         tag_source_failure(URLHAUS_URL, "urlhaus")
