@@ -28,8 +28,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Two independent questions. The tree gate asks whether a publisher is
+      # alive; the retention gate asks whether a feed is still being fetched. A
+      # dead optional source keeps serving its last good file indefinitely while
+      # the tree looks healthy, so the second question needs its own answer.
+      # 30 days is a source decision deadline, not a pipeline failure: replace the
+      # source or retire the feed.
       - name: Fail when published outputs go stale
-        run: python3 scripts/check_freshness.py --max-age-days 3 --output "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/check_freshness.py --max-age-days 3 --retained-max-days 30 --output "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update the failure tracking issue
         if: failure()
