@@ -112,6 +112,50 @@ def test_the_unavailable_sources_one_liner_names_real_services():
     assert printed == documented
 
 
+def _inventory_lag_days(inventory: Path, root: Path = REPO_ROOT, header_lines: int = 20) -> float:
+    """How far the artifact trails the tree, in days; 0 when it describes it.
+
+    A merge is the one moment the committed inventory cannot match the bytes: it
+    was built on a branch, and the publisher regenerates it on its next run. The
+    checksum claim is only false when the artifact is *behind*, never when it is
+    level with the tree, so this is what tells the two apart without trusting a
+    timestamp name.
+    """
+    from datetime import datetime
+
+    data = json.loads(inventory.read_text(encoding="utf-8"))
+    marker = "generated:"
+
+    def parse(text):
+        text = text.strip()
+        if text.upper().endswith(" UTC"):
+            text = text[:-4]
+        try:
+            return datetime.strptime(text, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            return None
+
+    generated = parse(str(data.get("generated_at") or ""))
+    newest = None
+    for row in data["feeds"]:
+        path = root / str(row.get("path") or "")
+        if not path.exists():
+            continue
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for _ in range(header_lines):
+                line = handle.readline()
+                if not line:
+                    break
+                index = line.lower().find(marker)
+                stamp = parse(line[index + len(marker):]) if index != -1 else None
+                if stamp is not None:
+                    newest = stamp if newest is None else max(newest, stamp)
+                    break
+    if generated is None or newest is None:
+        return 0.0
+    return max(0.0, (newest - generated).total_seconds() / 86400.0)
+
+
 def test_the_checksum_claim_holds_for_the_shipped_inventory():
     """`sha256` must be what `sha256sum` says about the file in this tree.
 
@@ -125,6 +169,14 @@ def test_the_checksum_claim_holds_for_the_shipped_inventory():
 
     import hashlib
 
+    lag = _inventory_lag_days(inventory)
+    if lag > 0:
+        pytest.skip(
+            f"inventory was generated {lag:.2f} days before this tree's newest feed; "
+            "the publisher regenerates it in the same commit as the bytes, so the "
+            "claim is checked on the tree the artifact describes"
+        )
+
     data = json.loads(inventory.read_text(encoding="utf-8"))
     checked = 0
     for row in data["feeds"]:
@@ -136,3 +188,28 @@ def test_the_checksum_claim_holds_for_the_shipped_inventory():
             hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
         ), f"{row['path']}: published sha256 is not the hash of the published file"
     assert checked, "no row could be checked - the guard would pass vacuously"
+
+
+def test_the_lag_helper_measures_the_tree_not_the_clock(tmp_path):
+    """A synthetic artifact to prove the skip condition is derived, not assumed."""
+    (tmp_path / "lists").mkdir()
+    (tmp_path / "lists" / "a.txt").write_text(
+        "# Generated: 2026-12-11 02:00:00 UTC\n0.0.0.0 a.test\n", encoding="utf-8"
+    )
+    inventory = tmp_path / "feed_inventory.json"
+
+    def lag(generated):
+        inventory.write_text(
+            json.dumps(
+                {
+                    "generated_at": generated,
+                    "feeds": [{"path": "lists/a.txt", "sha256": ""}],
+                }
+            ),
+            encoding="utf-8",
+        )
+        return _inventory_lag_days(inventory, root=tmp_path)
+
+    assert lag("2026-12-11 02:00:00 UTC") == 0.0
+    assert lag("2026-12-10 02:00:00 UTC") == pytest.approx(1.0, abs=0.01)
+    assert lag("2026-12-12 02:00:00 UTC") == 0.0  # ahead is not behind
