@@ -1,0 +1,78 @@
+"""The guide's client instructions must match the screens current clients ship.
+
+A setup guide ages from the outside: the repo can stay perfectly consistent while
+the menu path it tells people to click was renamed two versions ago. That happened
+here - the guide said Pi-hole `Settings` -> `Blocklists`, which is the v5 screen;
+Pi-hole v6 renamed it to `Settings` -> `Lists` (add the address, type *Blocking*,
+then `Tools` -> `Update Gravity` or `pihole -g`), and v5 users now need
+`Group Management` -> `Adlists`.
+
+These cases pin the current path and keep the old one only where it is explained as
+history. They cannot detect the *next* rename - no test can, that needs a human
+reading release notes - but they stop the wording drifting back by accident, and
+they keep the escape hatch for readers on the older release.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+README = REPO_ROOT / "README.md"
+
+
+def readme() -> str:
+    return README.read_text(encoding="utf-8")
+
+
+def flat() -> str:
+    return " ".join(readme().split())
+
+
+def test_the_quick_start_uses_the_pihole_v6_screen():
+    text = flat()
+    quick_start = text.split("## Quick Start", 1)[1].split("## Expected First Result", 1)[0]
+    assert "`Settings` → `Lists`" in quick_start, (
+        "the quick start's own steps no longer point at Pi-hole v6's Lists screen"
+    )
+    assert "`Group Management` → `Adlists`" in quick_start, (
+        "the quick start drops the v5 screen that readers may still see"
+    )
+
+
+def test_the_stale_v5_instruction_survives_only_as_history():
+    """`Settings` -> `Blocklists` may appear, but only in the snapshot note."""
+    stale = "`Settings` → `Blocklists`"
+    lines = readme().splitlines()
+    hits = [i for i, line in enumerate(lines) if stale in line]
+    assert hits, "the snapshot note no longer names the label the recording shows"
+    for i in hits:
+        context = " ".join(lines[max(0, i - 3) : i + 4]).lower()
+        assert "renamed" in context or "snapshot" in context or "clip" in context, (
+            f"`Settings` -> `Blocklists` is presented as an instruction, not history: {lines[i].strip()}"
+        )
+
+
+def test_the_gravity_step_names_both_ways_to_run_it():
+    text = flat()
+    assert "Update Gravity" in text, "the guide no longer names the GUI gravity update"
+    assert "pihole -g" in text, "the guide no longer names the CLI gravity update"
+
+
+def test_the_snapshot_note_covers_menu_paths_not_only_the_header():
+    """The clip predates the rename, so the note has to say the labels are historical."""
+    text = flat()
+    assert "menu paths are a snapshot" in text, "the snapshot note does not cover the on-screen menu paths"
+    assert re.search(r"renamed to `Settings` → `Lists`", text), "the note does not name the rename"
+
+
+def test_every_client_named_in_the_quick_start_has_a_path():
+    """A client row without an instruction is a dead end for the operator."""
+    text = flat()
+    for client, marker in (
+        ("Pi-hole", "`Settings` → `Lists`"),
+        ("AdGuard Home", "`DNS blocklists`"),
+        ("Unbound", "`rpz:`"),
+    ):
+        assert marker in text, f"{client} lost its instruction ({marker})"
