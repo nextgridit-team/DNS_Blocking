@@ -1715,6 +1715,28 @@ def write_unavailable_sources_report(failures: List[Dict[str, Optional[str]]]) -
         logger.warning("Could not write unavailable-source report to %s: %s", path, e)
 
 
+def protect_retained_outputs(
+    optional_failures: List[Dict[str, Optional[str]]],
+) -> Set[str]:
+    """Keep the last good output of every optional source that failed this run.
+
+    A published file is only replaced when its source is read successfully. When
+    an optional source cannot be read, its previous file stays on disk *and* is
+    exempted from ``prune_stale_outputs`` — otherwise a one-day outage deletes a
+    feed that subscribers are still pointed at. Returns the protected service ids
+    and records the outage for the validator and the job summary.
+    """
+    protected: Set[str] = set()
+    for failure in optional_failures:
+        service_id = failure.get("service")
+        if service_id:
+            protected.add(service_id)
+    PRUNE_PROTECTED_SERVICES.update(protected)
+    if optional_failures:
+        write_unavailable_sources_report(optional_failures)
+    return protected
+
+
 def build_run_summary(
     profile_summaries: Optional[Dict[str, Dict]] = None,
     failures: Optional[List[Dict[str, Optional[str]]]] = None,
@@ -2833,12 +2855,7 @@ def main():
     # lists before validation ever saw them). Optional feeds may miss a run: their
     # last good file is kept and reported instead of being pruned.
     optional_failures = assert_no_source_failures(policies=source_policies)
-    for failure in optional_failures:
-        service_id = failure.get("service")
-        if service_id:
-            PRUNE_PROTECTED_SERVICES.add(service_id)
-    if optional_failures:
-        write_unavailable_sources_report(optional_failures)
+    protect_retained_outputs(optional_failures)
 
     profile_summaries = {}
     for profile_name in OUTPUT_PROFILES:
