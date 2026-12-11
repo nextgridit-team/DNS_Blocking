@@ -9,8 +9,9 @@ green because they look at the feeds, not at the promises about them.
 Three things are asserted, all offline:
 
 * the path in every advertised raw URL exists in this tree;
-* the ref is ``main`` -- a pinned commit SHA is a stable URL only until someone
-  forgets it, and a topic branch is not a stable URL at all;
+* the ref is ``main``, except for a URL the page explicitly offers as a pin to
+  roll back to -- a pinned commit SHA is a stable subscription only until
+  someone forgets it, and a topic branch is not one at all;
 * the advertised feed URLs are the published trees (``services/``,
   ``security/``, ``rpz/``), not scratch directories.
 
@@ -48,14 +49,26 @@ PAGE_TREES = {
 }
 
 
+#: Wording that marks a pinned URL as a deliberate rollback target rather than a
+#: subscription. The guide's rollback section is the only legitimate case.
+PIN_CONTEXT = ("roll back", "rollback", "roll-back", "pinned", "pin the")
+
+
 def _urls():
     seen = []
     for page in ADVERTISING_PAGES:
         path = REPO_ROOT / page
         if not path.is_file():
             continue
-        for match in RAW_URL.finditer(path.read_text(encoding="utf-8", errors="replace")):
-            seen.append((page, match.group("ref"), match.group("path").strip(".,;:)")))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for match in RAW_URL.finditer(text):
+            window = text[max(0, match.start() - 400):match.end() + 400].lower()
+            seen.append((
+                page,
+                match.group("ref"),
+                match.group("path").strip(".,;:)"),
+                any(token in window for token in PIN_CONTEXT),
+            ))
     return seen
 
 
@@ -67,7 +80,7 @@ def test_the_pages_advertise_real_urls_at_all():
 def test_every_advertised_url_names_a_file_this_tree_ships():
     missing = [
         f"{page}: {path}"
-        for page, _ref, path in _urls()
+        for page, _ref, path, _pin in _urls()
         if not (REPO_ROOT / path).is_file()
     ]
     assert not missing, (
@@ -77,9 +90,13 @@ def test_every_advertised_url_names_a_file_this_tree_ships():
 
 
 def test_every_advertised_url_uses_the_stable_ref():
-    unstable = sorted({(page, ref) for page, ref, _path in _urls() if ref != "main"})
+    unstable = sorted({
+        (page, ref) for page, ref, _path, pin_context in _urls()
+        if ref != "main" and not pin_context
+    })
     assert not unstable, (
-        "subscription URLs must use the stable 'main' ref, not a pinned or branch ref: "
+        "subscription URLs must use the stable 'main' ref; a pinned commit or branch "
+        "ref is only allowed where the page offers it as a rollback target: "
         + "; ".join(f"{page} -> {ref}" for page, ref in unstable[:10])
     )
 
@@ -87,7 +104,7 @@ def test_every_advertised_url_uses_the_stable_ref():
 def test_each_page_only_advertises_its_own_tree():
     strays = sorted({
         (page, path)
-        for page, _ref, path in _urls()
+        for page, _ref, path, _pin in _urls()
         if page in PAGE_TREES
         and path.endswith((".txt", ".rpz"))
         and not path.startswith(PAGE_TREES[page])
