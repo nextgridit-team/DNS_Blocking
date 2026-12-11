@@ -751,7 +751,31 @@ def ensure_dir(path: Path) -> None:
 
 def make_service_record() -> Dict[str, object]:
     """Return the default mutable record used for a service target."""
-    return {"group": "", "name": "", "domains": set(), "preserve_subdomains": False}
+    return {
+        "group": "",
+        "name": "",
+        "domains": set(),
+        "preserve_subdomains": False,
+        "source_url": None,
+    }
+
+
+def note_source(
+    services_by_target: Dict, service_id: str, url: Optional[str]
+) -> None:
+    """Remember where a service's bytes came from.
+
+    The first successful fetch wins: a service assembled from several URLs is
+    attributed to the one that produced its file, and later supplementary
+    fetches do not rewrite that attribution. The value is published in the
+    subscriber inventory as provenance, so it is never guessed - a source that
+    records nothing here simply has no ``source_url``.
+    """
+    record = services_by_target.get(service_id)
+    if record is None or not url:
+        return
+    if not record.get("source_url"):
+        record["source_url"] = url
 
 
 def get_output_profile(profile_name: str) -> Dict[str, object]:
@@ -915,6 +939,7 @@ def get_unique_service_id(
 def add_shadowwhisperer_dating_domains(
     services_by_target: Dict,
     domains: Set[str],
+    source_url: Optional[str] = None,
 ) -> int:
     """
     Expand imported dating domains into per-service records.
@@ -949,6 +974,7 @@ def add_shadowwhisperer_dating_domains(
         if not services_by_target[service_id]["name"]:
             services_by_target[service_id]["name"] = display_name
         services_by_target[service_id]["domains"].add(root_domain)
+        note_source(services_by_target, service_id, source_url)
         added_roots += 1
 
     return added_roots
@@ -1715,6 +1741,29 @@ def write_unavailable_sources_report(failures: List[Dict[str, Optional[str]]]) -
         logger.warning("Could not write unavailable-source report to %s: %s", path, e)
 
 
+def write_service_sources_report(services_by_target: Dict) -> None:
+    """Publish where each service's bytes came from, for the subscriber inventory.
+
+    Written to a temp path chosen by the caller rather than into the tree: this is
+    run evidence, not a published artifact. The validator folds it into the
+    quality reports, and the inventory reads it from there. Absent or unwritable,
+    the run continues - provenance is enrichment, never a publish gate.
+    """
+    destination = os.environ.get("DNSB_SERVICE_SOURCES")
+    if not destination:
+        return
+    sources = {
+        service_id: str(record["source_url"])
+        for service_id, record in sorted(services_by_target.items())
+        if record.get("source_url")
+    }
+    path = Path(destination)
+    try:
+        atomic_write_text(path, json.dumps(sources, indent=2, sort_keys=True) + "\n")
+    except OSError as e:
+        logger.warning("Could not write service-source report to %s: %s", path, e)
+
+
 def build_run_summary(
     profile_summaries: Optional[Dict[str, Dict]] = None,
     failures: Optional[List[Dict[str, Optional[str]]]] = None,
@@ -2419,7 +2468,8 @@ def main():
             services_by_target[service_id]["group"] = group
             services_by_target[service_id]["name"] = service_name
             services_by_target[service_id]["domains"].update(domains)
-        
+            note_source(services_by_target, service_id, ADGUARD_URL)
+
         logger.info(f"Processed {len(services_by_target)} AdGuard services")
 
     # -----------------------------
@@ -2472,6 +2522,7 @@ def main():
             if not services_by_target[service_id]["name"]:
                 services_by_target[service_id]["name"] = target["name"]
             services_by_target[service_id]["domains"].update(source_domains)
+            note_source(services_by_target, service_id, file_url)
 
             imported_sources += 1
             imported_domains += len(source_domains)
@@ -2495,6 +2546,7 @@ def main():
         services_by_target["phishing_army"]["group"] = "phishing"
         services_by_target["phishing_army"]["name"] = "Phishing Army"
         services_by_target["phishing_army"]["domains"].update(pa_domains)
+        note_source(services_by_target, "phishing_army", PHISHING_ARMY_URL)
         logger.info(f"Phishing Army: {len(pa_domains)} domains")
     else:
         logger.error("Failed to fetch Phishing Army data")
@@ -2507,6 +2559,7 @@ def main():
         services_by_target["openphish"]["group"] = "phishing"
         services_by_target["openphish"]["name"] = "OpenPhish"
         services_by_target["openphish"]["domains"].update(op_domains)
+        note_source(services_by_target, "openphish", OPENPHISH_URL)
         logger.info(f"OpenPhish: {len(op_domains)} domains")
     else:
         logger.error("Failed to fetch OpenPhish data")
@@ -2526,6 +2579,7 @@ def main():
         services_by_target["phishtank"]["group"] = "phishing"
         services_by_target["phishtank"]["name"] = "PhishTank"
         services_by_target["phishtank"]["domains"].update(pt_domains)
+        note_source(services_by_target, "phishtank", PHISHTANK_URL)
         clear_source_failure(PHISHTANK_URL)
         logger.info(f"PhishTank: {len(pt_domains)} domains")
     else:
@@ -2565,6 +2619,7 @@ def main():
         services_by_target["threatfox"]["group"] = "malware"
         services_by_target["threatfox"]["name"] = "ThreatFox"
         services_by_target["threatfox"]["domains"].update(all_threatfox_domains)
+        note_source(services_by_target, "threatfox", THREATFOX_URL)
         
         logger.info(f"ThreatFox: {len(all_threatfox_domains)} domains")
     else:
@@ -2579,6 +2634,7 @@ def main():
             services_by_target["urlhaus"]["group"] = "malware"
             services_by_target["urlhaus"]["name"] = "URLhaus"
             services_by_target["urlhaus"]["domains"].update(uh_domains)
+            note_source(services_by_target, "urlhaus", URLHAUS_URL)
             logger.info(f"URLhaus: {len(uh_domains)} domains")
         else:
             logger.warning("URLhaus returned no valid domains after parsing")
@@ -2735,7 +2791,9 @@ def main():
             continue
 
         if feed.get("split_into_services"):
-            added_domains = add_shadowwhisperer_dating_domains(services_by_target, feed_domains)
+            added_domains = add_shadowwhisperer_dating_domains(
+                services_by_target, feed_domains, feed["url"]
+            )
             logger.info(
                 "%s: expanded %d raw domains into dating service files",
                 feed["name"],
@@ -2747,6 +2805,7 @@ def main():
         services_by_target[service_id]["group"] = feed["group"]
         services_by_target[service_id]["name"] = feed["name"]
         services_by_target[service_id]["domains"].update(feed_domains)
+        note_source(services_by_target, service_id, feed["url"])
         logger.info(f"{feed['name']}: {len(feed_domains)} domains")
 
     # -----------------------------
@@ -2770,6 +2829,7 @@ def main():
         services_by_target["stevenblack_porn"]["group"] = "adult"
         services_by_target["stevenblack_porn"]["name"] = "StevenBlack Porn"
         services_by_target["stevenblack_porn"]["domains"].update(sb_adult)
+        note_source(services_by_target, "stevenblack_porn", STEVENBLACK_PORN_URL)
         logger.info(f"StevenBlack: {len(sb_adult)} domains (after deduplication)")
     else:
         logger.error("Failed to fetch StevenBlack data")
@@ -2783,6 +2843,7 @@ def main():
         services_by_target["chadmayfield_porn"]["group"] = "adult"
         services_by_target["chadmayfield_porn"]["name"] = "Chad Mayfield Porn"
         services_by_target["chadmayfield_porn"]["domains"].update(cm_adult)
+        note_source(services_by_target, "chadmayfield_porn", CHADMAYFIELD_PORN_URL)
         logger.info(f"Chad Mayfield: {len(cm_adult)} domains (after deduplication)")
     else:
         logger.error("Failed to fetch Chad Mayfield data")
@@ -2824,6 +2885,8 @@ def main():
             len(below_floor),
             ", ".join(sorted(below_floor)),
         )
+
+    write_service_sources_report(services_by_target)
 
     # -----------------------------
     # GENERATE ALL OUTPUT TIERS
