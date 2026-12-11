@@ -22,6 +22,7 @@ Live serving is a different question and is measured by
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,9 @@ RAW_URL = re.compile(
     r"(?P<owner>[A-Za-z0-9_.-]+)/(?P<repo>[A-Za-z0-9_.-]+)/"
     r"(?P<ref>[^/\s)\"'`]+)/(?P<path>[^\s)\"'`]+)"
 )
+
+#: A rollback target must be a commit sha (7-40 hex chars), never a moving name.
+PIN_SHA = re.compile(r"[0-9a-f]{7,40}")
 
 #: The pages a subscriber actually reads.
 ADVERTISING_PAGES = ("README.md", "services/README.md", "security/README.md",
@@ -54,10 +58,69 @@ PAGE_TREES = {
 PIN_CONTEXT = ("roll back", "rollback", "roll-back", "pinned", "pin the")
 
 
-def _urls():
+def _git(*args: str, root: Path = REPO_ROOT) -> subprocess.CompletedProcess:
+    """Run read-only git plumbing against a repository's object database."""
+    return subprocess.run(
+        ("git",) + args,
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def _commit(ref: str, root: Path = REPO_ROOT):
+    """The full sha ``ref`` names, or None when this clone does not carry it."""
+    result = _git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}", root=root)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def _path_at(sha: str, path: str, root: Path = REPO_ROOT) -> bool:
+    """Is ``path`` a file in the tree of commit ``sha``?
+
+    Reads the *tree*, never the blob: a filtered checkout can answer this
+    offline, and proving a pin names a 23 MB published file never has to
+    download that file.
+    """
+    result = _git("ls-tree", "--name-only", sha, "--", path, root=root)
+    return result.returncode == 0 and bool(result.stdout.strip())
+
+
+def _is_shallow(root: Path = REPO_ROOT) -> bool:
+    """A shallow clone cannot answer questions about commits it never fetched."""
+    return _git("rev-parse", "--is-shallow-repository", root=root).stdout.strip() == "true"
+
+
+def _is_ancestor(sha: str, ref: str, root: Path = REPO_ROOT) -> bool:
+    """Was commit ``sha`` ever published on ``ref``?"""
+    return _git("merge-base", "--is-ancestor", sha, ref, root=root).returncode == 0
+
+
+def _fetch_history(root: Path = REPO_ROOT) -> bool:
+    """Fetch the commits a shallow clone is missing, without their blobs.
+
+    ``actions/checkout`` clones at depth 1 unless told otherwise, so the history
+    a rollback pin has to be checked against is simply absent in CI. Fetching
+    the commit graph and trees costs a few megabytes here (the published feeds
+    themselves are the gigabyte part of this repository) and makes the question
+    answerable; the plain re-fetch is the fallback for a server that does not
+    support partial clones.
+    """
+    attempts = (
+        ("fetch", "--unshallow", "--filter=blob:none", "--quiet", "origin"),
+        ("fetch", "--unshallow", "--quiet", "origin"),
+        ("fetch", "--depth=2147483647", "--quiet", "origin"),
+    )
+    for args in attempts:
+        if _git(*args, root=root).returncode == 0 and not _is_shallow(root):
+            return True
+    return False
+
+
+def _urls(root: Path = REPO_ROOT):
     seen = []
     for page in ADVERTISING_PAGES:
-        path = REPO_ROOT / page
+        path = root / page
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -112,4 +175,85 @@ def test_each_page_only_advertises_its_own_tree():
     assert not strays, (
         "a page advertises a feed from another tree: "
         + "; ".join(f"{page}: {path}" for page, path in strays[:10])
+    )
+
+
+def _pinned_refs(root: Path = REPO_ROOT):
+    """Distinct (page, ref, path) for every URL offered as a rollback target."""
+    return sorted({
+        (page, ref, path)
+        for page, ref, path, pin_context in _urls(root)
+        if pin_context and ref != "main"
+    })
+
+
+def verify_pins(root: Path = REPO_ROOT):
+    """Judge every pinned rollback URL. Returns ``(defects, unresolved)``.
+
+    A defect is a pin that exists but does not hold up: no such file in that
+    commit, or a commit that never reached ``main``. Unresolved is a pin this
+    clone cannot see at all -- which, in a shallow clone, is a statement about
+    the clone and not about the pin, so the caller has to say which. Fetching
+    history (commits and trees, no blobs) turns the second into the first.
+    """
+    pins = _pinned_refs(root)
+    if pins and _is_shallow(root) and any(_commit(ref, root=root) is None for _p, ref, _f in pins):
+        _fetch_history(root)
+
+    defects, unresolved = [], []
+    for page, ref, path in pins:
+        sha = _commit(ref, root=root)
+        if sha is None:
+            if _is_shallow(root):
+                unresolved.append(f"{page} -> {ref}")
+            else:
+                defects.append(f"{page} -> {ref} is not a commit in this repository")
+            continue
+        if not _path_at(sha, path, root=root):
+            defects.append(f"{page} -> {ref} has no {path}")
+        elif not _is_ancestor(sha, "main", root=root):
+            defects.append(f"{page} -> {ref} is not on main's history")
+    return defects, unresolved
+
+
+def test_a_pinned_rollback_ref_is_a_commit_sha_not_a_moving_name():
+    """A rollback target has to mean one fixed set of bytes.
+
+    `releases/latest`, a branch name or a tag can be re-pointed, which turns a
+    documented rollback into whatever the maintainer last published - the same
+    failure the `main`-only rule prevents, wearing a rollback excuse.
+    """
+    moving = sorted({
+        (page, ref) for page, ref, _path in _pinned_refs()
+        if not PIN_SHA.fullmatch(ref or "")
+    })
+    assert not moving, (
+        "a rollback URL must pin a commit sha, not a moving ref: "
+        + "; ".join(f"{page} -> {ref}" for page, ref in moving)
+    )
+
+
+def test_a_pinned_rollback_ref_contains_the_file_it_rolls_back_to():
+    """`main` is checked by file existence; a pin has to be checked in its own history.
+
+    Pointing a rollback at a commit that predates the feed, or at one from a
+    different repository, serves a 404 exactly like an unpinned URL naming a
+    renamed file - the check #96 exists for, one level deeper.
+
+    A clone that never fetched that commit cannot answer the question, and the
+    first revision of this test answered it by skipping. That made the only
+    check standing behind a subscriber's rollback target *absent in CI*, whose
+    checkout is depth 1: the page advertised a pin, the suite reported green,
+    and nothing had looked. Missing history is now fetched (commits and trees
+    only, no feed bytes) and an unanswerable pin fails instead of skipping.
+    """
+    defects, unresolved = verify_pins()
+    assert not defects, (
+        "a rollback URL points at bytes this repository never published: "
+        + "; ".join(defects[:10])
+    )
+    assert not unresolved, (
+        "this clone cannot see the commits these rollback URLs pin, so the check "
+        "cannot be made: " + "; ".join(unresolved[:10])
+        + ". Fetch history (`git fetch --unshallow`) and re-run."
     )
