@@ -791,7 +791,14 @@ def format_output_label(format_name: str, preserve_subdomains: bool) -> str:
 
     if preserve_subdomains:
         return "# Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved"
-    return "# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains"
+    # A hosts entry is an exact-name record: dnsmasq/Pi-hole match the name in the
+    # file and ask upstream for everything below it. Measured, not assumed -- see
+    # tests/test_published_format_claims.py. The wildcard coverage lives in the RPZ
+    # outputs, which encode it; promising it here was a claim the bytes never kept.
+    return (
+        "# Format: Hosts file (0.0.0.0 domain.com) - exact-name match; "
+        "subdomains only where listed"
+    )
 
 
 def humanize_service_name(service_id: str) -> str:
@@ -1468,7 +1475,11 @@ def write_domain_file(
 ) -> tuple:
     """
     Write domains to file with header in Pi-hole/AdGuard compatible format.
-    Uses wildcard format to ensure ALL subdomains are blocked.
+
+    One exact-name record per domain. A hosts file cannot express a wildcard, so
+    this output blocks only the names it lists -- subdomain coverage, where it
+    exists, comes from the RPZ output (``write_rpz_file``), which appends a
+    ``*.domain CNAME .`` rule for every registrable domain.
     
     Args:
         path: Output file path
@@ -1488,9 +1499,10 @@ def write_domain_file(
     if header:
         content += header.rstrip() + "\n\n"
     
-    # Pi-hole format: Use wildcard to block all subdomains
-    # Format: 0.0.0.0 domain.com
-    # This ensures *.domain.com is blocked
+    # Format: 0.0.0.0 domain.com -- an exact record. dnsmasq and Pi-hole answer
+    # the listed name and resolve everything under it through their upstream, so
+    # nothing here promises subdomain coverage (measured: see
+    # tests/test_published_format_claims.py).
     for domain in sorted_domains:
         content += f"0.0.0.0 {domain}\n"
     

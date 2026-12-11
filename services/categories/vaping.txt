@@ -1,6 +1,6 @@
 # Vaping Blocklist
 # Generated: 2026-12-11 01:50:19 UTC
-# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+# Format: Hosts file (0.0.0.0 domain.com) - exact-name match; subdomains only where listed
 # Original domains (before deduplication): 108
 
 0.0.0.0 blazedvapes.com
