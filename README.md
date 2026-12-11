@@ -163,6 +163,30 @@ error: error parsing zonefile ... for <your rpz name>.
 fatal error: auth_zones could not be setup
 ```
 
+A valid zone still does nothing without the `respip` module. Unbound applies an
+RPZ only when `module-config` includes it — `"respip validator iterator"` for a
+normal validating resolver:
+
+```conf
+server:
+    module-config: "respip validator iterator"
+
+rpz:
+    name: dnsb.security
+    zonefile: "/etc/unbound/rpz/dnsb-security.rpz"
+```
+
+Leave `respip` out and `unbound-checkconf` still reports `no errors` and exits
+0; the daemon then refuses to start with:
+
+```
+fatal error: RPZ requires the respip module
+```
+
+Under the packaged defaults that line goes to syslog, so the symptom is a
+resolver that answers nothing. The daemon's first log lines are the real check:
+a working config starts with `init module 0: respip`.
+
 Subscribe `rpz/recommended/security.rpz` (or a category file under `rpz/`)
 instead.
 
