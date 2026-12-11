@@ -1,0 +1,113 @@
+# Subscriber update and rollback drill
+
+This is the release drill behind the P0 "safe subscriber update and rollback"
+item in the release tracker (#64). It answers one question: **if a subscriber
+installs one generation of a feed, updates to the next, and then reverts, do
+they get their original answers back?**
+
+It is a drill, not a deployment. It runs on private ports against a scratch
+copy of a synthetic feed, with a stub upstream that answers every name, so no
+real subscriber, resolver deployment or published list is involved.
+
+## What the drill does
+
+For each feed format — a hosts list (`services/recommended/home_safe.txt`) and
+an RPZ zone (`rpz/recommended/security.rpz`) — it:
+
+1. installs generation 1 into a disposable resolver and queries it;
+2. updates the served file to generation 2 and queries again;
+3. reverts the served file to generation 1 and queries again.
+
+The five probes are always the same:
+
+| probe | meaning |
+| --- | --- |
+| `blocked-one` | blocked by both generations |
+| `blocked-two` | blocked in generation 1, released by generation 2 |
+| `blocked-three` | released in generation 1, blocked by generation 2 |
+| `unrelated` | never in the feed; must reach the upstream |
+| `excepted` | **is** in the feed, allowed by a local operator exception |
+
+Every name is `<probe>.rollback.example.com`, and the expected answer is derived
+from the fixture bytes by `tests/test_rollback_drill.py` — the drill cannot
+"pass" by recording the wrong expectation.
+
+## Running it
+
+```bash
+scripts/rollback_drill.sh [scratch-dir]
+```
+
+Needs `dnsmasq` and `dig`; the RPZ half also needs docker with
+`mvance/unbound:1.22.0`. Ports 5371 (hosts backend), 5381 (RPZ backend) and
+5390 (stub upstream) must be free. The script writes `results.txt` into the
+scratch directory and leaves nothing running.
+
+## Recorded run
+
+`docs/rollback-drill.json` holds the machine-readable record: fixture paths and
+checksums, resolver versions, the published path each format is served from, and
+every observed answer. Re-run the drill and regenerate the record when the
+fixtures change; the tests fail otherwise.
+
+Resolvers used: **dnsmasq 2.93** (hosts backend, `--addn-hosts` over a
+Pi-hole-style local copy) and **mvance/unbound:1.22.0** (RPZ backend,
+`module-config: "respip iterator"`). Stub upstream: dnsmasq answering every A
+with `93.184.216.34`; the operator exception points `excepted.rollback.example.com`
+at `198.51.100.7`.
+
+### Hosts feed (`services/recommended/home_safe.txt`)
+
+| step | served sha256 | blocked-one | blocked-two | blocked-three | unrelated | excepted |
+| --- | --- | --- | --- | --- | --- | --- |
+| install v1 | `f3ae0b09…` | denied | denied | allowed | allowed | allowed |
+| update v2 | `d0149d63…` | denied | allowed | denied | allowed | allowed |
+| revert v1 | `f3ae0b09…` | denied | denied | allowed | allowed | allowed |
+
+Denied means the resolver answered `0.0.0.0`; allowed means the name reached the
+stub upstream and resolved to `93.184.216.34`.
+
+### RPZ feed (`rpz/recommended/security.rpz`)
+
+| step | served sha256 | blocked-one | blocked-two | blocked-three | unrelated | excepted |
+| --- | --- | --- | --- | --- | --- | --- |
+| install v1 | `aa3a2d2a…` | `NXDOMAIN` | `NXDOMAIN` | `NOERROR` | `NOERROR` | `NOERROR 198.51.100.7` |
+| update v2 | `26bb8201…` | `NXDOMAIN` | `NOERROR` | `NXDOMAIN` | `NOERROR` | `NOERROR 198.51.100.7` |
+| revert v1 | `aa3a2d2a…` | `NXDOMAIN` | `NXDOMAIN` | `NOERROR` | `NOERROR` | `NOERROR 198.51.100.7` |
+
+Verdict: in both formats the update flips exactly the two names the fixtures
+change, the unrelated name keeps resolving, the operator exception survives the
+update **and** the revert, and the revert restores the generation-1 checksum and
+the generation-1 answers.
+
+Re-running the committed harness from the repo root produced the same served
+checksums and the same five answers in all six steps, so the record is
+reproducible rather than a one-off observation.
+
+## Findings worth keeping
+
+- **An exception must be local.** The published feed keeps blocking
+  `excepted.rollback.example.com` in both generations; only the subscriber's own
+  copy (Pi-hole's whitelist/gravity edit, or Unbound's `local-zone` +
+  `local-data`) allows it. Dnsmasq's `--address=` does **not** override an
+  `--addn-hosts` entry, which is why the hosts half filters its own local copy
+  and records that copy's checksum separately.
+- **RPZ needs the respip module, and the failure is quiet.** `unbound-checkconf`
+  validates a config without `respip` and exits 0; the daemon then refuses to
+  start with `fatal error: RPZ requires the respip module` and exits 1. Under
+  the default logging that line goes to syslog, so the visible symptom is a
+  resolver that answers nothing rather than a config error. Measured on
+  `mvance/unbound:1.22.0`: checkconf `no errors`, daemon exit 1, and the message
+  only captured after pinning `logfile:`. The drill config pins
+  `module-config: "respip iterator"` and refuses to record a step until a
+  blocked name answers `0.0.0.0`.
+- **`.invalid` is not neutral.** Unbound carries an RFC 6761 `local-zone` for
+  `invalid.`, so a blocked name and a never-mentioned `.invalid` name both come
+  back `NXDOMAIN` from the local resolver and cannot be told apart. The fixtures
+  therefore use `*.rollback.example.com` under a stub upstream.
+
+## Scope
+
+Recording a rollback is a subscriber-side operation: pin the previous file (or
+the previous commit's raw URL) and reload the resolver. Nothing in this drill
+changes a published URL, a subscriber configuration or the build.
