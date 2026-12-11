@@ -312,6 +312,37 @@ If you are indexing or summarizing this repository with an LLM, start here:
 - [llms-full.txt](llms-full.txt)
 - [repo-index.json](repo-index.json)
 
+## If A Block Breaks Something
+
+Two different problems, two different fixes: you need the name working now, and the
+list itself is wrong.
+
+**Unblock one name locally.** Your subscription stays exactly as it is — only your own
+resolver changes, and the exception survives the next update:
+
+- **Pi-hole** — `pihole allow example.com`. Pi-hole's published priority order puts
+  *exact allow entries* above subscribed blocklists (exact allow, regex allow, exact
+  deny, subscribed allow, subscribed deny, regex deny), so one exact allow wins over
+  these lists without editing them. Allow the exact name you need: these hosts files
+  block listed names only, so `www.example.com` has to be allowed in its own right.
+- **AdGuard Home** — add `@@||example.com^` to **Filters → Custom filtering rules**.
+  An `@@` rule turns filtering off for that name and its subdomains.
+- **Unbound** — keep a small RPZ zone of your own holding `www.example.com IN CNAME
+  rpz-passthru.` lines and load it beside the subscription, as a second `rpz:` clause
+  pointing at your exceptions file. Measured on Unbound 1.22.0 with two zones loaded:
+  the blocked name answers `NXDOMAIN` while the passthru name resolves normally.
+
+Then prove the exception in the same way as the first check — resolve the name against
+your own resolver and confirm it answers, and that the blocked sibling still does not.
+
+**Report the entry.** A block that breaks something is a false positive and should be
+fixed for every subscriber, not just yours. Open an issue with the domain, the file
+that contains it and what it broke. Where the entry comes from a third-party feed the
+correction belongs with that provider; this repository can still drop it from its own
+output — through that service's `exclude_exact` or `exclude_suffix` policy, or by
+removing a curated entry from `scripts/custom_domains.json` — and either way it goes
+through the normal review.
+
 ## Request a Domain Addition
 
 Additions go through a pull request against
