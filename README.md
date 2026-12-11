@@ -90,9 +90,9 @@ Quality and validation reports:
 ## Install In 60 Seconds
 
 ### Pi-hole
-1. Go to `Settings` → `Blocklists`
-2. Paste one of the raw URLs above
-3. Save and run gravity
+1. Go to `Settings` → `Lists` (Pi-hole v6; on v5 it is `Group Management` → `Adlists`)
+2. Paste one of the raw URLs above and set the type to *Blocking*
+3. Save, then run `Tools` → `Update Gravity` (or `pihole -g`) and watch the domain count
 
 ### AdGuard Home
 1. Go to `Filters` → `DNS blocklists`
@@ -100,9 +100,13 @@ Quality and validation reports:
 3. Paste one of the raw URLs above
 
 ### Unbound
-1. Use the RPZ profile or category file under [rpz](rpz/README.md)
-2. Include it from your RPZ config
-3. Reload Unbound
+1. Use the RPZ profile or category file under [rpz](rpz/README.md) — these are zone files, not hosts lists
+2. Load the `respip` module and put it first: `module-config: "respip validator iterator"`
+3. Point an `rpz:` clause at the zone file and restart Unbound
+
+Both details are load-bearing: without `respip` in `module-config`, Unbound exits at
+startup with `fatal error: RPZ requires the respip module`, and handing it a hosts list
+as a `zonefile` is equally fatal (`fatal error: auth_zones could not be setup`).
 
 ## What’s Included
 
