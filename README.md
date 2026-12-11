@@ -62,6 +62,43 @@ Before submitting:
 
 Review covers ownership, scope, false-positive risk and the generated output.
 
+## Report a Wrongly Blocked Domain
+
+A domain that should resolve but does not is a bug here, not a fact of life. The
+first question is always the same — which file blocks it — and it has an offline
+answer:
+
+```bash
+python3 scripts/explain_domain.py example.com --ref origin/main
+```
+
+It reads the published feeds (no DNS, no network) and prints every entry that
+matches the name or a parent of it, with the layer, the feed file and the feed's
+own title. Trimmed example — the real answer for `example.com` also lists the
+category and profile files that include it:
+
+```
+example.com (in origin/main)
+  blocked by 2 published entries:
+  - services/lists/malware/urlhaus.txt
+      0.0.0.0 example.com   (URLhaus / malware)
+  - rpz/lists/malware/urlhaus.rpz
+      example.com CNAME .
+  origin: an upstream list — fix it at the source, or except it in your own resolver;
+  removing it here would be overwritten by the next publish
+```
+
+The `origin:` line decides who fixes it:
+
+| Origin | What to do |
+| --- | --- |
+| `you own it — listed under <service> in scripts/custom_domains.json` | Open a pull request removing that domain from the service, exactly like the addition path above. |
+| `an upstream list` | Correct it at the upstream project, or except it in your own resolver: `grep -v '^0\.0\.0\.0 example\.com$'` into a local copy. Editing the published file here is overwritten by the next publish. |
+| `not in any published feed` | Nothing here blocks it — check the lists you added to your own resolver, and whether a parent domain is blocked. |
+
+Open the [wrongly-blocked report form](https://github.com/nextgridit-team/DNS_Blocking/issues/new?template=feed_correction.yml)
+with that output pasted in. `--json` gives the same answer for a script.
+
 ## Start Here
 
 If you do not want to think about categories yet, start with one of these:
