@@ -361,6 +361,27 @@ def resolve_ip(domain: str) -> str:
     return ",".join(seen)
 
 
+def response_encoding(response: Response) -> str:
+    """Choose a charset for a response whose body was already streamed.
+
+    ``response.apparent_encoding`` reads ``response.content``, which raises
+    ``RuntimeError: The content for this response was already consumed`` once
+    ``iter_content`` has drained a ``stream=True`` response. Servers that send a
+    non-text Content-Type (or none at all) leave ``response.encoding`` as None,
+    so the old fallback turned an ordinary page into a crashed probe and the
+    target was silently skipped for the run.
+    """
+    if response.encoding:
+        return response.encoding
+
+    content_type = response.headers.get("Content-Type", "")
+    match = re.search(r"charset=([\w.:-]+)", content_type, flags=re.IGNORECASE)
+    if match:
+        return match.group(1)
+
+    return "utf-8"
+
+
 def request_url(
     domain: str,
     scheme: str,
@@ -396,8 +417,7 @@ def request_url(
             total += len(chunk)
 
         payload = b"".join(chunks)
-        encoding = response.encoding or response.apparent_encoding or "utf-8"
-        return response, payload.decode(encoding, errors="ignore")
+        return response, payload.decode(response_encoding(response), errors="ignore")
     except Exception:
         response.close()
         raise
