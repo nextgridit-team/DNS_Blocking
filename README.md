@@ -46,7 +46,9 @@ not a resolver answering — for that, use the per-client checks below.
   `# Original domains (before deduplication): N` — not the exact sentence: that
   line has been reworded before and can be reworded again without the file
   changing format. [Expected First Result](#expected-first-result) shows what the
-  current line says and how to test it.
+  current line says and how to test it. The on-screen menu paths are a snapshot
+  too: the clip says `Settings` → `Blocklists`, which Pi-hole renamed to
+  `Settings` → `Lists` in v6. The written steps below use the current labels.
 - Diagram: [`docs/media/subscription-flow.svg`](docs/media/subscription-flow.svg)
   — scalable, with a `<title>`/`<desc>` summary for screen readers and a written
   text alternative in [Subscription Flow](#subscription-flow).
@@ -66,7 +68,8 @@ this is the step that most first attempts get wrong:
    client accepts. Every feed lives under the same stable base,
    `https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main`,
    so only the path changes between profiles.
-2. Add it in the client: Pi-hole → `Settings` → `Blocklists`; AdGuard Home →
+2. Add it in the client: Pi-hole v6 → `Settings` → `Lists` → paste the address →
+   `Add` (v5 still says `Group Management` → `Adlists`); AdGuard Home →
    `Filters` → `DNS blocklists`; Unbound → an `rpz:` clause pointing at the
    downloaded `.rpz` file.
 3. Run the client's own update step. Adding a URL does not ingest it: Pi-hole
@@ -117,9 +120,10 @@ grep -m1 '^0\.0\.0\.0 ' home_safe.txt   # one real hostname to test with
 ### Pi-hole — prove the list was loaded
 
 After Update Gravity, the gravity log reports `Received <n> domains from 1
-adlist` with `n` in the hundreds of thousands, and `Settings` → `Blocklists`
-shows a fresh "List was last updated". Both are Pi-hole reading the downloaded
-list; neither is the resolver answering yet. Then query Pi-hole directly:
+adlist` with `n` in the hundreds of thousands, and `Settings` → `Lists` shows a
+fresh "List was last updated" (Pi-hole v5 calls the same screen `Group
+Management` → `Adlists`). Both are Pi-hole reading the downloaded list; neither
+is the resolver answering yet. Then query Pi-hole directly:
 
 ```bash
 dig @<pi-hole-ip> <hostname from the list> +short   # -> 0.0.0.0
@@ -303,8 +307,10 @@ Quality and validation reports:
 The three-step path is in [Quick Start](#quick-start); these are the exact
 screens and files each client wants.
 
-- **Pi-hole** — `Settings` → `Blocklists` → add a hosts-list URL → save → run
-  gravity. Repo format: `services/…` or `security/…`.
+- **Pi-hole v6** — `Settings` → `Lists` → `Add` with the list address, type
+  *Blocking* → save → `Tools` → `Update Gravity` (or `pihole -g`). v5: `Group
+  Management` → `Adlists` instead of the first screen; everything after it is the
+  same. Repo format: `services/…` or `security/…`.
 - **AdGuard Home** — `Filters` → `DNS blocklists` → add a custom list → paste a
   hosts-list URL → save → refresh until `Rules` is non-zero.
 - **Unbound** — take the RPZ profile or category file from [rpz](rpz/README.md)
