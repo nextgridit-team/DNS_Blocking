@@ -148,6 +148,7 @@ KEY_SCRIPTS: Tuple[Tuple[str, str], ...] = (
     ("scripts/tunneling.py", "writes the tunneling trees"),
     ("scripts/generate_repo_docs.py", "writes these machine-readable docs"),
     ("scripts/check_freshness.py", "fails when published outputs stop ageing out"),
+    ("scripts/verify_published_load.py", "loads the published feeds into a real resolver"),
     ("scripts/source_policies.json", "shared-infrastructure and noisy-match policy"),
 )
 

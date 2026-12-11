@@ -1537,6 +1537,21 @@ def normalize_domains(
 _LAST_RPZ_SERIAL = 0
 
 
+#: Longest DNS name, in uncompressed wire bytes, that an RPZ record can carry
+#: once the subscriber's zone origin is appended. Names without a trailing dot
+#: are relative to that origin, so a 251-byte name becomes 265 bytes inside a
+#: zone called ``phishing.rpz`` -- past the 255-byte DNS limit. Unbound then
+#: refuses the *whole* zone file ("error: Domainname length overflow"), which
+#: costs the subscriber every entry, not just the one. Such names are dropped
+#: and counted in the file header instead of being published.
+MAX_RPZ_NAME_WIRE = 240
+
+
+def wire_name_length(name: str) -> int:
+    """Uncompressed wire length of ``name`` as a DNS owner name (no root byte)."""
+    return sum(len(label) + 1 for label in name.split(".")) + 1
+
+
 def rpz_serial(now: Optional[datetime] = None) -> int:
     """Return a strictly increasing 32-bit SOA serial for the RPZ zone files.
 
@@ -1569,6 +1584,12 @@ def write_rpz_file(
     """
     ensure_dir(path.parent)
     sorted_domains = normalize_domains(domains, preserve_subdomains, exclude_exact)
+    # A name that cannot survive the zone origin cannot be published: one bad
+    # owner name makes Unbound reject the entire zone file, so the subscriber
+    # loses every entry in it. Drop and count instead.
+    too_long = [d for d in sorted_domains if wire_name_length(d) > MAX_RPZ_NAME_WIRE]
+    if too_long:
+        sorted_domains = [d for d in sorted_domains if wire_name_length(d) <= MAX_RPZ_NAME_WIRE]
     serial = rpz_serial()
 
     lines = []
@@ -1577,6 +1598,13 @@ def write_rpz_file(
             stripped = raw_line.lstrip("#; ").rstrip()
             lines.append(f"; {stripped}" if stripped else ";")
         lines.append("")
+    if too_long:
+        # Never a silent drop: whoever reads the file sees that an entry is missing
+        # and why, even when the profile passed no header.
+        lines.append(
+            f"; Dropped: {len(too_long)} name(s) too long to encode in a DNS zone "
+            f"(over {MAX_RPZ_NAME_WIRE} wire bytes)"
+        )
 
     lines.extend(
         [
