@@ -214,3 +214,19 @@ def test_the_guide_names_the_repo_side_correction_paths():
     assert "exclude_exact" in section and "exclude_suffix" in section
     assert "custom_domains.json" in section
     assert "third-party feed" in section, "the guide does not say where an upstream entry has to be fixed"
+
+
+def test_the_guide_never_restates_the_subdomain_claim_this_release_retracts():
+    """The sample header is a claim about behaviour, and it was measured false.
+
+    dnsmasq 2.93 answers the listed name with 0.0.0.0 and still resolves www./deep
+    subdomains upstream, so "blocks all subdomains" is wrong in every shipped hosts
+    file (#91) and must not come back through the guide.
+    """
+    text = readme()
+    assert "blocks all subdomains" not in text, (
+        "the guide restates the retracted subdomain claim"
+    )
+    assert "subdomains only where listed" in text, (
+        "the guide's sample header does not carry the corrected wording"
+    )
