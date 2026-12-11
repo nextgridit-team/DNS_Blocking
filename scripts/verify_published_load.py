@@ -26,15 +26,15 @@ Two coverage modes, because they answer different questions:
   per directory. That is the cheap smoke test, and the skipped count is reported
   rather than hidden.
 * ``--all-aggregate`` loads every file a subscriber can actually subscribe to:
-  everything in ``services/recommended/`` and ``services/categories/``. The
-  thousands of files under ``services/*/lists/`` are per-source lists that are
-  folded into those aggregates, so sampling them proves nothing about what a
-  subscriber downloads.
+  everything in every profile's ``recommended/`` and ``categories/`` output
+  directories (``services/`` and ``security/`` today). The thousands of files
+  under ``*/lists/`` are per-source lists that are folded into those aggregates,
+  so sampling them proves nothing about what a subscriber downloads.
 * ``--per-file`` is the attributable form of that: each aggregate is loaded
   into its own dnsmasq, so a name that comes back blocked can only have come
   from that file. The aggregates overlap heavily (the recommended profiles
   contain most category entries), so loading them together and querying a
-  popular name proves that *one* copy loaded, not thirty-three.
+  popular name proves that *one* copy loaded, not thirty-nine.
 
 Exit status: 0 every loaded feed answered as advertised, 1 at least one did
 not, 2 a backend was unavailable (never reported as a pass).
@@ -122,18 +122,41 @@ def _sampled_hosts(limit_per_dir: int) -> List[Path]:
     return picked
 
 
-def _aggregate_hosts() -> List[Path]:
-    """Every hosts file a subscriber can subscribe to.
+def _profile_trees() -> List[Path]:
+    """Directories that publish aggregations.
 
-    ``services/recommended/*.txt`` and ``services/categories/*.txt`` are the
-    published subscription surface; ``services/*/lists/`` holds the per-source
-    inputs those aggregates are built from.
+    A tree is any directory holding a ``recommended`` or ``categories`` output
+    directory (``hardening/active_impersonation`` publishes categories without a
+    recommended bundle, so both shapes count). Found by walking the repository
+    rather than named here: the hardcoded pair this replaced loaded one profile
+    and silently skipped the rest.
+    """
+    trees: List[Path] = []
+    for name in ("recommended", "categories"):
+        for directory in sorted(REPO_ROOT.rglob(name)):
+            if not directory.is_dir() or ".git" in directory.parts:
+                continue
+            parent = directory.parent
+            if parent not in trees:
+                trees.append(parent)
+    return trees
+
+
+def _aggregate_hosts() -> List[Path]:
+    """Every hosts-format file a subscriber can subscribe to.
+
+    Each profile publishes its own subscription surface in ``recommended/`` and
+    its category files in ``categories/``; ``*/lists/`` holds the per-source
+    inputs those files are built from. Naming one profile's two directories by
+    hand is what once left ``security/recommended/security.txt`` -- an advertised
+    subscription -- out of the load proof while every reported count stayed green,
+    so the surface is collected across every profile tree instead.
     """
     picked: List[Path] = []
-    for directory in (REPO_ROOT / "services" / "recommended",
-                      REPO_ROOT / "services" / "categories"):
-        if directory.is_dir():
-            picked.extend(sorted(directory.glob("*.txt")))
+    for tree in _profile_trees():
+        for directory in (tree / "recommended", tree / "categories"):
+            if directory.is_dir():
+                picked.extend(sorted(directory.glob("*.txt")))
     return picked
 
 
