@@ -41,6 +41,12 @@ not a resolver answering — for that, use the per-client checks below.
 - Video: [`docs/media/walkthrough.mp4`](docs/media/walkthrough.mp4) — H.264,
   1024×600, 21 s, 56 KB. Silent by design: every instruction is on-screen text,
   light grey on a near-black background (about 15:1 contrast).
+- The `# Format:` line in the recording is a snapshot of the build it was taken
+  against. Match the shape — `# Format: Hosts file` on one line, then
+  `# Original domains (before deduplication): N` — not the exact sentence: that
+  line has been reworded before and can be reworded again without the file
+  changing format. [Expected First Result](#expected-first-result) shows what the
+  current line says and how to test it.
 - Diagram: [`docs/media/subscription-flow.svg`](docs/media/subscription-flow.svg)
   — scalable, with a `<title>`/`<desc>` summary for screen readers and a written
   text alternative in [Subscription Flow](#subscription-flow).
