@@ -151,17 +151,45 @@ resolves.
 
 ### Unbound — subscribe the RPZ file, not a hosts list
 
-The hosts lists are not zones. Pointing an `rpz:` `zonefile:` at a hosts list
-makes Unbound refuse to start:
+Two settings decide whether RPZ works, and the second is the one people miss.
+
+**1. The zone has to be a zone.** The hosts lists are not zones. Pointing an
+`rpz:` `zonefile:` at a hosts list makes Unbound refuse to start (measured on
+1.22.0):
 
 ```
-error: parse error ...: Syntax error, could not parse the RR's type
-error: error parsing zonefile ... for rpz.local.
-fatal error: Could not setup authority zones
+error: parse error ... 2:7: Syntax error, could not parse the RR's type
+error: error parsing zonefile ... for <your rpz name>.
+fatal error: auth_zones could not be setup
 ```
 
 Subscribe `rpz/recommended/security.rpz` (or a category file under `rpz/`)
-instead, then verify from the resolver:
+instead.
+
+**2. The `respip` module has to be loaded.** A default `module-config` does not
+include it, and Unbound then exits with:
+
+```
+fatal error: RPZ requires the respip module
+```
+
+A config that loads one downloaded zone looks like this — `respip` goes first,
+before `validator` and `iterator`:
+
+```
+server:
+    module-config: "respip validator iterator"
+rpz:
+    name: dnsb-security.rpz
+    zonefile: "/var/lib/unbound/dnsb-security.rpz"
+```
+
+If you already set `module-config` for DNSSEC, keep your modules and add
+`respip` at the front. Download `security.rpz` into the `zonefile:` path on your
+own schedule, then `unbound-control reload` (or restart the service) — the
+`rpz:` file is read at load time.
+
+Then verify from the resolver:
 
 ```bash
 dig @<unbound-ip> <hostname from the zone> +noall +comments | grep status:  # -> NXDOMAIN
@@ -169,7 +197,9 @@ dig @<unbound-ip> example.com +noall +comments | grep status:             # -> N
 ```
 
 An RPZ-matched name answers `NXDOMAIN` (policy), not `0.0.0.0`; a resolver
-returning `0.0.0.0` for an RPZ zone is answering from the wrong mechanism.
+returning `0.0.0.0` for an RPZ zone is answering from the wrong mechanism. If the
+first `dig` returns `NOERROR` with a real address, the zone never loaded — check
+the `rpz:` path and that `respip` is in `module-config`.
 
 ### How these checks were verified
 
