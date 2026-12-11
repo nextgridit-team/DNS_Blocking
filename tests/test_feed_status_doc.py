@@ -236,3 +236,48 @@ def test_the_inventory_scope_claim_matches_the_inventory():
     assert covered <= named, f"the page does not name the profiles the inventory covers: {sorted(covered - named)}"
     out_of_scope = [row for row in inventory["feeds"] if row["path"].startswith(("hardening/", "tunneling/"))]
     assert not out_of_scope, "the inventory now carries hardening/tunneling rows; update the scope section"
+
+
+AGGREGATE_MARKERS = ("/recommended/", "/categories/")
+
+
+def test_the_page_separates_an_aggregate_row_from_an_unknown_source():
+    """Empty `source_urls` means two things, and the page has to say both.
+
+    An aggregate layer (`services/recommended/`, `rpz/categories/`, ...) is built
+    from many services and has no single upstream, so an empty column there is the
+    design rather than a gap. A service file with an empty column is genuinely
+    unknown. One sentence covering both would be wrong for one of them.
+    """
+    flat = " ".join(DOC.split())
+    assert "aggregate layers" in flat, "the page no longer names aggregate layers"
+    for layer in ("services/recommended/", "rpz/categories/"):
+        assert layer in flat, f"the page does not name {layer} as an aggregate layer"
+    assert "by construction" in flat, "the page does not say why an aggregate row is empty"
+    assert "unknown" in flat, "the page does not keep 'unknown' for a service row"
+
+
+def test_no_aggregate_row_claims_a_single_upstream():
+    """A URL on an aggregate row would name one of its many sources as *the* source."""
+    inventory = REPO_ROOT / "feed_inventory.json"
+    if not inventory.exists():
+        pytest.skip("feed_inventory.json is not in this tree yet")
+    rows = json.loads(inventory.read_text(encoding="utf-8"))["feeds"]
+    offenders = [
+        row["path"]
+        for row in rows
+        if any(marker in row["path"] for marker in AGGREGATE_MARKERS) and row.get("source_urls")
+    ]
+    assert not offenders, "aggregate layers must not name a single upstream: " + ", ".join(offenders[:5])
+
+
+def test_the_aggregate_markers_describe_real_paths():
+    """Guard the marker list itself: if a layer moves, this test says so."""
+    inventory = REPO_ROOT / "feed_inventory.json"
+    if not inventory.exists():
+        pytest.skip("feed_inventory.json is not in this tree yet")
+    rows = json.loads(inventory.read_text(encoding="utf-8"))["feeds"]
+    matched = [row["path"] for row in rows if any(marker in row["path"] for marker in AGGREGATE_MARKERS)]
+    assert matched, "no row matches the aggregate markers; the layer layout changed"
+    assert any(path.endswith(".rpz") for path in matched), "RPZ aggregates are missing from the match"
+    assert any(path.endswith(".txt") for path in matched), "hosts aggregates are missing from the match"

@@ -55,9 +55,19 @@ downloaded, so a subscription and the inventory can be compared directly.
 `source_urls` holds the upstream the publisher fetched this feed from, so a feed
 that stops moving can be checked at its source instead of ours. It is scrubbed of
 any credentials in the URL, and a `retained` row keeps the URL of the fetch that
-failed, which is the one worth looking at. If the field is empty the run did not
-record provenance for that feed - empty means unknown, never "this feed has no
-source".
+failed, which is the one worth looking at.
+
+Empty is a real answer with two different meanings, and the row tells you which:
+
+| row | empty `source_urls` means |
+| --- | --- |
+| aggregate layers - `services/recommended/`, `security/recommended/`, `rpz/recommended/`, `rpz/categories/`, `<layer>/categories/` | by construction. These files are assembled from many services, so they have no single upstream to name; a URL here would be a half-truth |
+| a service file (`<layer>/lists/<service>/`) | unknown. The run did not record provenance for that feed - never "this feed has no source" |
+
+The column is recent, so a `published` service row may still be empty even though
+it has an upstream: the publisher fills it on the first run after the column
+existed. A `retained` row can already carry the URL of the fetch that failed. An
+aggregate row never will.
 
 | inventory `status` | meaning |
 | --- | --- |
