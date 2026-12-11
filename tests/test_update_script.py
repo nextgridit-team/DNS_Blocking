@@ -12,6 +12,7 @@ STUB_STEPS = {
     "validate_lists.py": 'print("validate ok")\n',
     "tunneling.py": 'print("tunneling ok")\n',
     "generate_repo_docs.py": 'print("docs ok")\n',
+    "feed_inventory.py": 'print("inventory ok")\n',
 }
 
 
@@ -54,6 +55,7 @@ def test_update_script_runs_as_direct_executable(tmp_path):
     assert "validate ok" in result.stdout
     assert "tunneling ok" in result.stdout
     assert "docs ok" in result.stdout
+    assert "inventory ok" in result.stdout
 
 
 def test_staged_update_script_fails_on_undefined_variable(tmp_path):
