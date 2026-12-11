@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-11 01:50:19 UTC
+; Generated: 2026-12-11 17:55:50 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 303335
+; Original domains (before deduplication): 303305
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796953883 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797011810 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -14720,7 +14720,6 @@ alleylike.tk CNAME .
 alleyofbaskerville.tk CNAME .
 allfiles.pl CNAME .
 allfontshere.press CNAME .
-allforyourlife.org CNAME .
 allfree.me CNAME .
 allfurryhome.com CNAME .
 allgamesinone.com CNAME .
@@ -16263,7 +16262,6 @@ anmkhomes.com CNAME .
 annaceutro.cyou CNAME .
 annaclaireembroidery.com CNAME .
 annaeu.com CNAME .
-annafachgeschaft.com CNAME .
 annafieldonlineshop.de CNAME .
 annafieldshop.de CNAME .
 annaijofficial.shop CNAME .
@@ -23055,7 +23053,6 @@ bestepargne.com CNAME .
 bestepreis.com CNAME .
 besterazio.cyou CNAME .
 besterifes.cyou CNAME .
-besterkajak.com CNAME .
 bestermarkt.com CNAME .
 besterroe.xyz CNAME .
 besterwatch.co CNAME .
@@ -23300,7 +23297,6 @@ besttechsolution.net CNAME .
 bestteesontheweb.com CNAME .
 besttermpaper.com CNAME .
 besttopantivirus.com CNAME .
-besttoyspielzeug.com CNAME .
 bestuabbri.cyou CNAME .
 bestvashikaranservices.com CNAME .
 bestvashikaranspecialists.com CNAME .
@@ -24392,7 +24388,6 @@ bitcoin.inc.hk CNAME .
 bitcoin.org CNAME .
 bitcoin24x7support.com CNAME .
 bitcoin345.com CNAME .
-bitcoin360ai.com CNAME .
 bitcoin5.io CNAME .
 bitcoin700-eprex-system.com CNAME .
 bitcoinaffiliatenetwork.com CNAME .
@@ -28154,7 +28149,6 @@ butin-the.tk CNAME .
 butique.store CNAME .
 butitalso.tk CNAME .
 butlercountytoday.com CNAME .
-butlersneu.com CNAME .
 butlersonlineshop.com CNAME .
 butlerssalestore.com CNAME .
 butlerwho.tk CNAME .
@@ -45278,6 +45272,7 @@ dejia.shop CNAME .
 dejkuiper.com CNAME .
 dekalbganews.com CNAME .
 dekalbtimes.com CNAME .
+dekhujoshop.com CNAME .
 deko-traum.shop CNAME .
 dekoartikelrabatt.de CNAME .
 dekoder.ws CNAME .
@@ -49847,7 +49842,6 @@ e-verifyblockchain.com CNAME .
 e-vignette.cz CNAME .
 e-visible.lk CNAME .
 e-waluty.net.pl CNAME .
-e-youbikes.com CNAME .
 e-zikoapteka.it.com CNAME .
 e-zikoapteka.org CNAME .
 e-zikoapteka.svetnapojovs.help CNAME .
@@ -56014,7 +56008,6 @@ ewelyna.com CNAME .
 ewgtanybkkch.com CNAME .
 ewhatsappstatus.com CNAME .
 ewhzjev2.com CNAME .
-ewigerbund.org CNAME .
 ewijjirwejiw.club CNAME .
 ewills.access.ly CNAME .
 ewinfirewallthree.com CNAME .
@@ -57258,13 +57251,10 @@ fahrradsparpark.de CNAME .
 fahrradsparwelt24.de CNAME .
 fahrradstromkreis.com CNAME .
 fahrradteileladen.com CNAME .
-fahrradteilesoldes.com CNAME .
 fahrradverleih-binz.de CNAME .
 fahrradwerkzeuge-de.com CNAME .
 fahrradzentrum.com CNAME .
-fahrradzubehor-neu.com CNAME .
 fahrradzubehor-prada.com CNAME .
-fahrradzubehor.com CNAME .
 fahrradzubehorschritte.com CNAME .
 fahrspab.com CNAME .
 fahrtechnikteile.com CNAME .
@@ -61454,7 +61444,6 @@ finmaxfx.com CNAME .
 finnansera-ai.live CNAME .
 finnanseraai.live CNAME .
 finnarinvi.cyou CNAME .
-finnflarede.shop CNAME .
 finnhydra.com CNAME .
 finnicky.us CNAME .
 finniest.us CNAME .
@@ -62716,7 +62705,6 @@ folclsaleg.cyou CNAME .
 foldednewspaper.tk CNAME .
 folders.stream CNAME .
 foldertaker.ru CNAME .
-foldingboxesstore.com CNAME .
 foldorganic.com CNAME .
 folgezeit.com CNAME .
 foliasbadi.cyou CNAME .
@@ -64943,6 +64931,7 @@ gain-more.com CNAME .
 gain24option.com CNAME .
 gaineth.net CNAME .
 gainexo.com CNAME .
+gainful-markets.com CNAME .
 gaingenerator-ai.com CNAME .
 gaingenerator-da.com CNAME .
 gaingenerator-fr.com CNAME .
@@ -65329,7 +65318,6 @@ gartenbaurheinruhr.de CNAME .
 gartenbedarf-online.com CNAME .
 gartenbiliger.com CNAME .
 gartenbillig.com CNAME .
-gartenbnke.com CNAME .
 gartenbotde.com CNAME .
 gartendekoprada.de CNAME .
 gartenderelemente.de CNAME .
@@ -71132,7 +71120,6 @@ hausdampf.com CNAME .
 hausfrau.us CNAME .
 hausgeek.com CNAME .
 hausgerat.com CNAME .
-hausgerateshop.com CNAME .
 haushalt-jansen.net CNAME .
 haushalt-plan.com CNAME .
 haushalt-store.com CNAME .
@@ -85257,7 +85244,6 @@ kattcoin.com CNAME .
 katvior.com CNAME .
 katydids.us CNAME .
 katzende.de CNAME .
-katzenweltde.com CNAME .
 katzenweltde.de CNAME .
 katzenzeithavelland.de CNAME .
 katzincorp.com CNAME .
@@ -85580,7 +85566,6 @@ ketomuosi.autos CNAME .
 kettenblattverkaufe.com CNAME .
 kettenschein.com CNAME .
 kettlebrass.vip CNAME .
-keucoverkauf.com CNAME .
 kevapool.com CNAME .
 kevindurantshoes.us.org CNAME .
 kevinhomelive.com CNAME .
@@ -87278,7 +87263,6 @@ lacentraledunettoyage.fr CNAME .
 lacerenter.cyou CNAME .
 lacerum.stream CNAME .
 lacetrim.ca CNAME .
-laceupboots-sale.com CNAME .
 lacewell-us.com CNAME .
 lacewigsbuy.com CNAME .
 lachaudanne-morzine.com CNAME .
@@ -94737,7 +94721,6 @@ malepowermethod1.com CNAME .
 malepowermethod3.com CNAME .
 malepowermethods.com CNAME .
 malepowers.com CNAME .
-malerbedarf-sales.com CNAME .
 malergeschaft.com CNAME .
 malewarebytes.com CNAME .
 malgistamp.cyou CNAME .
@@ -99261,7 +99244,6 @@ milosc.co CNAME .
 milosnaprzystan.pl CNAME .
 milosnerozmowy.pl CNAME .
 milouamsterdam.nl CNAME .
-miloujewelrys.com CNAME .
 milow.frocksteady.com CNAME .
 miltonsfamilyfarms.com CNAME .
 milwaukeemarble.com CNAME .
@@ -106432,7 +106414,6 @@ nn0blesapport6050112345678.tk CNAME .
 nn0blesapport60501123456789.tk CNAME .
 nn0blesapport605011234567890.tk CNAME .
 nn1m.com CNAME .
-nnaipkns.shop CNAME .
 nnakekwkkh.bid CNAME .
 nnbestmblotl.com CNAME .
 nnbmyxnbyduea.bid CNAME .
@@ -113573,7 +113554,6 @@ paketcicek.com CNAME .
 pakiet-startowy.lovable.app CNAME .
 pakiety-lte-5gb.blogspot.com CNAME .
 pakjobsalert.com CNAME .
-pakkcheck.com CNAME .
 pakopia.com CNAME .
 pakraine.com CNAME .
 pal-support-team.com CNAME .
@@ -118843,7 +118823,6 @@ perfumio.pl CNAME .
 perfumscen.com CNAME .
 perfumyitestery.pl CNAME .
 perfusionistjobs.com CNAME .
-pergolarabatt.com CNAME .
 pergus-data.de CNAME .
 perhapsbe.tk CNAME .
 perhapsthan.tk CNAME .
@@ -127773,7 +127752,6 @@ relativity.group CNAME .
 relativitye.com CNAME .
 relavomedical.com CNAME .
 relaxand.tk CNAME .
-relaxliegenxa.com CNAME .
 relay.100chickens.me CNAME .
 relay.agrolifecoin.org CNAME .
 relay1.exerting.us CNAME .
@@ -137454,7 +137432,6 @@ smartreplica.ru.com CNAME .
 smartshield.sakinainstitute.com CNAME .
 smartsmokeshop.com CNAME .
 smartsnake.net CNAME .
-smartsteamershop.com CNAME .
 smartstor.xyz CNAME .
 smartsupport.biz CNAME .
 smartsupport.online CNAME .
@@ -138525,7 +138502,6 @@ software-help-desk-17.com CNAME .
 software-issues-support.xyz CNAME .
 software-online-phone-tech.site CNAME .
 software-online-tech-phone.site CNAME .
-software-onsale.com CNAME .
 software-phone-online-tech.site CNAME .
 software-phone-tech-online.site CNAME .
 software-phone-tech.site CNAME .
@@ -140486,7 +140462,6 @@ srwyorq4.com CNAME .
 srxal3.com CNAME .
 srxer06.azurewebsites.net CNAME .
 srxgnzdkjucr.com CNAME .
-srylab.bio CNAME .
 ss-accountingservices.co.uk CNAME .
 ss-dating-23.com CNAME .
 ss-line-support.com CNAME .
@@ -142421,7 +142396,6 @@ sundownevents.co.uk CNAME .
 sundriestore.com CNAME .
 sunerlypl.myshopify.com CNAME .
 sunflagsteel.com CNAME .
-sunflex-de.com CNAME .
 sunflowerstatenews.com CNAME .
 sunform-app.com CNAME .
 sunfortportdex-tech.com CNAME .
@@ -162647,7 +162621,6 @@ vakasdeep.icu CNAME .
 vakeelsix.pw CNAME .
 vakernaar.tk CNAME .
 vakiline.com CNAME .
-vakkxnze.shop CNAME .
 val-creditance-fr.com CNAME .
 valacsform.cyou CNAME .
 valancenine.pw CNAME .
@@ -170918,7 +170891,6 @@ welksupp0.tk CNAME .
 well-brought-up.tk CNAME .
 well-together.com CNAME .
 well-together.net CNAME .
-wellacooler.com CNAME .
 wellarma.com CNAME .
 wellcallingteh100123.tk CNAME .
 wellcallingteh10012345.tk CNAME .
@@ -172199,7 +172171,6 @@ wildlifehotspots.com CNAME .
 wildlifeofyourbody.org CNAME .
 wildlingschuh.com CNAME .
 wildlingschuhe.com CNAME .
-wildlingschuhede.com CNAME .
 wildlingshoes-nl.com CNAME .
 wildlingshoes.cc CNAME .
 wildlingshoescanada.com CNAME .
@@ -172208,7 +172179,6 @@ wildmoonatelier.digital CNAME .
 wildmoonhaven.info CNAME .
 wildotds.com CNAME .
 wildstoneguild.digital CNAME .
-wildundfreide.com CNAME .
 wildwoodearth.cafe CNAME .
 wildwoodfwbchurchnc.org CNAME .
 wileanfang.icu CNAME .

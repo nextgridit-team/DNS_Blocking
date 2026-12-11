@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-11 01:50:19 UTC
+; Generated: 2026-12-11 17:55:50 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1349
+; Original domains (before deduplication): 1348
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796953879 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797011806 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -1132,7 +1132,6 @@ sxx.in CNAME .
 sylu.cc CNAME .
 sylu.net CNAME .
 synergize.co CNAME .
-systemsecurenow.icu CNAME .
 t.gp CNAME .
 t35.com CNAME .
 talk4fun.net CNAME .

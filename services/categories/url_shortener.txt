@@ -1,7 +1,7 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-11 01:50:19 UTC
+# Generated: 2026-12-11 17:55:50 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9394
+# Original domains (before deduplication): 9396
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -406,7 +406,6 @@
 0.0.0.0 abbriv.net
 0.0.0.0 abbriv.org
 0.0.0.0 abbrr.com
-0.0.0.0 abbybrickner.com
 0.0.0.0 abc.li
 0.0.0.0 abc11.tv
 0.0.0.0 abc13.co
@@ -4940,6 +4939,7 @@
 0.0.0.0 moovit.me
 0.0.0.0 more.sh
 0.0.0.0 moreluck.xyz
+0.0.0.0 morganchris.com
 0.0.0.0 morimo.info
 0.0.0.0 mork.ro
 0.0.0.0 morphurl.com
@@ -6674,6 +6674,7 @@
 0.0.0.0 shortcut.ac
 0.0.0.0 shortduck.com
 0.0.0.0 shorte.ink
+0.0.0.0 shorte.net
 0.0.0.0 shorte.st
 0.0.0.0 shortearner.in
 0.0.0.0 shorteasy.com
@@ -9226,6 +9227,7 @@
 0.0.0.0 yuk.nu
 0.0.0.0 yukibio.com
 0.0.0.0 yul.is
+0.0.0.0 yun.ir
 0.0.0.0 yusite.my.id
 0.0.0.0 yvjycr.com
 0.0.0.0 yweb.com
