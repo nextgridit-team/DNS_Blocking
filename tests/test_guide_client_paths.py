@@ -104,3 +104,44 @@ def test_the_unbound_section_says_what_a_wrong_result_means():
     """NOERROR for a listed name is the silent failure mode; the guide has to name it."""
     text = flat()
     assert "the zone never loaded" in text, "the guide does not diagnose a NOERROR answer for a listed name"
+
+
+def test_the_guide_explains_a_frozen_feed_to_the_subscriber():
+    """A retained feed keeps its bytes and stops changing; the badge does not show it.
+
+    This is the one failure a subscriber actually meets: one source dies, the daily
+    build keeps running, their file silently stops advancing. The guide has to say
+    what that looks like and where the per-feed status lives.
+    """
+    text = flat()
+    for phrase in (
+        "When One Feed Stops Updating",
+        "last good bytes",
+        "`Generated:` line",
+        "FEED_STATUS.md",
+        "feed_inventory.json",
+        "retention limit",
+    ):
+        assert phrase in text, f"the guide no longer explains frozen feeds ({phrase} missing)"
+
+
+def test_the_guide_does_not_promise_the_badge_tracks_every_file():
+    """The badge is the newest build; treating it as per-file status is the trap."""
+    text = flat()
+    assert "does not mean your file moved" in text, "the guide does not separate the badge from a per-file timestamp"
+    lowered = text.lower()
+    assert "compare *your* file's" in lowered or "compare your own file's" in lowered, (
+        "the guide does not tell the reader which timestamp to compare"
+    )
+
+
+def test_frozen_feed_status_files_are_named_without_a_dead_link():
+    """`FEED_STATUS.md` arrives with the release; naming it is fine, linking is not.
+
+    A relative link to a file that is not in the tree is a 404 for the reader, and the
+    guide is merged independently of the docs PRs.
+    """
+    text = readme()
+    assert "FEED_STATUS.md" in text
+    assert "](FEED_STATUS.md)" not in text, "the guide links a status file that may not be on main yet"
+    assert "](feed_inventory.json)" not in text, "the guide links an inventory that may not be on main yet"
