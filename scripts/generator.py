@@ -791,7 +791,14 @@ def format_output_label(format_name: str, preserve_subdomains: bool) -> str:
 
     if preserve_subdomains:
         return "# Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved"
-    return "# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains"
+    # A hosts entry is an exact-name record: dnsmasq/Pi-hole match the name in the
+    # file and ask upstream for everything below it. Measured, not assumed -- see
+    # tests/test_published_format_claims.py. The wildcard coverage lives in the RPZ
+    # outputs, which encode it; promising it here was a claim the bytes never kept.
+    return (
+        "# Format: Hosts file (0.0.0.0 domain.com) - exact-name match; "
+        "subdomains only where listed"
+    )
 
 
 def humanize_service_name(service_id: str) -> str:
