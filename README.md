@@ -7,6 +7,15 @@
 
 Public DNS blocklists for people who want a practical one-stop shop instead of hunting down a dozen separate feeds.
 
+Choose a feed for your resolver and watch a first subscription on the
+[DNS Blocking product page](https://www.nextgridit.com/products/dns-blocking/) —
+the canonical page for evaluating the profiles before you subscribe.
+
+This guide is written for the **feed operator**: the person who runs the
+resolver, paste one URL and keeps it running. It covers subscription, the result
+you should expect first, how updates arrive, and how to roll back. Editing the
+lists themselves is a separate job (see [Request a Domain Addition](#request-a-domain-addition)).
+
 This repository is built for:
 - Pi-hole blocklists
 - AdGuard Home DNS blocklists
@@ -20,6 +29,281 @@ This repo now ships:
 - Unbound-ready RPZ zone files
 - optional brand-impersonation and live-impersonation hardening layers
 
+## Watch The Walkthrough
+
+A 21-second screen recording of a real shell session against these published
+feeds: read the build date, add the URL once, check a hostname in the published
+file, roll back to a pinned build. It shows the download and the file contents,
+not a resolver answering — for that, use the per-client checks below.
+
+[![Terminal walkthrough: subscribe, verify, roll back](docs/media/walkthrough-poster.png)](docs/media/walkthrough.mp4)
+
+- Video: [`docs/media/walkthrough.mp4`](docs/media/walkthrough.mp4) — H.264,
+  1024×600, 21 s, 56 KB. Silent by design: every instruction is on-screen text,
+  light grey on a near-black background (about 15:1 contrast).
+- The `# Format:` line in the recording is a snapshot of the build it was taken
+  against. Match the shape — `# Format: Hosts file` on one line, then
+  `# Original domains (before deduplication): N` — not the exact sentence: that
+  line has been reworded before and can be reworded again without the file
+  changing format. [Expected First Result](#expected-first-result) shows what the
+  current line says and how to test it. The on-screen menu paths are a snapshot
+  too: the clip says `Settings` → `Blocklists`, which Pi-hole renamed to
+  `Settings` → `Lists` in v6. The written steps below use the current labels.
+- Diagram: [`docs/media/subscription-flow.svg`](docs/media/subscription-flow.svg)
+  — scalable, with a `<title>`/`<desc>` summary for screen readers and a written
+  text alternative in [Subscription Flow](#subscription-flow).
+
+## Quick Start
+
+One feed, one client, about a minute. The file format has to match the client —
+this is the step that most first attempts get wrong:
+
+| Client | Subscribe to | Not this |
+|--------|--------------|----------|
+| Pi-hole | a hosts list under `services/` or `security/` | the RPZ file |
+| AdGuard Home | a hosts list under `services/` or `security/` | the RPZ file |
+| Unbound | `rpz/recommended/security.rpz` | a hosts list — it is not a zone |
+
+1. Pick one recommended URL from [Start Here](#start-here) in the format your
+   client accepts. Every feed lives under the same stable base,
+   `https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main`,
+   so only the path changes between profiles.
+2. Add it in the client: Pi-hole v6 → `Settings` → `Lists` → paste the address →
+   `Add` (v5 still says `Group Management` → `Adlists`); AdGuard Home →
+   `Filters` → `DNS blocklists`; Unbound → an `rpz:` clause pointing at the
+   downloaded `.rpz` file.
+3. Run the client's own update step. Adding a URL does not ingest it: Pi-hole
+   needs Tools → Update Gravity (`pihole -g`), AdGuard Home needs the list to
+   refresh, Unbound needs a reload. Then prove it with the per-client checks
+   under [Expected First Result](#expected-first-result).
+
+Nothing in this guide writes to a resolver for you, and no step needs write
+access to this repository.
+
+## Expected First Result
+
+**Downloading the file proves the URL, not that your resolver loaded it.** A
+`curl | head | grep` against the published file tells you the feed is reachable
+and what it contains; it says nothing about what your resolver answers. Prove
+ingestion against the resolver itself.
+
+### What the feed contains
+
+For the 2026-12-08 build, the published files read:
+
+```
+# Home Safe
+# Generated: 2026-12-08 01:50:23 UTC
+# Format: Hosts file (0.0.0.0 domain.com) - exact-name match; subdomains only where listed
+```
+
+Read that third line carefully, because it decides what you have to test. A
+hosts entry blocks the name it names: with `0.0.0.0 example.com` in the file,
+your resolver answers `0.0.0.0` for `example.com` and still resolves
+`www.example.com` through its upstream. Domains in these layers are listed with
+the subdomains their sources provide, so the coverage is broad, but it is a list
+of names, not a wildcard. If you need wildcard coverage of a whole domain, take
+an RPZ file instead: those are generated with `*.domain CNAME .` records.
+
+`Home Safe` = 917,559 entries, `Security` = 709,696 exact hostnames,
+`Security RPZ` = 709,696 RPZ records. Counts move a little every day; yours
+should be in that order of magnitude and change slowly, not by thousands
+overnight. To check a URL before pasting it anywhere:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt -o home_safe.txt
+head -3 home_safe.txt                  # build date and format
+grep -c '^0\.0\.0\.0 ' home_safe.txt    # entries in the file
+grep -m1 '^0\.0\.0\.0 ' home_safe.txt   # one real hostname to test with
+```
+
+### Pi-hole — prove the list was loaded
+
+After Update Gravity, the gravity log reports `Received <n> domains from 1
+adlist` with `n` in the hundreds of thousands, and `Settings` → `Lists` shows a
+fresh "List was last updated" (Pi-hole v5 calls the same screen `Group
+Management` → `Adlists`). Both are Pi-hole reading the downloaded list; neither
+is the resolver answering yet. Then query Pi-hole directly:
+
+```bash
+dig @<pi-hole-ip> <hostname from the list> +short   # -> 0.0.0.0
+pihole -q <hostname from the list>                  # names the adlist that matched
+```
+
+A name that is not in the list should still resolve normally through the same
+server. If the count is non-zero but the query answers with a real address, the
+device is not using Pi-hole for DNS, or the answer was cached — flush with
+`pihole restartdns` and re-query.
+
+### AdGuard Home — prove the list was parsed
+
+`Filters` → `DNS blocklists` shows a `Rules` count per list. A freshly added
+list with `0` rules has been downloaded but not parsed, and blocks nothing —
+refresh it before drawing conclusions. With a non-zero count:
+
+```bash
+dig @<adguard-home-ip> <hostname from the list> +short   # -> 0.0.0.0
+```
+
+AdGuard Home's default blocking mode answers `0.0.0.0`; if you changed the mode
+to NXDOMAIN or a custom IP, expect that answer instead. An unlisted name still
+resolves.
+
+### Unbound — subscribe the RPZ file, not a hosts list
+
+Two settings decide whether RPZ works, and the second is the one people miss.
+
+**1. The zone has to be a zone.** The hosts lists are not zones. Pointing an
+`rpz:` `zonefile:` at a hosts list makes Unbound refuse to start (measured on
+1.22.0):
+
+```
+error: parse error ... 2:7: Syntax error, could not parse the RR's type
+error: error parsing zonefile ... for <your rpz name>.
+fatal error: auth_zones could not be setup
+```
+
+Subscribe `rpz/recommended/security.rpz` (or a category file under `rpz/`)
+instead.
+
+**2. The `respip` module has to be loaded.** A default `module-config` does not
+include it, and Unbound then exits with:
+
+```
+fatal error: RPZ requires the respip module
+```
+
+A config that loads one downloaded zone looks like this — `respip` goes first,
+before `validator` and `iterator`:
+
+```
+server:
+    module-config: "respip validator iterator"
+rpz:
+    name: dnsb-security.rpz
+    zonefile: "/var/lib/unbound/dnsb-security.rpz"
+```
+
+If you already set `module-config` for DNSSEC, keep your modules and add
+`respip` at the front. Download `security.rpz` into the `zonefile:` path on your
+own schedule, then `unbound-control reload` (or restart the service) — the
+`rpz:` file is read at load time.
+
+Then verify from the resolver:
+
+```bash
+dig @<unbound-ip> <hostname from the zone> +noall +comments | grep status:  # -> NXDOMAIN
+dig @<unbound-ip> example.com +noall +comments | grep status:             # -> NOERROR
+```
+
+An RPZ-matched name answers `NXDOMAIN` (policy), not `0.0.0.0`; a resolver
+returning `0.0.0.0` for an RPZ zone is answering from the wrong mechanism. If the
+first `dig` returns `NOERROR` with a real address, the zone never loaded — check
+the `rpz:` path and that `respip` is in `module-config`.
+
+### How these checks were verified
+
+Locally, on synthetic `example.*` names, with no live resolver touched: a hosts
+file loaded into dnsmasq — the engine Pi-hole and AdGuard Home both wrap —
+answers `0.0.0.0` for its entries and resolves unlisted names; the same names
+written as RPZ `CNAME .` records in Unbound 1.22 answer `status: NXDOMAIN` while
+an unlisted name answers `status: NOERROR`; and the hosts file used as an RPZ
+`zonefile` fails the parse above and serves nothing.
+
+## Updates
+
+You do not have to do anything after the first subscription.
+
+- **The publisher rebuilds daily.** Each build commits new bytes to `main`
+  (typically around 01:50 UTC) and leaves every published URL unchanged.
+- **Your client refreshes on its own schedule.** Pi-hole re-runs gravity, AdGuard
+  Home has an auto-update interval per list, Unbound reloads the RPZ it
+  includes. Set that interval to daily or slower; there is nothing to gain from
+  fetching a file that changes once a day.
+- **To confirm a new build arrived**, compare the feed's `Generated:` line with
+  the badge at the top of this README, or ask the client how many entries it
+  holds now versus the last time you looked.
+- **If a build ever misbehaves**, roll back with the pinned-URL method below —
+  the previous build stays downloadable forever.
+
+### When One Feed Stops Updating
+
+Builds can outlive their sources. If one upstream source goes away, the publisher
+keeps the last good bytes for that file rather than publishing an empty list or
+deleting the URL — your subscription keeps serving a known-good copy, and the file
+simply stops changing. That is deliberate: a stale list blocks what it blocked
+yesterday, which is safer than a file that suddenly matches nothing.
+
+Two consequences worth knowing:
+
+- **The repo badge moving does not mean your file moved.** The badge is the newest
+  build; a per-source file has its own `Generated:` line. Compare *your* file's
+  line with the date to see whether that feed is still advancing.
+- **A frozen feed is visible, not silent.** The repository publishes a per-feed
+  status page (`FEED_STATUS.md`) and a machine-readable inventory
+  (`feed_inventory.json`) naming each file's freshness and whether it is
+  `published`, `retained` (last known good), `missing`, or `unreported`. The publisher's own
+  checks go red once a retained feed passes its retention limit — 30 days — so a
+  source that disappears is reported rather than quietly served forever.
+
+Four things can happen to a feed on a given build, and they look different from the
+subscriber's side:
+
+| What happened | How you see it |
+|---------------|----------------|
+| **Fresh** | the file's `Generated:` line advanced; the inventory calls it `published` |
+| **Retained** | the upstream could not be read or returned nothing usable; your file keeps its last good bytes and its old `Generated:` line, and the inventory calls it `retained` with the reason |
+| **Quarantined** | the upstream *was* read but the result failed a gate; **no new build appears at all** — no file's stamp moves and the scheduled run goes red instead of committing, so your pinned URL still serves the previous build |
+| **Retired** | the endpoint itself is gone (a permanent `410 Gone`, for example). It looks retained from your side, and only the provider can restore it |
+
+Retained and quarantined are the two that matter to you: a retained feed is still
+serving correct, working content, while a quarantined one means the whole build was
+refused — neither one breaks your pinned URL.
+
+If your file's `Generated:` line stops advancing while others keep moving, read the
+status page before debugging your client: your subscription is probably fine and the
+upstream is not. Switching to a different source is a repo-side change, not
+something you have to do in your resolver.
+
+## Stable URLs And Rollback
+
+Two shapes, one tree:
+
+| Mode | URL shape | Serves |
+|------|-----------|--------|
+| Latest | the base above plus `<layer>/<path>` | whatever the last daily build published |
+| Frozen | the same path with `main` replaced by a commit SHA | exactly one build, unchanged forever |
+
+- **Nothing moves.** Published URLs stay valid; a new daily build changes the
+  bytes behind the `main` URL, never its address. Subscribers keep working
+  without any action.
+- **Roll back by pinning.** Swap the client's URL for the previous commit's
+  version of the same path (for example
+  [url_shortener.txt at 715050669](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/715050669/services/categories/url_shortener.txt))
+  and update the client. That copy keeps serving after any later rebuild.
+- **Unsubscribe.** Remove the URL from the client and run its update step once
+  (gravity, in Pi-hole). Nothing else on the client changes.
+
+## Subscription Flow
+
+Text alternative for the diagram above:
+
+1. **Publisher** — GitHub Actions builds and validates `services/`, `security/`
+   and `rpz/` daily on the `main` branch. The feed is committed, not served
+   live.
+2. **Stable URLs** — the `main` URL always points at the newest build; a
+   commit-pinned URL points at one frozen build. Neither address ever changes.
+3. **Resolver** — Pi-hole, AdGuard Home or Unbound subscribes to one of those
+   URLs and refreshes it on its own schedule.
+4. **Verify** — two different things: the feed header carries its generation
+   date and any hostname can be checked in the downloaded file with a single
+   `grep`, while proof that the resolver ingests it comes from the client's own
+   state and a query against the resolver ([Expected First
+   Result](#expected-first-result)).
+5. **Roll back** — switch to a pinned URL, or remove the URL and refresh once.
+   Clients keep seeing the resolver's current answer throughout.
+
+
 ## Machine-Readable Docs
 
 If you are indexing or summarizing this repository with an LLM, start here:
@@ -27,6 +311,37 @@ If you are indexing or summarizing this repository with an LLM, start here:
 - [llms.txt](llms.txt)
 - [llms-full.txt](llms-full.txt)
 - [repo-index.json](repo-index.json)
+
+## If A Block Breaks Something
+
+Two different problems, two different fixes: you need the name working now, and the
+list itself is wrong.
+
+**Unblock one name locally.** Your subscription stays exactly as it is — only your own
+resolver changes, and the exception survives the next update:
+
+- **Pi-hole** — `pihole allow example.com`. Pi-hole's published priority order puts
+  *exact allow entries* above subscribed blocklists (exact allow, regex allow, exact
+  deny, subscribed allow, subscribed deny, regex deny), so one exact allow wins over
+  these lists without editing them. Allow the exact name you need: these hosts files
+  block listed names only, so `www.example.com` has to be allowed in its own right.
+- **AdGuard Home** — add `@@||example.com^` to **Filters → Custom filtering rules**.
+  An `@@` rule turns filtering off for that name and its subdomains.
+- **Unbound** — keep a small RPZ zone of your own holding `www.example.com IN CNAME
+  rpz-passthru.` lines and load it beside the subscription, as a second `rpz:` clause
+  pointing at your exceptions file. Measured on Unbound 1.22.0 with two zones loaded:
+  the blocked name answers `NXDOMAIN` while the passthru name resolves normally.
+
+Then prove the exception in the same way as the first check — resolve the name against
+your own resolver and confirm it answers, and that the blocked sibling still does not.
+
+**Report the entry.** A block that breaks something is a false positive and should be
+fixed for every subscriber, not just yours. Open an issue with the domain, the file
+that contains it and what it broke. Where the entry comes from a third-party feed the
+correction belongs with that provider; this repository can still drop it from its own
+output — through that service's `exclude_exact` or `exclude_suffix` policy, or by
+removing a curated entry from `scripts/custom_domains.json` — and either way it goes
+through the normal review.
 
 ## Request a Domain Addition
 
@@ -87,22 +402,20 @@ Quality and validation reports:
 - [security/quality_report.json](security/quality_report.json)
 - [rpz/quality_report.json](rpz/quality_report.json)
 
-## Install In 60 Seconds
+## Per-Client Details
 
-### Pi-hole
-1. Go to `Settings` → `Blocklists`
-2. Paste one of the raw URLs above
-3. Save and run gravity
+The three-step path is in [Quick Start](#quick-start); these are the exact
+screens and files each client wants.
 
-### AdGuard Home
-1. Go to `Filters` → `DNS blocklists`
-2. Add a custom blocklist
-3. Paste one of the raw URLs above
-
-### Unbound
-1. Use the RPZ profile or category file under [rpz](rpz/README.md)
-2. Include it from your RPZ config
-3. Reload Unbound
+- **Pi-hole v6** — `Settings` → `Lists` → `Add` with the list address, type
+  *Blocking* → save → `Tools` → `Update Gravity` (or `pihole -g`). v5: `Group
+  Management` → `Adlists` instead of the first screen; everything after it is the
+  same. Repo format: `services/…` or `security/…`.
+- **AdGuard Home** — `Filters` → `DNS blocklists` → add a custom list → paste a
+  hosts-list URL → save → refresh until `Rules` is non-zero.
+- **Unbound** — take the RPZ profile or category file from [rpz](rpz/README.md)
+  and point an `rpz:` clause at it; a hosts list will fail to parse as a zone.
+  Reload after adding it.
 
 ## What’s Included
 
