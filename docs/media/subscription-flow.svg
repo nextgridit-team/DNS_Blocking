@@ -4,7 +4,7 @@
   <desc id="flowDesc">Left to right: the daily publisher builds and validates the lists on GitHub Actions and commits them.
   Two stable raw URLs point at the same tree: the main branch URL always serves the latest build, and a commit-pinned URL
   serves one frozen build forever. A resolver such as Pi-hole, AdGuard Home or Unbound subscribes to one of those URLs.
-  Rolling back means either swapping to the pinned URL or removing the URL and updating gravity once.</desc>
+  Rolling back means either swapping to the pinned URL or removing the URL and refreshing the client once.</desc>
 
   <rect x="0" y="0" width="860" height="470" fill="#ffffff"/>
 
@@ -61,7 +61,7 @@
   <rect x="330" y="285" width="300" height="125" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
   <text x="344" y="313" font-size="14" font-weight="700" fill="#78350f">5. Roll back</text>
   <text x="344" y="337" font-size="12" fill="#78350f">pin the previous commit URL, or</text>
-  <text x="344" y="357" font-size="12" fill="#78350f">remove the URL, run gravity once</text>
+  <text x="344" y="357" font-size="12" fill="#78350f">remove the URL, refresh the client</text>
   <text x="344" y="381" font-size="11" fill="#92400e">no other state changes; the pinned</text>
   <text x="344" y="397" font-size="11" fill="#92400e">copy keeps serving after rollback.</text>
   <line x1="480" y1="285" x2="447" y2="219" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowDash)"/>
