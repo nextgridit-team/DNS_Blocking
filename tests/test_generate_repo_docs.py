@@ -204,4 +204,3 @@ def test_missing_quality_report_degrades_instead_of_crashing(tmp_path):
     index = json.loads(documents["repo-index.json"])
     assert index["layers"]["rpz"]["counts"]["domains"] is None
     assert "n/a" in documents["llms.txt"]
-
