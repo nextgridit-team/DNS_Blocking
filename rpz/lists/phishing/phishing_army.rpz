@@ -1,11 +1,11 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-10 16:41:52 UTC
+; Generated: 2026-12-11 01:50:19 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 387043
+; Original domains (before deduplication): 387045
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796920962 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796953870 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -372588,6 +372588,7 @@ sportfiskepryl.voetbalshop.it.com CNAME .
 sportfiskeprylar-sale.shop CNAME .
 sportfiskeprylar.finestore-ro.com CNAME .
 sportfiskeprylar.shop CNAME .
+sportisimo-store.shop CNAME .
 sportisimo.annacorinet.sbs CNAME .
 sportisimo.click CNAME .
 sportisimo.ddeichmann-de.com CNAME .
@@ -372612,6 +372613,7 @@ sportisimooutletssk.shop CNAME .
 sportisimos-cz.shop CNAME .
 sportisimoshop.com CNAME .
 sportisimoskonline.shop CNAME .
+sportisimostore.shop CNAME .
 sportisimotop-cz.shop CNAME .
 sportmovementcentre.com CNAME .
 sportoutletsonlinesk.com CNAME .

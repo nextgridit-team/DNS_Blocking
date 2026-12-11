@@ -1,7 +1,7 @@
 # Badware Hoster Blocklist
-# Generated: 2026-12-10 16:41:52 UTC
+# Generated: 2026-12-11 01:50:19 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
-# Original domains (before deduplication): 1348
+# Original domains (before deduplication): 1349
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -665,6 +665,7 @@
 0.0.0.0 hostland.pro
 0.0.0.0 hot.lc
 0.0.0.0 hotfile.com
+0.0.0.0 hotmart.host
 0.0.0.0 hotshare.net
 0.0.0.0 hp.lc
 0.0.0.0 hpage.com

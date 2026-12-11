@@ -103,9 +103,9 @@ apiproxy-website-nlb-prod-3-e3c82d64e19c1cb2.elb.us-east-2.amazonaws.com
 apiproxy-website-nlb-staging-64dad1d1ae1b8502.elb.us-west-2.amazonaws.com
 arc-acn-reverseproxy-b9311a6a27b5f523.elb.eu-central-1.amazonaws.com
 arc-reverseproxy-de-new-7a6fc762c67107d3.elb.eu-central-1.amazonaws.com
-blog-rt-proxy-prd-9be7b76b0fb012b7.elb.us-west-2.amazonaws.com
 brave-production-proxy-238320562.us-west-2.elb.amazonaws.com
 brazil-proxy-6dd3fa02e902f93c.elb.sa-east-1.amazonaws.com
+cf-proxy-cf-br10-blue-0cd018f4db2e2d0b.elb.sa-east-1.amazonaws.com
 cf-proxy-cf-ca10-blue-0a9ca5600059de2d.elb.ca-central-1.amazonaws.com
 cf-proxy-cf-eu10-004-blue-e4d250dbe63ce81b.elb.eu-central-1.amazonaws.com
 cf-proxy-cf-eu10-005-blue-f87047f2423f3807.elb.eu-central-1.amazonaws.com
@@ -185,4 +185,3 @@ tunnelbear.s3.amazonaws.com
 tunnelconfig-provisioner-production-us-west-2.s3-accelerate.amazonaws.com
 us10-ldrelayproxyvalkey-52548825.us-west-2.elb.amazonaws.com
 usw-arc-reverse-proxy-c14d052d5018d404.elb.us-west-2.amazonaws.com
-wisdom-proxy-sg-r0yxonj-160480693.ap-southeast-1.elb.amazonaws.com

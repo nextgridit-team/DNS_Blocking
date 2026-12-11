@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-10 16:41:52 UTC
+; Generated: 2026-12-11 01:50:19 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 303343
+; Original domains (before deduplication): 303335
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1796920975 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1796953883 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -5761,6 +5761,7 @@ adidasoutletstore.in.net CNAME .
 adidasperu.com CNAME .
 adidasschuhe.com CNAME .
 adidasshoes.top CNAME .
+adidasyeezyboost.de CNAME .
 adidasyeezyboost350v2inc.com CNAME .
 adidaszqw.com CNAME .
 adieus.stream CNAME .
@@ -22624,7 +22625,6 @@ bencha-bencharong.com CNAME .
 benchmarx.info CNAME .
 bendagreen.cfd CNAME .
 bendays.stream CNAME .
-bendoffice.com CNAME .
 benecharm.com CNAME .
 benedict-controls.com CNAME .
 benefcial.com CNAME .
@@ -23987,7 +23987,6 @@ binarce.com CNAME .
 binarchic.com CNAME .
 binareo.com CNAME .
 binarinvest.com CNAME .
-binaritrading.com CNAME .
 binarium.com CNAME .
 binarium.global CNAME .
 binarrylite.com CNAME .
@@ -26925,6 +26924,7 @@ brokentflow.bayareawebpro.com CNAME .
 broker-insight.com CNAME .
 brokerage-accounts.com CNAME .
 brokerandco.com CNAME .
+brokereins.com CNAME .
 brokergunshop.com CNAME .
 brokerhaber.com CNAME .
 brokerpaanel.com CNAME .
@@ -56222,7 +56222,6 @@ exofinancialgroup.com CNAME .
 exogamic.us CNAME .
 exolventra-app-ai.com CNAME .
 exonumia.us CNAME .
-exopip.com CNAME .
 exorable.us CNAME .
 exorcize.us CNAME .
 exordial.us CNAME .
@@ -63247,7 +63246,6 @@ fortuix-agent-system.com CNAME .
 fortuna-ai-app.live CNAME .
 fortuna-ai.live CNAME .
 fortuna-inv.com CNAME .
-fortuna-invest.com CNAME .
 fortunaai-app.live CNAME .
 fortunaai.live CNAME .
 fortunapool.com CNAME .
@@ -64189,6 +64187,7 @@ frlzxwxictmg.com CNAME .
 frmusicland.com CNAME .
 frnca137.com CNAME .
 frocking.us CNAME .
+froddo-prada.de CNAME .
 froehlich-keit.de CNAME .
 frogbitmonarch.online CNAME .
 frogeyed.us CNAME .
@@ -64944,7 +64943,6 @@ gain-more.com CNAME .
 gain24option.com CNAME .
 gaineth.net CNAME .
 gainexo.com CNAME .
-gainful-markets.com CNAME .
 gaingenerator-ai.com CNAME .
 gaingenerator-da.com CNAME .
 gaingenerator-fr.com CNAME .
@@ -77208,7 +77206,6 @@ ihflwxrsptqz.com CNAME .
 ihgaming.net CNAME .
 ihgiloqj.shop CNAME .
 ihgkmgwfhjam.com CNAME .
-ihhhylhf.shop CNAME .
 ihkeriol.com CNAME .
 ihmchennai.org CNAME .
 ihmevshz.bid CNAME .
@@ -85231,7 +85228,6 @@ katel.com.pl CNAME .
 katelynn65.hookupdating33.com CNAME .
 katepattison.com CNAME .
 katerinalabrou.com CNAME .
-kateshopping.shop CNAME .
 katespade-handbag.org CNAME .
 katespade-handbags-outlet.com CNAME .
 katespade.nom.co CNAME .
@@ -118581,7 +118577,6 @@ pellet-haus.com CNAME .
 pelletexpressitalia.com CNAME .
 pelletgroup48.com CNAME .
 pelletkraft.de CNAME .
-pelletmarkts.de CNAME .
 pelletopia.de CNAME .
 pelletor.at CNAME .
 pelletpoint77gmbh.de CNAME .
@@ -124231,7 +124226,6 @@ pugiexacyvygo.eu CNAME .
 puglias-sporting-goods.com CNAME .
 pugnismerl.cyou CNAME .
 pugpwrqsk.bid CNAME .
-puhzolol.shop CNAME .
 puissantpre.tk CNAME .
 puissantrovix.live CNAME .
 pujiangyoulan.com CNAME .
@@ -138145,7 +138139,6 @@ sneezeten.us CNAME .
 sneezyfour.us CNAME .
 snefe.cc CNAME .
 snefrutwo.us CNAME .
-sneknjvw.shop CNAME .
 snela-ai.com CNAME .
 snellafondovia-ai.live CNAME .
 snellafondovia.company CNAME .
@@ -299206,7 +299199,6 @@ wxcoins.info CNAME .
 wxems.com CNAME .
 wxjqyqvagefw.com CNAME .
 wxjxe.com CNAME .
-wxlvrchv.shop CNAME .
 wxmzfxthsnrgpu.bid CNAME .
 wxnuobpxkjgk.bid CNAME .
 wxonmzkkldhu.com CNAME .

@@ -48,7 +48,6 @@ sslproxy.gateway-cloud-hwprod.cvs-v.hikops.com
 sslproxy.gateway-cloud.cswaggers-swaggercvs-v-cvs-v.hikops.com
 sslproxy.gateway-cloud.cvs-v.hikops.com
 sslproxy.gateway-cloud.cvs-vanalyticscvs-vops.hikops.com
-sslproxy.gateway-cloudgateway.node-fw.hikops.com
 sslproxy.gateway-development-v.2022-cslaves-v-v.cvs.hikops.com
 sslproxy.gateway-development-v.cslaves-v-v-payment.cvs.hikops.com
 sslproxy.gateway-gateway-login-login2.cmsaops.hikops.com
@@ -67,7 +66,6 @@ sslproxy.gateway-iad-iad.cvs-v.hikops.com
 sslproxy.gateway-k8s-prd.v.hikops.com
 sslproxy.gateway-k8s.cvs.hikops.com
 sslproxy.gateway-login-login-v.prod-login-login-gateway62.hikops.com
-sslproxy.gateway-login-login.cmsaops-login.hikops.com
 sslproxy.gateway-login-login.cmsaops-v-login.hikops.com
 sslproxy.gateway-login-login.cprofile-v-login.hikops.com
 sslproxy.gateway-login-login.cvdevelopment.hikops.com
@@ -270,7 +268,6 @@ sslproxy.gateway4swagger.cvs-v.hikops.com
 sslproxy.gateway5-login.prod-login-logindeveloper.hikops.com
 sslproxy.gateway5-login.prod-v-login.hikops.com
 sslproxy.gateway5-v.cvs.hikops.com
-sslproxy.gateway5.cvs-login-login.hikops.com
 sslproxy.gateway6-gateway-php-login2.prod-v.hikops.com
 sslproxy.gateway6-login.cvs-login.hikops.com
 sslproxy.gateway62.cvdevelopment.hikops.com
@@ -286,7 +283,6 @@ sslproxy.gateway8.cvs-v-login.hikops.com
 sslproxy.gateway8.external-cvs-v.hikops.com
 sslproxy.gateway8.hikops.com
 sslproxy.gateway82-git2.prod-login.hikops.com
-sslproxy.gatewayadminscvs-v.v.hikops.com
 sslproxy.gatewayakamai.cslaves-slave-loginasana.hikops.com
 sslproxy.gatewayclient-login.cvs-login-login.hikops.com
 sslproxy.gatewayclient-login.hikops.com
@@ -299,7 +295,6 @@ sslproxy.gatewayclient.v.hikops.com
 sslproxy.gatewayclient.vinspection.hikops.com
 sslproxy.gatewayclient.vpass-cvs-v.hikops.com
 sslproxy.gatewayclient.vpass-cvs.hikops.com
-sslproxy.gatewayclient.vpass.hikops.com
 sslproxy.gatewayclient2.hikops.com
 sslproxy.gatewaycms.asanacservices-service.hikops.com
 sslproxy.gatewaycms.customercvs.cvs-vstg.hikops.com
@@ -323,6 +318,5 @@ sslproxy.gatewayscmgatewaypassapiserver.hikops.com
 sslproxy.gatewayteam-jenkins.cvs-v.hikops.com
 sslproxy.gatewaywxgateway2.hikops.com
 web-v.sslproxy.gatewayclient-login.cvs-login-login.hikops.com
-www.sslproxy.gateway-login-login.hikops.com
 www.sslproxy.gateway-login.prodkubernetes.hkyum.hikops.com
 www.sslproxy.gateway5-login.prod-v-login.hikops.com
