@@ -778,6 +778,29 @@ def note_source(
         record["source_url"] = url
 
 
+def write_service_sources_report(services_by_target: Dict) -> None:
+    """Publish where each service's bytes came from, for the subscriber inventory.
+
+    Written to a temp path chosen by the caller rather than into the tree: this is
+    run evidence, not a published artifact. The validator folds it into the
+    quality reports, and the inventory reads it from there. Absent or unwritable,
+    the run continues - provenance is enrichment, never a publish gate.
+    """
+    destination = os.environ.get("DNSB_SERVICE_SOURCES")
+    if not destination:
+        return
+    sources = {
+        service_id: str(record["source_url"])
+        for service_id, record in sorted(services_by_target.items())
+        if record.get("source_url")
+    }
+    path = Path(destination)
+    try:
+        atomic_write_text(path, json.dumps(sources, indent=2, sort_keys=True) + "\n")
+    except OSError as e:
+        logger.warning("Could not write service-source report to %s: %s", path, e)
+
+
 def get_output_profile(profile_name: str) -> Dict[str, object]:
     """Return one output profile definition."""
     return OUTPUT_PROFILES[profile_name]
@@ -1739,29 +1762,6 @@ def write_unavailable_sources_report(failures: List[Dict[str, Optional[str]]]) -
         atomic_write_text(path, json.dumps(failures, indent=2, sort_keys=True) + "\n")
     except OSError as e:
         logger.warning("Could not write unavailable-source report to %s: %s", path, e)
-
-
-def write_service_sources_report(services_by_target: Dict) -> None:
-    """Publish where each service's bytes came from, for the subscriber inventory.
-
-    Written to a temp path chosen by the caller rather than into the tree: this is
-    run evidence, not a published artifact. The validator folds it into the
-    quality reports, and the inventory reads it from there. Absent or unwritable,
-    the run continues - provenance is enrichment, never a publish gate.
-    """
-    destination = os.environ.get("DNSB_SERVICE_SOURCES")
-    if not destination:
-        return
-    sources = {
-        service_id: str(record["source_url"])
-        for service_id, record in sorted(services_by_target.items())
-        if record.get("source_url")
-    }
-    path = Path(destination)
-    try:
-        atomic_write_text(path, json.dumps(sources, indent=2, sort_keys=True) + "\n")
-    except OSError as e:
-        logger.warning("Could not write service-source report to %s: %s", path, e)
 
 
 def build_run_summary(
