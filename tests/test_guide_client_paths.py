@@ -76,3 +76,31 @@ def test_every_client_named_in_the_quick_start_has_a_path():
         ("Unbound", "`rpz:`"),
     ):
         assert marker in text, f"{client} lost its instruction ({marker})"
+
+
+def test_the_unbound_section_names_the_module_that_makes_rpz_load():
+    """A default `module-config` has no `respip`, and Unbound exits with a fatal error.
+
+    Measured on 1.22.0: `module-config: "iterator"` plus an `rpz:` clause gives
+    `fatal error: RPZ requires the respip module` and exit status 1. The guide has to
+    name the setting, quote the real error, and put `respip` first.
+    """
+    text = flat()
+    assert "respip" in text, "the Unbound section does not mention the respip module"
+    assert "`respip` goes first" in text, "the guide does not say where respip belongs in module-config"
+    assert "RPZ requires the respip module" in text, "the guide does not quote the failure an operator will see"
+    assert 'module-config: "respip validator iterator"' in text, "the guide has no complete module-config line"
+
+
+def test_the_unbound_section_quotes_the_error_unbound_actually_prints():
+    """The old quote was from another version; a wrong error sends people down the wrong trail."""
+    text = flat()
+    assert "auth_zones could not be setup" in text, "the hosts-as-zone failure is quoted wrongly"
+    assert "Could not setup authority zones" not in text, "the stale 1.2x error text is back"
+    assert "Syntax error, could not parse the RR's type" in text, "the parse failure is no longer quoted"
+
+
+def test_the_unbound_section_says_what_a_wrong_result_means():
+    """NOERROR for a listed name is the silent failure mode; the guide has to name it."""
+    text = flat()
+    assert "the zone never loaded" in text, "the guide does not diagnose a NOERROR answer for a listed name"
