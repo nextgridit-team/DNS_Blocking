@@ -136,3 +136,40 @@ def test_no_generated_readme_emits_the_v5_pihole_screen():
     assert "Update Gravity" in services or "pihole -g" in services, (
         "services/README.md does not say how to apply the list"
     )
+
+
+def test_the_generated_rpz_readme_carries_the_respip_requirement():
+    """The root README links here for RPZ, so this page has to stand on its own.
+
+    It said "reference it from your RPZ configuration or local-zone include path" —
+    which is the configuration that fails at startup on a stock Unbound.
+    """
+    text = (REPO_ROOT / "rpz" / "README.md").read_text(encoding="utf-8")
+    assert "respip" in text, "rpz/README.md never mentions the respip module"
+    assert "respip validator iterator" in text, (
+        "rpz/README.md gives no complete module-config line"
+    )
+    assert "RPZ requires the respip module" in text, (
+        "rpz/README.md does not quote the startup failure an operator will see"
+    )
+    assert "auth_zones could not be setup" in text, (
+        "rpz/README.md does not warn that a hosts list cannot be used as a zonefile"
+    )
+    assert "these files are zones" in text
+
+
+def test_the_generator_rpz_usage_matches_the_committed_readme():
+    """rpz/README.md is regenerated every publish; the usage block is its source."""
+    source = GENERATOR.read_text(encoding="utf-8")
+    start = source.index('"rpz": {')
+    start = source.index('"usage": [', start) + len('"usage": [')
+    end = source.index("],", start)
+    usage = re.findall(r'"((?:[^"\\]|\\.)*)"', source[start:end])
+    usage = [line.replace('\\"', '"') for line in usage]
+    readme_text = (REPO_ROOT / "rpz" / "README.md").read_text(encoding="utf-8")
+    assert any("respip" in line for line in usage), (
+        "the rpz profile's usage block still has no respip step"
+    )
+    for line in usage:
+        if line:
+            assert line in readme_text, f"rpz/README.md is missing a generator line: {line!r}"
