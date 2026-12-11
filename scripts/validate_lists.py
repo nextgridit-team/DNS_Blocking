@@ -270,6 +270,119 @@ def validate_file(path: Path, profile_name: str, profile: Dict[str, object], pol
     return summary, issues
 
 
+def bundle_category_paths(profile: Dict[str, object], bundle: Dict) -> List[Tuple[str, Path]]:
+    """Return the category output files a bundle claims to aggregate."""
+    extension = str(profile["file_extension"])
+    categories_dir = Path(str(profile["categories_dir"]))
+    return [
+        (str(group), categories_dir / f"{group}{extension}")
+        for group in bundle.get("groups") or []
+    ]
+
+
+def check_bundle_composition(
+    profile_name: str, profile: Dict[str, object]
+) -> Tuple[List[Dict], List[Dict]]:
+    """Require every advertised aggregate to be exactly the union of its categories.
+
+    A recommended bundle (``services/recommended/home_safe.txt`` and friends) is
+    the URL the README tells a subscriber to fetch, so it is a promise about which
+    categories it covers. The generator builds it as a union of the per-category
+    sets, and no other check looks at the result: per-file validation covers
+    service and category files, drift compares each of those against its own
+    previous version, and the aggregate could disagree with its own members in
+    either direction without any per-file check noticing.
+
+    Comparing the published bytes against the union of the published categories is
+    exact rather than heuristic - names that a category published but the
+    aggregate dropped, and names in the aggregate that no claimed category
+    contains, are both defects in the bytes a subscriber actually loads.
+    """
+    summaries: List[Dict] = []
+    issues: List[Dict] = []
+    bundles_raw = profile.get("recommended_bundles")
+    bundles: List[Dict] = bundles_raw if isinstance(bundles_raw, list) else []
+    recommended_dir = profile.get("recommended_dir")
+    if not bundles or not recommended_dir:
+        # A profile that advertises no aggregates makes no promise to check.
+        return summaries, issues
+    extension = str(profile["file_extension"])
+    recommended_dir = Path(str(recommended_dir))
+
+    for bundle in bundles:
+        bundle_id = bundle["bundle_id"]
+        bundle_path = recommended_dir / f"{bundle_id}{extension}"
+        if not bundle_path.exists():
+            # Nothing is advertised under this name; publishing failures and the
+            # inventory own that, not this check.
+            continue
+
+        bundle_text = bundle_path.read_text(encoding="utf-8")
+        bundle_names, _ = parse_domains_for_profile(profile, bundle_text)
+        published = set(bundle_names)
+        union: set = set()
+        category_counts: Dict[str, Optional[int]] = {}
+        members: Dict[str, List[str]] = {}
+
+        for group, category_path in bundle_category_paths(profile, bundle):
+            if not category_path.exists():
+                category_counts[group] = None
+                issues.append(
+                    build_issue(
+                        f"aggregate '{bundle_id}' claims category '{group}' "
+                        f"but {category_path.name} is missing",
+                        profile_name,
+                        path=bundle_path,
+                        group=group,
+                    )
+                )
+                continue
+            category_names, _ = parse_domains_for_profile(
+                profile, category_path.read_text(encoding="utf-8")
+            )
+            members[group] = category_names
+            category_counts[group] = len(category_names)
+            union.update(category_names)
+
+        for group, category_names in members.items():
+            dropped = [name for name in category_names if name not in published]
+            if dropped:
+                issues.append(
+                    build_issue(
+                        f"aggregate '{bundle_id}' dropped {len(dropped)} name(s) "
+                        f"published under category '{group}'",
+                        profile_name,
+                        path=bundle_path,
+                        group=group,
+                    )
+                )
+
+        unexpected = sorted(published - union)
+        if unexpected:
+            issues.append(
+                build_issue(
+                    f"aggregate '{bundle_id}' carries {len(unexpected)} name(s) "
+                    "no claimed category publishes",
+                    profile_name,
+                    path=bundle_path,
+                )
+            )
+
+        summaries.append(
+            {
+                "bundle": bundle_id,
+                "path": str(bundle_path),
+                "profile": profile_name,
+                "domain_count": len(published),
+                "union_count": len(union),
+                "category_counts": category_counts,
+                "matches_union": published == union and None not in category_counts.values(),
+            }
+        )
+
+    return summaries, issues
+
+
 def load_unavailable_sources() -> Dict[str, Dict]:
     """Read the optional-source outages the generator recorded for this run."""
     location = os.environ.get("DNSB_UNAVAILABLE_SOURCES")
@@ -356,6 +469,9 @@ def validate_profile(profile_name: str, policies: Dict) -> Tuple[Dict, List[Dict
         file_summaries.append(summary)
         issues.extend(file_issues)
 
+    aggregate_summaries, aggregate_issues = check_bundle_composition(profile_name, profile)
+    issues.extend(aggregate_issues)
+
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "profile": profile_name,
@@ -363,10 +479,12 @@ def validate_profile(profile_name: str, policies: Dict) -> Tuple[Dict, List[Dict
         "unavailable_sources": sorted(unavailable.values(), key=lambda item: item["service"]),
         "summary": {
             "files_checked": len(file_summaries),
+            "aggregates_checked": len(aggregate_summaries),
             "issues": len(issues),
             "total_domains": sum(item["domain_count"] for item in file_summaries),
         },
         "files": file_summaries,
+        "aggregates": aggregate_summaries,
         "issues": issues,
     }
     write_report(profile["quality_report_path"], report)
