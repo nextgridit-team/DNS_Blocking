@@ -226,6 +226,31 @@ You do not have to do anything after the first subscription.
 - **If a build ever misbehaves**, roll back with the pinned-URL method below —
   the previous build stays downloadable forever.
 
+### When One Feed Stops Updating
+
+Builds can outlive their sources. If one upstream source goes away, the publisher
+keeps the last good bytes for that file rather than publishing an empty list or
+deleting the URL — your subscription keeps serving a known-good copy, and the file
+simply stops changing. That is deliberate: a stale list blocks what it blocked
+yesterday, which is safer than a file that suddenly matches nothing.
+
+Two consequences worth knowing:
+
+- **The repo badge moving does not mean your file moved.** The badge is the newest
+  build; a per-source file has its own `Generated:` line. Compare *your* file's
+  line with the date to see whether that feed is still advancing.
+- **A frozen feed is visible, not silent.** The repository publishes a per-feed
+  status page (`FEED_STATUS.md`) and a machine-readable inventory
+  (`feed_inventory.json`) naming each file's freshness and whether it is
+  `published`, `retained` (last known good), or `missing`. The publisher's own
+  checks go red once a retained feed passes its retention limit — 30 days — so a
+  source that disappears is reported rather than quietly served forever.
+
+If your file's `Generated:` line stops advancing while others keep moving, read the
+status page before debugging your client: your subscription is probably fine and the
+upstream is not. Switching to a different source is a repo-side change, not
+something you have to do in your resolver.
+
 ## Stable URLs And Rollback
 
 Two shapes, one tree:
