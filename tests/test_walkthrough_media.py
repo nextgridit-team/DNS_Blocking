@@ -154,3 +154,16 @@ def test_the_readme_says_the_recorded_header_wording_is_a_snapshot():
     assert "`# Format: Hosts file" in flat, "the note must quote the shape of the header line"
     assert "snapshot" in flat, "the README does not say the recorded header is a snapshot"
     assert "reworded" in flat, "the README does not warn that the wording can change"
+
+
+def test_the_diagram_speaks_for_every_client_it_lists():
+    """The diagram names Pi-hole, AdGuard Home and Unbound, so no step may assume one.
+
+    It used to say "remove the URL, run gravity once" — gravity is a Pi-hole command,
+    and a reader running Unbound would look for a control that does not exist.
+    """
+    svg = DIAGRAM.read_text(encoding="utf-8")
+    text = " ".join(re.findall(r">([^<>]+)<", svg)).lower()
+    for word in ("gravity", "pihole -g", "addlist", "adlist"):
+        assert word not in text, f"the diagram assumes one client's tooling: {word!r}"
+    assert "refresh the client" in text, "the diagram does not say what a rollback needs from the client"
