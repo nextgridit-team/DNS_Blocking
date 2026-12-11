@@ -393,6 +393,10 @@
       "purpose": "fails when published outputs stop ageing out"
     },
     {
+      "path": "scripts/verify_published_load.py",
+      "purpose": "loads the published feeds into a real resolver"
+    },
+    {
       "path": "scripts/source_policies.json",
       "purpose": "shared-infrastructure and noisy-match policy"
     }
