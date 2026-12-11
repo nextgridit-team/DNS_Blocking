@@ -85,8 +85,16 @@ For the 2026-12-08 build, the published files read:
 ```
 # Home Safe
 # Generated: 2026-12-08 01:50:23 UTC
-# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+# Format: Hosts file (0.0.0.0 domain.com) - exact-name match; subdomains only where listed
 ```
+
+Read that third line carefully, because it decides what you have to test. A
+hosts entry blocks the name it names: with `0.0.0.0 example.com` in the file,
+your resolver answers `0.0.0.0` for `example.com` and still resolves
+`www.example.com` through its upstream. Domains in these layers are listed with
+the subdomains their sources provide, so the coverage is broad, but it is a list
+of names, not a wildcard. If you need wildcard coverage of a whole domain, take
+an RPZ file instead: those are generated with `*.domain CNAME .` records.
 
 `Home Safe` = 917,559 entries, `Security` = 709,696 exact hostnames,
 `Security RPZ` = 709,696 RPZ records. Counts move a little every day; yours
