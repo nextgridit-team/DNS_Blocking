@@ -20,9 +20,21 @@ everything the zones do not answer to that same dnsmasq, which is how a
 subscriber's resolver is simulated without touching a real one: the dnsmasq
 must stay up for both phases.
 
-Sampled on purpose: loading all the hosts files would mean tens of millions of
-lines. The aggregate feeds plus the first file of every directory are loaded,
-and the count that was skipped is reported rather than hidden.
+Two coverage modes, because they answer different questions:
+
+* ``--hosts-per-dir N`` (default 1) samples -- the aggregate feeds plus N files
+  per directory. That is the cheap smoke test, and the skipped count is reported
+  rather than hidden.
+* ``--all-aggregate`` loads every file a subscriber can actually subscribe to:
+  everything in ``services/recommended/`` and ``services/categories/``. The
+  thousands of files under ``services/*/lists/`` are per-source lists that are
+  folded into those aggregates, so sampling them proves nothing about what a
+  subscriber downloads.
+* ``--per-file`` is the attributable form of that: each aggregate is loaded
+  into its own dnsmasq, so a name that comes back blocked can only have come
+  from that file. The aggregates overlap heavily (the recommended profiles
+  contain most category entries), so loading them together and querying a
+  popular name proves that *one* copy loaded, not thirty-three.
 
 Exit status: 0 every loaded feed answered as advertised, 1 at least one did
 not, 2 a backend was unavailable (never reported as a pass).
@@ -110,6 +122,21 @@ def _sampled_hosts(limit_per_dir: int) -> List[Path]:
     return picked
 
 
+def _aggregate_hosts() -> List[Path]:
+    """Every hosts file a subscriber can subscribe to.
+
+    ``services/recommended/*.txt`` and ``services/categories/*.txt`` are the
+    published subscription surface; ``services/*/lists/`` holds the per-source
+    inputs those aggregates are built from.
+    """
+    picked: List[Path] = []
+    for directory in (REPO_ROOT / "services" / "recommended",
+                      REPO_ROOT / "services" / "categories"):
+        if directory.is_dir():
+            picked.extend(sorted(directory.glob("*.txt")))
+    return picked
+
+
 def _rpz_files() -> List[Path]:
     return sorted(p for p in (REPO_ROOT / "rpz").rglob("*.rpz"))
 
@@ -134,10 +161,39 @@ def start_stub(files: Sequence[Path]) -> Tuple[Optional[subprocess.Popen], Optio
     return proc, port
 
 
+def _hosts_owners(path: Path) -> List[str]:
+    owners: List[str] = []
+    with path.open(encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            stripped = line.strip()
+            if not stripped or stripped[0] == "#":
+                continue
+            fields = stripped.split()
+            if len(fields) == 2 and fields[0] == "0.0.0.0":
+                owners.append(fields[1].rstrip("."))
+    return owners
+
+
 def check_hosts(port: int, files: Sequence[Path]) -> Dict[str, Any]:
+    """Query each loaded file for a name only that file can be blocking.
+
+    All the aggregates share their top entries, so querying the first line of
+    every file tests the same name N times and proves only that one entry
+    loaded. A name that appears in exactly one loaded file is the only query
+    that shows *that file* reached the resolver; when a file has no such name
+    the report says so instead of quietly counting a shared name as coverage.
+    """
     results: Dict[str, Any] = {"port": port, "feeds": []}
+    seen: Dict[str, int] = {}
+    owners_by_file: Dict[Path, List[str]] = {}
     for path in files:
-        blocked = _first_entry(path, "0.0.0.0")
+        owners = _hosts_owners(path)
+        owners_by_file[path] = owners
+        for owner in set(owners):
+            seen[owner] = seen.get(owner, 0) + 1
+    for path in files:
+        unique = next((o for o in owners_by_file[path] if seen.get(o) == 1), None)
+        blocked = unique or _first_entry(path, "0.0.0.0")
         if blocked is None:
             results["feeds"].append({"path": str(path.relative_to(REPO_ROOT)),
                                      "verdict": "no entries"})
@@ -147,6 +203,7 @@ def check_hosts(port: int, files: Sequence[Path]) -> Dict[str, Any]:
         entry = {
             "path": str(path.relative_to(REPO_ROOT)),
             "blocked_name": blocked,
+            "name_is_unique_to_file": unique is not None,
             "exact": exact["answers"],
             "subdomain": sub["answers"],
         }
@@ -224,8 +281,21 @@ def check_rpz(files: Sequence[Path], scratch: Path, stub_port: int) -> Dict[str,
             time.sleep(0.5)
         results["unrelated"] = _dig(port, UNRELATED)["answers"]
         results["zone_loaded"] = _dig(port, UNRELATED)["status"] == "NOERROR"
+        owners_by_file = {path: _owners(path) for path in files}
+        zone_count: Dict[str, int] = {}
+        for path, (first, wildcards) in owners_by_file.items():
+            for name in ({first} if first else set()) | wildcards:
+                zone_count[name] = zone_count.get(name, 0) + 1
         for path in files:
-            blocked, wildcards = _owners(path)
+            blocked, wildcards = owners_by_file[path]
+            shared = blocked is not None and zone_count.get(blocked, 0) > 1
+            if shared:
+                # Every zone carries the same popular names, so the first owner
+                # does not prove *this* zone loaded. Fall back to a name only
+                # this zone blocks; if there is none, say so in the report.
+                unique = [n for n in sorted(wildcards) if zone_count.get(n) == 1]
+                if unique:
+                    blocked, shared = unique[0], False
             if blocked is None:
                 results["feeds"].append({"path": str(path.relative_to(REPO_ROOT)),
                                          "verdict": "no entries"})
@@ -235,6 +305,7 @@ def check_rpz(files: Sequence[Path], scratch: Path, stub_port: int) -> Dict[str,
             entry = {
                 "path": str(path.relative_to(REPO_ROOT)),
                 "blocked_name": blocked,
+                "name_is_unique_to_zone": not shared,
                 "exact_status": exact["status"],
                 "subdomain_status": sub["status"],
                 "subdomain_answers": sub["answers"],
@@ -264,15 +335,25 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--hosts-per-dir", type=int, default=1,
                         help="hosts files to load per directory (default 1)")
+    parser.add_argument("--all-aggregate", action="store_true",
+                        help="load every subscribed aggregate file "
+                             "(services/recommended/*.txt + services/categories/*.txt)")
+    parser.add_argument("--per-file", action="store_true",
+                        help="load each aggregate in its own resolver, so a hit is "
+                             "attributable to that file (implies --all-aggregate)")
     parser.add_argument("--keep", action="store_true",
                         help="keep the scratch directory for inspection")
     args = parser.parse_args(argv)
 
-    hosts_files = _sampled_hosts(args.hosts_per_dir)
+    all_aggregate = args.all_aggregate or args.per_file
+    hosts_files = _aggregate_hosts() if all_aggregate else _sampled_hosts(args.hosts_per_dir)
     rpz_files = _rpz_files()
     total_hosts = len(list((REPO_ROOT / "services").rglob("*.txt")))
     scratch = Path(tempfile.mkdtemp(prefix="dnsb-published-load-"))
     report: Dict[str, Any] = {
+        "hosts_mode": ("per-file" if args.per_file
+                       else "all-aggregate" if args.all_aggregate
+                       else f"per-dir:{args.hosts_per_dir}"),
         "hosts_sampled": len(hosts_files),
         "hosts_total": total_hosts,
         "rpz_sampled": len(rpz_files),
@@ -283,6 +364,43 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if stub is None or stub_port is None:
             report["hosts"] = {"skipped": "dnsmasq not installed"}
             report["rpz"] = {"skipped": "no stub upstream to forward to"}
+        elif args.per_file:
+            # One resolver per file: a blocked name then proves this file loaded,
+            # because no other file is in the resolver.
+            report["hosts"] = {"feeds": [], "per_file": True, "unrelated": []}
+            for path in hosts_files:
+                own, own_port = start_stub([path])
+                if own is None or own_port is None:
+                    report["hosts"]["feeds"].append(
+                        {"path": str(path.relative_to(REPO_ROOT)),
+                         "verdict": "resolver unavailable"})
+                    continue
+                try:
+                    report["hosts"]["feeds"].append(
+                        check_hosts(own_port, [path])["feeds"][0])
+                    if not report["hosts"]["unrelated"]:
+                        report["hosts"]["unrelated"] = _dig(own_port, UNRELATED)["answers"]
+                finally:
+                    own.terminate()
+                    try:
+                        own.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        own.kill()
+            # Same attribution problem one level down: all seventeen zones in
+            # one resolver means a name in several zones proves only one copy
+            # loaded. One container per zone makes each hit attributable.
+            report["rpz"] = {"feeds": [], "per_file": True, "zone_loaded": True}
+            for index, path in enumerate(rpz_files):
+                one = check_rpz([path], scratch / ("one-%d" % index), stub_port)
+                if "feeds" not in one:
+                    report["rpz"]["feeds"].append(
+                        {"path": str(path.relative_to(REPO_ROOT)),
+                         "verdict": one.get("skipped", "resolver unavailable")})
+                    continue
+                report["rpz"]["feeds"].extend(one["feeds"])
+                report["rpz"]["zone_loaded"] = (report["rpz"]["zone_loaded"]
+                                                and one.get("zone_loaded", False))
+                report["rpz"].setdefault("unrelated", one.get("unrelated", []))
         else:
             report["hosts"] = check_hosts(stub_port, hosts_files)
             report["rpz"] = check_rpz(rpz_files, scratch, stub_port)
