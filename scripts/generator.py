@@ -1446,10 +1446,11 @@ def atomic_write_text(path: Path, content: str) -> None:
     """Write ``content`` to ``path`` without ever destroying the previous file.
 
     The content is rendered to a sibling temporary file and then swapped in with
-    ``os.replace``, which is atomic on POSIX. If rendering fails, the previous
-    file is left untouched.
+    ``os.replace``, which is atomic on POSIX. A published feed is fetched straight
+    from the repository, so a writer that truncates in place serves a half-written
+    list for as long as the write takes, and forever if the run is killed midway.
     """
-    ensure_dir(path.parent)
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp")
     try:
         tmp_path.write_text(content, encoding="utf-8")
@@ -2208,7 +2209,7 @@ def build_profile_readme(
     lines.append("- Exact-host security and RPZ layers are more aggressive than the standard services layer")
     lines.append("- Source feeds change over time, so entry counts will drift\n")
 
-    readme_path.write_text("\n".join(lines), encoding="utf-8")
+    atomic_write_text(readme_path, "\n".join(lines))
     logger.info("README written to %s", readme_path)
 
 

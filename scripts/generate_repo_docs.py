@@ -17,10 +17,12 @@ generator would write.
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -787,6 +789,24 @@ def generate(root: Path) -> Dict[str, str]:
     }
 
 
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` without ever destroying the previous file.
+
+    The content is rendered to a sibling temporary file and then swapped in with
+    ``os.replace``, which is atomic on POSIX. A published feed is fetched straight
+    from the repository, so a writer that truncates in place serves a half-written
+    list for as long as the write takes, and forever if the run is killed midway.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -824,9 +844,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     for relative, content in documents.items():
         path = root / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("w", encoding="utf-8") as handle:
-            handle.write(content)
+        atomic_write_text(path, content)
         print(f"wrote {relative} ({len(content)} bytes)")
     return 0
 
