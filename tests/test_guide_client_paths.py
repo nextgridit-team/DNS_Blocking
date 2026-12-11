@@ -145,3 +145,35 @@ def test_frozen_feed_status_files_are_named_without_a_dead_link():
     assert "FEED_STATUS.md" in text
     assert "](FEED_STATUS.md)" not in text, "the guide links a status file that may not be on main yet"
     assert "](feed_inventory.json)" not in text, "the guide links an inventory that may not be on main yet"
+
+
+def test_the_guide_names_every_feed_outcome_an_operator_will_meet():
+    """The tracker asks for fresh, retained, quarantined and retired to be distinguished.
+
+    An operator reading a support thread or the status page meets words the inventory
+    does not use as statuses, so the guide has to map them.
+    """
+    text = flat().lower()
+    for outcome in ("**fresh**", "**retained**", "**quarantined**", "**retired**"):
+        assert outcome in text, f"the guide never names the {outcome.strip('*')} outcome"
+
+
+def test_the_guide_does_not_confuse_a_retained_feed_with_a_refused_build():
+    """These are the two states a subscriber can be in, and they behave differently.
+
+    Retained: that one file keeps its last good bytes and keeps serving. Quarantined:
+    nothing is published at all, so every URL keeps serving the previous build.
+    """
+    text = flat()
+    assert "no new build appears at all" in text, (
+        "the guide does not say that a quarantined build publishes nothing"
+    )
+    assert "last good bytes" in text and "whole build was" in text
+    assert "410" in text, "the guide does not name the permanent-4xx case that looks retained"
+
+
+def test_the_guide_lists_all_four_inventory_statuses():
+    """A partial list invites the reader to treat 'unreported' as 'fresh'."""
+    text = flat()
+    for status in ("`published`", "`retained`", "`missing`", "`unreported`"):
+        assert status in text, f"the guide never names the inventory status {status}"
