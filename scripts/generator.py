@@ -2026,7 +2026,48 @@ def generate_recommended_bundles(
     comment_prefix = ";" if profile["format"] == "rpz" else "#"
 
     for bundle in bundles:
-        selected_groups = [group for group in bundle["groups"] if group in category_domains]
+        configured_groups = list(bundle["groups"])
+        selected_groups = [
+            group for group in configured_groups if category_domains.get(group)
+        ]
+        # A configured category that produced no domains this run is only a
+        # regression if the category is one the product already publishes. A
+        # group with no source yet, or a bundle exercised over a partial tree,
+        # has nothing to lose; a category that shipped last run and cannot be
+        # rebuilt this run means every source behind it went away at once, and
+        # the aggregate would silently narrow.
+        previously_published = {
+            path.stem for path in profile["categories_dir"].glob(f"*{extension}")
+        }
+        missing_groups = [
+            group
+            for group in configured_groups
+            if group not in selected_groups and group in previously_published
+        ]
+        if missing_groups:
+            # An aggregate is a promise about which categories it covers. The
+            # union used to drop a missing category without a trace: the bundle
+            # still published, its ``Included categories`` header was simply
+            # shorter, and nothing in the run, the report or the README said an
+            # entire category had gone missing. Subscribers of the most
+            # advertised URLs in the repo lost that coverage with every check
+            # green.
+            #
+            # Recording it as a write failure makes the caller refuse to publish
+            # (the previous bundle stays on disk, and the prune that would have
+            # deleted it is skipped), which is the same treatment the per-feed
+            # drift and empty-source gates get. Deleting the stale category file
+            # is how an operator retires a category for good.
+            message = (
+                f"{profile['recommended_dir'] / (bundle['bundle_id'] + extension)}: "
+                f"categories published last run produced no domains: "
+                f"{', '.join(missing_groups)}"
+            )
+            logger.error("%s", message)
+            if write_failures is None:
+                raise RuntimeError(message)
+            write_failures.append(message)
+            continue
         if not selected_groups:
             continue
 
