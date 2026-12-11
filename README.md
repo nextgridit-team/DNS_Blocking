@@ -242,9 +242,23 @@ Two consequences worth knowing:
 - **A frozen feed is visible, not silent.** The repository publishes a per-feed
   status page (`FEED_STATUS.md`) and a machine-readable inventory
   (`feed_inventory.json`) naming each file's freshness and whether it is
-  `published`, `retained` (last known good), or `missing`. The publisher's own
+  `published`, `retained` (last known good), `missing`, or `unreported`. The publisher's own
   checks go red once a retained feed passes its retention limit — 30 days — so a
   source that disappears is reported rather than quietly served forever.
+
+Four things can happen to a feed on a given build, and they look different from the
+subscriber's side:
+
+| What happened | How you see it |
+|---------------|----------------|
+| **Fresh** | the file's `Generated:` line advanced; the inventory calls it `published` |
+| **Retained** | the upstream could not be read or returned nothing usable; your file keeps its last good bytes and its old `Generated:` line, and the inventory calls it `retained` with the reason |
+| **Quarantined** | the upstream *was* read but the result failed a gate; **no new build appears at all** — no file's stamp moves and the scheduled run goes red instead of committing, so your pinned URL still serves the previous build |
+| **Retired** | the endpoint itself is gone (a permanent `410 Gone`, for example). It looks retained from your side, and only the provider can restore it |
+
+Retained and quarantined are the two that matter to you: a retained feed is still
+serving correct, working content, while a quarantined one means the whole build was
+refused — neither one breaks your pinned URL.
 
 If your file's `Generated:` line stops advancing while others keep moving, read the
 status page before debugging your client: your subscription is probably fine and the
