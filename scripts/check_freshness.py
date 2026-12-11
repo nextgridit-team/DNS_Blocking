@@ -16,9 +16,25 @@ from pathlib import Path
 from typing import Iterable, List, Optional, Sequence, Tuple
 
 
-#: Trees the daily publisher owns, plus the hardening trees. Every file in them
-#: is written by a generator that stamps a ``Generated:`` header.
-DEFAULT_PATHS: Tuple[str, ...] = ("services", "security", "rpz")
+#: Trees that a scheduled generator owns and stamps with a ``Generated:`` header.
+#:
+#: The hardening layer is listed as its two leaf trees, not as ``hardening``:
+#: ``hardening/lists`` is written by ``update_twisted.yml`` (Sun/Tue/Thu/Sat
+#: 04:00) while ``hardening/active_impersonation`` is written by
+#: ``update_active_impersonation.yml`` (daily 05:30). Checking the parent would
+#: take the newest stamp in either tree, so a daily active-impersonation stamp
+#: would mask a twisted run that stopped days ago.
+#:
+#: ``tunneling/`` is deliberately absent: none of its 7,000+ files carry a
+#: ``Generated:`` header, it is curated rather than published on a schedule, and
+#: adding it here would fail the gate permanently.
+DEFAULT_PATHS: Tuple[str, ...] = (
+    "services",
+    "security",
+    "rpz",
+    "hardening/lists",
+    "hardening/active_impersonation",
+)
 
 #: ``# Generated: ...``, ``; Generated: ...`` and ``**Generated:** ...`` are all
 #: in use. The value is either the generator's UTC stamp or an ISO 8601 stamp.
@@ -86,55 +102,73 @@ def check_paths(
     paths: Sequence[str],
     max_age_days: float,
     now: Optional[datetime] = None,
+    detailed: bool = False,
 ) -> Tuple[bool, List[str]]:
     """Return (fresh, messages) for the given trees.
 
     A missing tree, a tree with no ``Generated:`` header, or a newest header
     older than ``max_age_days`` is a failure: each one means the publisher that
     owns that tree has stopped writing.
+
+    With ``detailed`` the messages are ``(ok, message)`` pairs, so a summary can
+    label each tree instead of repeating one global verdict on every line.
     """
     reference = now or datetime.now(timezone.utc)
     if reference.tzinfo is None:
         reference = reference.replace(tzinfo=timezone.utc)
     limit = max_age_days * 86400
-    messages: List[str] = []
-    fresh = True
+    records: List[Tuple[bool, str]] = []
 
     for raw in paths:
         root = Path(raw)
         if not root.exists():
-            messages.append(f"{root}: path does not exist")
-            fresh = False
+            records.append((False, f"{root}: path does not exist"))
             continue
 
         newest, newest_path = newest_generated(root)
         if newest is None:
-            messages.append(f"{root}: no 'Generated:' header found")
-            fresh = False
+            records.append((False, f"{root}: no 'Generated:' header found"))
             continue
 
         age_seconds = (reference - newest).total_seconds()
         age_days = age_seconds / 86400
         if age_seconds > limit:
-            messages.append(
+            records.append((
+                False,
                 f"{newest_path}: newest 'Generated:' header is {age_days:.1f} days old "
-                f"({newest.isoformat()}), older than the {max_age_days:g}-day limit"
-            )
-            fresh = False
+                f"({newest.isoformat()}), older than the {max_age_days:g}-day limit",
+            ))
         else:
-            messages.append(
+            records.append((
+                True,
                 f"{newest_path}: newest 'Generated:' header is {age_days:.1f} days old "
-                f"({newest.isoformat()}) — within the {max_age_days:g}-day limit"
-            )
+                f"({newest.isoformat()}) — within the {max_age_days:g}-day limit",
+            ))
 
-    return fresh, messages
+    fresh = all(ok for ok, _ in records)
+    if detailed:
+        return fresh, records  # type: ignore[return-value]
+    return fresh, [message for _, message in records]
 
 
-def render_summary(fresh: bool, messages: Sequence[str], max_age_days: float) -> str:
-    """Render the gate result as markdown for a CI job summary."""
+def render_summary(
+    fresh: bool,
+    messages: Sequence[object],
+    max_age_days: float,
+) -> str:
+    """Render the gate result as markdown for a CI job summary.
+
+    Each line carries its own verdict: with several trees checked, a summary
+    that stamped every line ``STALE`` because one tree was old sent the reader
+    looking at the wrong tree.
+    """
     lines = ["## Output freshness", ""]
-    for message in messages:
-        lines.append(f"- {'OK' if fresh else 'STALE'}: {message}")
+    for entry in messages:
+        if isinstance(entry, tuple):
+            ok, message = entry
+        else:
+            ok, message = fresh, str(entry)
+        lines.append(f"- {'OK' if ok else 'STALE'}: {message}")
     lines.append("")
     if fresh:
         lines.append(f"Newest published output is within the {max_age_days:g}-day limit.")
@@ -177,9 +211,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"Invalid --now value: {args.now}", file=sys.stderr)
             return 2
 
-    fresh, messages = check_paths(args.paths or list(DEFAULT_PATHS), args.max_age_days, now)
-    for message in messages:
-        print(("OK: " if fresh else "STALE: ") + message)
+    fresh, messages = check_paths(
+        args.paths or list(DEFAULT_PATHS), args.max_age_days, now, detailed=True
+    )
+    for ok, message in messages:
+        print(("OK: " if ok else "STALE: ") + message)
     if args.output:
         with open(args.output, "a", encoding="utf-8") as handle:
             handle.write(render_summary(fresh, messages, args.max_age_days) + "\n")

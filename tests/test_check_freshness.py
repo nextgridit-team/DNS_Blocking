@@ -104,4 +104,66 @@ def test_cli_exit_codes_and_summary_output(tmp_path, capsys):
 
 
 def test_default_paths_are_the_published_trees():
-    assert check_freshness.DEFAULT_PATHS == ("services", "security", "rpz")
+    assert check_freshness.DEFAULT_PATHS == (
+        "services",
+        "security",
+        "rpz",
+        "hardening/lists",
+        "hardening/active_impersonation",
+    )
+
+
+def test_default_paths_exclude_trees_that_carry_no_stamp():
+    # tunneling/ ships 7,000+ curated files with no Generated: header; adding it
+    # would fail the gate forever.
+    assert not any("tunneling" in path for path in check_freshness.DEFAULT_PATHS)
+
+
+def test_every_default_tree_exists_and_is_stamped_in_this_repo():
+    for relative in check_freshness.DEFAULT_PATHS:
+        root = REPO_ROOT / relative
+        assert root.is_dir(), f"{relative} is in DEFAULT_PATHS but is not shipped"
+        newest, _path = check_freshness.newest_generated(root)
+        assert newest is not None, f"{relative} is monitored but carries no 'Generated:' header"
+
+
+def test_broken_twisted_run_is_not_masked_by_the_daily_active_impersonation_stamp(tmp_path):
+    # update_twisted.yml runs Sun/Tue/Thu/Sat; update_active_impersonation.yml runs
+    # daily. Checking the parent `hardening/` takes the newest stamp in either
+    # tree, so eight days of dead twisted runs hid behind a stamp from this morning.
+    write_list(tmp_path, "hardening/lists/brand_impersonation/adobe.txt", "# Generated: 2026-11-28 04:00:00 UTC")
+    write_list(
+        tmp_path,
+        "hardening/active_impersonation/README.md",
+        "**Generated:** 2026-12-06T05:30:00+00:00",
+    )
+
+    fresh_masked, _ = check_freshness.check_paths([str(tmp_path / "hardening")], 3, now=NOW)
+    fresh_leaf, messages = check_freshness.check_paths(
+        [str(tmp_path / "hardening/lists"), str(tmp_path / "hardening/active_impersonation")],
+        3,
+        now=NOW,
+    )
+
+    assert fresh_masked is True, "the parent tree is fresh only because of the daily stamp"
+    assert fresh_leaf is False
+    assert "adobe.txt" in messages[0]
+    assert "within the 3-day limit" in messages[1]
+
+
+def test_summary_labels_each_tree_separately(tmp_path):
+    stale = tmp_path / "stale"
+    fresh = tmp_path / "fresh"
+    write_list(stale, "threatfox.txt", "# Generated: 2026-10-21 07:24:52 UTC")
+    write_list(fresh, "adobe.txt", "# Generated: 2026-12-06 02:00:00 UTC")
+
+    ok, messages = check_freshness.check_paths(
+        [str(stale), str(fresh)], 3, now=NOW, detailed=True
+    )
+    summary = check_freshness.render_summary(ok, messages, 3)
+
+    stale_lines = [line for line in summary.splitlines() if line.startswith("- STALE:")]
+    ok_lines = [line for line in summary.splitlines() if line.startswith("- OK:")]
+    assert ok is False
+    assert len(stale_lines) == 1 and "threatfox.txt" in stale_lines[0]
+    assert len(ok_lines) == 1 and "adobe.txt" in ok_lines[0]
