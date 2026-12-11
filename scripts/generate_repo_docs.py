@@ -129,10 +129,15 @@ PROFILE_LAYER: Dict[str, str] = {
     "security_rpz": "rpz",
 }
 
+#: Documents an LLM or directory reader is sent to. Only files that exist are
+#: published, so an entry here is safe before its doc lands - but the generated
+#: files are compared byte-for-byte in CI, so adding an entry and the doc that
+#: satisfies it must land together.
 PROFILE_DOCUMENTS: Tuple[str, ...] = (
     "README.md",
     "PUBLISHING_POLICY.md",
     "FEED_STATUS.md",
+    "DNS_Bypass.md",
     "services/README.md",
     "security/README.md",
     "rpz/README.md",

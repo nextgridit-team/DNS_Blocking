@@ -204,3 +204,18 @@ def test_missing_quality_report_degrades_instead_of_crashing(tmp_path):
     index = json.loads(documents["repo-index.json"])
     assert index["layers"]["rpz"]["counts"]["domains"] is None
     assert "n/a" in documents["llms.txt"]
+
+
+def test_every_top_level_doc_is_indexed():
+    """A doc nobody indexes is a doc an LLM reader never finds.
+
+    `DNS_Bypass.md` is linked from the README's Related Docs and was absent from
+    `key_docs` in all three generated files, so the machine-readable surface
+    described the repo without it. This pins the direction the other test does
+    not: every top-level markdown file must be inside the index.
+    """
+    index = generate_repo_docs.build_index(REPO_ROOT)
+    indexed = set(index["key_docs"])
+    top_level = {path.name for path in REPO_ROOT.glob("*.md")}
+    missing = sorted(top_level - indexed)
+    assert not missing, f"top-level docs are not in key_docs: {missing}"
