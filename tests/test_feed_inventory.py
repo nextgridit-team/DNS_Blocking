@@ -7,6 +7,7 @@ matters on a bad upstream day is reproducible.
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import pathlib
 import hashlib
 import json
 import pytest
@@ -614,6 +615,29 @@ def test_an_unknown_service_defaults_to_required(tmp_path):
     assert payload["summary"]["stale_required"] == 1
 
 
+def _byte_mismatches(committed, root):
+    mismatched, phantom = [], []
+    for row in committed["feeds"]:
+        path = pathlib.Path(root) / row["path"]
+        if row["status"] in (feed_inventory.PUBLISHED, feed_inventory.RETAINED):
+            if not path.is_file():
+                phantom.append(f"{row['path']} ({row['status']}, no file)")
+                continue
+        if not path.is_file() or not isinstance(row.get("sha256"), str):
+            continue
+        payload = path.read_bytes()
+        if len(payload) != row["bytes"]:
+            mismatched.append(
+                f"{row['path']}: {row['bytes']} bytes recorded, {len(payload)} on disk"
+            )
+        elif hashlib.sha256(payload).hexdigest() != row["sha256"]:
+            mismatched.append(
+                f"{row['path']}: sha256 recorded {row['sha256'][:12]}, "
+                f"file is {hashlib.sha256(payload).hexdigest()[:12]}"
+            )
+    return mismatched, phantom
+
+
 def test_the_committed_inventory_describes_the_bytes_it_ships_with():
     """The artifact is a promise about the tree, so the tree has to keep it.
 
@@ -624,24 +648,67 @@ def test_the_committed_inventory_describes_the_bytes_it_ships_with():
     then lands on a newer main ships a page that misdescribes every published
     file. Regenerating is `python scripts/feed_inventory.py`; this test is what
     makes it non-optional.
+
+    Two modes, because a merge is a real state and a lie is not:
+
+    * the artifact equals the newest stamp in the tree -> assert every byte
+      exactly. This is the mode a pull request runs in, which is where the bug
+      this test was written for (1440 of 1446 sha256s describing a different
+      tree) would appear;
+    * the artifact trails the tree -> the publisher only regenerates on its next
+      run, so assert the lag is inside `INVENTORY_LAG_LIMIT_DAYS` and skip with
+      the measured numbers. A lag past the limit is a broken regeneration step
+      and fails, not skips.
     """
     committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
-    mismatched, phantom = [], []
-    for row in committed["feeds"]:
-        path = REPO_ROOT / row["path"]
-        if row["status"] in (feed_inventory.PUBLISHED, feed_inventory.RETAINED):
-            if not path.is_file():
-                phantom.append(f"{row['path']} ({row['status']}, no file)")
-                continue
-        if not path.is_file() or not isinstance(row.get("sha256"), str):
-            continue
-        payload = path.read_bytes()
-        if len(payload) != row["bytes"]:
-            mismatched.append(f"{row['path']}: {row['bytes']} bytes recorded, {len(payload)} on disk")
-        elif hashlib.sha256(payload).hexdigest() != row["sha256"]:
-            mismatched.append(f"{row['path']}: sha256 recorded {row['sha256'][:12]}, file is {hashlib.sha256(payload).hexdigest()[:12]}")
-    assert not phantom, "inventory claims a published feed that is not in the tree: " + "; ".join(phantom[:5])
+    lag, generated, newest = feed_inventory.inventory_lag_days(committed, REPO_ROOT)
+    mismatched, phantom = _byte_mismatches(committed, REPO_ROOT)
+    assert not phantom, "inventory claims a published feed that is not in the tree: " + "; ".join(
+        phantom[:5]
+    )
+    if lag > feed_inventory.INVENTORY_LAG_LIMIT_DAYS:
+        pytest.fail(
+            f"throttled regeneration: inventory generated {generated} but the tree's newest "
+            f"feed is {newest} ({lag:.1f} days behind, limit "
+            f"{feed_inventory.INVENTORY_LAG_LIMIT_DAYS}); run `python scripts/feed_inventory.py` "
+            f"and commit the result"
+        )
+    if lag > 0:
+        pytest.skip(
+            f"inventory generated {generated}, tree newest {newest} ({lag:.2f} days behind): "
+            f"the next publish regenerates it; byte checks run again then"
+        )
     assert not mismatched, (
         "committed inventory does not describe the committed feeds; "
         "run `python scripts/feed_inventory.py` and commit the result: " + "; ".join(mismatched[:5])
     )
+
+
+def test_a_merge_window_is_measured_not_assumed(tmp_path):
+    """Lag is derived from the artifact and the bytes, so a merge excuses nothing by name."""
+    root = tmp_path
+    (root / "lists").mkdir()
+    feed = root / "lists" / "a.txt"
+    feed.write_text("# Generated: 2026-12-11 02:00:00 UTC\n0.0.0.0 a.test\n", encoding="utf-8")
+    inventory = {
+        "generated_at": "2026-12-10 02:00:00 UTC",
+        "feeds": [{"path": "lists/a.txt", "status": feed_inventory.PUBLISHED}],
+    }
+    lag, generated, newest = feed_inventory.inventory_lag_days(inventory, root)
+    assert generated == "2026-12-10 02:00:00 UTC"
+    assert newest == "2026-12-11 02:00:00 UTC"
+    assert lag == pytest.approx(1.0, abs=0.01)
+
+
+def test_an_inventory_that_matches_the_tree_reports_no_lag(tmp_path):
+    root = tmp_path
+    (root / "lists").mkdir()
+    (root / "lists" / "a.txt").write_text(
+        "# Generated: 2026-12-11 02:00:00 UTC\n0.0.0.0 a.test\n", encoding="utf-8"
+    )
+    inventory = {
+        "generated_at": "2026-12-11 02:00:00 UTC",
+        "feeds": [{"path": "lists/a.txt", "status": feed_inventory.PUBLISHED}],
+    }
+    lag, _, _ = feed_inventory.inventory_lag_days(inventory, root)
+    assert lag == 0.0

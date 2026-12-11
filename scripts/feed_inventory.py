@@ -514,6 +514,54 @@ def summarize(rows: Sequence[Dict], incomplete_reports: Sequence[str] = ()) -> D
     }
 
 
+INVENTORY_LAG_LIMIT_DAYS = 3.0
+"""How far the committed inventory may trail the published tree, in days.
+
+The publisher regenerates the inventory in the same commit as the bytes, so on
+``main`` the artifact and the tree always match. A merge is the one moment they
+cannot: the artifact was built on a branch from an older publish, and the next
+publish regenerates it. Tolerating that window is the difference between "the
+artifact is one publish behind" and "the artifact describes a tree nobody
+served" -- so the window is bounded by the same 3 days the freshness gate uses,
+and a lag past it is a failed regeneration, not a merge artefact.
+"""
+
+
+def tree_stamp(root: Path, rows: Iterable[Dict]) -> Optional[datetime]:
+    """The newest ``Generated:`` stamp among the feeds a committed inventory lists."""
+    newest: Optional[datetime] = None
+    for row in rows:
+        path = Path(root) / str(row.get("path") or "")
+        if not path.is_file():
+            continue
+        stamp = read_generated_stamp(path)
+        if stamp is not None and (newest is None or stamp > newest):
+            newest = stamp
+    return newest
+
+
+def inventory_lag_days(
+    inventory: Dict, root: Path, limit_days: float = INVENTORY_LAG_LIMIT_DAYS
+) -> Tuple[float, Optional[str], Optional[str]]:
+    """Measure how far ``inventory`` trails the tree at ``root``.
+
+    Returns ``(lag_days, inventory_stamp, tree_newest_stamp)``. ``lag_days <= 0``
+    means the artifact describes the tree as committed and callers should check
+    the bytes strictly. A positive lag within ``limit_days`` is a merge window.
+    """
+    rows = inventory.get("feeds") or []
+    generated = parse_timestamp(inventory.get("generated_at"))
+    newest = tree_stamp(Path(root), rows)
+    if generated is None or newest is None:
+        return 0.0, None, None
+    lag = (newest - generated).total_seconds() / 86400.0
+    return (
+        lag,
+        generated.strftime("%Y-%m-%d %H:%M:%S UTC"),
+        newest.strftime("%Y-%m-%d %H:%M:%S UTC"),
+    )
+
+
 def build_inventory(
     reports: Sequence[Dict],
     *,
