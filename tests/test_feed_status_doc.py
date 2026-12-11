@@ -207,3 +207,32 @@ def test_the_page_states_that_a_refused_build_is_not_a_green_one():
     assert "summary.complete" in DOC
     assert "summary.all_fresh" in DOC
     assert "no feeds at all" in DOC
+
+
+def test_the_page_scopes_the_inventory_to_the_three_generated_profiles():
+    """The inventory covers what the daily publisher generates - and says so."""
+    assert "### What the inventory does not cover" in DOC
+    section = DOC.split("### What the inventory does not cover", 1)[1].split("\n## ", 1)[0]
+    for tree in ("hardening/", "tunneling/"):
+        assert f"`{tree}`" in section, f"{tree} is not called out as outside the inventory"
+    for readme in ("hardening/README.md", "hardening/active_impersonation/README.md", "tunneling/README.md"):
+        assert f"]({readme})" in section, f"the scope table does not send a {readme} subscriber anywhere"
+    assert "one row per published feed" not in DOC, "the page claims coverage the inventory does not have"
+    for profile in ("`services`", "`security`", "`rpz`"):
+        assert profile in DOC, f"the page does not name {profile} as covered"
+
+
+def test_the_inventory_scope_claim_matches_the_inventory():
+    """Pin the scope paragraph to the artifact, when the artifact is present.
+
+    If the inventory ever grows hardening or tunneling rows, the paragraph above
+    is the thing that becomes wrong.
+    """
+    if not (REPO_ROOT / "feed_inventory.json").is_file():
+        pytest.skip("feed_inventory.json ships with the per-feed evidence lane (#65)")
+    inventory = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    covered = set(inventory["profiles"])
+    named = {p for p in ("services", "security", "rpz") if f"`{p}`" in DOC}
+    assert covered <= named, f"the page does not name the profiles the inventory covers: {sorted(covered - named)}"
+    out_of_scope = [row for row in inventory["feeds"] if row["path"].startswith(("hardening/", "tunneling/"))]
+    assert not out_of_scope, "the inventory now carries hardening/tunneling rows; update the scope section"

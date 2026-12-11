@@ -38,7 +38,8 @@ than by looking at a file.
 
 Everything the four-state table asks you to infer by comparing stamps is also
 published as data. The daily publisher writes `feed_inventory.json` at the repo
-root, one row per published feed, and commits it with the same build:
+root, one row per feed in the three profiles it generates and validates
+(`services`, `security`, `rpz`), and commits it with the same build:
 
 ```bash
 curl -s https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/feed_inventory.json \
@@ -68,6 +69,24 @@ so a green commit always means the inventory describes the whole tree.
 no stale row, no `unreported` row, no missing report and at least one feed. The
 five recommended profiles are rows in here like any other, so you can check the
 list you actually subscribe to rather than a category it is built from.
+
+### What the inventory does not cover
+
+`hardening/` and `tunneling/` publish on their own schedules, from their own
+workflows, without a per-profile quality report — so they have no rows here, and
+`summary.all_fresh` says nothing about them. Their rows being absent is not a
+statement that they are current:
+
+| tree | what it is | where its state is recorded | refresh |
+| --- | --- | --- | --- |
+| `hardening/categories/*.txt` | DNSTwist-derived lookalike blocking | [`hardening/README.md`](hardening/README.md), with per-category and per-target `published` flags in [`hardening/report.json`](hardening/report.json) | on demand, when the hardening build runs |
+| `hardening/active_impersonation/` | conservatively promoted live impersonation blocking | [`hardening/active_impersonation/README.md`](hardening/active_impersonation/README.md) and its review queue | several times a day |
+| `tunneling/` | proxy lists, not a blocking feed | [`tunneling/README.md`](tunneling/README.md) | on demand |
+
+If you subscribe to one of those, read its own README for state. If you want a
+hardening list judged like the three generated profiles — freshness, entry count
+and checksum in the same place — say so in an issue; it is a deliberate scope
+boundary, not an accident of the generator.
 
 ## Tell them apart in one command
 
