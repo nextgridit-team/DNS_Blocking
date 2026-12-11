@@ -177,3 +177,40 @@ def test_the_guide_lists_all_four_inventory_statuses():
     text = flat()
     for status in ("`published`", "`retained`", "`missing`", "`unreported`"):
         assert status in text, f"the guide never names the inventory status {status}"
+
+
+def test_the_guide_gives_every_client_a_way_to_unblock_one_name():
+    """A false positive is the one support question a subscriber asks on day one.
+
+    Each client needs its own recipe: an allow entry for Pi-hole, an `@@` rule for
+    AdGuard Home, an rpz-passthru record for Unbound. Without them the only advice a
+    reader has is to drop the subscription.
+    """
+    text = flat()
+    section = text.split("## If A Block Breaks Something", 1)[1].split("## Request a Domain Addition", 1)[0]
+    assert "pihole allow" in section, "Pi-hole has no exception recipe"
+    assert "@@||example.com^" in section, "AdGuard Home has no exception rule"
+    assert "rpz-passthru" in section, "Unbound has no exception record"
+    assert "Custom filtering rules" in section, "the AdGuard rule has no screen to live on"
+
+
+def test_the_exception_advice_does_not_ask_the_reader_to_edit_the_subscription():
+    """Local exceptions are the point: the subscription must stay untouched.
+
+    The measured Unbound recipe is a *second* rpz zone precisely so the subscribed
+    file keeps its stable URL.
+    """
+    text = flat()
+    section = text.split("## If A Block Breaks Something", 1)[1].split("## Request a Domain Addition", 1)[0]
+    assert "subscription stays" in section
+    assert "second `rpz:` clause" in section, "the Unbound exception does not say to load it beside the subscription"
+    assert "NXDOMAIN" in section, "the measured outcome of the exception is not stated"
+
+
+def test_the_guide_names_the_repo_side_correction_paths():
+    """Unblocking locally is half the answer; the list should stop being wrong."""
+    text = flat()
+    section = text.split("## If A Block Breaks Something", 1)[1].split("## Request a Domain Addition", 1)[0]
+    assert "exclude_exact" in section and "exclude_suffix" in section
+    assert "custom_domains.json" in section
+    assert "third-party feed" in section, "the guide does not say where an upstream entry has to be fixed"
