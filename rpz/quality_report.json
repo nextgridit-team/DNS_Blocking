@@ -2,8 +2,8 @@
   "files": [
     {
       "baseline_count": 1348,
-      "delta_pct": 0.0,
-      "domain_count": 1348,
+      "delta_pct": 0.96,
+      "domain_count": 1335,
       "group": "badware_hoster",
       "kind": "service",
       "path": "rpz/lists/badware_hoster/hagezi_hoster.rpz",
@@ -51,9 +51,9 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 277,
-      "delta_pct": 9.39,
-      "domain_count": 251,
+      "baseline_count": 251,
+      "delta_pct": 3.59,
+      "domain_count": 260,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/openphish.rpz",
@@ -71,9 +71,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15671,
-      "delta_pct": 0.08,
-      "domain_count": 15683,
+      "baseline_count": 15683,
+      "delta_pct": 0.66,
+      "domain_count": 15580,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/phishtank.rpz",
@@ -102,8 +102,8 @@
     },
     {
       "baseline_count": 10000,
-      "delta_pct": 0.0,
-      "domain_count": 10000,
+      "delta_pct": 0.45,
+      "domain_count": 9955,
       "group": "scam",
       "kind": "service",
       "path": "rpz/lists/scam/hagezi_fake.rpz",
@@ -112,8 +112,8 @@
     },
     {
       "baseline_count": 1348,
-      "delta_pct": 0.0,
-      "domain_count": 1348,
+      "delta_pct": 0.96,
+      "domain_count": 1335,
       "group": "badware_hoster",
       "kind": "category",
       "path": "rpz/categories/badware_hoster.rpz",
@@ -141,9 +141,9 @@
       "service": null
     },
     {
-      "baseline_count": 402058,
-      "delta_pct": 0.0,
-      "domain_count": 402042,
+      "baseline_count": 402042,
+      "delta_pct": 0.02,
+      "domain_count": 401954,
       "group": "phishing",
       "kind": "category",
       "path": "rpz/categories/phishing.rpz",
@@ -152,8 +152,8 @@
     },
     {
       "baseline_count": 303305,
-      "delta_pct": 0.0,
-      "domain_count": 303305,
+      "delta_pct": 0.01,
+      "domain_count": 303260,
       "group": "scam",
       "kind": "category",
       "path": "rpz/categories/scam.rpz",
@@ -161,14 +161,14 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-12T01:51:21.875277+00:00",
+  "generated_at": "2026-12-12T16:48:26.977203+00:00",
   "issues": [],
   "profile": "rpz",
   "status": "passed",
   "summary": {
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1422948
+    "total_domains": 1422650
   },
   "unavailable_sources": [
     {

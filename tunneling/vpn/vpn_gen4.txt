@@ -31,7 +31,6 @@ blade1.copenhagen-rack408.nodes.gen4.ninja
 blade1.doha-rack402.nodes.gen4.ninja
 blade1.douglas-rack403.nodes.gen4.ninja
 blade1.dubai-rack401.nodes.gen4.ninja
-blade1.frankfurt-rack412.nodes.gen4.ninja
 blade1.frankfurt-rack417.nodes.gen4.ninja
 blade1.frankfurt-rack418.nodes.gen4.ninja
 blade1.frankfurt-rack419.nodes.gen4.ninja
@@ -96,12 +95,10 @@ blade1.sofia-rack403.nodes.gen4.ninja
 blade1.stockholm-rack403.nodes.gen4.ninja
 blade1.stockholm-rack415.nodes.gen4.ninja
 blade1.tbilisi-rack402.nodes.gen4.ninja
-blade1.tehran-rack402.nodes.gen4.ninja
 blade1.tirana-rack403.nodes.gen4.ninja
 blade1.tirana-rack404.nodes.gen4.ninja
 blade1.tokyo-rack450.nodes.gen4.ninja
 blade1.toronto-rack405.nodes.gen4.ninja
-blade1.ulaanbaatar-rack403.nodes.gen4.ninja
 blade1.vaduz-rack402.nodes.gen4.ninja
 blade1.vaduz-rack403.nodes.gen4.ninja
 blade1.valletta-rack402.nodes.gen4.ninja
@@ -126,7 +123,6 @@ blade10.algiers-rack401.nodes.gen4.ninja
 blade10.algiers-rack402.nodes.gen4.ninja
 blade10.amsterdam-rack401.nodes.gen4.ninja
 blade10.amsterdam-rack409.nodes.gen4.ninja
-blade10.astana-rack401.nodes.gen4.ninja
 blade10.astana-rack402.nodes.gen4.ninja
 blade10.bangkok-rack401.nodes.gen4.ninja
 blade10.bangkok-rack402.nodes.gen4.ninja
@@ -157,10 +153,8 @@ blade10.frankfurt-rack418.nodes.gen4.ninja
 blade10.helsinki-rack405.nodes.gen4.ninja
 blade10.hongkong-rack402.nodes.gen4.ninja
 blade10.hongkong-rack405.nodes.gen4.ninja
-blade10.jakarta-rack401.nodes.gen4.ninja
 blade10.jerusalem-rack401.nodes.gen4.ninja
 blade10.karachi-rack403.nodes.gen4.ninja
-blade10.kiev-rack401.nodes.gen4.ninja
 blade10.lagos-rack401.nodes.gen4.ninja
 blade10.lisbon-rack405.nodes.gen4.ninja
 blade10.lisbon-rack406.nodes.gen4.ninja
@@ -177,8 +171,6 @@ blade10.manila-rack451.nodes.gen4.ninja
 blade10.mexicocity-rack405.nodes.gen4.ninja
 blade10.mexicocity-rack406.nodes.gen4.ninja
 blade10.milano-rack402.nodes.gen4.ninja
-blade10.milano-rack403.nodes.gen4.ninja
-blade10.milano-rack404.nodes.gen4.ninja
 blade10.milano-rack405.nodes.gen4.ninja
 blade10.milano-rack406.nodes.gen4.ninja
 blade10.monaco-rack402.nodes.gen4.ninja
@@ -208,7 +200,6 @@ blade10.shenzhen-rack403.nodes.gen4.ninja
 blade10.singapore-rack405.nodes.gen4.ninja
 blade10.stockholm-rack403.nodes.gen4.ninja
 blade10.tbilisi-rack402.nodes.gen4.ninja
-blade10.tirana-rack402.nodes.gen4.ninja
 blade10.tirana-rack403.nodes.gen4.ninja
 blade10.tirana-rack404.nodes.gen4.ninja
 blade10.tokyo-rack408.nodes.gen4.ninja
@@ -241,7 +232,6 @@ blade11.budapest-rack401.nodes.gen4.ninja
 blade11.budapest-rack402.nodes.gen4.ninja
 blade11.buenosaires-rack402.nodes.gen4.ninja
 blade11.buenosaires-rack403.nodes.gen4.ninja
-blade11.buenosaires-rack404.nodes.gen4.ninja
 blade11.cairo-rack451.nodes.gen4.ninja
 blade11.caracas-rack402.nodes.gen4.ninja
 blade11.chicago-rack408.nodes.gen4.ninja
@@ -315,7 +305,6 @@ blade11.vaduz-rack402.nodes.gen4.ninja
 blade11.vaduz-rack403.nodes.gen4.ninja
 blade11.valletta-rack402.nodes.gen4.ninja
 blade11.vienna-rack401.nodes.gen4.ninja
-blade11.vienna-rack403.nodes.gen4.ninja
 blade11.vienna-rack404.nodes.gen4.ninja
 blade11.vienna-rack405.nodes.gen4.ninja
 blade11.vienna-rack409.nodes.gen4.ninja
@@ -331,12 +320,10 @@ blade11.yerevan-rack402.nodes.gen4.ninja
 blade11.zurich-rack402.nodes.gen4.ninja
 blade11.zurich-rack403.nodes.gen4.ninja
 blade12.astana-rack401.nodes.gen4.ninja
-blade12.bangkok-rack401.nodes.gen4.ninja
 blade12.bangkok-rack402.nodes.gen4.ninja
 blade12.belgrade-rack403.nodes.gen4.ninja
 blade12.berlin-rack451.nodes.gen4.ninja
 blade12.berlin-rack452.nodes.gen4.ninja
-blade12.berlin-rack453.nodes.gen4.ninja
 blade12.bucharest-rack452.nodes.gen4.ninja
 blade12.bucharest-rack453.nodes.gen4.ninja
 blade12.budapest-rack401.nodes.gen4.ninja
@@ -445,7 +432,6 @@ blade13.copenhagen-rack408.nodes.gen4.ninja
 blade13.doha-rack402.nodes.gen4.ninja
 blade13.douglas-rack402.nodes.gen4.ninja
 blade13.douglas-rack403.nodes.gen4.ninja
-blade13.frankfurt-rack418.nodes.gen4.ninja
 blade13.frankfurt-rack419.nodes.gen4.ninja
 blade13.helsinki-rack405.nodes.gen4.ninja
 blade13.hongkong-rack402.nodes.gen4.ninja
@@ -465,11 +451,11 @@ blade13.nicosia-rack402.nodes.gen4.ninja
 blade13.nuuk-rack402.nodes.gen4.ninja
 blade13.panamacity-rack402.nodes.gen4.ninja
 blade13.paris-rack403.nodes.gen4.ninja
-blade13.paris-rack404.nodes.gen4.ninja
 blade13.paris-rack438.nodes.gen4.ninja
 blade13.podgorica-rack402.nodes.gen4.ninja
 blade13.prague-rack401.nodes.gen4.ninja
 blade13.prague-rack402.nodes.gen4.ninja
+blade13.rabat-rack402.nodes.gen4.ninja
 blade13.riyadh-rack402.nodes.gen4.ninja
 blade13.singapore-rack405.nodes.gen4.ninja
 blade13.singapore-rack456.nodes.gen4.ninja
@@ -482,7 +468,6 @@ blade13.tokyo-rack408.nodes.gen4.ninja
 blade13.vaduz-rack402.nodes.gen4.ninja
 blade13.vaduz-rack403.nodes.gen4.ninja
 blade13.valletta-rack402.nodes.gen4.ninja
-blade13.vienna-rack401.nodes.gen4.ninja
 blade13.vienna-rack403.nodes.gen4.ninja
 blade13.vienna-rack405.nodes.gen4.ninja
 blade13.vienna-rack410.nodes.gen4.ninja
@@ -519,7 +504,6 @@ blade14.kiev-rack401.nodes.gen4.ninja
 blade14.lisbon-rack405.nodes.gen4.ninja
 blade14.manila-rack402.nodes.gen4.ninja
 blade14.mexicocity-rack405.nodes.gen4.ninja
-blade14.mexicocity-rack406.nodes.gen4.ninja
 blade14.milano-rack402.nodes.gen4.ninja
 blade14.milano-rack404.nodes.gen4.ninja
 blade14.monaco-rack402.nodes.gen4.ninja
@@ -584,7 +568,6 @@ blade15.singapore-rack405.nodes.gen4.ninja
 blade15.stockholm-rack403.nodes.gen4.ninja
 blade15.stockholm-rack415.nodes.gen4.ninja
 blade15.tokyo-rack408.nodes.gen4.ninja
-blade15.vaduz-rack402.nodes.gen4.ninja
 blade15.valletta-rack402.nodes.gen4.ninja
 blade15.vienna-rack401.nodes.gen4.ninja
 blade15.vienna-rack411.nodes.gen4.ninja
@@ -764,7 +747,6 @@ blade2.cairo-rack402.nodes.gen4.ninja
 blade2.cairo-rack451.nodes.gen4.ninja
 blade2.caracas-rack402.nodes.gen4.ninja
 blade2.chicago-rack404.nodes.gen4.ninja
-blade2.chicago-rack408.nodes.gen4.ninja
 blade2.chicago-rack409.nodes.gen4.ninja
 blade2.chisinau-rack451.nodes.gen4.ninja
 blade2.colombo-rack402.nodes.gen4.ninja
@@ -809,6 +791,7 @@ blade2.milano-rack406.nodes.gen4.ninja
 blade2.monaco-rack402.nodes.gen4.ninja
 blade2.monaco-rack403.nodes.gen4.ninja
 blade2.montreal-rack401.nodes.gen4.ninja
+blade2.moscow-rack406.nodes.gen4.ninja
 blade2.moscow-rack407.nodes.gen4.ninja
 blade2.moscow-rack408.nodes.gen4.ninja
 blade2.mumbai-rack403.nodes.gen4.ninja
@@ -843,6 +826,7 @@ blade2.tbilisi-rack402.nodes.gen4.ninja
 blade2.tirana-rack402.nodes.gen4.ninja
 blade2.tirana-rack403.nodes.gen4.ninja
 blade2.tirana-rack404.nodes.gen4.ninja
+blade2.tokyo-rack408.nodes.gen4.ninja
 blade2.tokyo-rack450.nodes.gen4.ninja
 blade2.toronto-rack405.nodes.gen4.ninja
 blade2.vaduz-rack402.nodes.gen4.ninja
@@ -886,7 +870,6 @@ blade20.sofia-rack403.nodes.gen4.ninja
 blade20.stockholm-rack403.nodes.gen4.ninja
 blade20.stockholm-rack415.nodes.gen4.ninja
 blade20.tokyo-rack408.nodes.gen4.ninja
-blade20.vienna-rack401.nodes.gen4.ninja
 blade20.vienna-rack410.nodes.gen4.ninja
 blade20.vienna-rack411.nodes.gen4.ninja
 blade20.vienna-rack412.nodes.gen4.ninja
@@ -905,7 +888,6 @@ blade21.copenhagen-rack408.nodes.gen4.ninja
 blade21.frankfurt-rack417.nodes.gen4.ninja
 blade21.frankfurt-rack418.nodes.gen4.ninja
 blade21.frankfurt-rack419.nodes.gen4.ninja
-blade21.helsinki-rack405.nodes.gen4.ninja
 blade21.hongkong-rack402.nodes.gen4.ninja
 blade21.hongkong-rack405.nodes.gen4.ninja
 blade21.jerusalem-rack401.nodes.gen4.ninja
@@ -1014,7 +996,6 @@ blade24.frankfurt-rack418.nodes.gen4.ninja
 blade24.frankfurt-rack419.nodes.gen4.ninja
 blade24.helsinki-rack405.nodes.gen4.ninja
 blade24.hongkong-rack402.nodes.gen4.ninja
-blade24.hongkong-rack405.nodes.gen4.ninja
 blade24.lisbon-rack405.nodes.gen4.ninja
 blade24.lisbon-rack406.nodes.gen4.ninja
 blade24.manila-rack402.nodes.gen4.ninja
@@ -1044,11 +1025,9 @@ blade25.copenhagen-rack408.nodes.gen4.ninja
 blade25.helsinki-rack405.nodes.gen4.ninja
 blade25.lisbon-rack405.nodes.gen4.ninja
 blade25.lisbon-rack406.nodes.gen4.ninja
-blade25.manila-rack402.nodes.gen4.ninja
 blade25.milano-rack402.nodes.gen4.ninja
 blade25.milano-rack404.nodes.gen4.ninja
 blade25.paris-rack438.nodes.gen4.ninja
-blade25.prague-rack402.nodes.gen4.ninja
 blade25.sofia-rack403.nodes.gen4.ninja
 blade25.stockholm-rack403.nodes.gen4.ninja
 blade25.stockholm-rack415.nodes.gen4.ninja
@@ -1118,7 +1097,6 @@ blade3.berlin-rack405.nodes.gen4.ninja
 blade3.berlin-rack451.nodes.gen4.ninja
 blade3.berlin-rack453.nodes.gen4.ninja
 blade3.bucharest-rack452.nodes.gen4.ninja
-blade3.bucharest-rack453.nodes.gen4.ninja
 blade3.budapest-rack401.nodes.gen4.ninja
 blade3.budapest-rack402.nodes.gen4.ninja
 blade3.buenosaires-rack402.nodes.gen4.ninja
@@ -1132,7 +1110,6 @@ blade3.chicago-rack408.nodes.gen4.ninja
 blade3.chisinau-rack451.nodes.gen4.ninja
 blade3.colombo-rack402.nodes.gen4.ninja
 blade3.copenhagen-rack407.nodes.gen4.ninja
-blade3.copenhagen-rack408.nodes.gen4.ninja
 blade3.douglas-rack403.nodes.gen4.ninja
 blade3.dubai-rack401.nodes.gen4.ninja
 blade3.frankfurt-rack417.nodes.gen4.ninja
@@ -1246,7 +1223,6 @@ blade4.berlin-rack452.nodes.gen4.ninja
 blade4.berlin-rack453.nodes.gen4.ninja
 blade4.bucharest-rack452.nodes.gen4.ninja
 blade4.bucharest-rack453.nodes.gen4.ninja
-blade4.budapest-rack401.nodes.gen4.ninja
 blade4.budapest-rack402.nodes.gen4.ninja
 blade4.buenosaires-rack402.nodes.gen4.ninja
 blade4.buenosaires-rack403.nodes.gen4.ninja
@@ -1267,7 +1243,6 @@ blade4.douglas-rack403.nodes.gen4.ninja
 blade4.dubai-rack401.nodes.gen4.ninja
 blade4.frankfurt-rack417.nodes.gen4.ninja
 blade4.frankfurt-rack418.nodes.gen4.ninja
-blade4.frankfurt-rack419.nodes.gen4.ninja
 blade4.helsinki-rack405.nodes.gen4.ninja
 blade4.hongkong-rack402.nodes.gen4.ninja
 blade4.hongkong-rack405.nodes.gen4.ninja
@@ -1326,13 +1301,11 @@ blade4.singapore-rack405.nodes.gen4.ninja
 blade4.singapore-rack456.nodes.gen4.ninja
 blade4.sofia-rack403.nodes.gen4.ninja
 blade4.stockholm-rack403.nodes.gen4.ninja
-blade4.stockholm-rack415.nodes.gen4.ninja
 blade4.tbilisi-rack402.nodes.gen4.ninja
 blade4.tirana-rack403.nodes.gen4.ninja
 blade4.tokyo-rack408.nodes.gen4.ninja
 blade4.tokyo-rack450.nodes.gen4.ninja
 blade4.toronto-rack405.nodes.gen4.ninja
-blade4.ulaanbaatar-rack403.nodes.gen4.ninja
 blade4.vaduz-rack402.nodes.gen4.ninja
 blade4.vaduz-rack403.nodes.gen4.ninja
 blade4.valletta-rack402.nodes.gen4.ninja
@@ -1372,7 +1345,6 @@ blade5.budapest-rack402.nodes.gen4.ninja
 blade5.buenosaires-rack402.nodes.gen4.ninja
 blade5.buenosaires-rack403.nodes.gen4.ninja
 blade5.buenosaires-rack404.nodes.gen4.ninja
-blade5.cairo-rack402.nodes.gen4.ninja
 blade5.cairo-rack451.nodes.gen4.ninja
 blade5.caracas-rack402.nodes.gen4.ninja
 blade5.chicago-rack404.nodes.gen4.ninja
@@ -1407,14 +1379,11 @@ blade5.madrid-rack408.nodes.gen4.ninja
 blade5.manchester-rack407.nodes.gen4.ninja
 blade5.manchester-rack409.nodes.gen4.ninja
 blade5.manchester-rack454.nodes.gen4.ninja
-blade5.manila-rack402.nodes.gen4.ninja
-blade5.manila-rack451.nodes.gen4.ninja
 blade5.mexicocity-rack405.nodes.gen4.ninja
 blade5.mexicocity-rack406.nodes.gen4.ninja
 blade5.milano-rack402.nodes.gen4.ninja
 blade5.milano-rack403.nodes.gen4.ninja
 blade5.milano-rack404.nodes.gen4.ninja
-blade5.milano-rack405.nodes.gen4.ninja
 blade5.milano-rack406.nodes.gen4.ninja
 blade5.monaco-rack402.nodes.gen4.ninja
 blade5.monaco-rack403.nodes.gen4.ninja
@@ -1428,7 +1397,6 @@ blade5.oslo-rack407.nodes.gen4.ninja
 blade5.oslo-rack408.nodes.gen4.ninja
 blade5.oslo-rack409.nodes.gen4.ninja
 blade5.panamacity-rack402.nodes.gen4.ninja
-blade5.paris-rack404.nodes.gen4.ninja
 blade5.paris-rack438.nodes.gen4.ninja
 blade5.paris-rack462.nodes.gen4.ninja
 blade5.phnompenh-rack402.nodes.gen4.ninja
@@ -1556,14 +1524,12 @@ blade6.prague-rack402.nodes.gen4.ninja
 blade6.riga-rack401.nodes.gen4.ninja
 blade6.riga-rack402.nodes.gen4.ninja
 blade6.riyadh-rack402.nodes.gen4.ninja
-blade6.saopaulo-rack401.nodes.gen4.ninja
 blade6.saopaulo-rack402.nodes.gen4.ninja
 blade6.saopaulo-rack404.nodes.gen4.ninja
 blade6.saopaulo-rack405.nodes.gen4.ninja
 blade6.saopaulo-rack406.nodes.gen4.ninja
 blade6.seoul-rack401.nodes.gen4.ninja
 blade6.seoul-rack402.nodes.gen4.ninja
-blade6.seoul-rack404.nodes.gen4.ninja
 blade6.shenzhen-rack403.nodes.gen4.ninja
 blade6.singapore-rack405.nodes.gen4.ninja
 blade6.singapore-rack456.nodes.gen4.ninja
@@ -1571,6 +1537,7 @@ blade6.sofia-rack403.nodes.gen4.ninja
 blade6.stockholm-rack403.nodes.gen4.ninja
 blade6.stockholm-rack415.nodes.gen4.ninja
 blade6.tbilisi-rack402.nodes.gen4.ninja
+blade6.tirana-rack404.nodes.gen4.ninja
 blade6.tokyo-rack408.nodes.gen4.ninja
 blade6.toronto-rack405.nodes.gen4.ninja
 blade6.ulaanbaatar-rack403.nodes.gen4.ninja
@@ -1580,7 +1547,6 @@ blade6.vienna-rack401.nodes.gen4.ninja
 blade6.vienna-rack403.nodes.gen4.ninja
 blade6.vienna-rack404.nodes.gen4.ninja
 blade6.vienna-rack405.nodes.gen4.ninja
-blade6.vienna-rack409.nodes.gen4.ninja
 blade6.vienna-rack410.nodes.gen4.ninja
 blade6.vienna-rack411.nodes.gen4.ninja
 blade6.vienna-rack412.nodes.gen4.ninja
@@ -1606,7 +1572,6 @@ blade7.berlin-rack453.nodes.gen4.ninja
 blade7.bucharest-rack452.nodes.gen4.ninja
 blade7.bucharest-rack453.nodes.gen4.ninja
 blade7.budapest-rack402.nodes.gen4.ninja
-blade7.buenosaires-rack402.nodes.gen4.ninja
 blade7.buenosaires-rack403.nodes.gen4.ninja
 blade7.buenosaires-rack404.nodes.gen4.ninja
 blade7.cairo-rack451.nodes.gen4.ninja
@@ -1673,10 +1638,8 @@ blade7.saopaulo-rack404.nodes.gen4.ninja
 blade7.saopaulo-rack405.nodes.gen4.ninja
 blade7.saopaulo-rack406.nodes.gen4.ninja
 blade7.seoul-rack401.nodes.gen4.ninja
-blade7.seoul-rack402.nodes.gen4.ninja
 blade7.seoul-rack404.nodes.gen4.ninja
 blade7.singapore-rack405.nodes.gen4.ninja
-blade7.singapore-rack456.nodes.gen4.ninja
 blade7.sofia-rack403.nodes.gen4.ninja
 blade7.stockholm-rack403.nodes.gen4.ninja
 blade7.stockholm-rack415.nodes.gen4.ninja
@@ -1699,7 +1662,6 @@ blade7.vilnius-rack401.nodes.gen4.ninja
 blade7.warsaw-rack401.nodes.gen4.ninja
 blade7.warsaw-rack402.nodes.gen4.ninja
 blade7.washington-rack421.nodes.gen4.ninja
-blade7.washington-rack423.nodes.gen4.ninja
 blade7.yerevan-rack401.nodes.gen4.ninja
 blade7.yerevan-rack402.nodes.gen4.ninja
 blade7.zurich-rack401.nodes.gen4.ninja
@@ -1726,8 +1688,6 @@ blade8.cairo-rack402.nodes.gen4.ninja
 blade8.caracas-rack402.nodes.gen4.ninja
 blade8.chicago-rack404.nodes.gen4.ninja
 blade8.chicago-rack408.nodes.gen4.ninja
-blade8.chicago-rack409.nodes.gen4.ninja
-blade8.colombo-rack402.nodes.gen4.ninja
 blade8.copenhagen-rack408.nodes.gen4.ninja
 blade8.doha-rack402.nodes.gen4.ninja
 blade8.douglas-rack402.nodes.gen4.ninja
@@ -1743,7 +1703,6 @@ blade8.lagos-rack401.nodes.gen4.ninja
 blade8.lisbon-rack406.nodes.gen4.ninja
 blade8.london-rack452.nodes.gen4.ninja
 blade8.london-rack453.nodes.gen4.ninja
-blade8.losangeles-rack408.nodes.gen4.ninja
 blade8.macau-rack402.nodes.gen4.ninja
 blade8.madrid-rack408.nodes.gen4.ninja
 blade8.manchester-rack408.nodes.gen4.ninja
@@ -1824,7 +1783,6 @@ blade9.bangkok-rack402.nodes.gen4.ninja
 blade9.belgrade-rack403.nodes.gen4.ninja
 blade9.berlin-rack451.nodes.gen4.ninja
 blade9.berlin-rack453.nodes.gen4.ninja
-blade9.bucharest-rack452.nodes.gen4.ninja
 blade9.bucharest-rack453.nodes.gen4.ninja
 blade9.budapest-rack401.nodes.gen4.ninja
 blade9.budapest-rack402.nodes.gen4.ninja

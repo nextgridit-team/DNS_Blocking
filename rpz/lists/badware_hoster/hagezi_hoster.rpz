@@ -1,11 +1,11 @@
 ; HaGeZi Badware Hoster
 ; Category: badware_hoster
-; Generated: 2026-12-12 01:50:10 UTC
+; Generated: 2026-12-12 16:46:14 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1348
+; Original domains (before deduplication): 1335
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797040261 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797094047 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -132,7 +132,6 @@ $TTL 300
 9down.com CNAME .
 9gb.de CNAME .
 9k.com CNAME .
-9vpsta1.com CNAME .
 a-loch.de CNAME .
 a.gp CNAME .
 a0001.net CNAME .
@@ -161,7 +160,6 @@ ac-page.com CNAME .
 ac6.de CNAME .
 adlinkfly.mightyscripts.xyz CNAME .
 admarketlocation.com CNAME .
-aeonjp.shop CNAME .
 aeza.network CNAME .
 ag.gp CNAME .
 ag0rcgwjv5.com CNAME .
@@ -191,7 +189,6 @@ arcadepages.com CNAME .
 arrangiert.de CNAME .
 asia.cm CNAME .
 asia.gp CNAME .
-asset-cdn.dev CNAME .
 at.cr CNAME .
 at.st CNAME .
 atspace.biz CNAME .
@@ -225,7 +222,6 @@ bestsharing.com CNAME .
 betrunken.org CNAME .
 bg.gp CNAME .
 bget.ru CNAME .
-bidiurl.com CNAME .
 bigheadhosting.net CNAME .
 bilder.lc CNAME .
 billblett.com CNAME .
@@ -422,7 +418,6 @@ cstu.io CNAME .
 ct.ws CNAME .
 ct8.pl CNAME .
 ctempurl.com CNAME .
-curryfielddistribution.com CNAME .
 cut.vin CNAME .
 cutedrive.com CNAME .
 cwqso.net CNAME .
@@ -611,7 +606,6 @@ fun.pe CNAME .
 fun5.de CNAME .
 fw.bz CNAME .
 fwh.is CNAME .
-gajukogyxywahu.com CNAME .
 gakken.shop CNAME .
 galeon.com CNAME .
 game.lc CNAME .
@@ -652,7 +646,6 @@ h4g3z1-hoster.web.app CNAME .
 han.gl CNAME .
 hanefra7bikiemta.com CNAME .
 hardbin.com CNAME .
-harise.shop CNAME .
 hase.in CNAME .
 hashnode.dev CNAME .
 healthyemployee.me CNAME .
@@ -821,7 +814,6 @@ llink.to CNAME .
 lmy.de CNAME .
 lnk.do CNAME .
 lnk.ink CNAME .
-lnk.ua CNAME .
 lnkz.at CNAME .
 loca.lt CNAME .
 localhost.run CNAME .
@@ -840,7 +832,6 @@ m-pages.com CNAME .
 m.vu CNAME .
 ma.gp CNAME .
 macao.net CNAME .
-machb.org CNAME .
 maddsites.com CNAME .
 mail.ht CNAME .
 majesticbank.at CNAME .
@@ -921,7 +912,6 @@ nexgenelectricct.com CNAME .
 nftstorage.link CNAME .
 nicepage.io CNAME .
 nichesite.org CNAME .
-nikoha.shop CNAME .
 nl.gp CNAME .
 nl.kg CNAME .
 noads.biz CNAME .
@@ -963,7 +953,6 @@ opent2.com CNAME .
 opisial.com CNAME .
 orgfree.com CNAME .
 orgsites.com CNAME .
-oundhertobeconsist.org CNAME .
 over-blog.com CNAME .
 own-free-website.com CNAME .
 oyn.at CNAME .
@@ -1025,7 +1014,6 @@ qptr.ru CNAME .
 qr.nikastic.com CNAME .
 qrcodedynamic.com CNAME .
 qrcodeveloper.com CNAME .
-qrem.us CNAME .
 qrsu.io CNAME .
 qry.kr CNAME .
 qu.am CNAME .
@@ -1251,7 +1239,6 @@ voten.in CNAME .
 vpn.net.br CNAME .
 vuzelia.com CNAME .
 vz.lc CNAME .
-w0of-woof.com CNAME .
 w3s.link CNAME .
 w3spaces.com CNAME .
 wapka.club CNAME .

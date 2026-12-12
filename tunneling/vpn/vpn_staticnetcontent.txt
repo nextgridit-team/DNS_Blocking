@@ -102,6 +102,7 @@ buf-281-ike.staticnetcontent.com
 buf-281.staticnetcontent.com
 ca-002.staticnetcontent.com
 ca-003.staticnetcontent.com
+ca-009.staticnetcontent.com
 ca-017.staticnetcontent.com
 ca-021.staticnetcontent.com
 ca-023.staticnetcontent.com
@@ -109,7 +110,6 @@ ca-024.staticnetcontent.com
 ca-025.staticnetcontent.com
 ca-026.staticnetcontent.com
 ca-027.staticnetcontent.com
-ca-028.staticnetcontent.com
 ca-030.staticnetcontent.com
 ca-031.staticnetcontent.com
 ca-032.staticnetcontent.com
@@ -118,7 +118,6 @@ ca-034.staticnetcontent.com
 ca-036.staticnetcontent.com
 ca-037.staticnetcontent.com
 ca-040.staticnetcontent.com
-ca-041.staticnetcontent.com
 ca-042.staticnetcontent.com
 ca-stc-004.staticnetcontent.com
 ca-stc-005.staticnetcontent.com
@@ -131,15 +130,12 @@ ca-west-012.staticnetcontent.com
 ca-west-015.staticnetcontent.com
 ca-west-017.staticnetcontent.com
 ca-west-018.staticnetcontent.com
-ca-west-019.staticnetcontent.com
 ca-west-020.staticnetcontent.com
-ca-west.staticnetcontent.com
 ca.staticnetcontent.com
 cbr-353-ike.staticnetcontent.com
 cbr-353.staticnetcontent.com
 cdg-103-ike.staticnetcontent.com
 cdg-103.staticnetcontent.com
-cdg-342-ike.staticnetcontent.com
 cdg-342.staticnetcontent.com
 cgk-253-ike.staticnetcontent.com
 cgk-253.staticnetcontent.com
@@ -195,13 +191,11 @@ de-023.staticnetcontent.com
 de-024.staticnetcontent.com
 de-025.staticnetcontent.com
 de-026.staticnetcontent.com
-de-027.staticnetcontent.com
 de-stc-001.staticnetcontent.com
 de.staticnetcontent.com
 del-214.staticnetcontent.com
 den-145-ike.staticnetcontent.com
 den-145.staticnetcontent.com
-den-301-ike.staticnetcontent.com
 den-301.staticnetcontent.com
 deploy.staticnetcontent.com
 dfw-192-ike.staticnetcontent.com
@@ -229,7 +223,6 @@ edi-369-ike.staticnetcontent.com
 edi-369.staticnetcontent.com
 ee-002.staticnetcontent.com
 ee-003.staticnetcontent.com
-ee-004.staticnetcontent.com
 ee.staticnetcontent.com
 es-001.staticnetcontent.com
 es-002.staticnetcontent.com
@@ -288,14 +281,12 @@ han-122-ike.staticnetcontent.com
 han-122.staticnetcontent.com
 hel-186-ike.staticnetcontent.com
 hel-186.staticnetcontent.com
-hel-98-ike.staticnetcontent.com
 hel-98.staticnetcontent.com
 hk-001.staticnetcontent.com
 hk-002.staticnetcontent.com
 hk-005.staticnetcontent.com
 hk-006.staticnetcontent.com
 hk-007.staticnetcontent.com
-hk-008.staticnetcontent.com
 hk-009.staticnetcontent.com
 hk.staticnetcontent.com
 hkg-189-ike.staticnetcontent.com
@@ -385,7 +376,6 @@ kh.staticnetcontent.com
 kiv-210-ike.staticnetcontent.com
 kiv-210.staticnetcontent.com
 kr-007.staticnetcontent.com
-kr-008.staticnetcontent.com
 kr-009.staticnetcontent.com
 kr-010.staticnetcontent.com
 kr-011.staticnetcontent.com
@@ -398,7 +388,6 @@ lax-107-ike.staticnetcontent.com
 lax-107.staticnetcontent.com
 lax-180-ike.staticnetcontent.com
 lax-180.staticnetcontent.com
-lax-310-ike.staticnetcontent.com
 lax-310.staticnetcontent.com
 lax-321-ike.staticnetcontent.com
 lax-321.staticnetcontent.com
@@ -411,7 +400,6 @@ led-211.staticnetcontent.com
 led-265-ike.staticnetcontent.com
 led-265.staticnetcontent.com
 lhr-171-ike.staticnetcontent.com
-lhr-171.staticnetcontent.com
 lhr-185-ike.staticnetcontent.com
 lhr-185.staticnetcontent.com
 lhr-335-ike.staticnetcontent.com
@@ -419,7 +407,6 @@ lhr-335.staticnetcontent.com
 lhr-341-ike.staticnetcontent.com
 lhr-341.staticnetcontent.com
 lim-367-ike.staticnetcontent.com
-lim-367.staticnetcontent.com
 lis-249-ike.staticnetcontent.com
 lis-249.staticnetcontent.com
 lt-004.staticnetcontent.com
@@ -456,7 +443,6 @@ mex-351.staticnetcontent.com
 mia-140-ike.staticnetcontent.com
 mia-140.staticnetcontent.com
 mia-206-ike.staticnetcontent.com
-mia-206.staticnetcontent.com
 mia-326-ike.staticnetcontent.com
 mia-326.staticnetcontent.com
 mk-001.staticnetcontent.com
@@ -469,7 +455,6 @@ mx-011.staticnetcontent.com
 mx.staticnetcontent.com
 mxp-110-ike.staticnetcontent.com
 mxp-110.staticnetcontent.com
-mxp-318-ike.staticnetcontent.com
 mxp-318.staticnetcontent.com
 my-006.staticnetcontent.com
 my-007.staticnetcontent.com
@@ -493,21 +478,19 @@ nl-027.staticnetcontent.com
 nl-028.staticnetcontent.com
 nl-029.staticnetcontent.com
 nl-030.staticnetcontent.com
-nl-031.staticnetcontent.com
 nl-032.staticnetcontent.com
 nl-033.staticnetcontent.com
 nl-034.staticnetcontent.com
 nl-035.staticnetcontent.com
 nl-036.staticnetcontent.com
-nl-037.staticnetcontent.com
 nl-stc-001.staticnetcontent.com
 nl.staticnetcontent.com
 no-003.staticnetcontent.com
 no-005.staticnetcontent.com
+no-006.staticnetcontent.com
 no-007.staticnetcontent.com
 no-008.staticnetcontent.com
 no-009.staticnetcontent.com
-no-010.staticnetcontent.com
 no-011.staticnetcontent.com
 no-012.staticnetcontent.com
 no.staticnetcontent.com
@@ -543,7 +526,6 @@ ph.staticnetcontent.com
 phl-196-ike.staticnetcontent.com
 phl-196.staticnetcontent.com
 phl-348-ike.staticnetcontent.com
-phl-348.staticnetcontent.com
 phx-325-ike.staticnetcontent.com
 phx-325.staticnetcontent.com
 ping.staticnetcontent.com
@@ -556,7 +538,6 @@ pnh-374.staticnetcontent.com
 prg-338-ike.staticnetcontent.com
 prg-338.staticnetcontent.com
 prg-88-ike.staticnetcontent.com
-prg-88.staticnetcontent.com
 pt-002.staticnetcontent.com
 pt-003.staticnetcontent.com
 pt.staticnetcontent.com
@@ -616,7 +597,6 @@ sg-008.staticnetcontent.com
 sg-009.staticnetcontent.com
 sg.staticnetcontent.com
 sin-170-ike.staticnetcontent.com
-sin-170.staticnetcontent.com
 sin-235-ike.staticnetcontent.com
 sin-235.staticnetcontent.com
 sin-241-ike.staticnetcontent.com
@@ -655,7 +635,6 @@ th.staticnetcontent.com
 tia-283-ike.staticnetcontent.com
 tia-283.staticnetcontent.com
 tll-299-ike.staticnetcontent.com
-tll-299.staticnetcontent.com
 tlv-218-ike.staticnetcontent.com
 tlv-218.staticnetcontent.com
 tlv-397-ike.staticnetcontent.com
@@ -709,7 +688,6 @@ uk-stc-001.staticnetcontent.com
 uk.staticnetcontent.com
 us-central-004.staticnetcontent.com
 us-central-005.staticnetcontent.com
-us-central-006.staticnetcontent.com
 us-central-013.staticnetcontent.com
 us-central-014.staticnetcontent.com
 us-central-015.staticnetcontent.com
@@ -746,7 +724,6 @@ us-central-062.staticnetcontent.com
 us-central-064.staticnetcontent.com
 us-central-065.staticnetcontent.com
 us-central-066.staticnetcontent.com
-us-central-067.staticnetcontent.com
 us-central-068.staticnetcontent.com
 us-central-069.staticnetcontent.com
 us-central-070.staticnetcontent.com
@@ -779,7 +756,6 @@ us-central-097.staticnetcontent.com
 us-central-098.staticnetcontent.com
 us-central-stc-002.staticnetcontent.com
 us-central-stc-003.staticnetcontent.com
-us-central-stc-004.staticnetcontent.com
 us-central-stc-005.staticnetcontent.com
 us-central-stc-006.staticnetcontent.com
 us-central.staticnetcontent.com
@@ -788,7 +764,6 @@ us-east-006.staticnetcontent.com
 us-east-012.staticnetcontent.com
 us-east-013.staticnetcontent.com
 us-east-014.staticnetcontent.com
-us-east-015.staticnetcontent.com
 us-east-019.staticnetcontent.com
 us-east-020.staticnetcontent.com
 us-east-022.staticnetcontent.com
@@ -800,7 +775,6 @@ us-east-040.staticnetcontent.com
 us-east-045.staticnetcontent.com
 us-east-046.staticnetcontent.com
 us-east-047.staticnetcontent.com
-us-east-049.staticnetcontent.com
 us-east-050.staticnetcontent.com
 us-east-051.staticnetcontent.com
 us-east-052.staticnetcontent.com
@@ -815,7 +789,6 @@ us-east-066.staticnetcontent.com
 us-east-067.staticnetcontent.com
 us-east-068.staticnetcontent.com
 us-east-069.staticnetcontent.com
-us-east-070.staticnetcontent.com
 us-east-071.staticnetcontent.com
 us-east-072.staticnetcontent.com
 us-east-074.staticnetcontent.com
@@ -856,13 +829,11 @@ us-east-114.staticnetcontent.com
 us-east-115.staticnetcontent.com
 us-east-stc-003.staticnetcontent.com
 us-east.staticnetcontent.com
-us-west-004.staticnetcontent.com
 us-west-005.staticnetcontent.com
 us-west-015.staticnetcontent.com
 us-west-018.staticnetcontent.com
 us-west-027.staticnetcontent.com
 us-west-030.staticnetcontent.com
-us-west-038.staticnetcontent.com
 us-west-040.staticnetcontent.com
 us-west-043.staticnetcontent.com
 us-west-044.staticnetcontent.com
@@ -889,7 +860,6 @@ us-west-065.staticnetcontent.com
 us-west-066.staticnetcontent.com
 us-west-067.staticnetcontent.com
 us-west-068.staticnetcontent.com
-us-west-069.staticnetcontent.com
 us-west-070.staticnetcontent.com
 us-west-071.staticnetcontent.com
 us-west-072.staticnetcontent.com
