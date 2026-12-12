@@ -103,6 +103,7 @@ Per-source RPZ files are available if you want to map individual feeds into sepa
 - **Exact hostnames preserved** for URL-derived threat feeds
 - **Advanced output** intended for Unbound or other RPZ-capable resolvers
 - **Recommended after testing the matching `security/` hosts lists first**
+- **Your zone name counts against the 255-byte DNS name limit**: owner names are stored relative to the `rpz:` name you choose, so the documented `dnsb-security.rpz` (19 wire bytes) leaves room for owners up to 237 bytes. Longer owners are omitted and the file header says so (`; Dropped: N name(s) ...`). If you rename the zone, the budget shrinks by the extra length: keep owner plus zone name at or under 255 bytes, or Unbound refuses the whole file with `Domainname length overflow`.
 
 ## Data Sources
 
