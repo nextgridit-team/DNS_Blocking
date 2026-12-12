@@ -1,7 +1,7 @@
 ; Microsoft Active Impersonation Blocklist
-; Generated: 2026-12-11T22:29:59.389500+00:00
+; Generated: 2026-12-12T21:11:53.246891+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 32
+; Entries: 30
 
 iicrosoft.com CNAME .
 jicrosoft.com CNAME .
@@ -11,10 +11,8 @@ micrasoft.com CNAME .
 micrisoft.com CNAME .
 microasoft.com CNAME .
 microsgft.com CNAME .
-microsloftonline.com CNAME .
 microsof5.com CNAME .
 microsof6.com CNAME .
-microsofct.com CNAME .
 microsoft8.com CNAME .
 microsoftfonline.com CNAME .
 microsofti.com CNAME .
