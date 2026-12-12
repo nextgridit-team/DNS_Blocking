@@ -21,9 +21,9 @@
       "service": "chadmayfield_porn"
     },
     {
-      "baseline_count": 75393,
-      "delta_pct": 0.02,
-      "domain_count": 75405,
+      "baseline_count": 75405,
+      "delta_pct": 0.0,
+      "domain_count": 75406,
       "group": "adult",
       "kind": "service",
       "path": "services/lists/adult/stevenblack_porn.txt",
@@ -151,8 +151,8 @@
       "service": "qwen"
     },
     {
-      "baseline_count": 1345,
-      "delta_pct": 0.07,
+      "baseline_count": 1344,
+      "delta_pct": 0.0,
       "domain_count": 1344,
       "group": "badware_hoster",
       "kind": "service",
@@ -12221,8 +12221,8 @@
       "service": "googleDNS"
     },
     {
-      "baseline_count": 15790,
-      "delta_pct": 0.02,
+      "baseline_count": 15793,
+      "delta_pct": 0.0,
       "domain_count": 15793,
       "group": "dns_bypass",
       "kind": "service",
@@ -12841,9 +12841,9 @@
       "service": "whatsapp"
     },
     {
-      "baseline_count": 265,
-      "delta_pct": 3.4,
-      "domain_count": 274,
+      "baseline_count": 274,
+      "delta_pct": 12.41,
+      "domain_count": 240,
       "group": "phishing",
       "kind": "service",
       "path": "services/lists/phishing/openphish.txt",
@@ -12861,9 +12861,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 12578,
-      "delta_pct": 0.12,
-      "domain_count": 12593,
+      "baseline_count": 12593,
+      "delta_pct": 0.17,
+      "domain_count": 12615,
       "group": "phishing",
       "kind": "service",
       "path": "services/lists/phishing/phishtank.txt",
@@ -12931,8 +12931,8 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 9996,
-      "delta_pct": 0.3,
+      "baseline_count": 9966,
+      "delta_pct": 0.0,
       "domain_count": 9966,
       "group": "scam",
       "kind": "service",
@@ -13771,8 +13771,8 @@
       "service": "blp_tracking"
     },
     {
-      "baseline_count": 9394,
-      "delta_pct": 0.02,
+      "baseline_count": 9396,
+      "delta_pct": 0.0,
       "domain_count": 9396,
       "group": "url_shortener",
       "kind": "service",
@@ -13801,9 +13801,9 @@
       "service": null
     },
     {
-      "baseline_count": 77926,
-      "delta_pct": 0.02,
-      "domain_count": 77938,
+      "baseline_count": 77938,
+      "delta_pct": 0.0,
+      "domain_count": 77939,
       "group": "adult",
       "kind": "category",
       "path": "services/categories/adult.txt",
@@ -13821,8 +13821,8 @@
       "service": null
     },
     {
-      "baseline_count": 1345,
-      "delta_pct": 0.07,
+      "baseline_count": 1344,
+      "delta_pct": 0.0,
       "domain_count": 1344,
       "group": "badware_hoster",
       "kind": "category",
@@ -13871,8 +13871,8 @@
       "service": null
     },
     {
-      "baseline_count": 15790,
-      "delta_pct": 0.02,
+      "baseline_count": 15793,
+      "delta_pct": 0.0,
       "domain_count": 15793,
       "group": "dns_bypass",
       "kind": "category",
@@ -13951,9 +13951,9 @@
       "service": null
     },
     {
-      "baseline_count": 297803,
+      "baseline_count": 297839,
       "delta_pct": 0.01,
-      "domain_count": 297839,
+      "domain_count": 297823,
       "group": "phishing",
       "kind": "category",
       "path": "services/categories/phishing.txt",
@@ -13991,8 +13991,8 @@
       "service": null
     },
     {
-      "baseline_count": 175074,
-      "delta_pct": 0.02,
+      "baseline_count": 175044,
+      "delta_pct": 0.0,
       "domain_count": 175044,
       "group": "scam",
       "kind": "category",
@@ -14071,8 +14071,8 @@
       "service": null
     },
     {
-      "baseline_count": 9394,
-      "delta_pct": 0.02,
+      "baseline_count": 9396,
+      "delta_pct": 0.0,
       "domain_count": 9396,
       "group": "url_shortener",
       "kind": "category",
@@ -14091,14 +14091,14 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-11T17:56:53.119356+00:00",
+  "generated_at": "2026-12-12T01:51:11.182863+00:00",
   "issues": [],
   "profile": "services",
   "status": "passed",
   "summary": {
     "files_checked": 1409,
     "issues": 0,
-    "total_domains": 2131356
+    "total_domains": 2131330
   },
   "unavailable_sources": [
     {

@@ -1,11 +1,11 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-11 17:55:50 UTC
+; Generated: 2026-12-12 01:50:10 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Original domains (before deduplication): 387045
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797011797 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797040254 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .

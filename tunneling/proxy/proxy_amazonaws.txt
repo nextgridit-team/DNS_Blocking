@@ -27,6 +27,7 @@ apiproxy-ftl-http-nlb-0a6bdb9ef5cdd17e.elb.us-east-2.amazonaws.com
 apiproxy-ftl-http-nlb-38738ca310a7b66b.elb.us-west-2.amazonaws.com
 apiproxy-ftl-http-nlb-9ca76ece395fe934.elb.us-east-1.amazonaws.com
 apiproxy-ftl-http-nlb-cc971c97dfc340e4.elb.eu-west-1.amazonaws.com
+apiproxy-helpcenter-nlb-8f45ed8b6aa9cee1.elb.us-east-1.amazonaws.com
 apiproxy-log-nlb-0dbe90394fe752bf.elb.us-west-2.amazonaws.com
 apiproxy-log-nlb-1f304af4d3ac01a4.elb.us-east-2.amazonaws.com
 apiproxy-log-nlb-72c5f7ae51b322e8.elb.us-east-1.amazonaws.com
@@ -103,13 +104,13 @@ apiproxy-website-nlb-prod-3-e3c82d64e19c1cb2.elb.us-east-2.amazonaws.com
 apiproxy-website-nlb-staging-64dad1d1ae1b8502.elb.us-west-2.amazonaws.com
 arc-acn-reverseproxy-b9311a6a27b5f523.elb.eu-central-1.amazonaws.com
 arc-reverseproxy-de-new-7a6fc762c67107d3.elb.eu-central-1.amazonaws.com
+blog-rt-proxy-prd-9be7b76b0fb012b7.elb.us-west-2.amazonaws.com
 brave-production-proxy-238320562.us-west-2.elb.amazonaws.com
 brazil-proxy-6dd3fa02e902f93c.elb.sa-east-1.amazonaws.com
-cf-proxy-cf-br10-blue-0cd018f4db2e2d0b.elb.sa-east-1.amazonaws.com
 cf-proxy-cf-ca10-blue-0a9ca5600059de2d.elb.ca-central-1.amazonaws.com
 cf-proxy-cf-eu10-004-blue-e4d250dbe63ce81b.elb.eu-central-1.amazonaws.com
 cf-proxy-cf-eu10-005-blue-f87047f2423f3807.elb.eu-central-1.amazonaws.com
-cf-proxy-cf-eu11-4382b16c98f5d402.elb.eu-central-1.amazonaws.com
+cf-proxy-cf-eu11-blue-6e79a3796365fa61.elb.eu-central-1.amazonaws.com
 cf-proxy-cf-us10-001-blue-f3d427d33a0b6ad9.elb.us-east-1.amazonaws.com
 cf-proxy-hcp-live-eu10-blue-6246c0d093c7b379.elb.eu-central-1.amazonaws.com
 cf-proxy-hcp-live-us10-blue-87d58119e57036b6.elb.us-east-1.amazonaws.com
@@ -164,6 +165,7 @@ prod-endpoint-api-proxy-530919549.us-east-1.elb.amazonaws.com
 prod-proxy-nlb-72fbbec3c47c6147.elb.us-west-2.amazonaws.com
 prod-proxy-pub-nlb-v2-4fb90eae27f6b21c.elb.us-east-1.amazonaws.com
 prod-ses-proxy-ext-lb-9287c7c2cf3220a1.elb.eu-west-1.amazonaws.com
+produs-haproxy30-apps-public-457819227.us-east-1.elb.amazonaws.com
 proxy-alb-traffic-mirror-prod-1026582848.eu-west-1.elb.amazonaws.com
 proxy-express-scripts-prod-957532894.us-east-1.elb.amazonaws.com
 proxy-mycigna-prod-678433465.us-east-1.elb.amazonaws.com
