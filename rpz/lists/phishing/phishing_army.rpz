@@ -3,7 +3,7 @@
 ; Generated: 2026-12-11 17:55:50 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Original domains (before deduplication): 387045
-; Dropped: 1 name(s) too long to encode in a DNS zone (over 240 wire bytes)
+; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 
 $TTL 300
 @ 300 IN SOA localhost. root.localhost. 1797011797 3600 900 1209600 300
@@ -20773,7 +20773,6 @@ $TTL 300
 65c299bc.bmed12.shop CNAME .
 65c49e92a9f4b.site123.me CNAME .
 65c74a2e.jdksk-dndjcx.com.cn CNAME .
-65cp.r.z5sacfrfn7.tgb6d4ck.6jcm.cfwh3jzqy.n.z7mard.yhfnxn4yif.yyg.44f4bm8jj.tjgs.a7fwx4s.y4sk4f.fs.2ejmf.jjxp.scyrz6q.3k4y.cn2gbzw.epjnheai6.ndsye.6b8scztpm.rbfkhx.de.w.2qkwnw.hmtr.5ntsprmyy.awejw.jphz.iyxw3qjcn.ens3c.pay.paypalcancel.cc CNAME .
 65d11e1bd1b44f028ae53cf645386204.homelandfoundation.org CNAME .
 65d74f83-b076-4c12-8db7-388de545201a.id.repl.co CNAME .
 65d9d86234.nxcli.io CNAME .

@@ -10,6 +10,15 @@ entry in that file, not just the one name.
 
 These cases hold the fix: the generator drops the name and says so in the file
 header, and no published zone may reintroduce one.
+
+The first fix capped owners at 240 wire bytes, chosen without the origin, and
+that is still too long: an owner of ``n`` bytes becomes ``n - 1 + len(origin)``
+once the documented ``dnsb-security.rpz.`` origin is appended, so 237 is the
+largest owner that loads and 238 is rejected. Measured with Unbound 1.22, and
+one name of 239 wire bytes survived the 240 cap in each of the three phishing
+zone files -- every subscriber following the README got a zone Unbound refuses
+to load. The budget is now derived from the documented origin instead of being
+picked, and the boundary is pinned on both sides.
 """
 
 from pathlib import Path
@@ -21,6 +30,9 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import generator  # noqa: E402
 
 MAX_WIRE = generator.MAX_RPZ_NAME_WIRE
+
+#: unbound-checkconf lives outside PATH in the distribution image.
+_CHECKCONF = "/opt/unbound/sbin/unbound-checkconf"
 
 
 def _published_zones():
@@ -71,6 +83,89 @@ def test_the_generator_keeps_every_name_that_fits(tmp_path):
     text = out.read_text(encoding="utf-8")
     assert "Dropped:" not in text, (
         "a zone with nothing dropped still claims a drop, which trains readers to ignore the line"
+    )
+
+
+def _name_of_wire_length(target: int) -> str:
+    """A label chain whose wire length is exactly ``target`` bytes."""
+    labels, remaining = [], target - 1
+    while remaining:
+        take = min(63, remaining - 1) if remaining > 1 else 1
+        labels.append("a" * take)
+        remaining -= take + 1
+    assert generator.wire_name_length(".".join(labels)) == target
+    return ".".join(labels)
+
+
+def test_the_budget_accounts_for_the_zone_origin_the_readme_documents():
+    """A cap picked without the origin is a cap that publishes an unloadable zone."""
+    origin = generator.wire_name_length(generator.RPZ_ZONE_ORIGIN)
+    # An owner is relative, so it replaces the origin's root byte with itself.
+    assert origin + generator.MAX_RPZ_NAME_WIRE - 1 == 255, (
+        f"an owner at the {generator.MAX_RPZ_NAME_WIRE}-byte budget plus the "
+        f"{origin}-byte origin is not a 255-byte DNS name"
+    )
+    assert generator.MAX_RPZ_NAME_WIRE < 240, (
+        "240 was the first fix and it still overflowed inside dnsb-security.rpz."
+    )
+
+
+def test_the_budget_is_the_largest_owner_a_zone_can_carry(tmp_path):
+    at_budget = _name_of_wire_length(generator.MAX_RPZ_NAME_WIRE)
+    over = _name_of_wire_length(generator.MAX_RPZ_NAME_WIRE + 1)
+
+    out = tmp_path / "zone.rpz"
+    count, _ = generator.write_rpz_file(
+        out, {at_budget, over}, header="; Synthetic", preserve_subdomains=True
+    )
+
+    text = out.read_text(encoding="utf-8")
+    assert at_budget in text, "the largest owner that fits was dropped"
+    assert over not in text, "an owner that overflows the origin was published"
+    assert "Dropped: 1 name(s) too long" in text
+    assert count == 1
+
+
+def test_every_published_zone_loads_inside_the_documented_origin():
+    """Hand the published bytes to Unbound under the zone name the README gives.
+
+    Skipped where Docker is unavailable -- but the arithmetic case above is the
+    guard that runs everywhere, so a wrong budget cannot merge on a clean runner.
+    """
+    import shutil
+    import subprocess
+    import tempfile
+
+    if not shutil.which("docker"):
+        import pytest
+
+        pytest.skip("docker is not installed here")
+
+    failing = []
+    for path in _published_zones():
+        conf = (
+            'server:\n  module-config: "respip iterator"\n'
+            "  do-not-query-localhost: no\n"
+            f"rpz:\n  name: {generator.RPZ_ZONE_ORIGIN}.\n  zonefile: /x/zone.rpz\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            conf_path = Path(tmp) / "u.conf"
+            conf_path.write_text(conf, encoding="utf-8")
+            result = subprocess.run(
+                [
+                    "docker", "run", "--rm",
+                    "-v", f"{path}:/x/zone.rpz:ro",
+                    "-v", f"{conf_path}:/x/u.conf:ro",
+                    "--entrypoint", _CHECKCONF, "mvance/unbound:1.22.0", "/x/u.conf",
+                ],
+                capture_output=True, text=True,
+            )
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout).strip().splitlines()[:1]
+            failing.append((str(path.relative_to(REPO_ROOT)), detail))
+    assert not failing, (
+        "Unbound refuses these published zones under the documented origin, so a "
+        f"subscriber gets nothing from them: {failing}"
     )
 
 
