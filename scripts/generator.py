@@ -333,6 +333,13 @@ OUTPUT_PROFILES = {
             "**Exact hostnames preserved** for URL-derived threat feeds",
             "**Advanced output** intended for Unbound or other RPZ-capable resolvers",
             "**Recommended after testing the matching `security/` hosts lists first**",
+            "**Your zone name counts against the 255-byte DNS name limit**: owner names "
+            "are stored relative to the `rpz:` name you choose, so the documented "
+            "`dnsb-security.rpz` (19 wire bytes) leaves room for owners up to 237 bytes. "
+            "Longer owners are omitted and the file header says so "
+            "(`; Dropped: N name(s) ...`). If you rename the zone, the budget shrinks by "
+            "the extra length: keep owner plus zone name at or under 255 bytes, or "
+            "Unbound refuses the whole file with `Domainname length overflow`.",
         ],
     },
 }
@@ -1537,19 +1544,29 @@ def normalize_domains(
 _LAST_RPZ_SERIAL = 0
 
 
-#: Longest DNS name, in uncompressed wire bytes, that an RPZ record can carry
-#: once the subscriber's zone origin is appended. Names without a trailing dot
-#: are relative to that origin, so a 251-byte name becomes 265 bytes inside a
-#: zone called ``phishing.rpz`` -- past the 255-byte DNS limit. Unbound then
-#: refuses the *whole* zone file ("error: Domainname length overflow"), which
-#: costs the subscriber every entry, not just the one. Such names are dropped
-#: and counted in the file header instead of being published.
-MAX_RPZ_NAME_WIRE = 240
+#: The zone origin the README and the walkthrough tell subscribers to name when
+#: they point an ``rpz:`` clause at one of these files. Owners are published
+#: without a trailing dot, which makes them relative to this origin, so the
+#: budget for an owner is this origin's length subtracted from the DNS limit.
+#: Keep this equal to the documented value: a budget that does not account for
+#: the origin is how a published zone becomes unloadable.
+RPZ_ZONE_ORIGIN = "dnsb-security.rpz"
 
 
 def wire_name_length(name: str) -> int:
     """Uncompressed wire length of ``name`` as a DNS owner name (no root byte)."""
     return sum(len(label) + 1 for label in name.split(".")) + 1
+
+
+#: Longest relative owner, in wire bytes, that still fits inside
+#: :data:`RPZ_ZONE_ORIGIN`. An owner of ``n`` wire bytes becomes ``n - 1 +
+#: len(origin)`` bytes once the origin is appended, and the DNS limit is 255, so
+#: the budget is ``255 - len(origin) + 1`` = 237 for ``dnsb-security.rpz``.
+#: Measured against Unbound 1.22: 237 loads, 238 is rejected. This is one owner
+#: in a published file being over the line costs the subscriber the *whole*
+#: zone -- Unbound refuses the file, not the record -- so the generator drops
+#: such a name and says so in the header rather than publishing it.
+MAX_RPZ_NAME_WIRE = 255 - wire_name_length(RPZ_ZONE_ORIGIN) + 1
 
 
 def rpz_serial(now: Optional[datetime] = None) -> int:
@@ -1603,7 +1620,7 @@ def write_rpz_file(
         # and why, even when the profile passed no header.
         lines.append(
             f"; Dropped: {len(too_long)} name(s) too long to encode in a DNS zone "
-            f"(over {MAX_RPZ_NAME_WIRE} wire bytes)"
+            f"(over {MAX_RPZ_NAME_WIRE} wire bytes inside the {RPZ_ZONE_ORIGIN}. origin)"
         )
 
     lines.extend(
