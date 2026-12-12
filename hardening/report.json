@@ -7,13 +7,13 @@
       "published": true
     }
   ],
-  "generated_at": "2026-12-10T19:36:07.893790+00:00",
+  "generated_at": "2026-12-12T19:35:20.681650+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
     {
       "category": "brand_impersonation",
-      "count": 174,
+      "count": 177,
       "had_skipped_seed": false,
       "name": "Adobe",
       "path": "hardening/lists/brand_impersonation/adobe.txt",
@@ -29,7 +29,7 @@
           "skipped": false
         },
         {
-          "count": 39,
+          "count": 42,
           "seed_domain": "acrobat.com",
           "skipped": false
         }
@@ -126,7 +126,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 509,
+      "count": 508,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -142,7 +142,7 @@
           "skipped": false
         },
         {
-          "count": 231,
+          "count": 230,
           "seed_domain": "gmail.com",
           "skipped": false
         }
@@ -284,7 +284,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 887,
+      "count": 886,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -313,7 +313,7 @@
           "skipped": false
         },
         {
-          "count": 169,
+          "count": 168,
           "seed_domain": "outlook.com",
           "skipped": false
         },
@@ -365,7 +365,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 100,
+      "count": 101,
       "had_skipped_seed": false,
       "name": "Salesforce",
       "path": "hardening/lists/brand_impersonation/salesforce.txt",
@@ -375,7 +375,7 @@
       ],
       "seed_results": [
         {
-          "count": 100,
+          "count": 101,
           "seed_domain": "salesforce.com",
           "skipped": false
         }
@@ -403,7 +403,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 96,
+      "count": 95,
       "had_skipped_seed": false,
       "name": "Stripe",
       "path": "hardening/lists/brand_impersonation/stripe.txt",
@@ -413,7 +413,7 @@
       ],
       "seed_results": [
         {
-          "count": 96,
+          "count": 95,
           "seed_domain": "stripe.com",
           "skipped": false
         }
@@ -460,7 +460,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 129,
+      "count": 128,
       "had_skipped_seed": false,
       "name": "Intuit",
       "path": "hardening/lists/brand_impersonation/intuit.txt",
@@ -470,7 +470,7 @@
       ],
       "seed_results": [
         {
-          "count": 129,
+          "count": 128,
           "seed_domain": "intuit.com",
           "skipped": false
         }
@@ -479,7 +479,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 164,
+      "count": 163,
       "had_skipped_seed": false,
       "name": "QuickBooks",
       "path": "hardening/lists/brand_impersonation/quickbooks.txt",
@@ -489,7 +489,7 @@
       ],
       "seed_results": [
         {
-          "count": 164,
+          "count": 163,
           "seed_domain": "quickbooks.com",
           "skipped": false
         }
@@ -555,7 +555,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 149,
+      "count": 150,
       "had_skipped_seed": false,
       "name": "Cloudflare",
       "path": "hardening/lists/brand_impersonation/cloudflare.txt",
@@ -565,7 +565,7 @@
       ],
       "seed_results": [
         {
-          "count": 149,
+          "count": 150,
           "seed_domain": "cloudflare.com",
           "skipped": false
         }

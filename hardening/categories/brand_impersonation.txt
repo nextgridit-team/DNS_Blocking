@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-10 19:26:17 UTC
+# Generated: 2026-12-12 19:26:32 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -58,6 +58,7 @@
 0.0.0.0 9utlook.com
 0.0.0.0 a-pple.com
 0.0.0.0 a-uth0.com
+0.0.0.0 a.crobat.com
 0.0.0.0 a.pple.com
 0.0.0.0 a0ple.com
 0.0.0.0 a5th0.com
@@ -88,6 +89,7 @@
 0.0.0.0 acro-bat.com
 0.0.0.0 acroba.com
 0.0.0.0 acrobaat.com
+0.0.0.0 acrobad.com
 0.0.0.0 acrobag.com
 0.0.0.0 acrobar.com
 0.0.0.0 acrobata.com
@@ -721,6 +723,7 @@
 0.0.0.0 cloudfllare.com
 0.0.0.0 cloudflore.com
 0.0.0.0 cloudflqre.com
+0.0.0.0 cloudflrae.com
 0.0.0.0 cloudflre.com
 0.0.0.0 cloudflsre.com
 0.0.0.0 cloudflure.com
@@ -902,6 +905,7 @@
 0.0.0.0 cpinbase.com
 0.0.0.0 cpoinbase.com
 0.0.0.0 cpple.com
+0.0.0.0 crobat.com
 0.0.0.0 cropbox.com
 0.0.0.0 ctripe.com
 0.0.0.0 cuinbase.com
@@ -2278,7 +2282,6 @@
 0.0.0.0 inttit.com
 0.0.0.0 inttuit.com
 0.0.0.0 intu-it.com
-0.0.0.0 intu9it.com
 0.0.0.0 intuat.com
 0.0.0.0 intuet.com
 0.0.0.0 intuhit.com
@@ -2709,7 +2712,6 @@
 0.0.0.0 microskoft.com
 0.0.0.0 microslft.com
 0.0.0.0 microsloft.com
-0.0.0.0 microsloftonline.com
 0.0.0.0 microsnftonline.com
 0.0.0.0 microso-ft.com
 0.0.0.0 microso0ft.com
@@ -2813,6 +2815,7 @@
 0.0.0.0 microsoftonlline.com
 0.0.0.0 microsoftonllne.com
 0.0.0.0 microsoftonlmne.com
+0.0.0.0 microsoftonlne.com
 0.0.0.0 microsoftonlnie.com
 0.0.0.0 microsoftonlone.com
 0.0.0.0 microsoftonlyne.com
@@ -3305,7 +3308,6 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
-0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3538,7 +3540,6 @@
 0.0.0.0 qjuickbooks.com
 0.0.0.0 qlack.com
 0.0.0.0 qmai1.com
-0.0.0.0 qmail.com
 0.0.0.0 qnail.com
 0.0.0.0 qnnail.com
 0.0.0.0 qoickbooks.com
@@ -3634,7 +3635,6 @@
 0.0.0.0 quickbookz.com
 0.0.0.0 quickboolks.com
 0.0.0.0 quickbools.com
-0.0.0.0 quickbooms.com
 0.0.0.0 quickboooks.com
 0.0.0.0 quickboopks.com
 0.0.0.0 quickboos.com
@@ -3751,6 +3751,7 @@
 0.0.0.0 saledforce.com
 0.0.0.0 saleesforce.com
 0.0.0.0 saleforce.com
+0.0.0.0 salefsorce.com
 0.0.0.0 salerforce.com
 0.0.0.0 salersforce.com
 0.0.0.0 sales-force.com
@@ -4055,7 +4056,6 @@
 0.0.0.0 stripee.com
 0.0.0.0 stripef.com
 0.0.0.0 stripeg.com
-0.0.0.0 stripei.com
 0.0.0.0 stripek.com
 0.0.0.0 stripel.com
 0.0.0.0 stripem.com

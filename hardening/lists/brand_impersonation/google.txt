@@ -1,6 +1,6 @@
 # Google Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-10 19:26:17 UTC
+# Generated: 2026-12-12 19:26:32 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: google.com, gmail.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -320,7 +320,6 @@
 0.0.0.0 oogle.com
 0.0.0.0 ooogle.com
 0.0.0.0 qmai1.com
-0.0.0.0 qmail.com
 0.0.0.0 qnail.com
 0.0.0.0 qnnail.com
 0.0.0.0 qoog1e.com

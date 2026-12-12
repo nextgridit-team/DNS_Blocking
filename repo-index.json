@@ -306,7 +306,7 @@
         "brand_impersonation": {
           "path": "hardening/categories/brand_impersonation.txt",
           "entries": 5313,
-          "generated_at": "2026-12-10 19:26:17 UTC"
+          "generated_at": "2026-12-12 19:26:32 UTC"
         },
         "active_impersonation": {
           "path": "hardening/active_impersonation/categories/active_impersonation.txt",
