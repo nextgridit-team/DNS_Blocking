@@ -172,3 +172,43 @@ def test_every_published_zone_loads_inside_the_documented_origin():
 def test_the_wire_length_helper_matches_a_hand_counted_name():
     # 3 + 7 labels plus a length byte each, plus the root byte.
     assert generator.wire_name_length("www.example.com") == 1 + 3 + 1 + 7 + 1 + 3 + 1
+
+
+def test_the_rpz_readme_tells_the_operator_their_own_zone_name_counts():
+    """The 237 budget is only true for the name we document.
+
+    Measured with Unbound 1.22: an owner of 237 wire bytes loads inside
+    ``dnsb-security.rpz.`` (19 wire bytes) and is refused inside
+    ``blocks.corp.internal.`` (22), where the last loadable owner is 234 -- the
+    rule is ``owner + zone name <= 255``, not "237 is safe". So the tree README
+    has to name the limit, the documented origin, and the operator's own choice,
+    or a subscriber who renames the zone follows a rule that no longer holds.
+    """
+    readme = (REPO_ROOT / "rpz/README.md").read_text(encoding="utf-8")
+
+    assert "255" in readme, "the README must state the DNS name limit"
+    assert generator.RPZ_ZONE_ORIGIN in readme, (
+        "the README must name the zone origin the budget is measured against"
+    )
+    assert "237" in readme, (
+        "the README must state the largest owner the documented origin leaves room for"
+    )
+    assert "Domainname length overflow" in readme, (
+        "the README must show the failure the operator will actually see"
+    )
+
+
+def test_the_documented_rule_survives_the_next_publish():
+    """The README is generated, so the note must live in the profile template.
+
+    A note edited only into ``rpz/README.md`` is deleted by the next publish, and
+    nothing fails in between.
+    """
+    notes = generator.OUTPUT_PROFILES["rpz"]["format_notes"]
+    note = [n for n in notes if "Zone name counts" in n or "zone name counts" in n]
+    assert note, "the rpz profile template lost the zone-name note"
+    normalized = " ".join(note[0].split())
+    assert normalized in " ".join((REPO_ROOT / "rpz/README.md").read_text(encoding="utf-8").split()), (
+        "the committed README no longer carries the template note verbatim, so the "
+        "next publish will silently change the page the operator reads"
+    )
