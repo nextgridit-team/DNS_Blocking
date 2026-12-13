@@ -257,3 +257,54 @@ def test_the_guide_does_not_sell_rpz_files_as_wildcard_coverage():
     assert "`*.domain CNAME .`" not in text, "the guide tells readers RPZ files carry wildcard records"
     assert "exact hostnames preserved" in text, "the guide does not quote the shipped RPZ header"
     assert "take an RPZ file\ninstead" not in readme(), "the guide still recommends RPZ for wildcard coverage"
+
+
+def test_the_quoted_counts_are_what_the_instructed_command_returns():
+    """A count printed beside a command has to be that command's output.
+
+    The page quotes three counts and shows the probe to reproduce them. It quoted
+    709,591 for the RPZ file, which is what a looser grep returns; the instructed
+    probe returns the header's own 709588. Tied to the build the page names, so a
+    later publish skips rather than failing on numbers that are supposed to move.
+    """
+    import re
+    import shutil
+    import subprocess
+
+    grep = shutil.which("grep")
+    if grep is None:
+        pytest.skip("grep not installed")
+
+    text = flat()
+    quoted_build = re.search(r"# Generated: ([0-9-]+ [0-9:]+ UTC)", text)
+    assert quoted_build, "the page no longer quotes a build stamp"
+    feeds = {
+        "home safe": ("services/recommended/home_safe.txt", r"`Home Safe` = ([0-9,]+) entries"),
+        "security": ("security/recommended/security.txt", r"`Security` = ([0-9,]+) exact hostnames"),
+        "security rpz": ("rpz/recommended/security.rpz", r"`Security RPZ` = ([0-9,]+) RPZ records"),
+    }
+    header = (REPO_ROOT / "services/recommended/home_safe.txt").read_text(encoding="utf-8").splitlines()[:2]
+    tree_build = re.search(r"# Generated: ([0-9-]+ [0-9:]+ UTC)", "\n".join(header))
+    assert tree_build, "services/recommended/home_safe.txt lost its build stamp"
+    if tree_build.group(1) != quoted_build.group(1):
+        pytest.skip(
+            f"page quotes {quoted_build.group(1)}; tree is {tree_build.group(1)} "
+            "-- the counts are supposed to move with the build"
+        )
+
+    svg = (REPO_ROOT / "docs/media/subscription-flow.svg").read_text(encoding="utf-8")
+    pattern = re.search(r"grep\s+-vcE\s+'([^']+)'", svg)
+    assert pattern, "the diagram no longer shows the count command"
+    for label, (relative, quoted) in feeds.items():
+        quoted_count = re.search(quoted, text)
+        assert quoted_count, f"the page no longer quotes the {label} count"
+        result = subprocess.run(
+            [grep, "-vcE", pattern.group(1), str(REPO_ROOT / relative)],
+            capture_output=True, text=True, timeout=60,
+        )
+        assert result.returncode == 0, f"grep failed on {relative}: {result.stderr}"
+        measured = int(result.stdout.strip())
+        assert measured == int(quoted_count.group(1).replace(",", "")), (
+            f"the page quotes {quoted_count.group(1)} {label} records but the command it shows "
+            f"returns {measured} on {relative}"
+        )
