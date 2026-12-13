@@ -1,0 +1,9 @@
+; Synthetic rollback drill feed - RPZ generation 1
+; Generated: 2026-12-09 03:00:00 UTC
+; Format: RPZ (exact hostnames preserved)
+$TTL 60
+@ IN SOA localhost. admin.rollback.example.com. 1 3600 600 86400 60
+  IN NS localhost.
+blocked-one.rollback.example.com CNAME .
+blocked-two.rollback.example.com CNAME .
+excepted.rollback.example.com CNAME .
