@@ -256,7 +256,9 @@ def test_the_guide_does_not_sell_rpz_files_as_wildcard_coverage():
     text = flat()
     assert "`*.domain CNAME .`" not in text, "the guide tells readers RPZ files carry wildcard records"
     assert "exact hostnames preserved" in text, "the guide does not quote the shipped RPZ header"
-    assert "take an RPZ file\ninstead" not in readme(), "the guide still recommends RPZ for wildcard coverage"
+    assert "take an rpz file instead" not in text.lower(), (
+        "the guide still recommends RPZ for wildcard coverage"
+    )
 
 
 def test_the_quoted_counts_are_what_the_instructed_command_returns():

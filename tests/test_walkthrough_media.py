@@ -52,6 +52,19 @@ def _child(blob: bytes, start: int, end: int, wanted: bytes):
     return None
 
 
+def _sample_format(blob: bytes, mdia: tuple) -> str:
+    """Return the sample entry fourcc from stsd (e.g. ``avc1``, ``vp09``, ``hvc1``)."""
+    minf = _child(blob, mdia[0], mdia[1], b"minf")
+    assert minf, "mdia without minf"
+    stbl = _child(blob, minf[0], minf[1], b"stbl")
+    assert stbl, "minf without stbl"
+    stsd = _child(blob, stbl[0], stbl[1], b"stsd")
+    assert stsd, "stbl without stsd - the video has no sample description"
+    payload = stsd[0] + 8  # version/flags (4) + entry_count (4)
+    assert payload + 8 <= stsd[1], "stsd has no sample entry"
+    return blob[payload + 4 : payload + 8].decode("latin-1")
+
+
 def probe(path: Path) -> dict:
     """Return {'tracks': [handler, ...], 'duration': float, 'width': int, 'height': int}."""
     blob = path.read_bytes()
@@ -69,7 +82,7 @@ def probe(path: Path) -> dict:
         timescale = struct.unpack(">I", blob[start + 12 : start + 16])[0]
         duration = struct.unpack(">I", blob[start + 16 : start + 20])[0]
 
-    tracks, width, height = [], 0, 0
+    tracks, width, height, codecs = [], 0, 0, []
     for kind, payload, box_end in _boxes(blob, moov[0], moov[1]):
         if kind != b"trak":
             continue
@@ -77,7 +90,10 @@ def probe(path: Path) -> dict:
         assert mdia, "trak without mdia"
         hdlr = _child(blob, mdia[0], mdia[1], b"hdlr")
         assert hdlr, "mdia without hdlr"
-        tracks.append(blob[hdlr[0] + 8 : hdlr[0] + 12].decode("latin-1"))
+        handler = blob[hdlr[0] + 8 : hdlr[0] + 12].decode("latin-1")
+        tracks.append(handler)
+        if handler == "vide":
+            codecs.append(_sample_format(blob, mdia))
         tkhd = _child(blob, payload, box_end, b"tkhd")
         if tkhd and tkhd[0] < tkhd[1]:
             w_off = tkhd[0] + (88 if blob[tkhd[0]] == 1 else 76)
@@ -87,6 +103,7 @@ def probe(path: Path) -> dict:
 
     return {
         "tracks": tracks,
+        "codecs": codecs,
         "duration": duration / timescale if timescale else 0.0,
         "width": width,
         "height": height,
@@ -118,6 +135,11 @@ def test_the_readme_numbers_match_the_file(video):
     assert "1024×600" in text, "README no longer states the recorded resolution"
     assert re.search(r"\b21\s?s\b", text), "README no longer states the recorded length"
     assert "H.264" in text, "README no longer states the codec"
+    # The prose claim is graded against the sample description, not the word.
+    assert video["codecs"] == ["avc1"], (
+        f"README says H.264 but the clip's sample entry is {video['codecs'] or 'unreadable'} "
+        "- re-record or fix the prose"
+    )
 
     kilobytes = round(VIDEO.stat().st_size / 1024)
     stated = re.search(r"(\d+)\s*KB", text)
