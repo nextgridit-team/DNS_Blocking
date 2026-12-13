@@ -313,6 +313,17 @@ RETAINED_STATUS = "retained"
 KNOWN_RETIRED_PATH = "scripts/known_retired_sources.json"
 
 
+def reason_agrees(entry: dict, retained_reason: str) -> bool:
+    """Does the recorded failure still match the reason the entry retired it for?
+
+    The register says *why* a source is gone (``410 Client Error: Gone``). A feed
+    that now reports something else — a timeout, a 503 — is a new failure that
+    happens to share a URL, so it must not inherit the exemption.
+    """
+    expected = str(entry.get("reason") or "").strip().lower()
+    return bool(expected) and expected in str(retained_reason).lower()
+
+
 def load_known_retired(path: Path) -> Tuple[dict, Optional[str]]:
     """Return ({url: entry}, error) for the documented retired sources.
 
@@ -333,6 +344,13 @@ def load_known_retired(path: Path) -> Tuple[dict, Optional[str]]:
     for entry in sources:
         if not isinstance(entry, dict) or not entry.get("url"):
             return {}, f"{path}: every 'sources' entry needs a 'url'"
+        missing = [field for field in ("provider", "reason", "tracked") if not entry.get(field)]
+        if missing:
+            # An entry without a reason cannot tell a retirement from a new
+            # failure, which is the whole guard; without `tracked` nobody owns it.
+            return {}, (
+                f"{path}: entry {entry['url']} is missing {', '.join(missing)}"
+            )
         register[str(entry["url"])] = entry
     return register, None
 
@@ -385,7 +403,22 @@ def retained_rows(
             continue
         reason = row.get("retained_reason") or "no reason recorded"
         urls = [str(url) for url in (row.get("source_urls") or [])]
-        registered = [url for url in urls if url in register]
+        # A registered URL is not enough: the entry records *why* the source is
+        # gone, and a feed that now fails for a different reason is a new event
+        # that inherits nothing. Two things have to agree — the URL and the
+        # reason the inventory recorded for the failure.
+        registered = [url for url in urls if url in register and reason_agrees(register[url], reason)]
+        mismatched = [url for url in urls if url in register and url not in registered]
+        if mismatched:
+            entry = register[mismatched[0]]
+            over.append(
+                f"{row.get('path')}: retained for {max(0.0, age_seconds) / 86400:.1f} days "
+                f"(since {row.get('retained_since')}) — {reason}; source {mismatched[0]} is "
+                f"registered as retired for '{entry.get('reason')}' "
+                f"({entry.get('tracked') or 'no issue recorded'}), which no longer "
+                "describes this failure — re-check the register"
+            )
+            continue
         if registered:
             matched.update(registered)
             entry = register[registered[0]]

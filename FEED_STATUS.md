@@ -132,11 +132,15 @@ the provider and the issue tracking them: those report as **retired** and pass,
 naming the tracking issue. Anything else retained past 30 days still fails the
 job, which is the case worth waking someone for.
 
-The register is an exemption list, so it has three guards of its own: an entry
-covers only the exact source URL it names (a feed failing for a new reason is
-not exempted), a malformed register fails the build rather than exempting
-everything, and an entry that no longer matches any retained feed is reported so
-the list gets shortened instead of becoming a blanket mute.
+The register is an exemption list, so it has guards of its own, each pinned by
+a test. An entry covers the exact source URL it names **and** the reason
+recorded with it, so a feed that starts failing differently — a timeout, a 503 —
+shares the URL but none of the exemption, and the gate names the mismatch
+(`registered as retired for '410 Client Error: Gone' … which no longer describes
+this failure — re-check the register`). A register that cannot be read, or an
+entry missing its provider, reason or tracking issue, fails the build (exit 2)
+rather than exempting anything. And an entry that matches no retained feed is
+reported, so the list gets shortened instead of becoming a blanket mute.
 
 ## Current exceptions
 

@@ -110,6 +110,23 @@ def test_the_entry_covers_only_the_url_it_names(tmp_path):
     assert ok is False
 
 
+def test_a_registered_url_that_starts_failing_differently_is_not_exempted(tmp_path):
+    """The register records *why* the source is gone, not just which URL it was."""
+    inv = inventory(tmp_path, [retained_row("services/lists/malware/threatfox.txt", ABUSE_URL)])
+    row = json.loads(inv.read_text())["feeds"][0]
+    row["retained_reason"] = "Timeout while fetching for url: " + ABUSE_URL
+    inv.write_text(json.dumps({"feeds": [row]}), encoding="utf-8")
+
+    ok, messages = check_freshness.retained_rows(
+        inv, 30, NOW, known_retired={ABUSE_URL: ABUSE_ENTRY}
+    )
+    text = "\n".join(messages)
+    assert ok is False
+    assert "registered as retired for '410 Client Error: Gone'" in text
+    assert "no longer describes this failure" in text
+    assert "retired —" not in text
+
+
 def test_a_register_entry_that_matches_nothing_is_reported(tmp_path):
     inv = inventory(tmp_path, [retained_row("services/lists/malware/threatfox.txt", ABUSE_URL)])
     ok, messages = check_freshness.retained_rows(
@@ -136,6 +153,14 @@ def test_a_register_without_a_sources_list_is_a_config_error(tmp_path):
     loaded, error = check_freshness.load_known_retired(wrong)
     assert loaded == {}
     assert error and "no 'sources' list" in error
+
+
+def test_an_entry_without_a_reason_is_a_config_error(tmp_path):
+    """Without a reason the entry cannot tell a retirement from a new failure."""
+    wrong = register(tmp_path, [{"url": ABUSE_URL, "provider": "abuse.ch", "tracked": "#55"}])
+    loaded, error = check_freshness.load_known_retired(wrong)
+    assert loaded == {}
+    assert error and "missing reason" in error
 
 
 def test_an_entry_without_a_url_is_a_config_error(tmp_path):
