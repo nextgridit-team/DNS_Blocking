@@ -112,10 +112,13 @@ resolver's local rules, on top of the subscription — see
 screen that holds those rules.
 
 `Home Safe` = 917,488 entries, `Security` = 709,588 exact hostnames,
-`Security RPZ` = 709,588 RPZ records — all from the 2026-12-13 build, counting
+`Security RPZ` = 709,586 RPZ records — all from the 2026-12-13 build, counting
 with the same command the diagram shows, so you can reproduce them on your copy.
-The RPZ file's own header agrees: `Original domains (before deduplication):
-709588`. Counts move a little every day; yours should be in that
+The RPZ file's header names its own input: `Original domains (before
+deduplication): 709588`, two more than the records it serves — those two owner
+names are too long to encode inside the zone origin, so the file drops them and
+says so on a `; Dropped: 2 name(s) too long ...` line. Counts move a little
+every day; yours should be in that
 order of magnitude and change slowly, not by thousands overnight. To check a URL
 before pasting it anywhere:
 
