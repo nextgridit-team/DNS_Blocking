@@ -2100,6 +2100,10 @@ def build_profile_readme(
     profile = get_output_profile(profile_name)
     base_dir = profile["base_dir"]
     readme_path = profile["readme_path"]
+    # A profile whose every service is empty publishes an empty tree; the README
+    # is still part of that tree, so its directory cannot depend on a list
+    # having been written first.
+    ensure_dir(readme_path.parent)
     count_label = "Root Domains" if profile_name == "services" else "Entries"
     lines = []
 
@@ -2227,7 +2231,15 @@ def generate_profile_outputs(
     timestamp: str,
     policies: Optional[Dict] = None,
 ) -> Dict[str, object]:
-    """Generate files and README for one output profile."""
+    """Generate files and README for one output profile.
+
+    ``policies`` carries the per-service ``exclude_exact`` / ``exclude_suffix``
+    sets that are applied to the *published* names. Omitting it does not fail —
+    it silently writes an unfiltered tree, which is how the excluded apex
+    reached a published list on 2026-12-08. ``main()`` passes the loaded
+    policies; ``tests/test_published_exclusion.py`` fails if a call site stops
+    doing so.
+    """
     profile = get_output_profile(profile_name)
 
     logger.info("Writing %s outputs...", profile_name)
