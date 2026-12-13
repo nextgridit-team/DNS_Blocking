@@ -1538,6 +1538,31 @@ def normalize_domains(
 _LAST_RPZ_SERIAL = 0
 
 
+#: The zone origin the README and the walkthrough tell subscribers to name when
+#: they point an ``rpz:`` clause at one of these files. Owners are published
+#: without a trailing dot, which makes them relative to this origin, so the
+#: budget for an owner is this origin's length subtracted from the DNS limit.
+#: Keep this equal to the documented value: a budget that does not account for
+#: the origin is how a published zone becomes unloadable.
+RPZ_ZONE_ORIGIN = "dnsb-security.rpz"
+
+
+def wire_name_length(name: str) -> int:
+    """Uncompressed wire length of ``name`` as a DNS owner name (no root byte)."""
+    return sum(len(label) + 1 for label in name.split(".")) + 1
+
+
+#: Longest relative owner, in wire bytes, that still fits inside
+#: :data:`RPZ_ZONE_ORIGIN`. An owner of ``n`` wire bytes becomes ``n - 1 +
+#: len(origin)`` bytes once the origin is appended, and the DNS limit is 255, so
+#: the budget is ``255 - len(origin) + 1`` = 237 for ``dnsb-security.rpz``.
+#: Measured against Unbound 1.22: 237 loads, 238 is rejected. This is one owner
+#: in a published file being over the line costs the subscriber the *whole*
+#: zone -- Unbound refuses the file, not the record -- so the generator drops
+#: such a name and says so in the header rather than publishing it.
+MAX_RPZ_NAME_WIRE = 255 - wire_name_length(RPZ_ZONE_ORIGIN) + 1
+
+
 def rpz_serial(now: Optional[datetime] = None) -> int:
     """Return a strictly increasing 32-bit SOA serial for the RPZ zone files.
 
@@ -1570,6 +1595,12 @@ def write_rpz_file(
     """
     ensure_dir(path.parent)
     sorted_domains = normalize_domains(domains, preserve_subdomains, exclude_exact)
+    # A name that cannot survive the zone origin cannot be published: one bad
+    # owner name makes Unbound reject the entire zone file, so the subscriber
+    # loses every entry in it. Drop and count instead.
+    too_long = [d for d in sorted_domains if wire_name_length(d) > MAX_RPZ_NAME_WIRE]
+    if too_long:
+        sorted_domains = [d for d in sorted_domains if wire_name_length(d) <= MAX_RPZ_NAME_WIRE]
     serial = rpz_serial()
 
     lines = []
@@ -1578,6 +1609,13 @@ def write_rpz_file(
             stripped = raw_line.lstrip("#; ").rstrip()
             lines.append(f"; {stripped}" if stripped else ";")
         lines.append("")
+    if too_long:
+        # Never a silent drop: whoever reads the file sees that an entry is missing
+        # and why, even when the profile passed no header.
+        lines.append(
+            f"; Dropped: {len(too_long)} name(s) too long to encode in a DNS zone "
+            f"(over {MAX_RPZ_NAME_WIRE} wire bytes inside the {RPZ_ZONE_ORIGIN}. origin)"
+        )
 
     lines.extend(
         [
