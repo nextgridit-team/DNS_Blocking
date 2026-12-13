@@ -5,6 +5,13 @@ __pycache__/
 *.pyo
 .pytest_cache/
 
+# Sibling temporary files written by atomic_write_text before the swap. A run
+# killed between the render and the `os.replace` leaves `.<name>.tmp` behind, and
+# the scheduled workflows stage their output trees with `git add <dir>/`, so
+# without this rule a crash would publish the half-rendered feed as a new file
+# instead of only delaying it.
+.*.tmp
+
 # Local virtual environments. `python3 -m venv .venv` puts one in the repo
 # root and the fix lane keeps a scratch one under .agent-work/; neither is
 # ever committed and .agent-work/ was previously hidden only by the local

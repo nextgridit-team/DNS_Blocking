@@ -422,10 +422,11 @@ def atomic_write_text(path: Path, content: str) -> None:
     """Write ``content`` to ``path`` without ever destroying the previous file.
 
     The content is rendered to a sibling temporary file and then swapped in with
-    ``os.replace``, which is atomic on POSIX. If rendering fails, the previous
-    file is left untouched.
+    ``os.replace``, which is atomic on POSIX. A published feed is fetched straight
+    from the repository, so a writer that truncates in place serves a half-written
+    list for as long as the write takes, and forever if the run is killed midway.
     """
-    ensure_dir(path.parent)
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp")
     try:
         tmp_path.write_text(content, encoding="utf-8")
@@ -587,13 +588,13 @@ def generate_readme(
     lines.append("3. Prefer a resolver you control so DNSTwist lookups are consistent and fast")
     lines.append("4. Treat this as a security hardening layer, not a replacement for the main phishing lists\n")
 
-    HARDENING_README_PATH.write_text("\n".join(lines), encoding="utf-8")
+    atomic_write_text(HARDENING_README_PATH, "\n".join(lines))
 
 
 def write_report(report: Dict) -> None:
     """Persist the generation report."""
     ensure_dir(HARDENING_DIR)
-    HARDENING_REPORT_PATH.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    atomic_write_text(HARDENING_REPORT_PATH, json.dumps(report, indent=2, sort_keys=True) + "\n")
 
 
 def parse_args() -> argparse.Namespace:

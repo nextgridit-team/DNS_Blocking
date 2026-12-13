@@ -10,8 +10,10 @@ Sources:
   - Cisco Umbrella top domains
 """
 
+import os
 import requests
 from pathlib import Path
+
 import re
 import csv
 from io import StringIO, BytesIO
@@ -76,6 +78,24 @@ def parse_umbrella_csv(csv_text: str) -> tuple[set[str], set[str]]:
 
     return umbrella_proxies, umbrella_vpns
 
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write ``content`` to ``path`` without ever destroying the previous file.
+
+    The content is rendered to a sibling temporary file and then swapped in with
+    ``os.replace``, which is atomic on POSIX. A published feed is fetched straight
+    from the repository, so a writer that truncates in place serves a half-written
+    list for as long as the write takes, and forever if the run is killed midway.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(f".{path.name}.tmp")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+
 def write_per_provider(domains: set[str], prefix: str, output_dir: Path) -> None:
     """Write per-provider lists to the specified directory"""
     providers = {}
@@ -85,16 +105,12 @@ def write_per_provider(domains: set[str], prefix: str, output_dir: Path) -> None
 
     for provider, items in providers.items():
         filename = output_dir / f"{prefix}_{provider}.txt"
-        with open(filename, "w", encoding="utf-8") as f:
-            for d in sorted(items):
-                f.write(f"{d}\n")
+        atomic_write_text(filename, "".join(f"{d}\n" for d in sorted(items)))
         print(f"Wrote {len(items):>4} domains to {filename.relative_to(TUNNELING_DIR)}")
 
 def write_aggregated(path: Path, domains: set[str]) -> None:
     """Write one sorted aggregate list."""
-    with open(path, "w", encoding="utf-8") as f:
-        for d in sorted(domains):
-            f.write(f"{d}\n")
+    atomic_write_text(path, "".join(f"{d}\n" for d in sorted(domains)))
 
 def build_readme_section(timestamp: str) -> str:
     """Build the generated tunneling section for the README."""
@@ -155,7 +171,7 @@ def update_readme(timestamp: str) -> None:
             # Section markers don't exist, append to end
             updated = content.rstrip() + "\n\n" + new_section + "\n"
 
-        readme_path.write_text(updated, encoding="utf-8")
+        atomic_write_text(readme_path, updated)
         print("✅ Updated tunneling section in README.md")
     else:
         # Create new README.md with header and section
@@ -174,7 +190,7 @@ This directory contains curated lists of VPN and proxy provider domains.
 
 {new_section}
 """
-        readme_path.write_text(initial_content, encoding="utf-8")
+        atomic_write_text(readme_path, initial_content)
         print("✅ Created new README.md with tunneling section")
 
 def main() -> None:
