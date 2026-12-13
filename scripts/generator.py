@@ -52,7 +52,7 @@ CUSTOM_DOMAINS_FILES = [
 ]
 SOURCE_POLICIES_FILE = SCRIPT_DIR / "source_policies.json"
 
-REPO = "sparksbenjamin/DNS_Blocking"
+REPO = "nextgridit-team/DNS_Blocking"
 BRANCH = "main"
 
 # Configure logging
