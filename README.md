@@ -248,13 +248,16 @@ Two consequences worth knowing:
   line with the date to see whether that feed is still advancing.
 - **A frozen feed is visible, not silent.** Compare *your* file's `Generated:`
   line with a sibling's across two builds: a feed that stops advancing keeps the
-  old date while the others move. In the published tree the same file is listed
-  under `unavailable_sources` in its layer's `quality_report.json` (`services/`,
-  `security/`, `rpz/`) with the HTTP reason — that is what "retained" looks like
-  today. For the whole tree at once, read
-  [`feed_inventory.json`](feed_inventory.json): one row per feed with `path`,
-  `entries`, `bytes`, `sha256`, `published_at`, `age_days`, `freshness`
-  (`fresh`/`stale`) and `status` (`published`/`retained`), plus a top-level
+  old date while the others move. In the published tree the dead *source* is
+  listed in its layer's `quality_report.json` (`services/`, `security/`, `rpz/`)
+  under `unavailable_sources` — one entry per upstream with `service`, `url` and
+  `reason` (`"410 Client Error: Gone for url: …"`), **not** per file: one dead
+  source can leave several files frozen. To see *which* files that is, read
+  [`feed_inventory.json`](feed_inventory.json): the rows for that `service` are
+  the ones with `status: retained` and a stale `age_days`. That is what a
+  retained feed looks like today. Every row carries `path`, `entries`, `bytes`,
+  `sha256`, `published_at`, `age_days`, `freshness` (`fresh`/`stale`) and
+  `status` (`published`/`retained`), plus a top-level
   `summary` (`published`, `retained`, `missing`, `all_fresh`). The committed copy
   for the 2026-12-13 tree reads 1,446 feeds: 1,440 `published`, 6 `retained` — the
   six frozen abuse.ch files, `age_days` ≈ 50.8. A status page (`FEED_STATUS.md`)
@@ -270,7 +273,7 @@ subscriber's side:
 | What happened | How you see it |
 |---------------|----------------|
 | **Fresh** | the file's `Generated:` line advanced with this build, and its layer's `quality_report.json` lists no failure for it |
-| **Retained** | the upstream could not be read or returned nothing usable; your file keeps its last good bytes and its old `Generated:` line, and the layer's `quality_report.json` names it under `unavailable_sources` with the reason |
+| **Retained** | the upstream could not be read or returned nothing usable; your file keeps its last good bytes and its old `Generated:` line, the layer's `quality_report.json` lists the dead source under `unavailable_sources` with the reason, and the inventory marks the affected files `retained` |
 | **Quarantined** | the upstream *was* read but the result failed a gate; **no new build appears at all** — no file's stamp moves and the scheduled run goes red instead of committing, so your pinned URL still serves the previous build |
 | **Retired** | the endpoint itself is gone (a permanent `410 Gone`, for example). It looks retained from your side, and only the provider can restore it |
 
@@ -279,8 +282,10 @@ serving correct, working content, while a quarantined one means the whole build 
 refused — neither one breaks your pinned URL.
 
 If your file's `Generated:` line stops advancing while others keep moving, check the
-layer's `quality_report.json` under `unavailable_sources` before debugging your
-client: your subscription is probably fine and the upstream is not. Switching to a
+layer's `quality_report.json` under `unavailable_sources` — the entry names the
+service and the URL, and `feed_inventory.json` shows which files that service
+feeds and how old they are — before debugging your client: your subscription is
+probably fine and the upstream is not. Switching to a
 different source is a repo-side change, not something you have to do in your
 resolver.
 
