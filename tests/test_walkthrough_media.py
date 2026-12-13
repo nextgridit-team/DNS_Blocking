@@ -167,3 +167,50 @@ def test_the_diagram_speaks_for_every_client_it_lists():
     for word in ("gravity", "pihole -g", "addlist", "adlist"):
         assert word not in text, f"the diagram assumes one client's tooling: {word!r}"
     assert "refresh the client" in text, "the diagram does not say what a rollback needs from the client"
+
+
+def test_the_verify_step_counts_a_subscription_of_either_format(tmp_path):
+    """The card advertises hosts *and* RPZ, so its own probe has to work on both.
+
+    The card used to print `grep -c '^0.0.0.0 ' feed.txt`, which answers 0 for
+    `rpz/recommended/security.rpz` — the very subscription the same card lists for
+    Unbound. The command is taken out of the SVG and run, against synthetic files,
+    rather than string-matched, so a plausible-looking replacement is still graded.
+    """
+    import re as _re
+    import shutil
+    import subprocess
+
+    grep = shutil.which("grep")
+    if grep is None:
+        pytest.skip("grep not installed; the card's command cannot be exercised here")
+
+    svg = DIAGRAM.read_text(encoding="utf-8")
+    command = _re.search(r"grep\s+-vcE\s+'([^']+)'\s+feed\.txt", svg)
+    assert command, "the verify card no longer shows an executable grep on feed.txt"
+    pattern = command.group(1)
+
+    hosts = tmp_path / "feed.txt"
+    hosts.write_text(
+        "# Home Safe\n# Generated: 2026-12-13 01:50:10 UTC\n0.0.0.0 example.invalid\n"
+        "0.0.0.0 tracker.invalid\n",
+        encoding="utf-8",
+    )
+    rpz = tmp_path / "feed-rpz.txt"
+    rpz.write_text(
+        "; Security RPZ\n; Format: RPZ (exact hostnames preserved)\n$TTL 300\n"
+        "@ 300 IN SOA localhost. root.localhost. 1 3600 900 1209600 300\n"
+        "@ 300 IN NS localhost.\n\nexample.invalid CNAME .\n\ntracker.invalid CNAME .\n",
+        encoding="utf-8",
+    )
+
+    counts = {}
+    for path in (hosts, rpz):
+        result = subprocess.run(
+            [grep, "-vcE", pattern, str(path)], capture_output=True, text=True, timeout=30
+        )
+        assert result.returncode == 0, f"the card's command failed on {path.name}: {result.stderr}"
+        counts[path.name] = int(result.stdout.strip())
+    assert counts == {"feed.txt": 2, "feed-rpz.txt": 2}, (
+        f"the card's verify command does not count both formats: {counts}"
+    )
