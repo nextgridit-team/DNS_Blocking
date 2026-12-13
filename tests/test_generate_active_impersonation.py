@@ -194,6 +194,50 @@ def test_get_baseline_fingerprint_retries_timeouts(monkeypatch):
     ]
 
 
+def test_response_encoding_never_touches_a_streamed_body():
+    class StreamedResponse:
+        encoding = None
+
+        def __init__(self, content_type):
+            self.headers = {"Content-Type": content_type}
+
+        @property
+        def apparent_encoding(self):  # pragma: no cover - must never be called
+            raise AssertionError("apparent_encoding reads the consumed body")
+
+    assert active_impersonation.response_encoding(StreamedResponse("application/octet-stream")) == "utf-8"
+    assert active_impersonation.response_encoding(StreamedResponse("text/html; charset=ISO-8859-1")) == "ISO-8859-1"
+
+    declared = StreamedResponse("text/html")
+    declared.encoding = "utf-8"
+    assert active_impersonation.response_encoding(declared) == "utf-8"
+
+
+def test_request_url_decodes_a_body_without_a_declared_charset(monkeypatch):
+    """A target sending a non-text Content-Type must not crash the probe."""
+
+    class StreamedResponse:
+        encoding = None
+        headers = {"Content-Type": "application/octet-stream", "Server": "edge"}
+        url = "https://example.test/"
+        status_code = 200
+
+        def iter_content(self, chunk_size=8192):
+            yield b"<html><title>Baseline</title><body>ok</body></html>"
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(
+        active_impersonation.requests, "get", lambda *a, **k: StreamedResponse()
+    )
+
+    response, text = active_impersonation.request_url("example.test", "https", 3.0, 5.0, 4096)
+
+    assert response.status_code == 200
+    assert "Baseline" in text
+
+
 def test_resolve_positive_float_prefers_env(monkeypatch):
     monkeypatch.setenv("ACTIVE_IMPERSONATION_READ_TIMEOUT", "9.5")
 
