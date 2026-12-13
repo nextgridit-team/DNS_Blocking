@@ -676,7 +676,8 @@ def test_the_committed_inventory_describes_the_bytes_it_ships_with():
     if lag > 0:
         pytest.skip(
             f"inventory generated {generated}, tree newest {newest} ({lag:.2f} days behind): "
-            f"the next publish regenerates it; byte checks run again then"
+            f"{len(mismatched)} of {len(committed['feeds'])} rows disagree with the bytes on "
+            f"disk; the next publish regenerates it and byte checks run again then"
         )
     assert not mismatched, (
         "committed inventory does not describe the committed feeds; "

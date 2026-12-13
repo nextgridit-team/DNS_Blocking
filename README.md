@@ -262,7 +262,7 @@ Two consequences worth knowing:
   `status` (`published`/`retained`), plus a top-level
   `summary` (`published`, `retained`, `missing`, `all_fresh`). The committed copy
   for the 2026-12-13 tree reads 1,446 feeds: 1,440 `published`, 6 `retained` — the
-  six frozen abuse.ch files, `age_days` ≈ 50.8. A status page (`FEED_STATUS.md`)
+  six frozen abuse.ch files, `age_days` ≈ 53.1. A status page (`FEED_STATUS.md`)
   and a per-feed retention alarm are still in review as #68 and #90; until they
   land, the inventory and the two checks above are the whole story.
   No single-feed age goes red on its own: the scheduled freshness gate grades each
