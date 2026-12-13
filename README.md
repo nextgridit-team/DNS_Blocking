@@ -31,10 +31,11 @@ This repo now ships:
 
 ## Watch The Walkthrough
 
-A 21-second screen recording of a real shell session against these published
-feeds: read the build date, add the URL once, check a hostname in the published
-file, roll back to a pinned build. It shows the download and the file contents,
-not a resolver answering — for that, use the per-client checks below.
+A 21-second animated walkthrough — numbered instruction cards, not a live
+terminal capture — over these published feeds: read the build date, add the URL
+once, check a hostname in the published file, roll back to a pinned build. It
+shows the download and the file contents, not a resolver answering — for that,
+use the per-client checks below.
 
 [![Terminal walkthrough: subscribe, verify, roll back](docs/media/walkthrough-poster.png)](docs/media/walkthrough.mp4)
 
@@ -89,26 +90,28 @@ ingestion against the resolver itself.
 
 ### What the feed contains
 
-For the 2026-12-08 build, the published files read:
+For the 2026-12-13 build, the published files read:
 
 ```
 # Home Safe
-# Generated: 2026-12-08 01:50:23 UTC
-# Format: Hosts file (0.0.0.0 domain.com) - exact-name match; subdomains only where listed
+# Generated: 2026-12-13 01:50:10 UTC
+# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
 ```
 
-Read that third line carefully, because it decides what you have to test. A
-hosts entry blocks the name it names: with `0.0.0.0 example.com` in the file,
-your resolver answers `0.0.0.0` for `example.com` and still resolves
-`www.example.com` through its upstream. Domains in these layers are listed with
-the subdomains their sources provide, so the coverage is broad, but it is a list
-of names, not a wildcard. If you need wildcard coverage of a whole domain, take
-an RPZ file instead: those are generated with `*.domain CNAME .` records.
+The third line names the format; the parenthetical is looser than what a hosts
+file can actually enforce, and the generator's wording is being corrected in
+#91. A hosts entry blocks the name it names: with `0.0.0.0 example.com` in the
+file, your resolver answers `0.0.0.0` for `example.com` and still resolves
+`www.example.com` through its upstream. The sources list the subdomains they
+know, so coverage of a domain family is broad — but it is a list of names, never
+a wildcard. If you need wildcard coverage of a whole domain, take an RPZ file
+instead: those are generated with `*.domain CNAME .` records.
 
-`Home Safe` = 917,559 entries, `Security` = 709,696 exact hostnames,
-`Security RPZ` = 709,696 RPZ records. Counts move a little every day; yours
-should be in that order of magnitude and change slowly, not by thousands
-overnight. To check a URL before pasting it anywhere:
+`Home Safe` = 917,488 entries, `Security` = 709,588 exact hostnames,
+`Security RPZ` = 709,591 RPZ records — all from the 2026-12-13 build, counting
+every non-comment line. Counts move a little every day; yours should be in that
+order of magnitude and change slowly, not by thousands overnight. To check a URL
+before pasting it anywhere:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt -o home_safe.txt
@@ -239,20 +242,26 @@ Two consequences worth knowing:
 - **The repo badge moving does not mean your file moved.** The badge is the newest
   build; a per-source file has its own `Generated:` line. Compare *your* file's
   line with the date to see whether that feed is still advancing.
-- **A frozen feed is visible, not silent.** The repository publishes a per-feed
-  status page (`FEED_STATUS.md`) and a machine-readable inventory
-  (`feed_inventory.json`) naming each file's freshness and whether it is
-  `published`, `retained` (last known good), `missing`, or `unreported`. The publisher's own
-  checks go red once a retained feed passes its retention limit — 30 days — so a
-  source that disappears is reported rather than quietly served forever.
+- **A frozen feed is visible, not silent.** Compare *your* file's `Generated:`
+  line with a sibling's across two builds: a feed that stops advancing keeps the
+  old date while the others move. In the published tree the same file is listed
+  under `unavailable_sources` in its layer's `quality_report.json` (`services/`,
+  `security/`, `rpz/`) with the HTTP reason — that is what "retained" looks like
+  today. A per-feed status page (`FEED_STATUS.md`), a machine-readable inventory
+  (`feed_inventory.json`) and a per-feed retention alarm that name and grade each
+  file's state are in review as #68, #65 and #90; until they land, the two checks
+  above are the whole story. No
+  check goes red on a single feed's age: the scheduled freshness gate grades each
+  tree's newest `Generated:` stamp against a 3-day limit, not per-file age — which
+  is why the two `410 Gone` abuse.ch feeds report green while they are frozen.
 
 Four things can happen to a feed on a given build, and they look different from the
 subscriber's side:
 
 | What happened | How you see it |
 |---------------|----------------|
-| **Fresh** | the file's `Generated:` line advanced; the inventory calls it `published` |
-| **Retained** | the upstream could not be read or returned nothing usable; your file keeps its last good bytes and its old `Generated:` line, and the inventory calls it `retained` with the reason |
+| **Fresh** | the file's `Generated:` line advanced with this build, and its layer's `quality_report.json` lists no failure for it |
+| **Retained** | the upstream could not be read or returned nothing usable; your file keeps its last good bytes and its old `Generated:` line, and the layer's `quality_report.json` names it under `unavailable_sources` with the reason |
 | **Quarantined** | the upstream *was* read but the result failed a gate; **no new build appears at all** — no file's stamp moves and the scheduled run goes red instead of committing, so your pinned URL still serves the previous build |
 | **Retired** | the endpoint itself is gone (a permanent `410 Gone`, for example). It looks retained from your side, and only the provider can restore it |
 
@@ -260,10 +269,11 @@ Retained and quarantined are the two that matter to you: a retained feed is stil
 serving correct, working content, while a quarantined one means the whole build was
 refused — neither one breaks your pinned URL.
 
-If your file's `Generated:` line stops advancing while others keep moving, read the
-status page before debugging your client: your subscription is probably fine and the
-upstream is not. Switching to a different source is a repo-side change, not
-something you have to do in your resolver.
+If your file's `Generated:` line stops advancing while others keep moving, check the
+layer's `quality_report.json` under `unavailable_sources` before debugging your
+client: your subscription is probably fine and the upstream is not. Switching to a
+different source is a repo-side change, not something you have to do in your
+resolver.
 
 ## Stable URLs And Rollback
 
