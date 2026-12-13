@@ -21,9 +21,9 @@
       "service": "chadmayfield_porn"
     },
     {
-      "baseline_count": 75406,
-      "delta_pct": 0.03,
-      "domain_count": 75429,
+      "baseline_count": 75429,
+      "delta_pct": 0.01,
+      "domain_count": 75437,
       "group": "adult",
       "kind": "service",
       "path": "services/lists/adult/stevenblack_porn.txt",
@@ -151,8 +151,8 @@
       "service": "qwen"
     },
     {
-      "baseline_count": 1344,
-      "delta_pct": 0.97,
+      "baseline_count": 1331,
+      "delta_pct": 0.0,
       "domain_count": 1331,
       "group": "badware_hoster",
       "kind": "service",
@@ -12221,9 +12221,9 @@
       "service": "googleDNS"
     },
     {
-      "baseline_count": 15793,
-      "delta_pct": 0.41,
-      "domain_count": 15857,
+      "baseline_count": 15857,
+      "delta_pct": 0.04,
+      "domain_count": 15851,
       "group": "dns_bypass",
       "kind": "service",
       "path": "services/lists/dns_bypass/hagezi_doh_vpn_proxy_bypass.txt",
@@ -12841,9 +12841,9 @@
       "service": "whatsapp"
     },
     {
-      "baseline_count": 240,
-      "delta_pct": 6.25,
-      "domain_count": 255,
+      "baseline_count": 255,
+      "delta_pct": 0.78,
+      "domain_count": 253,
       "group": "phishing",
       "kind": "service",
       "path": "services/lists/phishing/openphish.txt",
@@ -12861,9 +12861,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 12615,
-      "delta_pct": 0.75,
-      "domain_count": 12520,
+      "baseline_count": 12520,
+      "delta_pct": 0.31,
+      "domain_count": 12481,
       "group": "phishing",
       "kind": "service",
       "path": "services/lists/phishing/phishtank.txt",
@@ -12931,9 +12931,9 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 9966,
-      "delta_pct": 0.45,
-      "domain_count": 9921,
+      "baseline_count": 9921,
+      "delta_pct": 0.06,
+      "domain_count": 9927,
       "group": "scam",
       "kind": "service",
       "path": "services/lists/scam/hagezi_fake.txt",
@@ -13771,9 +13771,9 @@
       "service": "blp_tracking"
     },
     {
-      "baseline_count": 9396,
+      "baseline_count": 9398,
       "delta_pct": 0.02,
-      "domain_count": 9398,
+      "domain_count": 9400,
       "group": "url_shortener",
       "kind": "service",
       "path": "services/lists/url_shortener/hagezi_urlshortener.txt",
@@ -13801,9 +13801,9 @@
       "service": null
     },
     {
-      "baseline_count": 77939,
-      "delta_pct": 0.03,
-      "domain_count": 77962,
+      "baseline_count": 77962,
+      "delta_pct": 0.01,
+      "domain_count": 77970,
       "group": "adult",
       "kind": "category",
       "path": "services/categories/adult.txt",
@@ -13821,8 +13821,8 @@
       "service": null
     },
     {
-      "baseline_count": 1344,
-      "delta_pct": 0.97,
+      "baseline_count": 1331,
+      "delta_pct": 0.0,
       "domain_count": 1331,
       "group": "badware_hoster",
       "kind": "category",
@@ -13871,9 +13871,9 @@
       "service": null
     },
     {
-      "baseline_count": 15793,
-      "delta_pct": 0.41,
-      "domain_count": 15857,
+      "baseline_count": 15857,
+      "delta_pct": 0.04,
+      "domain_count": 15851,
       "group": "dns_bypass",
       "kind": "category",
       "path": "services/categories/dns_bypass.txt",
@@ -13951,9 +13951,9 @@
       "service": null
     },
     {
-      "baseline_count": 297823,
+      "baseline_count": 297750,
       "delta_pct": 0.02,
-      "domain_count": 297750,
+      "domain_count": 297701,
       "group": "phishing",
       "kind": "category",
       "path": "services/categories/phishing.txt",
@@ -13991,9 +13991,9 @@
       "service": null
     },
     {
-      "baseline_count": 175044,
-      "delta_pct": 0.03,
-      "domain_count": 174999,
+      "baseline_count": 174999,
+      "delta_pct": 0.0,
+      "domain_count": 175005,
       "group": "scam",
       "kind": "category",
       "path": "services/categories/scam.txt",
@@ -14071,9 +14071,9 @@
       "service": null
     },
     {
-      "baseline_count": 9396,
+      "baseline_count": 9398,
       "delta_pct": 0.02,
-      "domain_count": 9398,
+      "domain_count": 9400,
       "group": "url_shortener",
       "kind": "category",
       "path": "services/categories/url_shortener.txt",
@@ -14091,14 +14091,14 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-12T16:47:40.610600+00:00",
+  "generated_at": "2026-12-13T01:51:53.382480+00:00",
   "issues": [],
   "profile": "services",
   "status": "passed",
   "summary": {
     "files_checked": 1409,
     "issues": 0,
-    "total_domains": 2131239
+    "total_domains": 2131169
   },
   "unavailable_sources": [
     {

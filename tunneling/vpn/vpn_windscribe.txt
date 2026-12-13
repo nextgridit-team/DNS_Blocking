@@ -32,6 +32,7 @@ am01-hq.int.windscribe.com
 am01-stg.int.windscribe.com
 am01.mgmt.ca1.int.windscribe.com
 am01.mgmt.hq.int.windscribe.com
+am01.stg.ca3.int.windscribe.com
 am02-ca1.int.windscribe.com
 am02-ca3.int.windscribe.com
 am02-hq.int.windscribe.com
@@ -61,6 +62,8 @@ arn-159-ike.windscribe.com
 arn-159.windscribe.com
 arn-234-ike.windscribe.com
 arn-234.windscribe.com
+arn-30-ike.windscribe.com
+arn-30.windscribe.com
 assetmgmt.int.windscribe.com
 assets-staging.windscribe.com
 assets.windscribe.com
@@ -105,6 +108,7 @@ be.windscribe.com
 beg-288-ike.windscribe.com
 beg-288.windscribe.com
 ber-449-ike.windscribe.com
+ber-449.windscribe.com
 bg-005.windscribe.com
 bg-006.windscribe.com
 bg.windscribe.com
@@ -199,6 +203,7 @@ checkip.windscribe.com
 checkipv4.windscribe.com
 checkipv6.windscribe.com
 chn-staging.windscribe.com
+chn.windscribe.com
 cl-003.windscribe.com
 cl-004.windscribe.com
 cl.windscribe.com
@@ -211,6 +216,7 @@ co-003.windscribe.com
 co-004.windscribe.com
 co.windscribe.com
 console.int.windscribe.com
+controld-dev-admin.int.windscribe.com
 controld-test.windscribe.com
 controller.opentalk.int.windscribe.com
 cph-153-ike.windscribe.com
@@ -218,7 +224,6 @@ cph-153-wg.windscribe.com
 cph-153.windscribe.com
 cph-429-ike.windscribe.com
 cph-429.windscribe.com
-creative-minecraft.windscribe.com
 cu-dev.int.windscribe.com
 cy-002.windscribe.com
 cy-005.windscribe.com
@@ -263,13 +268,13 @@ dk-006.windscribe.com
 dk-007.windscribe.com
 dk.windscribe.com
 docs.windscribe.com
+dtw-368-ike.windscribe.com
 dtw-368.windscribe.com
 du-dev.int.windscribe.com
 du.int.windscribe.com
 dub-370-ike.windscribe.com
 dub-370.windscribe.com
 dub-400-ike.windscribe.com
-dub-400-wg.windscribe.com
 dub-400.windscribe.com
 dxb-304-ike.windscribe.com
 dxb-304.windscribe.com
@@ -365,7 +370,9 @@ hayu-checkip.windscribe.com
 hel-186-ike.windscribe.com
 hel-186.windscribe.com
 hel-98-ike.windscribe.com
+hel-98.windscribe.com
 hk-006.windscribe.com
+hk-010.windscribe.com
 hk-013.windscribe.com
 hk-014.windscribe.com
 hk-015.windscribe.com
@@ -435,7 +442,6 @@ jfk-384-wg.windscribe.com
 jfk-384.windscribe.com
 jitsi-test.int.windscribe.com
 jnb-164-ike.windscribe.com
-jnb-164-wg.windscribe.com
 jnb-164.windscribe.com
 jnb-232-ike.windscribe.com
 jnb-232.windscribe.com
@@ -451,6 +457,7 @@ jpn-staging.windscribe.com
 jpn.windscribe.com
 kbp-383-ike.windscribe.com
 kbp-383.windscribe.com
+ke.windscribe.com
 kef-121-ike.windscribe.com
 kef-121-wg.windscribe.com
 kef-121.windscribe.com
@@ -460,6 +467,7 @@ kiv-210-ike.windscribe.com
 kiv-210.windscribe.com
 kor-staging.windscribe.com
 kor.windscribe.com
+kr-010.windscribe.com
 kr-011.windscribe.com
 kul-270-ike.windscribe.com
 kul-270.windscribe.com
@@ -530,6 +538,7 @@ meet-backup.int.windscribe.com
 meet.int.windscribe.com
 meet02.int.windscribe.com
 mel-224-ike.windscribe.com
+mel-224.windscribe.com
 mel-356-ike.windscribe.com
 mel-356.windscribe.com
 mg.windscribe.com
@@ -553,6 +562,7 @@ minio05.stor.ca1.int.windscribe.com
 minio06.prd.ca3.int.windscribe.com
 minio06.stor.ca1.int.windscribe.com
 mirror.windscribe.com
+mk-003.windscribe.com
 mk.windscribe.com
 mm.int.windscribe.com
 mnl-365-ike.windscribe.com
@@ -604,6 +614,7 @@ nexus.int.windscribe.com
 ng-001.windscribe.com
 ng.windscribe.com
 nl-024.windscribe.com
+nl-025.windscribe.com
 nl-038.windscribe.com
 nl-043.windscribe.com
 nl-044.windscribe.com
@@ -613,6 +624,7 @@ nl-047.windscribe.com
 nl-048.windscribe.com
 nl-049.windscribe.com
 nl-stc-002.windscribe.com
+nl.windscribe.com
 nld-staging.windscribe.com
 nld.windscribe.com
 no-013.windscribe.com
@@ -638,7 +650,6 @@ ord-63.windscribe.com
 osl-169-ike.windscribe.com
 osl-169.windscribe.com
 osl-433-ike.windscribe.com
-osl-433.windscribe.com
 otp-105-ike.windscribe.com
 otp-105.windscribe.com
 otp-430-ike.windscribe.com
@@ -648,6 +659,7 @@ pa-002.windscribe.com
 pa.windscribe.com
 pad.opentalk.int.windscribe.com
 pdx-302-ike.windscribe.com
+pdx-302-wg.windscribe.com
 pdx-302.windscribe.com
 pe-004.windscribe.com
 pe.windscribe.com
@@ -659,6 +671,7 @@ per-355.windscribe.com
 ph-006.windscribe.com
 ph-007.windscribe.com
 ph.windscribe.com
+phl-348-ike.windscribe.com
 phl-348.windscribe.com
 phl-413-ike.windscribe.com
 phl-413.windscribe.com
@@ -680,6 +693,7 @@ prg-338-ike.windscribe.com
 prg-338-wg.windscribe.com
 prg-338.windscribe.com
 prg-88-ike.windscribe.com
+prg-88.windscribe.com
 prt-staging.windscribe.com
 prt.windscribe.com
 pt-004.windscribe.com
@@ -809,6 +823,7 @@ support.int.windscribe.com
 support.windscribe.com
 survival-minecraft.windscribe.com
 sv-001.windscribe.com
+sv.windscribe.com
 swag.windscribe.com
 swe-staging.windscribe.com
 swe.windscribe.com
@@ -839,7 +854,6 @@ th-016.windscribe.com
 th-017.windscribe.com
 th-018.windscribe.com
 th.windscribe.com
-tha-staging.windscribe.com
 tha.windscribe.com
 tia-283-ike.windscribe.com
 tia-283.windscribe.com
@@ -854,11 +868,14 @@ tpa-349.windscribe.com
 tr-022.windscribe.com
 tr-023.windscribe.com
 tr.windscribe.com
+tur-staging.windscribe.com
 tur.windscribe.com
+turn-meet-backup.int.windscribe.com
 turn-meet.int.windscribe.com
 turn.int.windscribe.com
 turn.meet-backup.windscribe.com
 typesense-dev.windscribe.com
+typesense-staging.windscribe.com
 typesense.windscribe.com
 ua-012.windscribe.com
 ua-013.windscribe.com
@@ -914,14 +931,17 @@ us-central.windscribe.com
 us-east-051.windscribe.com
 us-east-079.windscribe.com
 us-east-098.windscribe.com
+us-east-110.windscribe.com
 us-east-113.windscribe.com
 us-east-115.windscribe.com
+us-east-120.windscribe.com
 us-east-123.windscribe.com
 us-east-124.windscribe.com
 us-east-128.windscribe.com
 us-east-129.windscribe.com
 us-east-131.windscribe.com
 us-east-132.windscribe.com
+us-east-133.windscribe.com
 us-east-134.windscribe.com
 us-east-135.windscribe.com
 us-east-136.windscribe.com
@@ -979,6 +999,7 @@ vno-378-ike.windscribe.com
 vno-378.windscribe.com
 was-324-ike.windscribe.com
 was-324.windscribe.com
+waw-237-ike.windscribe.com
 waw-237-wg.windscribe.com
 waw-237.windscribe.com
 waw-309-ike.windscribe.com
@@ -1002,6 +1023,7 @@ work-tmp.int.windscribe.com
 www-staging.windscribe.com
 www.windscribe.com
 yhz-386-ike.windscribe.com
+yhz-386-wg.windscribe.com
 yhz-386.windscribe.com
 yul-316-ike.windscribe.com
 yul-316.windscribe.com

@@ -1,11 +1,11 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-12 16:46:14 UTC
+; Generated: 2026-12-13 01:50:10 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 9955
+; Original domains (before deduplication): 9961
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797094048 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797126700 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -488,6 +488,7 @@ app-analyse.de CNAME .
 app-associates.com CNAME .
 app-helden.de CNAME .
 app-logistics.com CNAME .
+app-ventoy.com CNAME .
 apple-pay-casino.de CNAME .
 appleeden.de CNAME .
 applemarket.de CNAME .
@@ -563,6 +564,7 @@ arwanagamingzpt.site CNAME .
 arzi.de CNAME .
 arztebedarf.com CNAME .
 asaravstore.com CNAME .
+aschenbecher-deutschland.de CNAME .
 ascherslebener-holzhandel.de CNAME .
 ascreationdecor.com CNAME .
 asela-handel.de CNAME .
@@ -2669,7 +2671,6 @@ energie-geld-sparer.de CNAME .
 energie-nordost.de CNAME .
 energie-schnell.com CNAME .
 energieausweis-fuer-verkauf.at CNAME .
-energiefach.com CNAME .
 energiefuerbuerger.de CNAME .
 energiehofvahle.de CNAME .
 energiepreise24.com CNAME .
@@ -3706,6 +3707,7 @@ gosolargeorgia.com CNAME .
 gotrax.store CNAME .
 gotrixa.de CNAME .
 govern1.com CNAME .
+gparted.net CNAME .
 gpautoshopimport.com CNAME .
 gplate.de CNAME .
 gpslocatorphone.com CNAME .
@@ -3853,6 +3855,7 @@ haiehausschuhen.de CNAME .
 hairive.com CNAME .
 hairlinebeautysalon.de CNAME .
 hakimrazalan.com CNAME .
+hakisition.co CNAME .
 haller-consulting.net CNAME .
 hallobeautykollektiv.de CNAME .
 halmheld.com CNAME .
@@ -6833,6 +6836,7 @@ paito-hkpools.store CNAME .
 paitohkpools.site CNAME .
 palettenoutlet24.de CNAME .
 paliodisiena.net CNAME .
+palladiumsuomi.com CNAME .
 palmarkt.de CNAME .
 palorion.com CNAME .
 panamajack-france.fr CNAME .
@@ -7251,6 +7255,7 @@ qmuwvsgw.shop CNAME .
 qnfreerypc.click CNAME .
 qnpamkpu.shop CNAME .
 qpogfsv.shop CNAME .
+qq339.com CNAME .
 qqmmhixu.shop CNAME .
 quadrals.de CNAME .
 qualiprodukt.de CNAME .
@@ -7635,6 +7640,7 @@ rubis-patrimoine.fr CNAME .
 rudergerat.myshopify.com CNAME .
 rudolf-emilia.de CNAME .
 rudolphmaschine.de CNAME .
+rufus.tools CNAME .
 ruhrgenuss.de CNAME .
 rundfunkbeitrag-portal-online.de CNAME .
 rundfunkbeitragsserviceonline.de CNAME .
@@ -9050,7 +9056,6 @@ trivio-handel.de CNAME .
 trockenes-brennholz.com CNAME .
 trockenesholz.de CNAME .
 trockenholz.com CNAME .
-tronixrise.com CNAME .
 trousersonsales.com CNAME .
 trovando.de CNAME .
 trtbxrq.shop CNAME .
@@ -9281,6 +9286,7 @@ venorital.com CNAME .
 ventalaurashop.com CNAME .
 venticlub.de CNAME .
 ventilatoroase.myshopify.com CNAME .
+ventoy.de CNAME .
 ventus.energy CNAME .
 venuefashion.com CNAME .
 veok.de CNAME .

@@ -1,8 +1,8 @@
 {
   "files": [
     {
-      "baseline_count": 1348,
-      "delta_pct": 0.96,
+      "baseline_count": 1335,
+      "delta_pct": 0.0,
       "domain_count": 1335,
       "group": "badware_hoster",
       "kind": "service",
@@ -51,9 +51,9 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 251,
-      "delta_pct": 3.59,
-      "domain_count": 260,
+      "baseline_count": 260,
+      "delta_pct": 0.38,
+      "domain_count": 261,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/openphish.txt",
@@ -71,9 +71,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15683,
-      "delta_pct": 0.66,
-      "domain_count": 15580,
+      "baseline_count": 15580,
+      "delta_pct": 0.21,
+      "domain_count": 15547,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -101,9 +101,9 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 10000,
-      "delta_pct": 0.45,
-      "domain_count": 9955,
+      "baseline_count": 9955,
+      "delta_pct": 0.06,
+      "domain_count": 9961,
       "group": "scam",
       "kind": "service",
       "path": "security/lists/scam/hagezi_fake.txt",
@@ -111,8 +111,8 @@
       "service": "hagezi_fake"
     },
     {
-      "baseline_count": 1348,
-      "delta_pct": 0.96,
+      "baseline_count": 1335,
+      "delta_pct": 0.0,
       "domain_count": 1335,
       "group": "badware_hoster",
       "kind": "category",
@@ -141,9 +141,9 @@
       "service": null
     },
     {
-      "baseline_count": 402042,
-      "delta_pct": 0.02,
-      "domain_count": 401954,
+      "baseline_count": 401954,
+      "delta_pct": 0.01,
+      "domain_count": 401915,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -151,9 +151,9 @@
       "service": null
     },
     {
-      "baseline_count": 303305,
-      "delta_pct": 0.01,
-      "domain_count": 303260,
+      "baseline_count": 303260,
+      "delta_pct": 0.0,
+      "domain_count": 303266,
       "group": "scam",
       "kind": "category",
       "path": "security/categories/scam.txt",
@@ -161,14 +161,14 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-12T16:47:47.606032+00:00",
+  "generated_at": "2026-12-13T01:52:00.645674+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
   "summary": {
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1422650
+    "total_domains": 1422591
   },
   "unavailable_sources": [
     {

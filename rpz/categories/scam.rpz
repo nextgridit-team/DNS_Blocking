@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-12 16:46:14 UTC
+; Generated: 2026-12-13 01:50:10 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 303260
+; Original domains (before deduplication): 303266
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797094053 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797126705 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -17614,6 +17614,7 @@ app-support-id.com CNAME .
 app-supportinformation.com CNAME .
 app-unlocked-verify.com CNAME .
 app-update-v-data.com CNAME .
+app-ventoy.com CNAME .
 app-verifynoticeid.net CNAME .
 app-verifyonln.com CNAME .
 app-verifypurchaseservice5121.com CNAME .
@@ -18926,6 +18927,7 @@ ascentsupport365.com CNAME .
 ascertainy.com CNAME .
 ascesafundoria-it.com CNAME .
 asceticism-that.tk CNAME .
+aschenbecher-deutschland.de CNAME .
 ascherslebener-holzhandel.de CNAME .
 asckowpko.club CNAME .
 ascr4cedoinmos.com CNAME .
@@ -51844,7 +51846,6 @@ energie-geld-sparer.de CNAME .
 energie-nordost.de CNAME .
 energie-schnell.com CNAME .
 energieausweis-fuer-verkauf.at CNAME .
-energiefach.com CNAME .
 energiefuerbuerger.de CNAME .
 energiehofvahle.de CNAME .
 energiepreise24.com CNAME .
@@ -68994,6 +68995,7 @@ gp-support.com CNAME .
 gp.cpcempower.com CNAME .
 gp47.com CNAME .
 gpadeen.nl CNAME .
+gparted.net CNAME .
 gpautoshopimport.com CNAME .
 gpclive.com CNAME .
 gpec.fegapei.fr CNAME .
@@ -70539,6 +70541,7 @@ hakancetiner.com CNAME .
 hakankompozit.com CNAME .
 hakeaidetoi.online CNAME .
 hakimrazalan.com CNAME .
+hakisition.co CNAME .
 hakkababu.icu CNAME .
 hakkasancomplaints.com CNAME .
 hakkiogullari.net CNAME .
@@ -113549,6 +113552,7 @@ palintruth.cyou CNAME .
 paliodisiena.net CNAME .
 palladiumbot.live CNAME .
 palladiumbot42.live CNAME .
+palladiumsuomi.com CNAME .
 palm-stitch.shop CNAME .
 palmarendario.live CNAME .
 palmarkt.de CNAME .
@@ -124794,6 +124798,7 @@ qpttmgdofkkya.bid CNAME .
 qpucka.dev CNAME .
 qq.cpcempower.com CNAME .
 qq.uumeijia.com CNAME .
+qq339.com CNAME .
 qqaon.com CNAME .
 qqapezviufsh.com CNAME .
 qqbyfhlctzty.com CNAME .
@@ -130627,6 +130632,7 @@ rufiwyutu.cyou CNAME .
 rufopyo.pro CNAME .
 ruforex.org CNAME .
 rufreepdf.site CNAME .
+rufus.tools CNAME .
 rugellahome.com CNAME .
 rugerarmory.com CNAME .
 rugerarmshopusa.com CNAME .
@@ -158323,7 +158329,6 @@ tron-ekovirtaplatform.com CNAME .
 tronetwo.pw CNAME .
 trongtinbattrang.com CNAME .
 tronixgpt-it.live CNAME .
-tronixrise.com CNAME .
 tronkten.pw CNAME .
 troopednine.pw CNAME .
 troopered.stream CNAME .
@@ -163365,6 +163370,7 @@ ventoguadovire-it.live CNAME .
 ventoguadovire.live CNAME .
 ventosale.com CNAME .
 ventostore.shop CNAME .
+ventoy.de CNAME .
 ventraxs.icu CNAME .
 ventrim-nl.live CNAME .
 ventroviabexiaai.live CNAME .

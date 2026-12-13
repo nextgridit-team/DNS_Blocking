@@ -79,8 +79,8 @@
         "scam",
         "tracking"
       ],
-      "original_domains": 1386681,
-      "generated_at": "2026-12-12 16:46:14 UTC"
+      "original_domains": 1386649,
+      "generated_at": "2026-12-13 01:50:10 UTC"
     },
     {
       "id": "family",
@@ -105,7 +105,7 @@
         "vaping"
       ],
       "original_domains": 1549312,
-      "generated_at": "2026-12-12 16:46:14 UTC"
+      "generated_at": "2026-12-13 01:50:10 UTC"
     },
     {
       "id": "aggressive",
@@ -133,7 +133,7 @@
         "vaping"
       ],
       "original_domains": 1554322,
-      "generated_at": "2026-12-12 16:46:14 UTC"
+      "generated_at": "2026-12-13 01:50:10 UTC"
     },
     {
       "id": "security",
@@ -149,8 +149,8 @@
         "phishing",
         "scam"
       ],
-      "original_domains": 709620,
-      "generated_at": "2026-12-12 16:46:14 UTC"
+      "original_domains": 709588,
+      "generated_at": "2026-12-13 01:50:10 UTC"
     },
     {
       "id": "security_rpz",
@@ -166,8 +166,8 @@
         "phishing",
         "scam"
       ],
-      "original_domains": 709620,
-      "generated_at": "2026-12-12 16:46:14 UTC"
+      "original_domains": 709588,
+      "generated_at": "2026-12-13 01:50:10 UTC"
     }
   ],
   "layers": {
@@ -209,19 +209,19 @@
       ],
       "counts": {
         "files_checked": 1409,
-        "domains": 2131239,
+        "domains": 2131169,
         "status": "passed",
-        "generated_at": "2026-12-12T16:47:40.610600+00:00",
+        "generated_at": "2026-12-13T01:51:53.382480+00:00",
         "category_domains": {
           "abuse": 481296,
-          "adult": 158895,
+          "adult": 158911,
           "ai": 60,
           "badware_hoster": 2662,
           "cdn": 48,
           "crypto": 2538,
           "dating": 2908,
           "dns": 4,
-          "dns_bypass": 31714,
+          "dns_bypass": 31702,
           "drugs": 36634,
           "dynamic_dns": 2842,
           "gambling": 122,
@@ -229,11 +229,11 @@
           "hosting": 66,
           "malware": 4943,
           "messenger": 112,
-          "phishing": 596492,
+          "phishing": 596402,
           "piracy": 2132,
           "privacy": 12,
           "redirect": 198404,
-          "scam": 350211,
+          "scam": 350223,
           "shopping": 1134,
           "smart_tv": 140,
           "social_network": 1681,
@@ -241,7 +241,7 @@
           "streaming": 912,
           "torrent": 4380,
           "tracking": 231494,
-          "url_shortener": 18796,
+          "url_shortener": 18800,
           "vaping": 64
         }
       }
@@ -259,15 +259,15 @@
       ],
       "counts": {
         "files_checked": 16,
-        "domains": 1422650,
+        "domains": 1422591,
         "status": "passed",
-        "generated_at": "2026-12-12T16:47:47.606032+00:00",
+        "generated_at": "2026-12-13T01:52:00.645674+00:00",
         "category_domains": {
           "badware_hoster": 2670,
           "dynamic_dns": 2842,
           "malware": 5535,
-          "phishing": 804839,
-          "scam": 606764
+          "phishing": 804768,
+          "scam": 606776
         }
       }
     },
@@ -284,15 +284,15 @@
       ],
       "counts": {
         "files_checked": 16,
-        "domains": 1422650,
+        "domains": 1422591,
         "status": "passed",
-        "generated_at": "2026-12-12T16:48:26.977203+00:00",
+        "generated_at": "2026-12-13T01:52:08.736675+00:00",
         "category_domains": {
           "badware_hoster": 2670,
           "dynamic_dns": 2842,
           "malware": 5535,
-          "phishing": 804839,
-          "scam": 606764
+          "phishing": 804768,
+          "scam": 606776
         }
       }
     },
@@ -330,16 +330,16 @@
       "outputs": {
         "proxy": {
           "path": "tunneling/proxy",
-          "files": 3405
+          "files": 3418
         },
         "vpn": {
           "path": "tunneling/vpn",
-          "files": 3752
+          "files": 3758
         }
       },
       "totals": {
         "domains": null,
-        "files": 7157
+        "files": 7176
       }
     }
   },
