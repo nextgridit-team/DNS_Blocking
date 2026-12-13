@@ -33,9 +33,12 @@ jobs:
       # dead optional source keeps serving its last good file indefinitely while
       # the tree looks healthy, so the second question needs its own answer.
       # 30 days is a source decision deadline, not a pipeline failure: replace the
-      # source or retire the feed.
+      # source or retire the feed. A source already documented as permanently gone
+      # (scripts/known_retired_sources.json, with the issue tracking it) reports as
+      # retired instead of failing, so this job stays red only for something code
+      # can fix.
       - name: Fail when published outputs go stale
-        run: python3 scripts/check_freshness.py --max-age-days 3 --retained-max-days 30 --output "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/check_freshness.py --max-age-days 3 --retained-max-days 30 --known-retired scripts/known_retired_sources.json --output "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update the failure tracking issue
         if: failure()

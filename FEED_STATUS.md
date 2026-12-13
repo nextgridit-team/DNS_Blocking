@@ -120,6 +120,24 @@ The rule of thumb: **compare stamps inside one tree**. Every file in a build
 carries the same `# Generated:` stamp, so a file whose stamp is older than its
 neighbours was carried over, not rebuilt.
 
+## How the monitor treats a retirement
+
+`freshness.yml` runs the retention gate daily
+(`scripts/check_freshness.py --retained-max-days 30`), which fails when a feed
+has been serving its last good bytes for longer than 30 days. A source that is
+permanently gone would fail that gate every day forever, so the sources listed
+below are also recorded in
+[`scripts/known_retired_sources.json`](scripts/known_retired_sources.json) with
+the provider and the issue tracking them: those report as **retired** and pass,
+naming the tracking issue. Anything else retained past 30 days still fails the
+job, which is the case worth waking someone for.
+
+The register is an exemption list, so it has three guards of its own: an entry
+covers only the exact source URL it names (a feed failing for a new reason is
+not exempted), a malformed register fails the build rather than exempting
+everything, and an entry that no longer matches any retained feed is reported so
+the list gets shortened instead of becoming a blanket mute.
+
 ## Current exceptions
 
 | feed | published at | state | upstream | reason | owner |

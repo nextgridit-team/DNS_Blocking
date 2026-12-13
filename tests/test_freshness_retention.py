@@ -196,6 +196,10 @@ def test_the_cli_fails_and_reports_the_retention(tmp_path, monkeypatch):
             "30",
             "--inventory",
             str(inventory),
+            # No register: these cases are about a retention nothing explains.
+            # The shipped default would exempt the abuse.ch URLs they use.
+            "--known-retired",
+            str(tmp_path / "no-register.json"),
             "--now",
             "2026-12-11T06:00:00+00:00",
             "--output",
@@ -225,6 +229,10 @@ def test_the_cli_passes_when_everything_is_current(tmp_path, monkeypatch):
             "30",
             "--inventory",
             str(inventory),
+            # No register: these cases are about a retention nothing explains.
+            # The shipped default would exempt the abuse.ch URLs they use.
+            "--known-retired",
+            str(tmp_path / "no-register.json"),
             "--now",
             "2026-12-11T06:00:00+00:00",
         ]
@@ -255,6 +263,10 @@ def test_a_failing_retention_check_does_not_relabel_a_fresh_tree(tmp_path, monke
             "30",
             "--inventory",
             str(inventory),
+            # No register: these cases are about a retention nothing explains.
+            # The shipped default would exempt the abuse.ch URLs they use.
+            "--known-retired",
+            str(tmp_path / "no-register.json"),
             "--now",
             "2026-12-11T06:00:00+00:00",
         ]
