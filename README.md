@@ -267,12 +267,15 @@ Two consequences worth knowing:
   `status` (`published`/`retained`), plus a top-level
   `summary` (`published`, `retained`, `missing`, `all_fresh`). The committed copy
   for the 2026-12-13 tree reads 1,446 feeds: 1,440 `published`, 6 `retained` — the
-  six frozen abuse.ch files, `age_days` ≈ 53.1. A status page (`FEED_STATUS.md`)
-  and a per-feed retention alarm are still in review as #68 and #90; until they
-  land, the inventory and the two checks above are the whole story.
-  No single-feed age goes red on its own: the scheduled freshness gate grades each
-  tree's newest `Generated:` stamp against a 3-day limit, not per-file age — which
-  is why the two `410 Gone` abuse.ch feeds report green while they are frozen.
+  six frozen abuse.ch files, `age_days` ≈ 53.1. [`FEED_STATUS.md`](FEED_STATUS.md)
+  puts the four states, the current source exceptions and the pin/revert steps on
+  one page; it is the place to start if you only read one of these.
+  Per-file age is graded as well as per-tree age: the daily freshness monitor runs
+  `python3 scripts/check_freshness.py --max-age-days 3 --retained-max-days 30`,
+  so it fails when a tree's newest `Generated:` stamp is older than three days and
+  also when any `retained` row has been carried longer than thirty — which is what
+  the six frozen abuse.ch files read as today. The inventory says which files and
+  why; the monitor is what makes the waiting visible.
 
 Four things can happen to a feed on a given build, and they look different from the
 subscriber's side:
@@ -521,6 +524,7 @@ These are useful, but they are intentionally not the default starting point:
 
 ## Related Docs
 
+- [Feed status: fresh, retained, quarantined, retired](FEED_STATUS.md)
 - [Publishing policy for generated feeds](PUBLISHING_POLICY.md)
 - [Prevent DNS bypassing](DNS_Bypass.md)
 - [Services README](services/README.md)
