@@ -103,5 +103,98 @@ def test_cli_exit_codes_and_summary_output(tmp_path, capsys):
     assert "within the 3-day limit" in text
 
 
-def test_default_paths_are_the_published_trees():
-    assert check_freshness.DEFAULT_PATHS == ("services", "security", "rpz")
+def test_default_paths_cover_every_scheduled_tree():
+    """A tree with a scheduler of its own can stop as quietly as the daily one."""
+    assert check_freshness.DEFAULT_PATHS == tuple(check_freshness.TREE_OWNERS)
+    assert set(check_freshness.DEFAULT_PATHS) == {
+        "services",
+        "security",
+        "rpz",
+        "hardening/lists",
+        "hardening/active_impersonation",
+    }
+
+
+def test_each_tree_names_the_workflow_that_writes_it():
+    owners = check_freshness.TREE_OWNERS
+    assert owners["hardening/lists"] == ".github/workflows/update_twisted.yml"
+    assert (
+        owners["hardening/active_impersonation"]
+        == ".github/workflows/update_active_impersonation.yml"
+    )
+    assert set(owners.values()) == {
+        ".github/workflows/update.yml",
+        ".github/workflows/update_twisted.yml",
+        ".github/workflows/update_active_impersonation.yml",
+    }
+
+
+def test_a_stopped_scheduler_fails_and_names_the_job_to_look_at(tmp_path, monkeypatch):
+    write_list(tmp_path, "services/recommended/home_safe.txt", "# Generated: 2026-12-06 02:00:00 UTC")
+    write_list(
+        tmp_path,
+        "hardening/lists/brand_impersonation/alpha.txt",
+        "# Generated: 2026-11-20 02:00:00 UTC",
+    )
+
+    monkeypatch.chdir(tmp_path)
+    fresh, messages = check_freshness.check_paths(["services", "hardening/lists"], 3.0, NOW)
+
+    assert fresh is False
+    stale = [message for message in messages if "older than" in message]
+    assert len(stale) == 1 and "hardening/lists" in stale[0]
+    assert ".github/workflows/update_twisted.yml" in stale[0]
+
+
+def test_one_quarantined_file_does_not_fail_a_live_tree(tmp_path, monkeypatch):
+    """amazon.txt has been frozen for 184 days by max_variants_per_seed (#61).
+
+    The gate asks whether the *scheduler* still writes, so a live tree with one
+    deliberately-held file stays green; per-feed staleness is the inventory's
+    and the feed-status page's job, not a daily red run's.
+    """
+    write_list(
+        tmp_path,
+        "hardening/lists/brand_impersonation/amazon.txt",
+        "# Generated: 2026-06-07 07:58:35 UTC",
+    )
+    write_list(
+        tmp_path,
+        "hardening/lists/brand_impersonation/zoom.txt",
+        "# Generated: 2026-12-05 20:00:00 UTC",
+    )
+
+    monkeypatch.chdir(tmp_path)
+    fresh, messages = check_freshness.check_paths(["hardening/lists"], 3.0, NOW)
+
+    assert fresh is True
+    assert "zoom.txt" in messages[0]
+
+
+def workflow_text(name: str) -> str:
+    return (REPO_ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+
+
+def freshness_step(name: str, step: str) -> str:
+    """The one step that runs the gate, whitespace-collapsed so a folded block reads as one line."""
+    text = workflow_text(name)
+    start = text.index(f"- name: {step}")
+    end = text.find("- name: ", start + 1)
+    body = text[start:] if end == -1 else text[start:end]
+    return " ".join(body.split())
+
+
+def test_the_publish_job_gates_only_the_trees_it_just_wrote():
+    step = freshness_step("update.yml", "Verify outputs are fresh")
+    assert "--max-age-days 1" in step
+    assert step.count("--path ") == 3
+    # The step's comment explains why the hardening trees are absent; the
+    # command must not contradict it.
+    assert "--path hardening" not in step
+
+
+def test_the_freshness_monitor_covers_every_scheduled_tree():
+    """The monitor is the only thing watching the two hardening schedulers."""
+    step = freshness_step("freshness.yml", "Fail when published outputs go stale")
+    assert "check_freshness.py" in step
+    assert "--path" not in step, "the monitor must use the defaults, i.e. all five trees"
