@@ -191,12 +191,61 @@ def parse_stamp_text(text: str) -> Optional[datetime]:
     return parse_timestamp(f"{match.group(1)}T{match.group(2)}Z")
 
 
+def declared_format(path: Path, header_lines: int = 20) -> Optional[str]:
+    """Return the ``Format:`` value a generated feed declares in its header."""
+    marker = "format:"
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for _ in range(header_lines):
+                line = handle.readline()
+                if not line:
+                    break
+                index = line.lower().find(marker)
+                if index == -1:
+                    continue
+                return line[index + len(marker):].strip() or None
+    except OSError:
+        return None
+    return None
+
+
+def _count_matching(path: Path, predicate) -> Optional[int]:
+    counted = 0
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if predicate(line.strip()):
+                    counted += 1
+    except OSError:
+        return None
+    return counted
+
+
+def count_records(path: Path) -> Optional[int]:
+    """Count the records a published feed actually serves.
+
+    "Every line that is neither blank nor a comment" is a hosts-file rule, and
+    applying it to a zone file counts its scaffolding as entries: the RPZ
+    aggregates ship ``$TTL``, an ``SOA`` and an ``NS`` line, so
+    ``rpz/recommended/security.rpz`` was recorded as 709,476 entries while it
+    served 709,473 records - the inventory's last-known-good number was three
+    lines of zone header. The format a file declares in its own header decides
+    which lines are records; anything unrecognised keeps the data-line count.
+    """
+    declared = (declared_format(path) or "").lower()
+    if "rpz" in declared:
+        return _count_matching(path, lambda line: line.endswith(" CNAME ."))
+    if "hosts" in declared:
+        return _count_matching(path, lambda line: line.startswith("0.0.0.0 "))
+    return count_data_lines(path)
+
+
 def header_entry_count(path: Path, header_lines: int = 20) -> Optional[int]:
     """Read the ``Entries:`` count a generated feed declares in its header.
 
     The aggregated recommended lists do not declare one, so fall back to
-    counting the data lines: an operator comparing two publishes of ``home_safe``
-    needs a number, and the line count is the same number the file means.
+    counting the records the file serves: an operator comparing two publishes of
+    ``home_safe`` needs a number, and that count is the number the file means.
     """
     marker = "entries:"
     try:
@@ -214,7 +263,7 @@ def header_entry_count(path: Path, header_lines: int = 20) -> Optional[int]:
                     return int(digits)
     except OSError:
         return None
-    return count_data_lines(path)
+    return count_records(path)
 
 
 def count_data_lines(path: Path) -> Optional[int]:
