@@ -123,8 +123,13 @@ def test_the_guide_explains_a_frozen_feed_to_the_subscriber():
         "`unavailable_sources`",
     ):
         assert phrase in text, f"the guide no longer explains frozen feeds ({phrase} missing)"
-    assert "in review as #68, #65 and #90" in text, (
-        "the guide names the status page, inventory and alarm without saying they are unshipped"
+    assert "](feed_inventory.json)" in text, (
+        "the guide names the inventory but does not link the file #65 now ships"
+    )
+    for field in ("`age_days`", "`freshness`", "`status`", "`summary`"):
+        assert field in text, f"the guide does not name the inventory field {field}"
+    assert "in review as #68 and #90" in text, (
+        "the guide does not separate the shipped inventory from the page and alarm still in review"
     )
 
 
@@ -147,7 +152,7 @@ def test_frozen_feed_status_files_are_named_without_a_dead_link():
     text = readme()
     assert "FEED_STATUS.md" in text
     assert "](FEED_STATUS.md)" not in text, "the guide links a status file that may not be on main yet"
-    assert "](feed_inventory.json)" not in text, "the guide links an inventory that may not be on main yet"
+    assert "](feed_inventory.json)" in text, "the guide does not link the inventory that is on main"
 
 
 def test_the_guide_names_every_feed_outcome_an_operator_will_meet():
