@@ -121,20 +121,29 @@ def _git(arguments: Sequence[str], cwd: Optional[Path]) -> subprocess.CompletedP
     )
 
 
-def newest_generated_in_ref(
-    ref: str, paths: Sequence[str], cwd: Optional[Path] = None
-) -> Tuple[Optional[datetime], Optional[str]]:
-    """Return the newest ``Generated:`` header inside ``ref``, without checking it out.
+def generated_in_ref(
+    ref: str, path: str, cwd: Optional[Path] = None
+) -> Tuple[bool, Optional[datetime], Optional[str]]:
+    """Return ``(present, newest stamp, file)`` for one tree inside ``ref``.
 
     The gate used to answer only "how old is what I have checked out", which is a
-    different question from "how old is what was published" (issue #71). One
-    ``git grep`` answers the second one in a fraction of a second, because git
-    decompresses the blobs but only the matching header lines come back.
+    different question from "how old is what was published" (issue #71). Reading
+    the headers out of the revision answers the second one in a fraction of a
+    second, because git decompresses the blobs but only the matching header lines
+    come back.
+
+    ``path`` is judged on its own: a revision-wide maximum would let one fresh
+    tree hide a stopped publisher on another, which is exactly the failure this
+    gate exists to catch.
     """
-    result = _git(
-        ["grep", "-m", "1", "-i", "-I", "-e", "generated:", ref, "--", *paths],
-        cwd,
-    )
+    listing = _git(["ls-tree", "-r", "--name-only", ref, "--", path], cwd)
+    if listing.returncode != 0:
+        message = listing.stderr.strip().splitlines()
+        raise RuntimeError(message[-1] if message else f"git ls-tree exited {listing.returncode}")
+    if not listing.stdout.strip():
+        return False, None, None
+
+    result = _git(["grep", "-m", "1", "-i", "-I", "-e", "generated:", ref, "--", path], cwd)
     # git grep exits 1 when nothing matched; anything else is a real error.
     if result.returncode not in (0, 1):
         message = result.stderr.strip().splitlines()
@@ -147,14 +156,14 @@ def newest_generated_in_ref(
         if not line.startswith(prefix):
             continue
         rest = line[len(prefix) :]
-        path, _, text = rest.partition(":")
+        found, _, text = rest.partition(":")
         match = GENERATED_RE.search(text)
         if not match:
             continue
         stamp = parse_generated_timestamp(match.group(1))
         if stamp is not None and (newest is None or stamp > newest):
-            newest, newest_path = stamp, path
-    return newest, newest_path
+            newest, newest_path = stamp, found
+    return True, newest, newest_path
 
 
 def published_branch(cwd: Optional[Path] = None) -> Optional[str]:
@@ -225,28 +234,36 @@ def check_paths(
     fresh = True
 
     if ref is not None:
-        try:
-            newest, newest_path = newest_generated_in_ref(ref, paths, cwd)
-        except RuntimeError as error:
-            return False, [f"{ref}: cannot read headers from the revision ({error})"]
-        if newest is None:
-            messages.append(f"{ref}: no 'Generated:' header found on the checked paths")
-            return False, messages
-        # A stamp ahead of the reference clock is a clock-skew artefact, not a
-        # negative age; report it as zero rather than printing "-2.6 days old".
-        age_days = max(0.0, (reference - newest).total_seconds() / 86400)
-        where = f"{ref}:{newest_path}"
-        if (reference - newest).total_seconds() > limit:
-            messages.append(
-                f"{where}: newest 'Generated:' header is {age_days:.1f} days old "
-                f"({newest.isoformat()}), older than the {max_age_days:g}-day limit"
-            )
-            return False, messages
-        messages.append(
-            f"{where}: newest 'Generated:' header is {age_days:.1f} days old "
-            f"({newest.isoformat()}) — within the {max_age_days:g}-day limit"
-        )
-        return True, messages
+        for raw in paths:
+            try:
+                present, newest, newest_path = generated_in_ref(ref, raw, cwd)
+            except RuntimeError as error:
+                return False, [f"{ref}: cannot read headers from the revision ({error})"]
+            if not present:
+                messages.append(f"{ref}:{raw}: path does not exist")
+                fresh = False
+                continue
+            if newest is None:
+                messages.append(f"{ref}:{raw}: no 'Generated:' header found")
+                fresh = False
+                continue
+            # A stamp ahead of the reference clock is a clock-skew artefact, not a
+            # negative age; report it as zero rather than printing "-2.6 days old".
+            age_seconds = (reference - newest).total_seconds()
+            age_days = max(0.0, age_seconds / 86400)
+            where = f"{ref}:{newest_path}"
+            if age_seconds > limit:
+                messages.append(
+                    f"{where}: newest 'Generated:' header is {age_days:.1f} days old "
+                    f"({newest.isoformat()}), older than the {max_age_days:g}-day limit"
+                )
+                fresh = False
+            else:
+                messages.append(
+                    f"{where}: newest 'Generated:' header is {age_days:.1f} days old "
+                    f"({newest.isoformat()}) — within the {max_age_days:g}-day limit"
+                )
+        return fresh, messages
 
     for raw in paths:
         root = Path(raw) if cwd is None else Path(cwd) / raw
@@ -476,16 +493,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 + "\n"
             )
     if not fresh:
-        print(
-            f"Freshness gate failed: published outputs are older than {args.max_age_days:g} day(s)"
-            + (
-                f", or a feed has outlived the {args.retained_max_days:g}-day retention limit"
-                if args.retained_max_days is not None
-                else ""
+        if retention is not None and not retention[0]:
+            print(
+                f"Freshness gate failed: a feed has outlived the {args.retained_max_days:g}-day retention limit"
+                + (
+                    f"; published outputs are also older than {args.max_age_days:g} day(s)"
+                    if not tree_ok
+                    else ""
+                )
+                + ".",
+                file=sys.stderr,
             )
-            + ".",
-            file=sys.stderr,
-        )
+        elif any("older than the" in message for message in messages):
+            print(
+                "Freshness gate failed: published outputs are older than "
+                f"{args.max_age_days:g} day(s).",
+                file=sys.stderr,
+            )
+        else:
+            # Nothing was measurable, so "older than N days" would be a claim the
+            # gate never made; name the missing evidence instead.
+            print(
+                "Freshness gate failed: no usable 'Generated:' header was found "
+                f"({' '.join(sorted({m.split(':')[1].strip() for m in messages if ':' in m}))}).",
+                file=sys.stderr,
+            )
         return 1
     return 0
 

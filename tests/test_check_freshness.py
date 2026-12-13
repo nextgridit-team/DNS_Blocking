@@ -259,9 +259,9 @@ def test_ref_mode_reads_the_headers_inside_a_revision(tmp_path):
     )
 
     assert fresh_at_new is True
-    assert any(f"{new[:12]}:services/lists/demo.txt" in m for m in messages) or any(
-        "services/lists/demo.txt" in m for m in messages
-    )
+    # The stamp is attributed to the revision it was read from, not to a path on
+    # disk: "services/lists/demo.txt" alone would pass on a working-tree read.
+    assert any("HEAD:services/lists/demo.txt" in m for m in messages), messages
     assert fresh_at_old is False
     # The failure names the revision it was asked about, not a path on disk.
     assert any(old[:12] in m for m in old_messages)
@@ -270,9 +270,56 @@ def test_ref_mode_reads_the_headers_inside_a_revision(tmp_path):
 
 def test_ref_mode_fails_when_the_revision_has_no_headers(tmp_path):
     repo = init_repo(tmp_path)
+    # The tree exists in the revision but carries no stamp.
+    (repo / "services").mkdir()
+    (repo / "services" / "lists.txt").write_text("0.0.0.0 example.com\n", encoding="utf-8")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "trees without a stamp")
+
     fresh, messages = check_freshness.check_paths(["services"], 3.0, NOW, ref="HEAD", cwd=repo)
     assert fresh is False
-    assert "no 'Generated:' header found" in messages[0]
+    assert "HEAD:services: no 'Generated:' header found" in messages[0]
+
+
+def test_ref_mode_fails_when_the_tree_is_absent_from_the_revision(tmp_path):
+    repo = init_repo(tmp_path)
+    commit_lists(repo, "2026-12-05 02:00:00 UTC")
+
+    fresh, messages = check_freshness.check_paths(["rpz"], 3.0, NOW, ref="HEAD", cwd=repo)
+    assert fresh is False
+    assert messages == ["HEAD:rpz: path does not exist"]
+
+
+def test_ref_mode_judges_every_tree_instead_of_the_newest_one(tmp_path):
+    """One fresh tree must not hide a stopped publisher on another (issue #71)."""
+    repo = init_repo(tmp_path)
+    commit_lists(repo, "2026-11-01 02:00:00 UTC", name="services/lists/demo.txt")
+    # Only the security tree is republished; services freezes at the old stamp.
+    commit_lists(repo, "2026-12-05 02:00:00 UTC", name="security/lists/demo.txt")
+
+    fresh, messages = check_freshness.check_paths(
+        ["services", "security"], 3.0, NOW, ref="HEAD", cwd=repo
+    )
+
+    assert fresh is False
+    assert len(messages) == 2, messages
+    stale = [m for m in messages if "older than the 3-day limit" in m]
+    assert len(stale) == 1 and "services/lists/demo.txt" in stale[0], messages
+    assert any("security/lists/demo.txt" in m and "within the 3-day limit" in m for m in messages)
+    # Every message is attributed to the revision under test.
+    assert all(m.startswith("HEAD:") for m in messages), messages
+
+
+def test_the_failure_banner_does_not_claim_an_age_it_never_measured(tmp_path, capsys, monkeypatch):
+    repo = init_repo(tmp_path)
+    monkeypatch.chdir(repo)
+
+    code = check_freshness.main(["--path", "rpz", "--ref", "HEAD", "--now", NOW.isoformat()])
+
+    assert code == 1
+    err = capsys.readouterr().err
+    assert "older than" not in err, err
+    assert "no usable 'Generated:' header" in err, err
 
 
 def test_ref_mode_reports_an_unknown_revision_instead_of_tracing_back(tmp_path):
