@@ -111,18 +111,21 @@ def test_the_guide_explains_a_frozen_feed_to_the_subscriber():
 
     This is the one failure a subscriber actually meets: one source dies, the daily
     build keeps running, their file silently stops advancing. The guide has to say
-    what that looks like and where the per-feed status lives.
+    what that looks like *with an artifact that exists today*, and name the
+    unshipped per-feed page only as pending.
     """
     text = flat()
     for phrase in (
         "When One Feed Stops Updating",
         "last good bytes",
         "`Generated:` line",
-        "FEED_STATUS.md",
-        "feed_inventory.json",
-        "retention limit",
+        "`quality_report.json`",
+        "`unavailable_sources`",
     ):
         assert phrase in text, f"the guide no longer explains frozen feeds ({phrase} missing)"
+    assert "in review as #68, #65 and #90" in text, (
+        "the guide names the status page, inventory and alarm without saying they are unshipped"
+    )
 
 
 def test_the_guide_does_not_promise_the_badge_tracks_every_file():
@@ -172,11 +175,11 @@ def test_the_guide_does_not_confuse_a_retained_feed_with_a_refused_build():
     assert "410" in text, "the guide does not name the permanent-4xx case that looks retained"
 
 
-def test_the_guide_lists_all_four_inventory_statuses():
-    """A partial list invites the reader to treat 'unreported' as 'fresh'."""
+def test_the_guide_lists_all_four_feed_states():
+    """A partial list invites the reader to treat a missing build as a fresh one."""
     text = flat()
-    for status in ("`published`", "`retained`", "`missing`", "`unreported`"):
-        assert status in text, f"the guide never names the inventory status {status}"
+    for state in ("**Fresh**", "**Retained**", "**Quarantined**", "**Retired**"):
+        assert state in text, f"the guide never names the feed state {state}"
 
 
 def test_the_guide_gives_every_client_a_way_to_unblock_one_name():
@@ -216,17 +219,19 @@ def test_the_guide_names_the_repo_side_correction_paths():
     assert "third-party feed" in section, "the guide does not say where an upstream entry has to be fixed"
 
 
-def test_the_guide_never_restates_the_subdomain_claim_this_release_retracts():
-    """The sample header is a claim about behaviour, and it was measured false.
+def test_the_guide_never_asserts_the_subdomain_claim_this_release_retracts():
+    """The guide quotes the shipped header, then must refute it, not repeat it.
 
     dnsmasq 2.93 answers the listed name with 0.0.0.0 and still resolves www./deep
     subdomains upstream, so "blocks all subdomains" is wrong in every shipped hosts
-    file (#91) and must not come back through the guide.
+    file (#91). The guide may quote the line the build actually wrote — the previous
+    version quoted a header that only exists on an unmerged branch — but only
+    beside the correction.
     """
     text = readme()
-    assert "blocks all subdomains" not in text, (
-        "the guide restates the retracted subdomain claim"
-    )
-    assert "subdomains only where listed" in text, (
-        "the guide's sample header does not carry the corrected wording"
-    )
+    assert "blocks all subdomains" in text, "the guide no longer quotes the shipped header"
+    flat_text = " ".join(flat().split())
+    for phrase in ("looser than what a hosts", "never a wildcard", "#91", "still resolves"):
+        assert phrase in flat_text, (
+            f"the guide quotes the header without the correction ({phrase!r} missing)"
+        )
