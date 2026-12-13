@@ -102,10 +102,14 @@ The third line names the format; the parenthetical is looser than what a hosts
 file can actually enforce, and the shipped wording overstates it. A hosts entry
 blocks the name it names: with `0.0.0.0 example.com` in the file, your resolver
 answers `0.0.0.0` for `example.com` and still resolves `www.example.com` through
-its upstream. The sources list the subdomains they
-know, so coverage of a domain family is broad — but it is a list of names, never
-a wildcard. If you need wildcard coverage of a whole domain, take an RPZ file
-instead: those are generated with `*.domain CNAME .` records.
+its upstream. The sources list the subdomains they know, so coverage of a domain
+family is broad — but it is a list of names, never a wildcard, and the RPZ files
+are no different: each header reads `; Format: RPZ (exact hostnames preserved)`
+and the body is one `<name> CNAME .` line per hostname, with no `*` records at
+all. Whole-domain coverage is therefore something you add yourself, in your own
+resolver's local rules, on top of the subscription — see
+[If A Block Breaks Something](#if-a-block-breaks-something) for the per-client
+screen that holds those rules.
 
 `Home Safe` = 917,488 entries, `Security` = 709,588 exact hostnames,
 `Security RPZ` = 709,591 RPZ records — all from the 2026-12-13 build, counting
