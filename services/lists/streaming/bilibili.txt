@@ -1,7 +1,8 @@
 # Bilibili
 # Category: streaming
-# Generated: 2026-12-13 16:25:46 UTC
+# Generated: 2026-12-13 19:23:31 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
+# Source: https://adguardteam.github.io/HostlistsRegistry/assets/services.json
 # Original domains (before deduplication): 46
 
 0.0.0.0 acg.tv

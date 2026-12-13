@@ -16,13 +16,13 @@ This script builds ``feed_inventory.json`` from the three committed
 * ``retrieved_at``: the last time this feed's bytes were fetched successfully.
   A feed whose upstream failed keeps its last good file, so the timestamp stops
   advancing and the row is marked ``retained`` while its siblings keep moving,
-* ``source_urls``: the upstream locator(s) for the row's source. The generator
-  records the URL it fetched each service from, the validator carries it into the
-  quality report, and it lands here scrubbed of credentials. For a feed whose
-  upstream is known to be down the outage URL is included, so a retained row
-  still names where its last good bytes came from. Empty when the run that
-  produced the report did not record provenance - absence means unknown, never
-  "no source".
+* ``source_urls``: the upstream locator(s) for the row's source, read from the
+  ``Source:`` header lines the generator writes into every per-service file it
+  fetched domains for. For a feed whose upstream is known to be down the outage
+  URL is included as well, so a retained row still names where its last good
+  bytes came from. Empty when the file declares no upstream - an aggregate
+  derived from other feeds, a locally curated list, or a file written before the
+  header existed. Absence means unknown, never "no source".
 * ``recovered_at`` / ``outage_started_at`` / ``outage_days``: present on a feed
   that was retained and then came back. The recovery run is the only run that can
   measure the outage, so the window is recorded there and carried forward
@@ -209,6 +209,33 @@ def declared_format(path: Path, header_lines: int = 20) -> Optional[str]:
     return None
 
 
+def declared_source_urls(path: Path, header_lines: int = 20) -> List[str]:
+    """Return the ``Source:`` upstream URL(s) a generated feed declares.
+
+    Only the leading comment block is read, so a domain that happens to contain
+    the word can never be mistaken for provenance.
+    """
+    marker = "source:"
+    urls: List[str] = []
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for _ in range(header_lines):
+                line = handle.readline()
+                if not line:
+                    break
+                if not line.lstrip().startswith(("#", ";")):
+                    break
+                index = line.lower().find(marker)
+                if index == -1:
+                    continue
+                value = line[index + len(marker):].strip()
+                if value:
+                    urls.append(value)
+    except OSError:
+        return []
+    return sorted(set(urls))
+
+
 def _count_matching(path: Path, predicate) -> Optional[int]:
     counted = 0
     try:
@@ -359,6 +386,20 @@ def report_rows(reports: Sequence[Dict]) -> List[Dict]:
     return rows
 
 
+def _source_urls_for(path: Path, outage: Optional[Dict]) -> List[str]:
+    """Union of the file's declared upstreams and the recorded outage URL.
+
+    Preferring the header means the row names an upstream that actually answered;
+    keeping the outage URL means a retained row still names the one that did not.
+    """
+    urls = set(declared_source_urls(path))
+    if outage and outage.get("url"):
+        scrubbed = scrub_url(outage.get("url"))
+        if scrubbed:
+            urls.add(scrubbed)
+    return sorted(urls)
+
+
 def build_row(
     row: Dict,
     *,
@@ -427,7 +468,7 @@ def build_row(
         "fresh": freshness == FRESH,
         "required": required,
         "status": status,
-        "source_urls": [scrub_url(outage.get("url"))] if outage and outage.get("url") else [],
+        "source_urls": _source_urls_for(path, outage),
     }
     # A re-run that changed nothing did not retrieve anything: the bytes are the
     # same bytes, so the last real retrieval is still the previous row's. Without

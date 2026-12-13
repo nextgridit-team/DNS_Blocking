@@ -6,14 +6,14 @@
         "badware_hoster": 1335,
         "dynamic_dns": 1421,
         "malware": 1904,
-        "phishing": 401824,
+        "phishing": 401793,
         "scam": 303241
       },
-      "domain_count": 709475,
+      "domain_count": 709444,
       "matches_union": true,
       "path": "security/recommended/security.txt",
       "profile": "security",
-      "union_count": 709475
+      "union_count": 709444
     }
   ],
   "files": [
@@ -68,8 +68,8 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 261,
-      "delta_pct": 1.15,
+      "baseline_count": 258,
+      "delta_pct": 0.0,
       "domain_count": 258,
       "group": "phishing",
       "kind": "service",
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15547,
-      "delta_pct": 0.52,
-      "domain_count": 15466,
+      "baseline_count": 15466,
+      "delta_pct": 0.21,
+      "domain_count": 15434,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -118,8 +118,8 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 9961,
-      "delta_pct": 0.25,
+      "baseline_count": 9936,
+      "delta_pct": 0.0,
       "domain_count": 9936,
       "group": "scam",
       "kind": "service",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 401915,
-      "delta_pct": 0.02,
-      "domain_count": 401824,
+      "baseline_count": 401824,
+      "delta_pct": 0.01,
+      "domain_count": 401793,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -168,8 +168,8 @@
       "service": null
     },
     {
-      "baseline_count": 303266,
-      "delta_pct": 0.01,
+      "baseline_count": 303241,
+      "delta_pct": 0.0,
       "domain_count": 303241,
       "group": "scam",
       "kind": "category",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-13T16:27:33.755077+00:00",
+  "generated_at": "2026-12-13T19:24:31.024157+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1422366
+    "total_domains": 1422303
   },
   "unavailable_sources": [
     {

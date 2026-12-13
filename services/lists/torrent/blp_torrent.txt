@@ -1,7 +1,8 @@
 # Block List Project Torrent
 # Category: torrent
-# Generated: 2026-12-13 16:25:46 UTC
+# Generated: 2026-12-13 19:23:31 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
+# Source: https://raw.githubusercontent.com/blocklistproject/Lists/master/torrent.txt
 # Original domains (before deduplication): 2620
 
 0.0.0.0 00-torrnets.com
