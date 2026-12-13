@@ -218,8 +218,15 @@ def verify_pins(root: Path = REPO_ROOT):
     history (commits and trees, no blobs) turns the second into the first.
     """
     pins = _pinned_refs(root)
-    if pins and _is_shallow(root) and any(_commit(ref, root=root) is None for _p, ref, _f in pins):
+    if pins and _is_shallow(root):
+        # A shallow clone can carry the pinned object (a tag, another branch's
+        # tip) without carrying the path between it and `main`, and then
+        # `merge-base --is-ancestor` answers "no" for a commit that is an
+        # ancestor. That is a fact about the clone, not about the pin, so the
+        # fetch is attempted whatever the object database already holds, and a
+        # verdict from a still-shallow graph is reported as unresolved.
         _fetch_history(root)
+    shallow = _is_shallow(root)
 
     defects, unresolved = [], []
     for page, ref, path in pins:
@@ -237,7 +244,15 @@ def verify_pins(root: Path = REPO_ROOT):
             if published is None:
                 unresolved.append(f"{page} -> {ref}: no published branch in this checkout")
             elif not _is_ancestor(sha, published, root=root):
-                defects.append(f"{page} -> {ref} is not on {published}'s history")
+                if shallow:
+                    # The graph stops at the shallow boundary, so "not an
+                    # ancestor" cannot be distinguished from "not fetched".
+                    unresolved.append(
+                        f"{page} -> {ref}: this clone is shallow and cannot say "
+                        f"whether it is on {published}; fetch history and re-run"
+                    )
+                else:
+                    defects.append(f"{page} -> {ref} is not on {published}'s history")
     return defects, unresolved
 
 
@@ -282,3 +297,58 @@ def test_a_pinned_rollback_ref_contains_the_file_it_rolls_back_to():
         "cannot be made: " + "; ".join(unresolved[:10])
         + ". Fetch history (`git fetch --unshallow`) and re-run."
     )
+
+
+def _git_ok(*args, root):
+    done = _git(*args, root=root)
+    assert done.returncode == 0, f"git {' '.join(args)} failed: {done.stderr}"
+    return done
+
+
+def test_a_shallow_clone_that_holds_the_pin_reports_it_unresolved_not_broken(tmp_path):
+    """The scheduled publish checkout is depth 1, and "cannot tell" is not "bad".
+
+    A shallow clone can carry the pinned commit -- fetched as a tag, or as
+    another branch's tip -- without carrying the commits between it and `main`.
+    ``git merge-base --is-ancestor`` then exits 1 for a commit that really is an
+    ancestor, and reading that as a defect reds the publish job for a correct
+    rollback pin (the run on 2026-12-13 did exactly that). When history cannot
+    be fetched, the honest verdict is unresolved.
+    """
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    _git_ok("init", "-q", "-b", "main", ".", root=origin)
+    _git_ok("config", "user.email", "t@example.invalid", root=origin)
+    _git_ok("config", "user.name", "t", root=origin)
+    (origin / "list.txt").write_text("0.0.0.0 a.example\n", encoding="utf-8")
+    _git_ok("add", "list.txt", root=origin)
+    _git_ok("commit", "-qm", "first", root=origin)
+    _git_ok("tag", "pin1", root=origin)
+    (origin / "README.md").write_text("rollback: pin", encoding="utf-8")
+    _git_ok("add", "README.md", root=origin)
+    _git_ok("commit", "-qm", "second", root=origin)
+    pinned = _git_ok("rev-parse", "--short=9", "pin1", root=origin).stdout.strip()
+
+    work = tmp_path / "work"
+    done = subprocess.run(
+        ("git", "clone", "-q", "--depth", "1", origin.as_uri(), str(work)),
+        capture_output=True, text=True,
+    )
+    assert done.returncode == 0, done.stderr
+    # Carry the pinned commit without the path between it and the tip.
+    _git_ok("fetch", "-q", "--depth=1", "origin", "+refs/tags/pin1:refs/tags/pin1", root=work)
+    # A publisher whose fetch cannot reach the remote: the state CI was in.
+    _git_ok("remote", "set-url", "origin", str(tmp_path / "gone"), root=work)
+    (work / "README.md").write_text(
+        "To roll back, pin "
+        f"https://raw.githubusercontent.com/o/r/{pinned}/list.txt\n",
+        encoding="utf-8",
+    )
+
+    assert _is_shallow(work) is True
+    assert _commit(pinned, root=work) is not None, "the pinned object should be present"
+    assert _is_ancestor(pinned, "origin/main", root=work) is False, "shallow graph lies here"
+
+    defects, unresolved = verify_pins(work)
+    assert defects == [], "an answerable-looking 'no' from a shallow graph is not a defect"
+    assert unresolved and "shallow" in unresolved[0]

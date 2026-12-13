@@ -22,7 +22,11 @@ picked, and the boundary is pinned on both sides.
 """
 
 from pathlib import Path
+import shutil
+import subprocess
 import sys
+
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -33,6 +37,23 @@ MAX_WIRE = generator.MAX_RPZ_NAME_WIRE
 
 #: unbound-checkconf lives outside PATH in the distribution image.
 _CHECKCONF = "/opt/unbound/sbin/unbound-checkconf"
+
+
+def _docker_daemon_answers() -> bool:
+    """Does a Docker *daemon* answer, not merely does a ``docker`` binary exist.
+
+    The Nexus publish runner ships the CLI and no socket; checking ``which
+    docker`` said yes there and the resulting ``docker run`` failures read as
+    seventeen unloadable zones.
+    """
+    if shutil.which("docker") is None:
+        return False
+    probe = subprocess.run(
+        ["docker", "version", "--format", "{{.Server.Version}}"],
+        capture_output=True,
+        text=True,
+    )
+    return probe.returncode == 0 and bool(probe.stdout.strip())
 
 
 def _published_zones():
@@ -126,20 +147,23 @@ def test_the_budget_is_the_largest_owner_a_zone_can_carry(tmp_path):
     assert count == 1
 
 
+#: Docker-dependent case: the publish job runs on the Nexus runner, which has no
+#: Docker daemon on purpose (nothing to escape into), so `update.yml` excludes
+#: this marker and `ci.yml` on ubuntu-latest runs it. The arithmetic case above
+#: is the guard that runs everywhere.
+@pytest.mark.docker
 def test_every_published_zone_loads_inside_the_documented_origin():
     """Hand the published bytes to Unbound under the zone name the README gives.
 
-    Skipped where Docker is unavailable -- but the arithmetic case above is the
-    guard that runs everywhere, so a wrong budget cannot merge on a clean runner.
+    Skipped where no Docker daemon answers -- a CLI without a daemon is the
+    Nexus runner's actual shape, and a skip there says so instead of failing the
+    publish. Asking this question is still required: `ci.yml` runs the marker.
     """
-    import shutil
     import subprocess
     import tempfile
 
-    if not shutil.which("docker"):
-        import pytest
-
-        pytest.skip("docker is not installed here")
+    if not _docker_daemon_answers():
+        pytest.skip("no reachable Docker daemon here; ci.yml on ubuntu-latest runs this")
 
     failing = []
     for path in _published_zones():

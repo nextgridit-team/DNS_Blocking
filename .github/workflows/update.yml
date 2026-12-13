@@ -43,6 +43,14 @@ jobs:
         with:
           token: ${{ github.token }}
           persist-credentials: true
+          # The suite proves the advertised rollback pin is a commit on `main`'s
+          # history, and a depth-1 clone cannot answer that: the pinned object
+          # survives in this reused workspace while the commits between it and
+          # the tip do not, so `merge-base --is-ancestor` answers "no" for a
+          # correct pin (run 411, 2026-12-13). Commits and trees only — the
+          # gigabytes here are feed blobs, not history.
+          fetch-depth: 0
+          filter: blob:none
         
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -60,7 +68,12 @@ jobs:
         run: ./update.sh
 
       - name: Run tests
-        run: python3 -m pytest -q
+        # This runner has no Docker daemon (nothing to escape into from a
+        # publisher that holds a push token), so the cases marked `docker` are
+        # excluded here and run by ci.yml on ubuntu-latest. Excluding them is a
+        # statement about this machine, not a way to pass: the marker is
+        # registered in pytest.ini and pinned by tests/test_publish_suite_scope.py.
+        run: python3 -m pytest -q -m "not docker"
 
       - name: Publish per-source run summary
         if: always()
