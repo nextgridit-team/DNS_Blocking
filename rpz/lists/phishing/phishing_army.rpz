@@ -1,12 +1,12 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-13 01:50:10 UTC
+; Generated: 2026-12-13 16:25:46 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Original domains (before deduplication): 387045
-; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 
+; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797126692 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797179216 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
