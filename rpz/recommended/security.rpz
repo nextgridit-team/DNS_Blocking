@@ -1,12 +1,12 @@
 ; Security RPZ
-; Generated: 2026-12-13 20:36:44 UTC
+; Generated: 2026-12-13 21:23:29 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Included categories: badware_hoster, dynamic_dns, malware, phishing, scam
-; Original domains (before deduplication): 709455
+; Original domains (before deduplication): 709449
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797194255 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797197058 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -2244,7 +2244,6 @@ $TTL 300
 0ioyba.horusian.com CNAME .
 0ip7l1x-ppl-prvep6h6.n5xrpa.top CNAME .
 0ipdfsheeju.typeform.com CNAME .
-0ir7hre.sbs CNAME .
 0iszysau.duckdns.org CNAME .
 0iu7l.filled.pw CNAME .
 0iurnbuzz.tk CNAME .
@@ -63991,7 +63990,6 @@ allegro.ghgy675eeygt.sbs CNAME .
 allegro.glory-sun.sbs CNAME .
 allegro.goof8471230m.bond CNAME .
 allegro.gotdoula.com CNAME .
-allegro.greentitan.cfd CNAME .
 allegro.gsm.pl CNAME .
 allegro.guwno029402.sbs CNAME .
 allegro.hafrica.cfd CNAME .
@@ -64756,7 +64754,6 @@ allegro.plszybkie-zakupy-aukcja230.top CNAME .
 allegro.pm-oferta639205.cyou CNAME .
 allegro.pm-ofertanr92753.cyou CNAME .
 allegro.pm-offera12812.top CNAME .
-allegro.poland-order.sbs CNAME .
 allegro.poland321.sbs CNAME .
 allegro.post2offer.top CNAME .
 allegro.postdot.top CNAME .
@@ -65082,7 +65079,6 @@ allegrolokainie.pl-5981085912342.sbs CNAME .
 allegrolokainie.pl-5co4p.sbs CNAME .
 allegrolokainie.pl-60459034.click CNAME .
 allegrolokainie.pl-65891248791243.sbs CNAME .
-allegrolokainie.pl-7543235678.click CNAME .
 allegrolokainie.pl-7826385818735.biz CNAME .
 allegrolokainie.pl-79304912.click CNAME .
 allegrolokainie.pl-83012.sbs CNAME .
@@ -65433,7 +65429,6 @@ allegrolokalne.smart94381239.shop CNAME .
 allegrolokalne.smart9438237.xyz CNAME .
 allegrolokalne.smart94392912.baby CNAME .
 allegrolokalne.ssid-id93746501.top CNAME .
-allegrolokalne.swampfile.cfd CNAME .
 allegrolokalne.t43ih4582739h5.xyz CNAME .
 allegrolokalne.upp4387129.lol CNAME .
 allegrolokalnie-oferta-28478.sbs CNAME .
@@ -65861,6 +65856,7 @@ allegrolokalnie.aukcja-156754934.shop CNAME .
 allegrolokalnie.aukcja-73114667.cfd CNAME .
 allegrolokalnie.aukcja-73819465.cfd CNAME .
 allegrolokalnie.aukcja-74852153.cfd CNAME .
+allegrolokalnie.aukcja-76431861.cfd CNAME .
 allegrolokalnie.aukcja-78451274.cfd CNAME .
 allegrolokalnie.aukcja-id5161.pl CNAME .
 allegrolokalnie.aukcja112.shop CNAME .
@@ -66560,6 +66556,7 @@ allegrolokalnie.offerta.cfd CNAME .
 allegrolokalnie.oficjalnie.sbs CNAME .
 allegrolokalnie.ogioszenie-8966510.sbs CNAME .
 allegrolokalnie.oglosz.click CNAME .
+allegrolokalnie.ogloszeni8734928.sbs CNAME .
 allegrolokalnie.ogloszenia-kup-teraz152634782564.sbs CNAME .
 allegrolokalnie.ogloszenia-oferta1835719127.sbs CNAME .
 allegrolokalnie.ogloszenia-oferta1924719126.sbs CNAME .
@@ -134917,7 +134914,6 @@ beneficielsolutions.ga CNAME .
 beneficiolbkseguro2025.sbs CNAME .
 beneficios-grup0bancolombia.com CNAME .
 beneficios.programajourney.com CNAME .
-beneficios.solicitatucredionline.click CNAME .
 beneficios1bdv.webcindario.com CNAME .
 beneficiosappven.serv00.net CNAME .
 beneficiosaseroriapr0merlca.vercel.app CNAME .
@@ -162554,7 +162550,6 @@ canities.us CNAME .
 canjearecompensas.click CNAME .
 canjederecompensas.click CNAME .
 canjedirecto.click CNAME .
-canjeplus.click CNAME .
 canjepremios.click CNAME .
 canjepuntosfacil.click CNAME .
 canjepuntosplus.click CNAME .
@@ -217966,7 +217961,6 @@ dpd.survalyzer.swiss CNAME .
 dpd.szkfsrdk.com CNAME .
 dpd.tkczvhe.cfd CNAME .
 dpd.tonrk.icu CNAME .
-dpd.top.us.cc CNAME .
 dpd.track-7bpyod83kmf8.com CNAME .
 dpd.trackingmyship.com CNAME .
 dpd.wsaowie3063.cfd CNAME .
@@ -272845,7 +272839,6 @@ geckyjiblthwbihr-dot-millinium.ey.r.appspot.com CNAME .
 gecminlogun.godaddysites.com CNAME .
 gecnhkxkeapdlucp-dot-millinium.ey.r.appspot.com CNAME .
 gecogroupindia.com CNAME .
-gecowipuso.z16.web.core.windows.net CNAME .
 gecpkpbygowdwgyy-dot-millinium.ey.r.appspot.com CNAME .
 gecsbwykunssfjzf-dot-millinium.ey.r.appspot.com CNAME .
 gecvpmdzzsblcwig-dot-millinium.ey.r.appspot.com CNAME .
@@ -321042,6 +321035,7 @@ inpost.powitanie.reklamarzym.pl CNAME .
 inpost.pricecore-24.sbs CNAME .
 inpost.sbs CNAME .
 inpost.sendcore-it.sbs CNAME .
+inpost.web-portal.sbs CNAME .
 inpostbox.sbs CNAME .
 inpostbox.xyz CNAME .
 inpostec.top CNAME .
@@ -325179,6 +325173,7 @@ investbitcoin.us CNAME .
 investbook.fr CNAME .
 investcapitalmarkets.com CNAME .
 investcapitalworld.co CNAME .
+investclub.otiohuli.com.br CNAME .
 investcpu.com CNAME .
 investcreations.com CNAME .
 investdomain.biz CNAME .
@@ -348769,6 +348764,7 @@ kod38a7.sbs CNAME .
 kod4s.dtcgm.biz.id CNAME .
 kodaguconk.icu CNAME .
 kodai.pages.dev CNAME .
+kodaimatsuda.com CNAME .
 kodakdriver.net CNAME .
 kodakdriversupport.com CNAME .
 kodakexpressedinburgh.co.uk CNAME .
@@ -415452,7 +415448,6 @@ myappresolutioncom.com CNAME .
 myapps-helpdesk-cloudstore-apps.com CNAME .
 myapps-helpdesks-cloudstore-apps.com CNAME .
 myapps-itrustcapital--auth-us.webflow.io CNAME .
-myapps.com.de CNAME .
 myappsignin-coinbase.srvics.com CNAME .
 myappsmicrosoft.com CNAME .
 myappsstore.com CNAME .
@@ -552818,7 +552813,6 @@ transparency-meta-policies-no1021-h.vercel.app CNAME .
 transparency-meta-policies-no1022-e.vercel.app CNAME .
 transparency-meta-policies-no1022-m.vercel.app CNAME .
 transparent-opaque.stream CNAME .
-transparenzregister.cc CNAME .
 transparenzregisterportal.de CNAME .
 transport-express.zxq.net CNAME .
 transportangatahy.com CNAME .

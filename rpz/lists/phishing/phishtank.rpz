@@ -1,12 +1,12 @@
 ; PhishTank
 ; Category: phishing
-; Generated: 2026-12-13 20:36:44 UTC
+; Generated: 2026-12-13 21:23:29 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://data.phishtank.com/data/online-valid.json.gz
-; Original domains (before deduplication): 15444
+; Original domains (before deduplication): 15438
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797194243 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797197046 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-lix-a8sbqnxt.d1cdej.top CNAME .
@@ -40,7 +40,6 @@ $TTL 300
 0hk02-tatu78-bnitmg-5ajpc6.pages.dev CNAME .
 0i8rreu.pics CNAME .
 0ii-meta-confirm-info.start.page CNAME .
-0ir7hre.sbs CNAME .
 0nedrive.dropcloud.it CNAME .
 0nllnec0mm0nbiank.weebly.com CNAME .
 0nllnesecu.weebly.com CNAME .
@@ -1104,7 +1103,6 @@ allegro.firekingdom.cfd CNAME .
 allegro.flow504.cfd CNAME .
 allegro.fromcorpswing.cfd CNAME .
 allegro.glory-sun.sbs CNAME .
-allegro.greentitan.cfd CNAME .
 allegro.guwno029402.sbs CNAME .
 allegro.hafrica.cfd CNAME .
 allegro.har3981290.lol CNAME .
@@ -1300,7 +1298,6 @@ allegro.plszybkie-zakupy-aukcja230.top CNAME .
 allegro.pm-oferta639205.cyou CNAME .
 allegro.pm-ofertanr92753.cyou CNAME .
 allegro.pm-offera12812.top CNAME .
-allegro.poland-order.sbs CNAME .
 allegro.poland321.sbs CNAME .
 allegro.post2offer.top CNAME .
 allegro.postdot.top CNAME .
@@ -1377,7 +1374,6 @@ allegrolokainie.bondeb.cfd CNAME .
 allegrolokainie.fluid-88.cfd CNAME .
 allegrolokainie.lynxcrack.cfd CNAME .
 allegrolokainie.nowleapinstant.cfd CNAME .
-allegrolokainie.pl-7543235678.click CNAME .
 allegrolokainie.pl-85563.click CNAME .
 allegrolokainie.pl-m8s8f.click CNAME .
 allegrolokainie.pl-ogioszenie59339231545.shop CNAME .
@@ -1395,7 +1391,6 @@ allegrolokalne.hafrica.cfd CNAME .
 allegrolokalne.justfur.cfd CNAME .
 allegrolokalne.nebulaoffers.sbs CNAME .
 allegrolokalne.pl-ogloszenie-prywatne748362548.click CNAME .
-allegrolokalne.swampfile.cfd CNAME .
 allegrolokalnie.049lfm2s8rezerwacja.top CNAME .
 allegrolokalnie.058127.click CNAME .
 allegrolokalnie.0689495890.cfd CNAME .
@@ -1469,6 +1464,7 @@ allegrolokalnie.aukcja-1548752.cfd CNAME .
 allegrolokalnie.aukcja-73114667.cfd CNAME .
 allegrolokalnie.aukcja-73819465.cfd CNAME .
 allegrolokalnie.aukcja-74852153.cfd CNAME .
+allegrolokalnie.aukcja-76431861.cfd CNAME .
 allegrolokalnie.aukcja-78451274.cfd CNAME .
 allegrolokalnie.aukcja112.shop CNAME .
 allegrolokalnie.aukcja122.shop CNAME .
@@ -1675,6 +1671,7 @@ allegrolokalnie.offerta.cfd CNAME .
 allegrolokalnie.oficjalnie.sbs CNAME .
 allegrolokalnie.ogioszenie-8966510.sbs CNAME .
 allegrolokalnie.oglosz.click CNAME .
+allegrolokalnie.ogloszeni8734928.sbs CNAME .
 allegrolokalnie.ogloszenia24.sbs CNAME .
 allegrolokalnie.ogloszenie-2938265.site CNAME .
 allegrolokalnie.ogloszenie-lokalne.sbs CNAME .
@@ -2777,7 +2774,6 @@ ben44220coueron.wixsite.com CNAME .
 benedon90.myportfolio.com CNAME .
 benedon903fec.myportfolio.com CNAME .
 benefecioswebyap.emprendeahora.lol CNAME .
-beneficios.solicitatucredionline.click CNAME .
 beneficiosbancow.com CNAME .
 beneficiosbnmultidirecto.click CNAME .
 beneficiosexclusivos-2026--innovaagenciade.replit.app CNAME .
@@ -3727,7 +3723,6 @@ canisterofpaintsandaerosolys.web.app CNAME .
 canjearecompensas.click CNAME .
 canjederecompensas.click CNAME .
 canjedirecto.click CNAME .
-canjeplus.click CNAME .
 canjepremios.click CNAME .
 canjepuntosfacil.click CNAME .
 canjepuntosplus.click CNAME .
@@ -5172,7 +5167,6 @@ dpd.cuj.temporary.site CNAME .
 dpd.kjplqrvbn.ink CNAME .
 dpd.kzqnlpwr.cfd CNAME .
 dpd.sexnavor.cfd CNAME .
-dpd.top.us.cc CNAME .
 dpdlocahi.shop CNAME .
 dpdlocakqa.shop CNAME .
 dpdlocakqt.cyou CNAME .
@@ -6388,7 +6382,6 @@ gearflon.de CNAME .
 geargranularvision.com CNAME .
 geastweq.weebly.com CNAME .
 geckotristate.com CNAME .
-gecowipuso.z16.web.core.windows.net CNAME .
 gedddev.weebly.com CNAME .
 geek-nerd-server.firebaseapp.com CNAME .
 geek-nerd-server.web.app CNAME .
@@ -7296,6 +7289,7 @@ innovationchainde.firebaseapp.com CNAME .
 inobra.ar CNAME .
 inpost.paypay-pl10.biz.id CNAME .
 inpost.paypay-pl6.my.id CNAME .
+inpost.web-portal.sbs CNAME .
 inquisitive-teal-omezr4ob.edgeone.dev CNAME .
 inrestripost.start.page CNAME .
 inria2.weebly.com CNAME .
@@ -7341,6 +7335,7 @@ intro-livedesktop.wixstudio.com CNAME .
 intro-liveleder.wixstudio.com CNAME .
 inv2023.firebaseapp.com CNAME .
 inv2023.web.app CNAME .
+investclub.otiohuli.com.br CNAME .
 investrends.ch CNAME .
 inveunturepog.firebaseapp.com CNAME .
 inveunturepog.web.app CNAME .
@@ -7797,6 +7792,7 @@ kmctayurvedacollege.org CNAME .
 kmlyb.com CNAME .
 knlkj.weebly.com CNAME .
 knowledge-nexus-ai.gitbook.io CNAME .
+kodaimatsuda.com CNAME .
 kodera.jp CNAME .
 koelner-schmuck.de CNAME .
 koinlogein.gitbook.io CNAME .
@@ -9402,7 +9398,6 @@ myaccount-panel.info CNAME .
 myamarilomobileonline.weebly.com CNAME .
 myamericanbtbg-accsecfast.weebly.com CNAME .
 myao.adocean.pl CNAME .
-myapps.com.de CNAME .
 myarubawebmail.ew.r.appspot.com CNAME .
 myattvmcenter.pory.app CNAME .
 myattvoicemessage.pory.app CNAME .
@@ -13949,7 +13944,6 @@ transfer-wisea.app.link CNAME .
 transfer.sapo.pt CNAME .
 translation-service-houston.com CNAME .
 translatorenence.com CNAME .
-transparenzregister.cc CNAME .
 transquer.square.site CNAME .
 trattoriagrata.com CNAME .
 travel-guardians.firebaseapp.com CNAME .

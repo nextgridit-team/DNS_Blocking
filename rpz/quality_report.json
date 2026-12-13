@@ -6,14 +6,14 @@
         "badware_hoster": 1335,
         "dynamic_dns": 1421,
         "malware": 1904,
-        "phishing": 401802,
+        "phishing": 401796,
         "scam": 303241
       },
-      "domain_count": 709453,
+      "domain_count": 709447,
       "matches_union": true,
       "path": "rpz/recommended/security.rpz",
       "profile": "rpz",
-      "union_count": 709453
+      "union_count": 709447
     }
   ],
   "files": [
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15434,
-      "delta_pct": 0.06,
-      "domain_count": 15444,
+      "baseline_count": 15444,
+      "delta_pct": 0.04,
+      "domain_count": 15438,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/phishtank.rpz",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 401791,
+      "baseline_count": 401802,
       "delta_pct": 0.0,
-      "domain_count": 401802,
+      "domain_count": 401796,
       "group": "phishing",
       "kind": "category",
       "path": "rpz/categories/phishing.rpz",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-13T20:37:46.088565+00:00",
+  "generated_at": "2026-12-13T21:24:29.849119+00:00",
   "issues": [],
   "profile": "rpz",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1422320
+    "total_domains": 1422308
   },
   "unavailable_sources": [
     {

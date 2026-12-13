@@ -154,6 +154,62 @@ def test_a_fetched_service_that_cannot_name_its_upstream_is_refused(tmp_path, mo
     assert not (tmp_path / "lists" / "malware" / "threatfox.txt").exists()
 
 
+def test_a_curated_entry_added_to_a_fed_service_is_marked_fed():
+    """A curated id is not a licence to skip attribution when a feed fed it.
+
+    `grindr` is the live case: `custom_domains.json` lists it, and the AdGuard
+    registry supplies its domains. `apply_custom_domains` runs after every
+    ingest, so a service that already holds domains was fed and its curated
+    entry is an addition, not its only source.
+    """
+    services = make_services()
+    services["grindr"]["group"] = "dating"
+    services["grindr"]["name"] = "Grindr"
+    services["grindr"]["domains"].update({"grindr.com"})
+
+    generator.apply_custom_domains(
+        services, {"grindr": {"category": "adult", "name": "Grindr", "domains": ["grindr.com"]}}
+    )
+
+    assert services["grindr"]["fed_domains"] is True
+
+
+def test_a_curated_service_no_feed_touched_is_not_marked_fed():
+    services = make_services()
+
+    generator.apply_custom_domains(
+        services, {"googleDNS": {"category": "dns", "name": "Google DNS", "domains": ["dns.google.com"]}}
+    )
+
+    assert not services["googleDNS"].get("fed_domains")
+
+
+def test_a_curated_service_a_feed_also_fed_is_refused_without_its_upstream(tmp_path, monkeypatch):
+    """The exemption must not survive a feed losing its attribution."""
+    profile = _profile_dirs(tmp_path)
+    monkeypatch.setattr(generator, "get_output_profile", lambda name: profile)
+    monkeypatch.setattr(generator, "build_profile_readme", lambda *a, **k: None)
+
+    services = make_services()
+    # The feed populated the record, then the curated entry merged into it...
+    services["grindr"]["group"] = "adult"
+    services["grindr"]["name"] = "Grindr"
+    services["grindr"]["domains"].update({"grindr.com"})
+    generator.apply_custom_domains(
+        services, {"grindr": {"category": "adult", "name": "Grindr", "domains": ["grindr.com"]}}
+    )
+    # ...and the ingest never recorded where those domains came from.
+    services["grindr"]["source_urls"] = set()
+    assert "grindr" in generator.curated_service_ids()
+
+    with pytest.raises(RuntimeError) as excinfo:
+        generator.generate_profile_outputs("services", services, "2026-12-13 00:00:00 UTC")
+
+    assert "service records no upstream" in str(excinfo.value)
+    assert "grindr.txt" in str(excinfo.value)
+    assert not (profile["lists_dir"] / "adult" / "grindr.txt").exists()
+
+
 def test_a_curated_service_publishes_without_an_upstream(tmp_path, monkeypatch):
     """A service whose domains live in this repo has no URL to name."""
     profile = _profile_dirs(tmp_path)

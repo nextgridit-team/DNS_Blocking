@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-13 20:36:44 UTC
+# Generated: 2026-12-13 21:23:29 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 401804
+# Original domains (before deduplication): 401798
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -1115,7 +1115,6 @@
 0.0.0.0 0ik5w9.cn
 0.0.0.0 0instagram.netlify.app
 0.0.0.0 0inwyhzn.ga
-0.0.0.0 0ir7hre.sbs
 0.0.0.0 0iszysau.duckdns.org
 0.0.0.0 0its.icu
 0.0.0.0 0iv.pages.dev
@@ -52235,6 +52234,7 @@
 0.0.0.0 aukcja-73114667.cfd
 0.0.0.0 aukcja-73819465.cfd
 0.0.0.0 aukcja-74852153.cfd
+0.0.0.0 aukcja-76431861.cfd
 0.0.0.0 aukcja-78451274.cfd
 0.0.0.0 aukcja-id5161.pl
 0.0.0.0 aukcja112.shop
@@ -83304,7 +83304,6 @@
 0.0.0.0 canjearecompensas.click
 0.0.0.0 canjederecompensas.click
 0.0.0.0 canjedirecto.click
-0.0.0.0 canjeplus.click
 0.0.0.0 canjepremios.click
 0.0.0.0 canjepuntosfacil.click
 0.0.0.0 canjepuntosplus.click
@@ -144068,7 +144067,6 @@
 0.0.0.0 greensupblock.com
 0.0.0.0 greenteacube.vercel.app
 0.0.0.0 greentieaffair.com
-0.0.0.0 greentitan.cfd
 0.0.0.0 greentmarketing.com
 0.0.0.0 greentradeenergy.za.com
 0.0.0.0 greenunion.ru
@@ -179901,6 +179899,7 @@
 0.0.0.0 kod.sg
 0.0.0.0 kodadialfalar.com
 0.0.0.0 kodai.pages.dev
+0.0.0.0 kodaimatsuda.com
 0.0.0.0 kodakexpressedinburgh.co.uk
 0.0.0.0 kodalhis.xyz
 0.0.0.0 koddttyddddurbherlv-org.azurewebsites.net
@@ -215336,7 +215335,6 @@
 0.0.0.0 myapplebootstrap.netlify.app
 0.0.0.0 myappresolutioncom.com
 0.0.0.0 myapps-itrustcapital--auth-us.webflow.io
-0.0.0.0 myapps.com.de
 0.0.0.0 myappslinked.com
 0.0.0.0 myappstore.org
 0.0.0.0 myapptrade.shop
@@ -227752,6 +227750,7 @@
 0.0.0.0 oglinginches.com
 0.0.0.0 oglly5tem.duckdns.org
 0.0.0.0 oglosz.click
+0.0.0.0 ogloszeni8734928.sbs
 0.0.0.0 ogloszenia-borowski.pl
 0.0.0.0 ogloszenia-info.pl
 0.0.0.0 ogloszenia-iokaine.pl
@@ -232023,6 +232022,7 @@
 0.0.0.0 oticaspizani.com.br
 0.0.0.0 otilor.duckdns.org
 0.0.0.0 otincorp.com
+0.0.0.0 otiohuli.com.br
 0.0.0.0 otiselevator-net.tk
 0.0.0.0 otjxtmpmexylywbt-dot-millinium.ey.r.appspot.com
 0.0.0.0 otjydq.cn
@@ -240177,7 +240177,6 @@
 0.0.0.0 pl-689329.xyz
 0.0.0.0 pl-71241.icu
 0.0.0.0 pl-753u87372.icu
-0.0.0.0 pl-7543235678.click
 0.0.0.0 pl-76541.icu
 0.0.0.0 pl-781241.icu
 0.0.0.0 pl-80387.click
@@ -241577,7 +241576,6 @@
 0.0.0.0 pol0.tk
 0.0.0.0 polakijayakrishna.github.io
 0.0.0.0 poland-hu.site
-0.0.0.0 poland-order.sbs
 0.0.0.0 poland321.sbs
 0.0.0.0 polandcore-payu.biz.id
 0.0.0.0 polanwisze.com
@@ -275851,7 +275849,6 @@
 0.0.0.0 solicitafacilpersonas.click
 0.0.0.0 solicitarbonoo.netlify.app
 0.0.0.0 solicitarcancel.repl.co
-0.0.0.0 solicitatucredionline.click
 0.0.0.0 solicittnu.com
 0.0.0.0 solicitud-de-credito.vercel.app
 0.0.0.0 solicitud-enlinea.online
@@ -283703,7 +283700,6 @@
 0.0.0.0 top-bybit.info
 0.0.0.0 top-maxis.my.id
 0.0.0.0 top-partenaire.com
-0.0.0.0 top.us.cc
 0.0.0.0 top10-ten.vercel.app
 0.0.0.0 top100-hits.de
 0.0.0.0 top15casinobonus.com
@@ -284327,7 +284323,6 @@
 0.0.0.0 transparency-meta-policies-no1021-h.vercel.app
 0.0.0.0 transparency-meta-policies-no1022-e.vercel.app
 0.0.0.0 transparency-meta-policies-no1022-m.vercel.app
-0.0.0.0 transparenzregister.cc
 0.0.0.0 transportation345.today
 0.0.0.0 transportesglobaltur.com
 0.0.0.0 transportesurbina.com
@@ -291547,6 +291542,7 @@
 0.0.0.0 web-payee-personal.com
 0.0.0.0 web-payee-remove.com
 0.0.0.0 web-play.games
+0.0.0.0 web-portal.sbs
 0.0.0.0 web-protect.pages.dev
 0.0.0.0 web-r33s.live
 0.0.0.0 web-r34s.live

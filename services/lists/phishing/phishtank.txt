@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-13 20:36:44 UTC
+# Generated: 2026-12-13 21:23:29 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://data.phishtank.com/data/online-valid.json.gz
-# Original domains (before deduplication): 15444
+# Original domains (before deduplication): 15438
 
 0.0.0.0 00075887.site
 0.0.0.0 001k.pro
@@ -25,7 +25,6 @@
 0.0.0.0 0hi.me
 0.0.0.0 0hk02-tatu78-bnitmg-5ajpc6.pages.dev
 0.0.0.0 0i8rreu.pics
-0.0.0.0 0ir7hre.sbs
 0.0.0.0 0lx.net
 0.0.0.0 0oferta3649ztsn80.forum
 0.0.0.0 0q36wp-624423-waq6ul-btq5.pages.dev
@@ -1032,6 +1031,7 @@
 0.0.0.0 aukcja-73114667.cfd
 0.0.0.0 aukcja-73819465.cfd
 0.0.0.0 aukcja-74852153.cfd
+0.0.0.0 aukcja-76431861.cfd
 0.0.0.0 aukcja-78451274.cfd
 0.0.0.0 aukcja112.shop
 0.0.0.0 aukcja122.shop
@@ -2062,7 +2062,6 @@
 0.0.0.0 canjearecompensas.click
 0.0.0.0 canjederecompensas.click
 0.0.0.0 canjedirecto.click
-0.0.0.0 canjeplus.click
 0.0.0.0 canjepremios.click
 0.0.0.0 canjepuntosfacil.click
 0.0.0.0 canjepuntosplus.click
@@ -4639,7 +4638,6 @@
 0.0.0.0 greenfosstech.com
 0.0.0.0 greenpowerjuicers.com
 0.0.0.0 greensfh.com
-0.0.0.0 greentitan.cfd
 0.0.0.0 gregvx.blogspot.com
 0.0.0.0 gremcon.pe
 0.0.0.0 grewurgarden10.netlify.app
@@ -5618,6 +5616,7 @@
 0.0.0.0 kmlyb.com
 0.0.0.0 knowledge-nexus-ai.gitbook.io
 0.0.0.0 kobotoolbox.org
+0.0.0.0 kodaimatsuda.com
 0.0.0.0 kodera.jp
 0.0.0.0 koelner-schmuck.de
 0.0.0.0 koinlogein.gitbook.io
@@ -6979,7 +6978,6 @@
 0.0.0.0 my-trip-online.com
 0.0.0.0 myaccount-panel.info
 0.0.0.0 myallvalue.com
-0.0.0.0 myapps.com.de
 0.0.0.0 myarubawebmail.ew.r.appspot.com
 0.0.0.0 myautopark.wpenginepowered.com
 0.0.0.0 mybell-box-104044.square.site
@@ -7466,6 +7464,7 @@
 0.0.0.0 ofka0123489.sbs
 0.0.0.0 ogioszenie-8966510.sbs
 0.0.0.0 oglosz.click
+0.0.0.0 ogloszeni8734928.sbs
 0.0.0.0 ogloszenia.lol
 0.0.0.0 ogloszenia24.sbs
 0.0.0.0 ogloszenie-2938265.site
@@ -7639,6 +7638,7 @@
 0.0.0.0 other-help-488578.framer.app
 0.0.0.0 othersmx.workers.dev
 0.0.0.0 otincorp.com
+0.0.0.0 otiohuli.com.br
 0.0.0.0 otpspidaruba.space
 0.0.0.0 otscoman.com
 0.0.0.0 ouew.webflow.io
@@ -7991,7 +7991,6 @@
 0.0.0.0 pl-6435523432.shop
 0.0.0.0 pl-643639l4.cfd
 0.0.0.0 pl-657458.sbs
-0.0.0.0 pl-7543235678.click
 0.0.0.0 pl-80387.click
 0.0.0.0 pl-830293242.shop
 0.0.0.0 pl-83345.click
@@ -8232,7 +8231,6 @@
 0.0.0.0 points-maxis.shop
 0.0.0.0 poiu23810-g34.lat
 0.0.0.0 pokeapi.co
-0.0.0.0 poland-order.sbs
 0.0.0.0 poland321.sbs
 0.0.0.0 polandcore-payu.biz.id
 0.0.0.0 pole-conformite-entreprise.com
@@ -10641,7 +10639,6 @@
 0.0.0.0 solairdrops-wa.netlify.app
 0.0.0.0 solairdrops-xb.netlify.app
 0.0.0.0 solicitafacilpersonas.click
-0.0.0.0 solicitatucredionline.click
 0.0.0.0 solicitud-enlinea.online
 0.0.0.0 solicitud-plataformamultired.click
 0.0.0.0 solicitudes-bac-sv.vercel.app
@@ -11270,7 +11267,6 @@
 0.0.0.0 tonkeeper.github.io
 0.0.0.0 tonsquare-dapp.vercel.app
 0.0.0.0 top-maxis.my.id
-0.0.0.0 top.us.cc
 0.0.0.0 topambernames.com
 0.0.0.0 topbancos.com.br
 0.0.0.0 topdetailer.pl
@@ -11339,7 +11335,6 @@
 0.0.0.0 transakcja9481821492231412.sbs
 0.0.0.0 translation-service-houston.com
 0.0.0.0 translatorenence.com
-0.0.0.0 transparenzregister.cc
 0.0.0.0 transquer.square.site
 0.0.0.0 trattoriagrata.com
 0.0.0.0 travel-guardians.firebaseapp.com
@@ -11922,6 +11917,7 @@
 0.0.0.0 web-appstart.wixstudio.com
 0.0.0.0 web-enlinea.click
 0.0.0.0 web-hosting.com
+0.0.0.0 web-portal.sbs
 0.0.0.0 web-protect.pages.dev
 0.0.0.0 web-soc.firebaseapp.com
 0.0.0.0 web3-connect-wallet.webflow.io
@@ -12273,7 +12269,6 @@
 0.0.0.0 z11.web.core.windows.net
 0.0.0.0 z13.web.core.windows.net
 0.0.0.0 z15.web.core.windows.net
-0.0.0.0 z16.web.core.windows.net
 0.0.0.0 z273oferta374zu378.click
 0.0.0.0 z2rzkg.one
 0.0.0.0 z55gxbf0bb.execute-api.us-west-2.amazonaws.com

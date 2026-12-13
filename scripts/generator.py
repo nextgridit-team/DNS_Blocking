@@ -1259,7 +1259,14 @@ def apply_custom_domains(services_by_target: Dict, custom_domains: Dict) -> None
         
         if not valid_domains:
             continue
-        
+
+        # `apply_custom_domains` runs after every feed ingest, so a service that
+        # already holds domains was fed from an upstream and the curated entry is
+        # an addition to a fed service, not that service's only source. Remember
+        # it: the publish gate must not treat such a service as curated-only and
+        # let it ship without naming an upstream.
+        arrived_from_feed = bool(services_by_target[service_id]["domains"]) if service_id in services_by_target else False
+
         # If service doesn't exist, create it
         if service_id not in services_by_target or not services_by_target[service_id]["group"]:
             # Determine category
@@ -1293,6 +1300,8 @@ def apply_custom_domains(services_by_target: Dict, custom_domains: Dict) -> None
         
         # Add custom domains
         services_by_target[service_id]["domains"].update(valid_domains)
+        if arrived_from_feed:
+            services_by_target[service_id]["fed_domains"] = True
         logger.info(f"Added {len(valid_domains)} custom domain(s) to '{service_id}'")
 
 
@@ -2513,7 +2522,12 @@ def generate_profile_outputs(
         # Provenance: the upstream each service's domains were actually fetched
         # from, scrubbed, so the file a subscriber downloads can name its source.
         source_urls = sorted(svc_data.get("source_urls") or ())
-        if not source_urls and service_id not in curated_ids:
+        # Curated-only means this repo is the whole origin of the file's domains.
+        # A curated service that a feed also fed is a fed service: it earns no
+        # exemption, or an upstream that stopped answering would publish its
+        # file with no attribution and no failure.
+        curated_only = service_id in curated_ids and not svc_data.get("fed_domains")
+        if not source_urls and not curated_only:
             # A fetched service that cannot say where it came from publishes an
             # unattributable list, which is the thing `Source:` exists to prevent.
             # Refuse it loudly instead of quietly writing a file whose provenance
