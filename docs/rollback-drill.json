@@ -1,23 +1,23 @@
 {
-  "drill_utc": "2026-12-09T01:08:22Z",
+  "drill_utc": "2026-12-13T18:46:23Z",
   "exception_address": "198.51.100.7",
   "feeds": {
     "hosts": {
       "generations": {
         "revert": {
           "fixture": "tests/fixtures/rollback/hosts/v1.txt",
-          "fixture_sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2",
-          "sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2"
+          "fixture_sha256": "afb8957041ad43e54046b2b38f71373303134ebd2979b9340a5ad7dc04da5104",
+          "sha256": "afb8957041ad43e54046b2b38f71373303134ebd2979b9340a5ad7dc04da5104"
         },
         "v1": {
           "fixture": "tests/fixtures/rollback/hosts/v1.txt",
-          "fixture_sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2",
-          "sha256": "f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2"
+          "fixture_sha256": "afb8957041ad43e54046b2b38f71373303134ebd2979b9340a5ad7dc04da5104",
+          "sha256": "afb8957041ad43e54046b2b38f71373303134ebd2979b9340a5ad7dc04da5104"
         },
         "v2": {
           "fixture": "tests/fixtures/rollback/hosts/v2.txt",
-          "fixture_sha256": "d0149d63b74fa98d4ec63086cac53a8b60e809bb1f9f5c1f32bfc434c03dbc14",
-          "sha256": "d0149d63b74fa98d4ec63086cac53a8b60e809bb1f9f5c1f32bfc434c03dbc14"
+          "fixture_sha256": "dd4b8a5ca03e775d07fcc14ee65aece8d3028595ada80b20497d0a0248a4ce23",
+          "sha256": "dd4b8a5ca03e775d07fcc14ee65aece8d3028595ada80b20497d0a0248a4ce23"
         }
       },
       "path": "services/recommended/home_safe.txt"
@@ -46,13 +46,13 @@
   "local_exception_copy_sha256": {
     "hosts": {
       "revert": {
-        "sha256": "ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9"
+        "sha256": "d7ac454cb27d00be4570522a383938a4483eca0ae494450ce2f5536e94d751ff"
       },
       "v1": {
-        "sha256": "ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9"
+        "sha256": "d7ac454cb27d00be4570522a383938a4483eca0ae494450ce2f5536e94d751ff"
       },
       "v2": {
-        "sha256": "93f46512524bf9e85d676da362ee546b20c21eb8a152685a0cf472d0750a48fc"
+        "sha256": "c364f117df438553a3fb57e45b4dc71db258e9fc4f7ab5c916a00191cb740b58"
       }
     },
     "rpz": {}
@@ -240,7 +240,7 @@
     }
   ],
   "recorded_on_note": "tree revision the drill ran in, an ancestor of the PR head: the fixtures and harness it exercised are pinned by the SHA-256 values recorded in this file, not by the revision",
-  "recorded_on_revision": "98e1559f55a5e0c4da3e762b967cb588c65cc9c2",
+  "recorded_on_revision": "93e74fbca15ac776912d44369f0c842e3b14ca32",
   "resolvers": {
     "hosts": "Dnsmasq version 2.93  Copyright (c) 2000-2026 Simon Kelley",
     "rpz": "mvance/unbound:1.22.0 (container, --network=host, respip iterator)"
