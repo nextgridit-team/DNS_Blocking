@@ -147,3 +147,57 @@ def test_the_page_says_the_generated_stamp_is_ours_not_the_upstream_s():
     text = README.read_text(encoding="utf-8")
 
     assert "our clock, not the upstream's" in text
+
+def retained_rows() -> list:
+    inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
+    rows = inventory["feeds"] if isinstance(inventory, dict) else inventory
+    return [row for row in rows if row.get("retained_since")]
+
+
+def test_the_page_does_not_claim_a_retained_file_names_its_upstream():
+    """A claim about frozen bytes has to be measured against the frozen bytes.
+
+    The `Source:` row once said a retained file "keeps the URL that failed - the
+    locator worth re-checking is in the file itself". All six retained files were
+    frozen before the header existed and carry no `Source:` line at all, so the
+    page sent a reader looking inside a downloaded file for something only the
+    inventory records.
+    """
+    text = README.read_text(encoding="utf-8")
+    without_source = []
+    for row in retained_rows():
+        path = REPO_ROOT / row["path"]
+        head = path.read_text(encoding="utf-8", errors="replace").splitlines()[:HEADER_SCAN_LINES]
+        if not any(line.startswith(("# Source:", "; Source:")) for line in head):
+            without_source.append(row["path"])
+
+    if not without_source:
+        return  # every retained file names its upstream, so the stronger claim holds
+    assert "keeps the URL that failed" not in text, (
+        "README.md says a retained file carries the upstream that failed, but "
+        f"{len(without_source)} retained file(s) carry no `Source:` line: {without_source[:3]}"
+    )
+    assert "`feed_inventory.json`" in text, (
+        "README.md does not tell the reader where a retained feed's upstream is recorded"
+    )
+
+
+def test_the_page_does_not_claim_every_hardening_list_names_its_seeds():
+    """The aggregate and active-impersonation lists have no seeds; say which do."""
+    text = README.read_text(encoding="utf-8")
+    hard = [row for row in published_files() if row.relative_to(REPO_ROOT).parts[0] == "hardening"]
+    seedless = [
+        path.relative_to(REPO_ROOT).as_posix()
+        for path in hard
+        if not any(
+            line.startswith(("# Seed domains:", "; Seed domains:"))
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[:HEADER_SCAN_LINES]
+        )
+    ]
+
+    if not seedless:
+        return
+    assert "aggregate `hardening/categories/brand_impersonation.txt`" in text, (
+        f"{len(seedless)} hardening file(s) name no seeds ({seedless[:3]}), and README.md does not "
+        f"tell the reader which hardening files are seedless"
+    )

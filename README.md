@@ -116,8 +116,8 @@ they tell you where the names came from and which group the file belongs to:
 ```
 
 The optional [hardening lists](hardening/README.md) are opt-in, and say so in their
-own header — including the seeds they were generated from, so you can decide
-whether a lookalike domain is really theirs:
+own header. The per-brand lists name the seeds they were generated from, so you can
+judge a lookalike yourself:
 
 ```
 # Acme Brand Impersonation Hardening
@@ -128,6 +128,10 @@ whether a lookalike domain is really theirs:
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
 ```
 
+The aggregate `hardening/categories/brand_impersonation.txt` is built from every
+seed at once, so it carries `Purpose:` but no seed list, and the active-impersonation
+lists carry `Entries:` instead — the count of hosts the review stage admitted.
+
 Every header line, and what it is for:
 
 | line | what it tells you |
@@ -136,7 +140,7 @@ Every header line, and what it is for:
 | `Format:` | what the body is, and therefore what a record line means |
 | `Included categories:` | bundles only: which category lists were merged into this file, so you can subscribe to the narrower one instead |
 | `Category:` | service and hardening lists: the group the file belongs to, matching the directory it sits in |
-| `Source:` | service lists only: the upstream this build actually fetched the names from, one line per upstream. It is stripped of any credentials, so it is safe to open and share. A bundle has none because it is assembled here, and a retained file keeps the URL that failed — the locator worth re-checking is in the file itself |
+| `Source:` | service lists only: the upstream this build actually fetched the names from, one line per upstream. It is stripped of any credentials, so it is safe to open and share. A bundle has none because it is assembled here. A retained file is frozen from the last build that reached its upstream, so it carries a `Source:` line only if it froze after that line existed; where it does not, the upstream and the reason it stopped answering are recorded in `feed_inventory.json` and `FEED_STATUS.md`, not in the file you downloaded |
 | `Original domains (before deduplication):` | how many names the build started with, before duplicates across sources were merged |
 | `Dropped:` | RPZ files only, present when a name was too long to encode inside the zone origin — the served count sits short of the stated input by exactly this many |
 | `Purpose:` | hardening lists only: what the list is for. These are opt-in and high-sensitivity — a lookalike domain is blocked whether or not anyone is squatting on it today |
