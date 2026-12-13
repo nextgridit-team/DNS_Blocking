@@ -92,7 +92,8 @@ ingestion against the resolver itself.
 
 ### What the feed contains
 
-For the 2026-12-13 build, the published files read:
+A recent build's header reads (the `Generated:` line on your own copy will be
+newer — it is the build you downloaded, not this one):
 
 ```
 # Home Safe
@@ -113,16 +114,20 @@ resolver's local rules, on top of the subscription — see
 [If A Block Breaks Something](#if-a-block-breaks-something) for the per-client
 screen that holds those rules.
 
-`Home Safe` = 917,488 entries, `Security` = 709,588 exact hostnames,
-`Security RPZ` = 709,586 RPZ records — all from the 2026-12-13 build, counting
-with the same command the diagram shows, so you can reproduce them on your copy.
-The RPZ file's header names its own input: `Original domains (before
-deduplication): 709588`, two more than the records it serves — those two owner
-names are too long to encode inside the zone origin, so the file drops them and
-says so on a `; Dropped: 2 name(s) too long ...` line. Counts move a little
-every day; yours should be in that
-order of magnitude and change slowly, not by thousands overnight. To check a URL
-before pasting it anywhere:
+Read the sizes off the copy you downloaded, not off this page: they move a
+little every build, and a number printed here is wrong by the next publish.
+`Home Safe` is the largest of the three, `Security` carries the same hostnames
+in exact-hostname form, and `Security RPZ` carries them again as RPZ records.
+Each file states its own input in its header —
+`Original domains (before deduplication): <n>` — and never serves more than
+that: the hosts variants serve one line per distinct name, so their served count
+is below the stated input by however many names two sources share (that is what
+"before deduplication" means), and the RPZ file serves the same names as records
+but can sit just short, because an owner name too long to encode inside the zone
+origin is dropped, with the header saying so on a
+`; Dropped: <k> name(s) too long ...` line. On your copy the records should sit
+at or under the stated input, never above it, and never thousands short without
+the `Dropped:` line explaining it. To read those numbers:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt -o home_safe.txt
@@ -265,9 +270,10 @@ Two consequences worth knowing:
   retained feed looks like today. Every row carries `path`, `entries`, `bytes`,
   `sha256`, `published_at`, `age_days`, `freshness` (`fresh`/`stale`) and
   `status` (`published`/`retained`), plus a top-level
-  `summary` (`published`, `retained`, `missing`, `all_fresh`). The committed copy
-  for the 2026-12-13 tree reads 1,446 feeds: 1,440 `published`, 6 `retained` — the
-  six frozen abuse.ch files, `age_days` ≈ 53.1. [`FEED_STATUS.md`](FEED_STATUS.md)
+  `summary` (`published`, `retained`, `missing`, `all_fresh`). Read the totals
+  from that `summary` block rather than from a number here — it moves when a
+  source is added or retired, and its `age_days` for a retained row grows every
+  day. [`FEED_STATUS.md`](FEED_STATUS.md)
   puts the four states, the current source exceptions and the pin/revert steps on
   one page; it is the place to start if you only read one of these.
   Per-file age is graded as well as per-tree age: the daily freshness monitor runs
