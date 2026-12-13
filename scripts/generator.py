@@ -860,6 +860,16 @@ def format_source_lines(urls: Iterable[str], comment_prefix: str) -> str:
     return "".join(f"{comment_prefix} Source: {url}\n" for url in sorted(set(urls)))
 
 
+def curated_service_ids() -> Set[str]:
+    """Return the service ids whose domains come from this repo, not a URL.
+
+    Those services have no upstream to name, so a missing `Source:` line is the
+    honest answer for them rather than a lost provenance record. Everything else
+    is fetched, and a fetched service that cannot say where from is a defect.
+    """
+    return {service_id for service_id in load_custom_domains() if not service_id.startswith("_")}
+
+
 def get_output_profile(profile_name: str) -> Dict[str, object]:
     """Return one output profile definition."""
     return OUTPUT_PROFILES[profile_name]
@@ -2486,6 +2496,7 @@ def generate_profile_outputs(
     service_stats = []
     category_domains = defaultdict(set)
     category_preserve_subdomains = defaultdict(bool)
+    curated_ids = curated_service_ids()
 
     for service_id, svc_data in services_by_target.items():
         if not should_include_in_profile(service_id, svc_data, profile):
@@ -2501,7 +2512,18 @@ def generate_profile_outputs(
         out_path = profile["lists_dir"] / group / f"{service_id}{extension}"
         # Provenance: the upstream each service's domains were actually fetched
         # from, scrubbed, so the file a subscriber downloads can name its source.
-        source_lines = format_source_lines(svc_data.get("source_urls") or (), comment_prefix)
+        source_urls = sorted(svc_data.get("source_urls") or ())
+        if not source_urls and service_id not in curated_ids:
+            # A fetched service that cannot say where it came from publishes an
+            # unattributable list, which is the thing `Source:` exists to prevent.
+            # Refuse it loudly instead of quietly writing a file whose provenance
+            # a subscriber can never recover.
+            write_failures.append(
+                f"{out_path}: service records no upstream - publish a `Source:` line "
+                f"(add it to the ingest path) or curate the service in custom_domains.json"
+            )
+            continue
+        source_lines = format_source_lines(source_urls, comment_prefix)
         header = (
             f"{comment_prefix} {name}\n"
             f"{comment_prefix} Category: {group}\n"

@@ -25,9 +25,9 @@ The repository is meant to be a one-stop source instead of requiring users to co
 
 | Layer | Domains | Files | Quality report |
 |-------|---------|-------|----------------|
-| Services | 2,130,934 | 1,410 | 2026-12-13T19:24:26.279406+00:00 (passed) |
-| Security | 1,422,303 | 16 | 2026-12-13T19:24:31.024157+00:00 (passed) |
-| RPZ | 1,422,299 | 16 | 2026-12-13T19:24:37.087685+00:00 (passed) |
+| Services | 2,130,934 | 1,410 | 2026-12-13T20:13:13.351127+00:00 (passed) |
+| Security | 1,422,303 | 16 | 2026-12-13T20:13:18.496557+00:00 (passed) |
+| RPZ | 1,422,299 | 16 | 2026-12-13T20:13:25.692005+00:00 (passed) |
 | Hardening | 5,347 | 3 | none (counted from the tree) |
 | Tunneling | n/a | 7,178 | none (counted from the tree) |
 
@@ -41,7 +41,7 @@ Standard hosts-style blocklists using registrable-domain oriented outputs for br
 
 - Domains: 2,130,934
 - Files validated: 1,410
-- Validation: 2026-12-13T19:24:26.279406+00:00 (passed)
+- Validation: 2026-12-13T20:13:13.351127+00:00 (passed)
 
 Domains per category:
 
@@ -88,7 +88,7 @@ Exact-host security blocklists for phishing, malware, scams, dynamic DNS, and ba
 
 - Domains: 1,422,303
 - Files validated: 16
-- Validation: 2026-12-13T19:24:31.024157+00:00 (passed)
+- Validation: 2026-12-13T20:13:18.496557+00:00 (passed)
 
 Domains per category:
 
@@ -110,7 +110,7 @@ RPZ outputs generated from the same exact-host security layer for Unbound and si
 
 - Domains: 1,422,299
 - Files validated: 16
-- Validation: 2026-12-13T19:24:37.087685+00:00 (passed)
+- Validation: 2026-12-13T20:13:25.692005+00:00 (passed)
 
 Domains per category:
 

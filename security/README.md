@@ -1,6 +1,6 @@
 # Exact-Host Security Blocklists
 
-**Generated:** 2026-12-13 19:23:31 UTC
+**Generated:** 2026-12-13 20:12:04 UTC
 
 **Audience:** Security-focused / higher churn
 

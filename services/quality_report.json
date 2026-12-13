@@ -90,7 +90,7 @@
       "service": "chadmayfield_porn"
     },
     {
-      "baseline_count": 75444,
+      "baseline_count": 75447,
       "delta_pct": 0.0,
       "domain_count": 75447,
       "group": "adult",
@@ -7120,7 +7120,7 @@
       "service": "lovetest"
     },
     {
-      "baseline_count": null,
+      "baseline_count": 1,
       "delta_pct": null,
       "domain_count": 1,
       "group": "dating",
@@ -12940,8 +12940,8 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 12413,
-      "delta_pct": 0.26,
+      "baseline_count": 12381,
+      "delta_pct": 0.0,
       "domain_count": 12381,
       "group": "phishing",
       "kind": "service",
@@ -13880,7 +13880,7 @@
       "service": null
     },
     {
-      "baseline_count": 77977,
+      "baseline_count": 77980,
       "delta_pct": 0.0,
       "domain_count": 77980,
       "group": "adult",
@@ -13930,8 +13930,8 @@
       "service": null
     },
     {
-      "baseline_count": 1454,
-      "delta_pct": 0.07,
+      "baseline_count": 1455,
+      "delta_pct": 0.0,
       "domain_count": 1455,
       "group": "dating",
       "kind": "category",
@@ -14030,8 +14030,8 @@
       "service": null
     },
     {
-      "baseline_count": 297623,
-      "delta_pct": 0.01,
+      "baseline_count": 297592,
+      "delta_pct": 0.0,
       "domain_count": 297592,
       "group": "phishing",
       "kind": "category",
@@ -14170,7 +14170,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-13T19:24:26.279406+00:00",
+  "generated_at": "2026-12-13T20:13:13.351127+00:00",
   "issues": [],
   "profile": "services",
   "status": "passed",

@@ -430,6 +430,7 @@ def test_generate_profile_outputs_does_not_clear_before_writing(tmp_path, monkey
         "group": "malware",
         "name": "ThreatFox",
         "domains": {"fresh.example"},
+        "source_urls": {"https://feeds.example.invalid/threatfox.txt"},
     }
 
     generator.generate_profile_outputs("services", services, "2026-12-06 00:00:00 UTC")

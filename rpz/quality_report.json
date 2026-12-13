@@ -88,8 +88,8 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15466,
-      "delta_pct": 0.21,
+      "baseline_count": 15434,
+      "delta_pct": 0.0,
       "domain_count": 15434,
       "group": "phishing",
       "kind": "service",
@@ -158,8 +158,8 @@
       "service": null
     },
     {
-      "baseline_count": 401822,
-      "delta_pct": 0.01,
+      "baseline_count": 401791,
+      "delta_pct": 0.0,
       "domain_count": 401791,
       "group": "phishing",
       "kind": "category",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-13T19:24:37.087685+00:00",
+  "generated_at": "2026-12-13T20:13:25.692005+00:00",
   "issues": [],
   "profile": "rpz",
   "status": "passed",

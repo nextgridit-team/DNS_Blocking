@@ -1,12 +1,12 @@
 ; Security RPZ
-; Generated: 2026-12-13 19:23:31 UTC
+; Generated: 2026-12-13 20:12:04 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Included categories: badware_hoster, dynamic_dns, malware, phishing, scam
 ; Original domains (before deduplication): 709444
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797189862 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797192788 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
