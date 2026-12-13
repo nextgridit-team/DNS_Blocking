@@ -1,6 +1,6 @@
 # Home Safe
 # Generated: 2026-12-13 16:25:46 UTC
-# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Included categories: abuse, badware_hoster, dynamic_dns, malware, phishing, redirect, scam, tracking
 # Original domains (before deduplication): 1386536
 

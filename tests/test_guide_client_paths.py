@@ -256,23 +256,24 @@ def test_the_guide_names_the_repo_side_correction_paths():
     assert "third-party feed" in section, "the guide does not say where an upstream entry has to be fixed"
 
 
-def test_the_guide_never_asserts_the_subdomain_claim_this_release_retracts():
-    """The guide quotes the shipped header, then must refute it, not repeat it.
+def test_the_guide_quotes_the_shipped_hosts_header_and_explains_it():
+    """The guide quotes the header the build writes, and says what it cannot do.
 
     dnsmasq 2.93 answers the listed name with 0.0.0.0 and still resolves www./deep
-    subdomains upstream, so "blocks all subdomains" is wrong in every shipped hosts
-    file. The guide may quote the line the build actually wrote — the previous
-    version quoted a header that only exists on an unmerged branch — but only
-    beside the correction, and it must not point at a PR that does not exist
-    (#91 was auto-closed unmerged when its base branch was deleted).
+    subdomains upstream, so a hosts file may claim only the names it lists. Since
+    #117 that is exactly what the shipped header says; the guide quotes it and
+    still explains the mechanics, and it must not point at a PR that does not
+    exist (#91 was auto-closed unmerged when its base branch was deleted).
     """
     text = readme()
-    assert "blocks all subdomains" in text, "the guide no longer quotes the shipped header"
+    assert "# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains" in text, (
+        "the guide no longer quotes the shipped hosts header"
+    )
     assert "#91" not in text, "the guide points at #91, which is closed and was never merged"
     flat_text = " ".join(flat().split())
-    for phrase in ("looser than what a hosts", "overstates", "never a wildcard", "still resolves"):
+    for phrase in ("still resolves", "never a wildcard"):
         assert phrase in flat_text, (
-            f"the guide quotes the header without the correction ({phrase!r} missing)"
+            f"the guide quotes the header without the mechanics ({phrase!r} missing)"
         )
 
 

@@ -825,7 +825,7 @@ def format_output_label(format_name: str, preserve_subdomains: bool) -> str:
 
     if preserve_subdomains:
         return "# Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved"
-    return "# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains"
+    return "# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains"
 
 
 def humanize_service_name(service_id: str) -> str:

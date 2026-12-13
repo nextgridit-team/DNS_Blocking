@@ -1,6 +1,6 @@
 # Piracy Blocklist
 # Generated: 2026-12-13 16:25:46 UTC
-# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Original domains (before deduplication): 2154
 
 0.0.0.0 0day.kiev.ua

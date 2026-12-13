@@ -28,7 +28,7 @@ def write_feed(root: Path, relative: str, *, generated: datetime, domains) -> Pa
     lines = [
         "# Title: synthetic fixture",
         f"# Generated: {generated.strftime('%Y-%m-%d %H:%M:%S')} UTC",
-        "# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains",
+        "# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains",
         "",
     ]
     lines.extend(f"0.0.0.0 {domain}" for domain in domains)
