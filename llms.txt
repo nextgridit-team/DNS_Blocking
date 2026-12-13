@@ -17,9 +17,9 @@ Canonical repository: https://github.com/nextgridit-team/DNS_Blocking
 
 | Layer | Domains | Files | Quality report |
 |-------|---------|-------|----------------|
-| Services | 2,130,951 | 1,410 | 2026-12-13T20:37:36.803627+00:00 (passed) |
-| Security | 1,422,324 | 16 | 2026-12-13T20:37:40.944616+00:00 (passed) |
-| RPZ | 1,422,320 | 16 | 2026-12-13T20:37:46.088565+00:00 (passed) |
+| Services | 2,134,870 | 1,410 | 2026-12-13T21:24:20.152640+00:00 (passed) |
+| Security | 1,422,312 | 16 | 2026-12-13T21:24:24.660235+00:00 (passed) |
+| RPZ | 1,422,308 | 16 | 2026-12-13T21:24:29.849119+00:00 (passed) |
 | Hardening | 5,345 | 3 | none (counted from the tree) |
 | Tunneling | n/a | 7,178 | none (counted from the tree) |
 

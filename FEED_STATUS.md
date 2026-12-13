@@ -75,7 +75,9 @@ The publisher enforces that split rather than trusting it: a fetched service tha
 cannot name an upstream fails the build instead of publishing a file whose
 provenance a subscriber could never recover. So a service file with no `Source:`
 line is one of exactly two things - curated here, or a retained copy this run did
-not rewrite - and never a feed that quietly lost its attribution.
+not rewrite - and never a feed that quietly lost its attribution. A curated id that
+a feed also fed counts as fed: `custom_domains.json` adding domains to a service an
+upstream already populated does not exempt it from naming that upstream.
 
 | inventory `status` | meaning |
 | --- | --- |

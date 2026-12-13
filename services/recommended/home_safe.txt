@@ -1,8 +1,8 @@
 # Home Safe
-# Generated: 2026-12-13 20:36:44 UTC
+# Generated: 2026-12-13 21:23:29 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Included categories: abuse, badware_hoster, dynamic_dns, malware, phishing, redirect, scam, tracking
-# Original domains (before deduplication): 1386516
+# Original domains (before deduplication): 1386510
 
 0.0.0.0 0----0.info
 0.0.0.0 0---0.info
@@ -2213,7 +2213,6 @@
 0.0.0.0 0ioensystem.tk
 0.0.0.0 0ioruisystem.tk
 0.0.0.0 0ip.eu
-0.0.0.0 0ir7hre.sbs
 0.0.0.0 0isp.cn
 0.0.0.0 0iszysau.duckdns.org
 0.0.0.0 0its.icu
@@ -108260,6 +108259,7 @@
 0.0.0.0 aukcja-73114667.cfd
 0.0.0.0 aukcja-73819465.cfd
 0.0.0.0 aukcja-74852153.cfd
+0.0.0.0 aukcja-76431861.cfd
 0.0.0.0 aukcja-78451274.cfd
 0.0.0.0 aukcja-id5161.pl
 0.0.0.0 aukcja112.shop
@@ -179103,7 +179103,6 @@
 0.0.0.0 canjearecompensas.click
 0.0.0.0 canjederecompensas.click
 0.0.0.0 canjedirecto.click
-0.0.0.0 canjeplus.click
 0.0.0.0 canjepremios.click
 0.0.0.0 canjepuntosfacil.click
 0.0.0.0 canjepuntosplus.click
@@ -376875,7 +376874,6 @@
 0.0.0.0 greenthumbdepot.com
 0.0.0.0 greenthumbs101.com
 0.0.0.0 greentieaffair.com
-0.0.0.0 greentitan.cfd
 0.0.0.0 greentkworktkg10.tk
 0.0.0.0 greentkworktkg10now.tk
 0.0.0.0 greentkworktkg10proxy.tk
@@ -473899,6 +473897,7 @@
 0.0.0.0 kodag.com
 0.0.0.0 kodaguconk.icu
 0.0.0.0 kodai.pages.dev
+0.0.0.0 kodaimatsuda.com
 0.0.0.0 kodakdigitizing.com
 0.0.0.0 kodakdriver.net
 0.0.0.0 kodakdriversupport.com
@@ -577202,7 +577201,6 @@
 0.0.0.0 myapps-helpdesks-cloudstore-apps.com
 0.0.0.0 myapps-itrustcapital--auth-us.webflow.io
 0.0.0.0 myapps-ups.org
-0.0.0.0 myapps.com.de
 0.0.0.0 myappslinked.com
 0.0.0.0 myappsmicrosoft.com
 0.0.0.0 myappsstore.com
@@ -616616,6 +616614,7 @@
 0.0.0.0 oglly5tem.duckdns.org
 0.0.0.0 oglody.cf
 0.0.0.0 oglosz.click
+0.0.0.0 ogloszeni8734928.sbs
 0.0.0.0 ogloszenia-borowski.pl
 0.0.0.0 ogloszenia-firmowe-83323.click
 0.0.0.0 ogloszenia-info.pl
@@ -629987,6 +629986,7 @@
 0.0.0.0 otimacorretora.com.br
 0.0.0.0 otincorp.com
 0.0.0.0 otiobcojgunattested.download
+0.0.0.0 otiohuli.com.br
 0.0.0.0 otip.info
 0.0.0.0 otiselevator-net.tk
 0.0.0.0 otiservices.com
@@ -657554,7 +657554,6 @@
 0.0.0.0 pl-7483948.shop
 0.0.0.0 pl-7489276.shop
 0.0.0.0 pl-753u87372.icu
-0.0.0.0 pl-7543235678.click
 0.0.0.0 pl-76541.icu
 0.0.0.0 pl-781241.icu
 0.0.0.0 pl-7826385818735.biz
@@ -662103,7 +662102,6 @@
 0.0.0.0 polakijayakrishna.github.io
 0.0.0.0 poland-crypto.blogspot.com
 0.0.0.0 poland-hu.site
-0.0.0.0 poland-order.sbs
 0.0.0.0 poland-sawaysale.shop
 0.0.0.0 poland321.sbs
 0.0.0.0 polandcapitai.com
@@ -769541,7 +769539,6 @@
 0.0.0.0 solicitafacilpersonas.click
 0.0.0.0 solicitarbonoo.netlify.app
 0.0.0.0 solicitarcancel.repl.co
-0.0.0.0 solicitatucredionline.click
 0.0.0.0 solicittnu.com
 0.0.0.0 solicitud-de-credito.vercel.app
 0.0.0.0 solicitud-enlinea.online
@@ -828548,7 +828545,6 @@
 0.0.0.0 top.lc
 0.0.0.0 top.nov.ru
 0.0.0.0 top.tc
-0.0.0.0 top.us.cc
 0.0.0.0 top10-ten.vercel.app
 0.0.0.0 top100-hits.de
 0.0.0.0 top100.ru
@@ -833509,7 +833505,6 @@
 0.0.0.0 transparentserver.info
 0.0.0.0 transparentserver.tk
 0.0.0.0 transparentunblocker.info
-0.0.0.0 transparenzregister.cc
 0.0.0.0 transparenzregisterportal.de
 0.0.0.0 transparex.sk
 0.0.0.0 transparity.org
@@ -878909,6 +878904,7 @@
 0.0.0.0 web-planners.net
 0.0.0.0 web-play.games
 0.0.0.0 web-playground.com
+0.0.0.0 web-portal.sbs
 0.0.0.0 web-portares.tk
 0.0.0.0 web-previews.de
 0.0.0.0 web-princesscenters.tk
