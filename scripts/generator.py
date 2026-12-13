@@ -201,10 +201,10 @@ OUTPUT_PROFILES = {
         ],
         "usage": [
             "### Pi-hole",
-            "1. Navigate to **Settings** → **Blocklists**",
-            "2. Paste the **Raw URL** of your desired list",
-            "3. Click **Save and Update**",
-            "4. Wait for gravity to update",
+            "1. Navigate to **Settings** → **Lists** (v6; v5 calls this **Group Management** → **Adlists**)",
+            "2. Paste the **Raw URL** of your desired list and set the type to **Blocking**",
+            "3. Click **Save**",
+            "4. Run **Tools** → **Update Gravity** (or `pihole -g`) and check the domain count",
             "",
             "### AdGuard Home",
             "1. Go to **Filters** → **DNS blocklists**",
@@ -320,8 +320,13 @@ OUTPUT_PROFILES = {
         "usage": [
             "### Unbound",
             "1. Place the `.rpz` file somewhere your resolver can read it",
-            "2. Reference it from your RPZ configuration or local-zone include path",
-            "3. Reload Unbound after updating the file",
+            "2. Load the `respip` module and put it first: `module-config: \"respip validator iterator\"`",
+            "3. Point an `rpz:` clause at the file and restart Unbound",
+            "",
+            "Both details are required. An `rpz:` clause without `respip` in `module-config` is a "
+            "startup failure (`fatal error: RPZ requires the respip module`), and handing Unbound a "
+            "hosts list as a `zonefile` ends in `fatal error: auth_zones could not be setup` - "
+            "these files are zones.",
             "",
             "### Why use RPZ here",
             "1. Keeps exact-host security feeds in a resolver-native format",
