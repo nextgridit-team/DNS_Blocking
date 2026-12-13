@@ -164,3 +164,74 @@ def test_local_exception_copy_never_equals_the_published_feed():
     copies = RECORD["local_exception_copy_sha256"]["hosts"]
     for generation in ("v1", "v2"):
         assert copies[generation]["sha256"] != RECORD["feeds"]["hosts"]["generations"][generation]["sha256"]
+
+
+def _free_port() -> int:
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+def test_the_drill_refuses_answers_it_did_not_produce(tmp_path):
+    """A foreign listener on a drill port must abort the run, not be recorded.
+
+    The drill's value is that each recorded answer came from the resolver it
+    started. Before this guard, a leftover process holding the RPZ port answered
+    in the drill's place: three steps were recorded as that process's answers and
+    the script exited 0. Now it refuses before starting anything.
+    """
+    import shutil
+    import subprocess
+
+    dnsmasq = shutil.which("dnsmasq")
+    dig = shutil.which("dig")
+    if dnsmasq is None or dig is None:
+        pytest.skip("dnsmasq/dig not installed")
+
+    hosts_port, rpz_port, stub_port = _free_port(), _free_port(), _free_port()
+    foreign = subprocess.Popen(
+        [dnsmasq, "--no-daemon", f"--port={rpz_port}", "--listen-address=127.0.0.1",
+         "--bind-interfaces", "--no-resolv", "--address=/#/198.51.100.9"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    try:
+        for _ in range(30):
+            probe = subprocess.run(
+                [dig, "+short", "+time=1", "+tries=1", "@127.0.0.1", "-p", str(rpz_port),
+                 "blocked-one" + SUFFIX],
+                capture_output=True, text=True, timeout=10,
+            )
+            if "198.51.100.9" in probe.stdout:
+                break
+            import time as _time
+            _time.sleep(0.2)
+        else:
+            pytest.skip("could not start a foreign listener for the port guard")
+
+        scratch = tmp_path / "drill"
+        env = {
+            "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+            "HOSTS_PORT": str(hosts_port),
+            "RPZ_PORT": str(rpz_port),
+            "STUB_PORT": str(stub_port),
+        }
+        run = subprocess.run(
+            ["bash", str(REPO_ROOT / "scripts" / "rollback_drill.sh"), str(scratch)],
+            capture_output=True, text=True, timeout=180, env=env,
+        )
+        report = (scratch / "results.txt").read_text(encoding="utf-8")
+        assert run.returncode == 2, (
+            f"expected the drill to refuse (exit 2), got {run.returncode}:\n{report}"
+        )
+        assert "already has a listener" in report, report
+        assert "blocked-one=" not in report, (
+            "the drill recorded query rows although the port was not its own:\n" + report
+        )
+    finally:
+        foreign.terminate()
+        try:
+            foreign.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            foreign.kill()

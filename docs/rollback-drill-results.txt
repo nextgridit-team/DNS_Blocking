@@ -1,0 +1,27 @@
+# Verified run 2026-12-13 (HOSTS_PORT=5471 RPZ_PORT=5481 STUB_PORT=5490 — 5371/5381 were held by other processes)
+== hosts backend: dnsmasq 2.93 ==
+generation 1 install
+  feed sha256       f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2
+  local copy sha256 ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9
+  blocked-one=0.0.0.0 blocked-two=0.0.0.0 blocked-three=93.184.216.34 unrelated=93.184.216.34 excepted=93.184.216.34
+generation 2 update
+  feed sha256       d0149d63b74fa98d4ec63086cac53a8b60e809bb1f9f5c1f32bfc434c03dbc14
+  local copy sha256 93f46512524bf9e85d676da362ee546b20c21eb8a152685a0cf472d0750a48fc
+  blocked-one=0.0.0.0 blocked-two=93.184.216.34 blocked-three=0.0.0.0 unrelated=93.184.216.34 excepted=93.184.216.34
+revert to generation 1
+  feed sha256       f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2
+  local copy sha256 ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9
+  blocked-one=0.0.0.0 blocked-two=0.0.0.0 blocked-three=93.184.216.34 unrelated=93.184.216.34 excepted=93.184.216.34
+
+== RPZ backend: unbound (mvance/unbound:1.22.0), respip module ==
+generation 1 install
+  feed sha256 aa3a2d2aba1138aae00e2352cba8ffc5bf29e9db92664fc3592d0b072e8101d3
+  blocked-one=NXDOMAIN/none blocked-two=NXDOMAIN/none blocked-three=NOERROR/93.184.216.34 unrelated=NOERROR/93.184.216.34 excepted=NOERROR/198.51.100.7
+generation 2 update
+  feed sha256 26bb82012ad7f94a3044452d0378a94fe88b170adb2453a06170a6d0bba5fc80
+  blocked-one=NXDOMAIN/none blocked-two=NOERROR/93.184.216.34 blocked-three=NXDOMAIN/none unrelated=NOERROR/93.184.216.34 excepted=NOERROR/198.51.100.7
+revert to generation 1
+  feed sha256 aa3a2d2aba1138aae00e2352cba8ffc5bf29e9db92664fc3592d0b072e8101d3
+  blocked-one=NXDOMAIN/none blocked-two=NXDOMAIN/none blocked-three=NOERROR/93.184.216.34 unrelated=NOERROR/93.184.216.34 excepted=NOERROR/198.51.100.7
+
+done

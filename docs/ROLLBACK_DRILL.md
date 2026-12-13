@@ -39,9 +39,27 @@ scripts/rollback_drill.sh [scratch-dir]
 ```
 
 Needs `dnsmasq` and `dig`; the RPZ half also needs docker with
-`mvance/unbound:1.22.0`. Ports 5371 (hosts backend), 5381 (RPZ backend) and
-5390 (stub upstream) must be free. The script writes `results.txt` into the
-scratch directory and leaves nothing running.
+`mvance/unbound:1.22.0`. The drill uses ports 5371 (hosts backend), 5381 (RPZ
+backend) and 5390 (stub upstream), each overridable with `HOSTS_PORT`,
+`RPZ_PORT` and `STUB_PORT` for a host where one of them is busy. The script
+writes `results.txt` into the scratch directory and leaves nothing running.
+
+**It refuses to record a step it cannot attribute.** Two guards, and neither is
+advisory:
+
+1. **The port must be free before the drill starts.** If anything already
+   listens on a drill port, the run exits 2 and records that fact instead of a
+   query row. Without this, a leftover process answers in the drill's place: a
+   stray `dnsmasq` on the RPZ port produced three "steps" whose answers came
+   from that process, and the script exited 0.
+2. **The resolver must deny what the file it was handed blocks.** After every
+   start, the drill reads the names actually present in the served file and
+   queries each one; if any comes back allowed (or the file blocks nothing), the
+   step is not recorded and the run exits 2. A resolver that failed to load the
+   zone is not a rollback result.
+
+`tests/test_rollback_drill.py::test_the_drill_refuses_answers_it_did_not_produce`
+holds a socket open on a drill port and asserts exit 2 with no query rows.
 
 ## Recorded run
 
@@ -99,8 +117,9 @@ reproducible rather than a one-off observation.
   resolver that answers nothing rather than a config error. Measured on
   `mvance/unbound:1.22.0`: checkconf `no errors`, daemon exit 1, and the message
   only captured after pinning `logfile:`. The drill config pins
-  `module-config: "respip iterator"` and refuses to record a step until a
-  blocked name answers `0.0.0.0`.
+  `module-config: "respip iterator"`, and the drill verifies the load rather than
+  trusting it: every name the served zone blocks must answer `NXDOMAIN` (or
+  `0.0.0.0`) before the step is written down.
 - **`.invalid` is not neutral.** Unbound carries an RFC 6761 `local-zone` for
   `invalid.`, so a blocked name and a never-mentioned `.invalid` name both come
   back `NXDOMAIN` from the local resolver and cannot be told apart. The fixtures
