@@ -229,14 +229,16 @@ def test_the_guide_never_asserts_the_subdomain_claim_this_release_retracts():
 
     dnsmasq 2.93 answers the listed name with 0.0.0.0 and still resolves www./deep
     subdomains upstream, so "blocks all subdomains" is wrong in every shipped hosts
-    file (#91). The guide may quote the line the build actually wrote — the previous
+    file. The guide may quote the line the build actually wrote — the previous
     version quoted a header that only exists on an unmerged branch — but only
-    beside the correction.
+    beside the correction, and it must not point at a PR that does not exist
+    (#91 was auto-closed unmerged when its base branch was deleted).
     """
     text = readme()
     assert "blocks all subdomains" in text, "the guide no longer quotes the shipped header"
+    assert "#91" not in text, "the guide points at #91, which is closed and was never merged"
     flat_text = " ".join(flat().split())
-    for phrase in ("looser than what a hosts", "never a wildcard", "#91", "still resolves"):
+    for phrase in ("looser than what a hosts", "overstates", "never a wildcard", "still resolves"):
         assert phrase in flat_text, (
             f"the guide quotes the header without the correction ({phrase!r} missing)"
         )
