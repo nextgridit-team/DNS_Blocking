@@ -242,3 +242,18 @@ def test_the_guide_never_asserts_the_subdomain_claim_this_release_retracts():
         assert phrase in flat_text, (
             f"the guide quotes the header without the correction ({phrase!r} missing)"
         )
+
+
+def test_the_guide_does_not_sell_rpz_files_as_wildcard_coverage():
+    """Measured: all 21 shipped `.rpz` files are exact-name only.
+
+    Each header reads `; Format: RPZ (exact hostnames preserved)` and the body is
+    one `<name> CNAME .` line per hostname; `grep -rh '*' --include=*.rpz .` finds
+    no wildcard record. The guide used to tell readers to "take an RPZ file
+    instead" for whole-domain coverage, which would leave them no more covered
+    than the hosts file they replaced.
+    """
+    text = flat()
+    assert "`*.domain CNAME .`" not in text, "the guide tells readers RPZ files carry wildcard records"
+    assert "exact hostnames preserved" in text, "the guide does not quote the shipped RPZ header"
+    assert "take an RPZ file\ninstead" not in readme(), "the guide still recommends RPZ for wildcard coverage"
