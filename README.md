@@ -247,11 +247,16 @@ Two consequences worth knowing:
   old date while the others move. In the published tree the same file is listed
   under `unavailable_sources` in its layer's `quality_report.json` (`services/`,
   `security/`, `rpz/`) with the HTTP reason — that is what "retained" looks like
-  today. A per-feed status page (`FEED_STATUS.md`), a machine-readable inventory
-  (`feed_inventory.json`) and a per-feed retention alarm that name and grade each
-  file's state are in review as #68, #65 and #90; until they land, the two checks
-  above are the whole story. No
-  check goes red on a single feed's age: the scheduled freshness gate grades each
+  today. For the whole tree at once, read
+  [`feed_inventory.json`](feed_inventory.json): one row per feed with `path`,
+  `entries`, `bytes`, `sha256`, `published_at`, `age_days`, `freshness`
+  (`fresh`/`stale`) and `status` (`published`/`retained`), plus a top-level
+  `summary` (`published`, `retained`, `missing`, `all_fresh`). The committed copy
+  for the 2026-12-13 tree reads 1,446 feeds: 1,440 `published`, 6 `retained` — the
+  six frozen abuse.ch files, `age_days` ≈ 50.8. A status page (`FEED_STATUS.md`)
+  and a per-feed retention alarm are still in review as #68 and #90; until they
+  land, the inventory and the two checks above are the whole story.
+  No single-feed age goes red on its own: the scheduled freshness gate grades each
   tree's newest `Generated:` stamp against a 3-day limit, not per-file age — which
   is why the two `410 Gone` abuse.ch feeds report green while they are frozen.
 
