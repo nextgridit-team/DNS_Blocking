@@ -64,7 +64,7 @@ Empty is a real answer with two different meanings, and the row tells you which:
 | row | empty `source_urls` means |
 | --- | --- |
 | aggregate layers - `services/recommended/`, `security/recommended/`, `rpz/recommended/`, `rpz/categories/`, `<layer>/categories/` | by construction. These files are assembled from many services, so they have no single upstream to name; a URL here would be a half-truth |
-| a service file (`<layer>/lists/<service>/`) | unknown. Either the feed is curated in this repo rather than fetched (the `custom_domains` sources), or the file was written before the `Source:` header existed - never "this feed has no source" |
+| a service file (`<layer>/lists/<service>/`) | curated: the domains come from this repo's `custom_domains.json`, not from a fetch, so there is no upstream to name. Every fetched service publishes its upstream or fails the build, so this is the only case left - never "this feed has no source" |
 
 A service that is fetched from an upstream names it; a service assembled from
 this repo's own curated domain data has nothing to name and stays empty. A
