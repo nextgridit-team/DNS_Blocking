@@ -98,11 +98,10 @@ newer — it is the build you downloaded, not this one):
 ```
 # Home Safe
 # Generated: 2026-12-13 01:50:10 UTC
-# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 ```
 
-The third line names the format; the parenthetical is looser than what a hosts
-file can actually enforce, and the shipped wording overstates it. A hosts entry
+The third line names the format, and it means what it says. A hosts entry
 blocks the name it names: with `0.0.0.0 example.com` in the file, your resolver
 answers `0.0.0.0` for `example.com` and still resolves `www.example.com` through
 its upstream. The sources list the subdomains they know, so coverage of a domain

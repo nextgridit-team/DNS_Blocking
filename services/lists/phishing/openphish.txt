@@ -1,7 +1,7 @@
 # OpenPhish
 # Category: phishing
 # Generated: 2026-12-13 16:25:46 UTC
-# Format: Hosts file (0.0.0.0 domain.com) - blocks all subdomains
+# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Original domains (before deduplication): 258
 
 0.0.0.0 00b8w-7z2-r33m-mve2x-12122026-aa.pages.dev
