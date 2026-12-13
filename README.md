@@ -9,7 +9,9 @@ Public DNS blocklists for people who want a practical one-stop shop instead of h
 
 Choose a feed for your resolver and watch a first subscription on the
 [DNS Blocking product page](https://www.nextgridit.com/products/dns-blocking/) —
-the canonical page for evaluating the profiles before you subscribe.
+the canonical page for evaluating the profiles before you subscribe. If a
+subscription blocks something it should not, or you want to report a broken
+feed, that starts in [Issues](https://github.com/nextgridit-team/DNS_Blocking/issues).
 
 This guide is written for the **feed operator**: the person who runs the
 resolver, paste one URL and keeps it running. It covers subscription, the result
