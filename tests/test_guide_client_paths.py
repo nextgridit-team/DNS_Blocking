@@ -113,8 +113,8 @@ def test_the_guide_explains_a_frozen_feed_to_the_subscriber():
 
     This is the one failure a subscriber actually meets: one source dies, the daily
     build keeps running, their file silently stops advancing. The guide has to say
-    what that looks like *with an artifact that exists today*, and name the
-    unshipped per-feed page only as pending.
+    what that looks like *with an artifact that exists today*, and hand the reader
+    to the shipped per-feed page rather than describing it as pending.
     """
     text = flat()
     for phrase in (
@@ -130,8 +130,11 @@ def test_the_guide_explains_a_frozen_feed_to_the_subscriber():
     )
     for field in ("`age_days`", "`freshness`", "`status`", "`summary`"):
         assert field in text, f"the guide does not name the inventory field {field}"
-    assert "in review as #68 and #90" in text, (
-        "the guide does not separate the shipped inventory from the page and alarm still in review"
+    assert "](FEED_STATUS.md)" in text, (
+        "the guide does not link the feed-status page #68 shipped on main"
+    )
+    assert "in review as #68 and #90" not in text, (
+        "the guide still calls the shipped status page and retention alarm pending"
     )
 
 
@@ -146,15 +149,42 @@ def test_the_guide_does_not_promise_the_badge_tracks_every_file():
 
 
 def test_frozen_feed_status_files_are_named_without_a_dead_link():
-    """`FEED_STATUS.md` arrives with the release; naming it is fine, linking is not.
+    """The page and the inventory the guide names must be in the tree it links from.
 
-    A relative link to a file that is not in the tree is a 404 for the reader, and the
-    guide is merged independently of the docs PRs.
+    A relative link to a file that is not on `main` is a 404 for the reader, so the
+    guide may only link what ships beside it. Both landed (#65, #68); the check now
+    guards the other direction, that the link cannot silently disappear again.
     """
     text = readme()
-    assert "FEED_STATUS.md" in text
-    assert "](FEED_STATUS.md)" not in text, "the guide links a status file that may not be on main yet"
+    assert "](FEED_STATUS.md)" in text, "the guide does not link the feed-status page"
+    assert (REPO_ROOT / "FEED_STATUS.md").is_file(), "the guide links a status page that is not in the tree"
     assert "](feed_inventory.json)" in text, "the guide does not link the inventory that is on main"
+    assert (REPO_ROOT / "feed_inventory.json").is_file(), "the guide links an inventory that is not in the tree"
+
+
+def test_the_guide_quotes_the_retention_alarm_the_monitor_runs():
+    """The guide said per-file age was ungraded while the monitor already failed on it.
+
+    `freshness.yml` grades two things: a tree whose newest `Generated:` stamp is over
+    3 days old, and any `retained` row carried longer than 30 days. The guide quoted
+    only the first and told the reader the frozen abuse.ch files "report green while
+    they are frozen", which is the opposite of what the scheduled run returns. Pin the
+    flags the guide quotes to the ones the workflow passes, so the prose cannot drift
+    away from the monitor again.
+    """
+    workflow = (REPO_ROOT / ".github/workflows/freshness.yml").read_text(encoding="utf-8")
+    invoked = [line for line in workflow.splitlines() if "scripts/check_freshness.py" in line]
+    assert invoked, "freshness.yml no longer runs scripts/check_freshness.py"
+    flags = set(re.findall(r"--(?:max-age-days|retained-max-days) \d+", " ".join(invoked)))
+    assert flags == {"--max-age-days 3", "--retained-max-days 30"}, (
+        f"the monitor now grades different limits ({sorted(flags)}); update the guide to match"
+    )
+    text = flat()
+    for flag in sorted(flags):
+        assert flag in text, f"the guide does not quote {flag}, which the monitor runs"
+    assert "No single-feed age goes red on its own" not in text, (
+        "the guide claims per-file age is ungraded while the monitor fails on it"
+    )
 
 
 def test_the_guide_names_every_feed_outcome_an_operator_will_meet():
