@@ -174,3 +174,24 @@ def test_path_lookup_reads_trees_so_a_blobless_clone_answers(tmp_path, monkeypat
     monkeypatch.setenv("GIT_NO_LAZY_FETCH", "1")
     assert tau._path_at(shas["first"], FEED, root=clone), "ls-tree answers without the blob"
     assert not tau._path_at(shas["first"], "services/categories/absent.txt", root=clone)
+
+
+def test_a_detached_pull_request_checkout_still_answers_the_ancestry_question(tmp_path):
+    """The CI checkout has no local ``main``, and a correct pin must not red there.
+
+    ``actions/checkout`` on a ``pull_request`` leaves a detached HEAD plus
+    ``origin/main``; the first revision compared the pin against the literal name
+    ``main``, so ``git merge-base --is-ancestor <sha> main`` failed with "not a
+    valid object name" and a correct rollback pin was reported as a defect.
+    """
+    root, shas = _repo(tmp_path)
+    clone = tmp_path / "pr-checkout"
+    _run("clone", "-q", f"file://{root}", str(clone), cwd=tmp_path)
+    _run("checkout", "-q", "--detach", "origin/main", cwd=clone)
+    _run("branch", "-q", "-D", "main", cwd=clone)
+
+    assert tau._published_ref(clone) in ("origin/main", "main"), "resolve through origin"
+    defects, unresolved = tau.verify_pins(clone)
+
+    assert (defects, unresolved) == ([], []), (defects, unresolved)
+    assert tau._is_ancestor(shas["first"], "origin/main", root=clone)

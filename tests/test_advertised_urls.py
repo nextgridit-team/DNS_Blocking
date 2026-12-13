@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+from typing import Optional
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,26 @@ def _is_shallow(root: Path = REPO_ROOT) -> bool:
 def _is_ancestor(sha: str, ref: str, root: Path = REPO_ROOT) -> bool:
     """Was commit ``sha`` ever published on ``ref``?"""
     return _git("merge-base", "--is-ancestor", sha, ref, root=root).returncode == 0
+
+
+def _published_ref(root: Path = REPO_ROOT) -> Optional[str]:
+    """The ref this checkout knows the published branch by, or ``None``.
+
+    A ``pull_request`` checkout is a detached HEAD carrying no local ``main``, so
+    comparing a pin against the literal name ``main`` there does not answer "is
+    this on the published branch" - it fails the command that would have said
+    yes, and a correct rollback pin reds CI. Ask the remote-tracking ref first
+    and fall back to a local branch only when the checkout has no remote.
+    """
+    for candidate in ("origin/HEAD", "origin/main", "main"):
+        if _git("rev-parse", "--verify", "--quiet", candidate, root=root).returncode != 0:
+            continue
+        if candidate != "origin/HEAD":
+            return candidate
+        name = _git("rev-parse", "--abbrev-ref", "origin/HEAD", root=root).stdout.strip()
+        if name and name != "origin/HEAD":
+            return name
+    return None
 
 
 def _fetch_history(root: Path = REPO_ROOT) -> bool:
@@ -211,8 +232,12 @@ def verify_pins(root: Path = REPO_ROOT):
             continue
         if not _path_at(sha, path, root=root):
             defects.append(f"{page} -> {ref} has no {path}")
-        elif not _is_ancestor(sha, "main", root=root):
-            defects.append(f"{page} -> {ref} is not on main's history")
+        else:
+            published = _published_ref(root)
+            if published is None:
+                unresolved.append(f"{page} -> {ref}: no published branch in this checkout")
+            elif not _is_ancestor(sha, published, root=root):
+                defects.append(f"{page} -> {ref} is not on {published}'s history")
     return defects, unresolved
 
 
