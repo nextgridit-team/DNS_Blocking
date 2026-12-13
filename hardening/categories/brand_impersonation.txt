@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-12 19:26:32 UTC
+# Generated: 2026-12-13 18:56:49 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -3223,6 +3223,7 @@
 0.0.0.0 oneogin.com
 0.0.0.0 onfice.com
 0.0.0.0 onlogin.com
+0.0.0.0 onrlogin.com
 0.0.0.0 ontuit.com
 0.0.0.0 oogle.com
 0.0.0.0 ookta.com
@@ -3308,6 +3309,7 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
+0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3540,6 +3542,7 @@
 0.0.0.0 qjuickbooks.com
 0.0.0.0 qlack.com
 0.0.0.0 qmai1.com
+0.0.0.0 qmail.com
 0.0.0.0 qnail.com
 0.0.0.0 qnnail.com
 0.0.0.0 qoickbooks.com
@@ -3635,6 +3638,7 @@
 0.0.0.0 quickbookz.com
 0.0.0.0 quickboolks.com
 0.0.0.0 quickbools.com
+0.0.0.0 quickbooms.com
 0.0.0.0 quickboooks.com
 0.0.0.0 quickboopks.com
 0.0.0.0 quickboos.com
@@ -4534,7 +4538,6 @@
 0.0.0.0 voogle.com
 0.0.0.0 vox.com
 0.0.0.0 vps.com
-0.0.0.0 vrello.com
 0.0.0.0 vrnmo.com
 0.0.0.0 vsps.com
 0.0.0.0 vunmo.com
@@ -4612,7 +4615,6 @@
 0.0.0.0 xn--aut0-s84a.com
 0.0.0.0 xn--aut0-s8b.com
 0.0.0.0 xn--aut0-xxa.com
-0.0.0.0 xn--auth-jra.com
 0.0.0.0 xn--aypal-ho1b.com
 0.0.0.0 xn--aypal-ipb.com
 0.0.0.0 xn--aypal-to1b.com
@@ -4624,7 +4626,6 @@
 0.0.0.0 xn--bx-lka.com
 0.0.0.0 xn--cinbase-10a.com
 0.0.0.0 xn--cinbase-2mb.com
-0.0.0.0 xn--cinbase-5lb.com
 0.0.0.0 xn--cinbase-90a.com
 0.0.0.0 xn--cinbase-cx4c.com
 0.0.0.0 xn--cinbase-d0a.com
@@ -4884,6 +4885,7 @@
 0.0.0.0 xn--iclod-1gb.com
 0.0.0.0 xn--iclod-4ua.com
 0.0.0.0 xn--iclod-9d2b.com
+0.0.0.0 xn--iclod-bva.com
 0.0.0.0 xn--iclod-nva.com
 0.0.0.0 xn--iclud-481b.com
 0.0.0.0 xn--iclud-lua.com
@@ -4977,7 +4979,6 @@
 0.0.0.0 xn--mirosoft-t0a.com
 0.0.0.0 xn--offce-1sa.com
 0.0.0.0 xn--offce-doc.com
-0.0.0.0 xn--offce-eta.com
 0.0.0.0 xn--offce-p4a.com
 0.0.0.0 xn--offce-vsa.com
 0.0.0.0 xn--offce-ywb.com
@@ -5172,6 +5173,7 @@
 0.0.0.0 xn--uth0-zmb.com
 0.0.0.0 xn--uth0-zna.com
 0.0.0.0 xn--uth0-zsa.com
+0.0.0.0 xn--utlook-9wa.com
 0.0.0.0 xn--utlook-hqc.com
 0.0.0.0 xn--vemo-m2a.com
 0.0.0.0 xn--venm-oqa.com

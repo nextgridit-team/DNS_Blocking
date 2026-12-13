@@ -308,8 +308,8 @@
       "outputs": {
         "brand_impersonation": {
           "path": "hardening/categories/brand_impersonation.txt",
-          "entries": 5313,
-          "generated_at": "2026-12-12 19:26:32 UTC"
+          "entries": 5315,
+          "generated_at": "2026-12-13 18:56:49 UTC"
         },
         "active_impersonation": {
           "path": "hardening/active_impersonation/categories/active_impersonation.txt",
@@ -323,7 +323,7 @@
         }
       },
       "totals": {
-        "domains": 5345,
+        "domains": 5347,
         "files": 3
       }
     },

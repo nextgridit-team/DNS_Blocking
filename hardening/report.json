@@ -2,12 +2,12 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5313,
+      "count": 5315,
       "path": "hardening/categories/brand_impersonation.txt",
       "published": true
     }
   ],
-  "generated_at": "2026-12-12T19:35:20.681650+00:00",
+  "generated_at": "2026-12-13T19:06:39.858232+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -57,7 +57,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 329,
+      "count": 330,
       "had_skipped_seed": false,
       "name": "Apple",
       "path": "hardening/lists/brand_impersonation/apple.txt",
@@ -73,7 +73,7 @@
           "skipped": false
         },
         {
-          "count": 155,
+          "count": 156,
           "seed_domain": "icloud.com",
           "skipped": false
         }
@@ -126,7 +126,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 508,
+      "count": 509,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -142,7 +142,7 @@
           "skipped": false
         },
         {
-          "count": 230,
+          "count": 231,
           "seed_domain": "gmail.com",
           "skipped": false
         }
@@ -208,7 +208,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 184,
+      "count": 183,
       "had_skipped_seed": false,
       "name": "Auth0",
       "path": "hardening/lists/brand_impersonation/auth0.txt",
@@ -218,7 +218,7 @@
       ],
       "seed_results": [
         {
-          "count": 184,
+          "count": 183,
           "seed_domain": "auth0.com",
           "skipped": false
         }
@@ -227,7 +227,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 20,
+      "count": 21,
       "had_skipped_seed": false,
       "name": "OneLogin",
       "path": "hardening/lists/brand_impersonation/onelogin.txt",
@@ -237,7 +237,7 @@
       ],
       "seed_results": [
         {
-          "count": 20,
+          "count": 21,
           "seed_domain": "onelogin.com",
           "skipped": false
         }
@@ -284,7 +284,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 886,
+      "count": 887,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -308,12 +308,12 @@
           "skipped": false
         },
         {
-          "count": 151,
+          "count": 150,
           "seed_domain": "office.com",
           "skipped": false
         },
         {
-          "count": 168,
+          "count": 170,
           "seed_domain": "outlook.com",
           "skipped": false
         },
@@ -441,7 +441,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 236,
+      "count": 235,
       "had_skipped_seed": false,
       "name": "Coinbase",
       "path": "hardening/lists/brand_impersonation/coinbase.txt",
@@ -451,7 +451,7 @@
       ],
       "seed_results": [
         {
-          "count": 236,
+          "count": 235,
           "seed_domain": "coinbase.com",
           "skipped": false
         }
@@ -479,7 +479,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 163,
+      "count": 164,
       "had_skipped_seed": false,
       "name": "QuickBooks",
       "path": "hardening/lists/brand_impersonation/quickbooks.txt",
@@ -489,7 +489,7 @@
       ],
       "seed_results": [
         {
-          "count": 163,
+          "count": 164,
           "seed_domain": "quickbooks.com",
           "skipped": false
         }
@@ -802,7 +802,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 62,
+      "count": 61,
       "had_skipped_seed": false,
       "name": "Trello",
       "path": "hardening/lists/brand_impersonation/trello.txt",
@@ -812,7 +812,7 @@
       ],
       "seed_results": [
         {
-          "count": 62,
+          "count": 61,
           "seed_domain": "trello.com",
           "skipped": false
         }
