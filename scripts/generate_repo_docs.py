@@ -495,6 +495,7 @@ def build_index(root: Path) -> Dict[str, Any]:
             "llms": "llms.txt",
             "llms_full": "llms-full.txt",
             "repo_index": "repo-index.json",
+            "feed_inventory": "feed_inventory.json",
             "generator": "scripts/generate_repo_docs.py",
         },
         "key_docs": key_docs,

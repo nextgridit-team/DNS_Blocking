@@ -21,3 +21,14 @@ python3 scripts/tunneling.py
 # a tree that no longer exists.
 echo "Refreshing machine-readable docs"
 python3 scripts/generate_repo_docs.py
+
+# Last of all: the per-feed inventory reads both the quality reports and the
+# files they describe, so a feed that kept stale bytes is visible next to a feed
+# that refreshed. It carries the previous inventory forward, which is how a
+# retained feed keeps its real retrieval date instead of the run's date.
+echo "Refreshing feed inventory"
+if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+  python3 scripts/feed_inventory.py --summary-output "$GITHUB_STEP_SUMMARY"
+else
+  python3 scripts/feed_inventory.py
+fi

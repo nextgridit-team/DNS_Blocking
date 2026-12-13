@@ -92,7 +92,7 @@ jobs:
 
       - name: Commit and push changes
         run: |
-          git add services/ security/ rpz/ README.md tunneling/ llms.txt llms-full.txt repo-index.json
+          git add services/ security/ rpz/ README.md tunneling/ llms.txt llms-full.txt repo-index.json feed_inventory.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
