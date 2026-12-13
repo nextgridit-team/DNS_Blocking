@@ -53,21 +53,23 @@ fields. `sha256` is the same number `sha256sum` gives you on the file you
 downloaded, so a subscription and the inventory can be compared directly.
 
 `source_urls` holds the upstream the publisher fetched this feed from, so a feed
-that stops moving can be checked at its source instead of ours. It is scrubbed of
-any credentials in the URL, and a `retained` row keeps the URL of the fetch that
-failed, which is the one worth looking at.
+that stops moving can be checked at its source instead of ours. The URL is the
+`Source:` line in the feed's own header, which means the file you downloaded
+names its upstream as well as the inventory. It is scrubbed of any credentials in
+the URL, and a `retained` row keeps the URL of the fetch that failed, which is
+the one worth looking at.
 
 Empty is a real answer with two different meanings, and the row tells you which:
 
 | row | empty `source_urls` means |
 | --- | --- |
 | aggregate layers - `services/recommended/`, `security/recommended/`, `rpz/recommended/`, `rpz/categories/`, `<layer>/categories/` | by construction. These files are assembled from many services, so they have no single upstream to name; a URL here would be a half-truth |
-| a service file (`<layer>/lists/<service>/`) | unknown. The run did not record provenance for that feed - never "this feed has no source" |
+| a service file (`<layer>/lists/<service>/`) | unknown. Either the feed is curated in this repo rather than fetched (the `custom_domains` sources), or the file was written before the `Source:` header existed - never "this feed has no source" |
 
-The column is recent, so a `published` service row may still be empty even though
-it has an upstream: the publisher fills it on the first run after the column
-existed. A `retained` row can already carry the URL of the fetch that failed. An
-aggregate row never will.
+A service that is fetched from an upstream names it; a service assembled from
+this repo's own curated domain data has nothing to name and stays empty. A
+`retained` row carries the URL of the fetch that failed. An aggregate row never
+will.
 
 | inventory `status` | meaning |
 | --- | --- |

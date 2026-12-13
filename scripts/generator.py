@@ -33,8 +33,8 @@ from io import StringIO, BytesIO
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime, timezone
-from typing import Set, Dict, List, Optional, Tuple, cast
-from urllib.parse import quote, urlparse
+from typing import Set, Dict, Iterable, List, Optional, Tuple, cast
+from urllib.parse import quote, urlparse, urlsplit, urlunsplit
 
 # -----------------------------
 # Configuration
@@ -785,7 +785,79 @@ def ensure_dir(path: Path) -> None:
 
 def make_service_record() -> Dict[str, object]:
     """Return the default mutable record used for a service target."""
-    return {"group": "", "name": "", "domains": set(), "preserve_subdomains": False}
+    return {
+        "group": "",
+        "name": "",
+        "domains": set(),
+        "preserve_subdomains": False,
+        "source_urls": set(),
+    }
+
+
+#: Query parameters that carry a credential. A source URL is published in the
+#: feed header and in `feed_inventory.json`, so anything that authenticates has
+#: to be replaced before it leaves this process.
+CREDENTIAL_QUERY_KEYS = frozenset(
+    {
+        "auth",
+        "auth_key",
+        "authkey",
+        "apikey",
+        "api_key",
+        "key",
+        "token",
+        "access_token",
+        "sig",
+        "signature",
+        "password",
+    }
+)
+
+
+def scrub_source_url(url: str) -> str:
+    """Return a source URL with userinfo and credential parameters removed.
+
+    The published header and the inventory both name the upstream, and neither is
+    a place for a key. Stripping is deliberate rather than cosmetic: a scrubbed
+    URL still identifies the source, so an operator can check it by hand.
+    """
+    parts = urlsplit(url)
+    netloc = parts.netloc
+    if "@" in netloc:
+        netloc = netloc.rsplit("@", 1)[1]
+    query = parts.query
+    if query:
+        kept = []
+        for pair in query.split("&"):
+            name = pair.split("=", 1)[0]
+            if name.lower() in CREDENTIAL_QUERY_KEYS:
+                kept.append(f"{name}=REDACTED")
+            else:
+                kept.append(pair)
+        query = "&".join(kept)
+    return urlunsplit((parts.scheme, netloc, parts.path, query, parts.fragment))
+
+
+def record_source_url(services_by_target: Dict, service_id: str, url: Optional[str]) -> None:
+    """Record the URL a service's domains were actually fetched from.
+
+    Called only after a successful fetch, so the header names an upstream that
+    answered rather than one the run merely intended to read.
+    """
+    # Membership, not `.get`: the target map is a defaultdict, so `.get` would
+    # answer None for a real key that simply has not been created yet, and it
+    # must not create one here.
+    if service_id not in services_by_target or not url:
+        return
+    record = services_by_target[service_id]
+    urls = record.setdefault("source_urls", set())
+    if isinstance(urls, set):
+        urls.add(scrub_source_url(url))
+
+
+def format_source_lines(urls: Iterable[str], comment_prefix: str) -> str:
+    """Render one `Source:` header line per upstream, in a stable order."""
+    return "".join(f"{comment_prefix} Source: {url}\n" for url in sorted(set(urls)))
 
 
 def get_output_profile(profile_name: str) -> Dict[str, object]:
@@ -949,6 +1021,7 @@ def get_unique_service_id(
 def add_shadowwhisperer_dating_domains(
     services_by_target: Dict,
     domains: Set[str],
+    source_url: Optional[str] = None,
 ) -> int:
     """
     Expand imported dating domains into per-service records.
@@ -983,6 +1056,7 @@ def add_shadowwhisperer_dating_domains(
         if not services_by_target[service_id]["name"]:
             services_by_target[service_id]["name"] = display_name
         services_by_target[service_id]["domains"].add(root_domain)
+        record_source_url(services_by_target, service_id, source_url)
         added_roots += 1
 
     return added_roots
@@ -2425,11 +2499,15 @@ def generate_profile_outputs(
         format_line = format_output_label(profile["format"], preserve_subdomains)
         comment_prefix = ";" if profile["format"] == "rpz" else "#"
         out_path = profile["lists_dir"] / group / f"{service_id}{extension}"
+        # Provenance: the upstream each service's domains were actually fetched
+        # from, scrubbed, so the file a subscriber downloads can name its source.
+        source_lines = format_source_lines(svc_data.get("source_urls") or (), comment_prefix)
         header = (
             f"{comment_prefix} {name}\n"
             f"{comment_prefix} Category: {group}\n"
             f"{comment_prefix} Generated: {timestamp}\n"
             f"{format_line}\n"
+            f"{source_lines}"
             f"{comment_prefix} Original domains (before deduplication): {len(domains)}"
         )
 
@@ -2596,6 +2674,7 @@ def main():
             services_by_target[service_id]["group"] = group
             services_by_target[service_id]["name"] = service_name
             services_by_target[service_id]["domains"].update(domains)
+            record_source_url(services_by_target, service_id, ADGUARD_URL)
         
         logger.info(f"Processed {len(services_by_target)} AdGuard services")
 
@@ -2649,6 +2728,7 @@ def main():
             if not services_by_target[service_id]["name"]:
                 services_by_target[service_id]["name"] = target["name"]
             services_by_target[service_id]["domains"].update(source_domains)
+            record_source_url(services_by_target, service_id, file_url)
 
             imported_sources += 1
             imported_domains += len(source_domains)
@@ -2672,6 +2752,7 @@ def main():
         services_by_target["phishing_army"]["group"] = "phishing"
         services_by_target["phishing_army"]["name"] = "Phishing Army"
         services_by_target["phishing_army"]["domains"].update(pa_domains)
+        record_source_url(services_by_target, "phishing_army", PHISHING_ARMY_URL)
         logger.info(f"Phishing Army: {len(pa_domains)} domains")
     else:
         logger.error("Failed to fetch Phishing Army data")
@@ -2684,15 +2765,18 @@ def main():
         services_by_target["openphish"]["group"] = "phishing"
         services_by_target["openphish"]["name"] = "OpenPhish"
         services_by_target["openphish"]["domains"].update(op_domains)
+        record_source_url(services_by_target, "openphish", OPENPHISH_URL)
         logger.info(f"OpenPhish: {len(op_domains)} domains")
     else:
         logger.error("Failed to fetch OpenPhish data")
         tag_source_failure(OPENPHISH_URL, "openphish")
 
     # PhishTank
+    phishtank_source = PHISHTANK_URL
     phishtank_json = fetch_json(PHISHTANK_URL)
     if phishtank_json is None:
         logger.info("Retrying PhishTank with curl gzip fallback...")
+        phishtank_source = PHISHTANK_GZ_URL
         phishtank_json = fetch_json_with_curl(
             PHISHTANK_GZ_URL,
             user_agent=PHISHTANK_USER_AGENT,
@@ -2703,6 +2787,7 @@ def main():
         services_by_target["phishtank"]["group"] = "phishing"
         services_by_target["phishtank"]["name"] = "PhishTank"
         services_by_target["phishtank"]["domains"].update(pt_domains)
+        record_source_url(services_by_target, "phishtank", phishtank_source)
         clear_source_failure(PHISHTANK_URL)
         logger.info(f"PhishTank: {len(pt_domains)} domains")
     else:
@@ -2742,6 +2827,7 @@ def main():
         services_by_target["threatfox"]["group"] = "malware"
         services_by_target["threatfox"]["name"] = "ThreatFox"
         services_by_target["threatfox"]["domains"].update(all_threatfox_domains)
+        record_source_url(services_by_target, "threatfox", THREATFOX_URL)
         
         logger.info(f"ThreatFox: {len(all_threatfox_domains)} domains")
     else:
@@ -2752,6 +2838,7 @@ def main():
     urlhaus_csv = fetch_text(URLHAUS_URL)
     if urlhaus_csv:
         ingest_urlhaus(urlhaus_csv, services_by_target)
+        record_source_url(services_by_target, "urlhaus", URLHAUS_URL)
     else:
         logger.error("Failed to fetch URLhaus data")
         tag_source_failure(URLHAUS_URL, "urlhaus")
@@ -2905,7 +2992,9 @@ def main():
             continue
 
         if feed.get("split_into_services"):
-            added_domains = add_shadowwhisperer_dating_domains(services_by_target, feed_domains)
+            added_domains = add_shadowwhisperer_dating_domains(
+                services_by_target, feed_domains, source_url=feed["url"]
+            )
             logger.info(
                 "%s: expanded %d raw domains into dating service files",
                 feed["name"],
@@ -2917,6 +3006,7 @@ def main():
         services_by_target[service_id]["group"] = feed["group"]
         services_by_target[service_id]["name"] = feed["name"]
         services_by_target[service_id]["domains"].update(feed_domains)
+        record_source_url(services_by_target, service_id, feed["url"])
         logger.info(f"{feed['name']}: {len(feed_domains)} domains")
 
     # -----------------------------
@@ -2940,6 +3030,7 @@ def main():
         services_by_target["stevenblack_porn"]["group"] = "adult"
         services_by_target["stevenblack_porn"]["name"] = "StevenBlack Porn"
         services_by_target["stevenblack_porn"]["domains"].update(sb_adult)
+        record_source_url(services_by_target, "stevenblack_porn", STEVENBLACK_PORN_URL)
         logger.info(f"StevenBlack: {len(sb_adult)} domains (after deduplication)")
     else:
         logger.error("Failed to fetch StevenBlack data")
@@ -2953,6 +3044,7 @@ def main():
         services_by_target["chadmayfield_porn"]["group"] = "adult"
         services_by_target["chadmayfield_porn"]["name"] = "Chad Mayfield Porn"
         services_by_target["chadmayfield_porn"]["domains"].update(cm_adult)
+        record_source_url(services_by_target, "chadmayfield_porn", CHADMAYFIELD_PORN_URL)
         logger.info(f"Chad Mayfield: {len(cm_adult)} domains (after deduplication)")
     else:
         logger.error("Failed to fetch Chad Mayfield data")
