@@ -6,14 +6,14 @@
         "badware_hoster": 1335,
         "dynamic_dns": 1421,
         "malware": 1904,
-        "phishing": 401793,
+        "phishing": 401804,
         "scam": 303241
       },
-      "domain_count": 709444,
+      "domain_count": 709455,
       "matches_union": true,
       "path": "security/recommended/security.txt",
       "profile": "security",
-      "union_count": 709444
+      "union_count": 709455
     }
   ],
   "files": [
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15466,
-      "delta_pct": 0.21,
-      "domain_count": 15434,
+      "baseline_count": 15434,
+      "delta_pct": 0.06,
+      "domain_count": 15444,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 401824,
-      "delta_pct": 0.01,
-      "domain_count": 401793,
+      "baseline_count": 401793,
+      "delta_pct": 0.0,
+      "domain_count": 401804,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-13T19:24:31.024157+00:00",
+  "generated_at": "2026-12-13T20:37:40.944616+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1422303
+    "total_domains": 1422324
   },
   "unavailable_sources": [
     {

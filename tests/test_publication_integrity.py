@@ -59,6 +59,9 @@ def services_with(**specs):
             "group": "malware",
             "name": service_id.replace("_", " ").title(),
             "domains": set(domains),
+            # Every fetched service names its upstream; a fixture that omits it
+            # would be refused by the provenance gate instead of publishing.
+            "source_urls": {f"https://feeds.example.invalid/{service_id}.txt"},
         }
     return services
 

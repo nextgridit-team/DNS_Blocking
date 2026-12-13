@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-13 19:23:31 UTC
+# Generated: 2026-12-13 20:36:44 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 401793
+# Original domains (before deduplication): 401804
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -51742,6 +51742,7 @@
 0.0.0.0 atualizacard-online.tk
 0.0.0.0 atualizaclienteempresa.click
 0.0.0.0 atualizaclienteempresa.digital
+0.0.0.0 atualizaclienteempresa.live
 0.0.0.0 atualizaconsulte.com
 0.0.0.0 atualizahojefaturabr.xyz
 0.0.0.0 atualizainformacao.com
@@ -86377,6 +86378,7 @@
 0.0.0.0 ch-328328328832.blogspot.com
 0.0.0.0 ch-ase.web.app
 0.0.0.0 ch-benutzeruberprufung-fall-id-8358322.website
+0.0.0.0 ch-chatgpt-strategie.site
 0.0.0.0 ch-concho-7462342.pages.dev
 0.0.0.0 ch-creditsuisse.com
 0.0.0.0 ch-demo.vercel.app
@@ -162487,6 +162489,7 @@
 0.0.0.0 index-hase.web.app
 0.0.0.0 index-ndax-auth.webflow.io
 0.0.0.0 index-page-redirect-2kbe.bolt.host
+0.0.0.0 index-page-redirect-bpcv.bolt.host
 0.0.0.0 index-server.com
 0.0.0.0 index-sso-ladger-wallet.webflow.io
 0.0.0.0 index-start-en-trzouer.github.io
@@ -177611,6 +177614,7 @@
 0.0.0.0 kellytadlang.buzz
 0.0.0.0 kellything.shop
 0.0.0.0 kellzi.com
+0.0.0.0 kelmoraxcapital.sbs
 0.0.0.0 kelnin08.github.io
 0.0.0.0 kelonstops.info
 0.0.0.0 kelpdaoeth.com
@@ -225964,6 +225968,7 @@
 0.0.0.0 o108940.shop
 0.0.0.0 o11.mywire.org
 0.0.0.0 o12p1.xyz
+0.0.0.0 o19872.sbs
 0.0.0.0 o1a.top
 0.0.0.0 o1b.top
 0.0.0.0 o1c.top
@@ -226803,6 +226808,7 @@
 0.0.0.0 oferta-7281.sbs
 0.0.0.0 oferta-7354.sbs
 0.0.0.0 oferta-745102.pl
+0.0.0.0 oferta-761268026.sbs
 0.0.0.0 oferta-928317231.icu
 0.0.0.0 oferta-945734.icu
 0.0.0.0 oferta-9511.sbs
@@ -279872,6 +279878,7 @@
 0.0.0.0 switcy.live
 0.0.0.0 switzerlandnesia.com
 0.0.0.0 switzerlandu.web.app
+0.0.0.0 swiy.co
 0.0.0.0 swkbowb.cn
 0.0.0.0 swlsspass-test.icu
 0.0.0.0 swmcfu.top
@@ -284341,6 +284348,7 @@
 0.0.0.0 travel-guardians.firebaseapp.com
 0.0.0.0 travel-guardians.web.app
 0.0.0.0 travelbhutantours.com
+0.0.0.0 travelbizmonitor.com
 0.0.0.0 travelbusinessportal.com
 0.0.0.0 travelcards-sbb.com
 0.0.0.0 travelchoiceglobal.net
@@ -289665,6 +289673,7 @@
 0.0.0.0 videoamzprime.com
 0.0.0.0 videofcyoou.live
 0.0.0.0 videofunnys.com
+0.0.0.0 videofx.ru
 0.0.0.0 videohelp.com
 0.0.0.0 videoleadsmachine.com
 0.0.0.0 videoliveasli.blogspot.com
@@ -290320,6 +290329,7 @@
 0.0.0.0 vokm.top
 0.0.0.0 volandonlatamcol.com
 0.0.0.0 volasvo.click
+0.0.0.0 volatitan-de.online
 0.0.0.0 volcanovip.top
 0.0.0.0 volendipity.com
 0.0.0.0 volfavpcaa.duckdns.org
@@ -290625,7 +290635,6 @@
 0.0.0.0 vwqas.xyz
 0.0.0.0 vwsou.icu
 0.0.0.0 vwvdigital.site
-0.0.0.0 vwvhomeinternacional.site
 0.0.0.0 vwvinternacionalconsultas.site
 0.0.0.0 vwvvbbvia-consultaspe.com
 0.0.0.0 vwvw-apple.com

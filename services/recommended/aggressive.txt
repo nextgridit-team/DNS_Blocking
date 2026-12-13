@@ -1,8 +1,8 @@
 # Aggressive
-# Generated: 2026-12-13 19:23:31 UTC
+# Generated: 2026-12-13 20:36:44 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Included categories: abuse, adult, badware_hoster, crypto, dating, drugs, dynamic_dns, gambling, malware, phishing, piracy, redirect, scam, torrent, tracking, vaping
-# Original domains (before deduplication): 1554227
+# Original domains (before deduplication): 1554238
 
 0.0.0.0 0----0.info
 0.0.0.0 0---0.info
@@ -114896,6 +114896,7 @@
 0.0.0.0 atualizacard-online.tk
 0.0.0.0 atualizaclienteempresa.click
 0.0.0.0 atualizaclienteempresa.digital
+0.0.0.0 atualizaclienteempresa.live
 0.0.0.0 atualizaconsulte.com
 0.0.0.0 atualizahojefaturabr.xyz
 0.0.0.0 atualizainformacao.com
@@ -204394,6 +204395,7 @@
 0.0.0.0 ch-ase.web.app
 0.0.0.0 ch-asimov-leafs-events-data.trafficmanager.net
 0.0.0.0 ch-benutzeruberprufung-fall-id-8358322.website
+0.0.0.0 ch-chatgpt-strategie.site
 0.0.0.0 ch-concho-7462342.pages.dev
 0.0.0.0 ch-creditsuisse.com
 0.0.0.0 ch-de-login-return-url.online
@@ -466668,6 +466670,7 @@
 0.0.0.0 index-ndax-auth.webflow.io
 0.0.0.0 index-nova.click
 0.0.0.0 index-page-redirect-2kbe.bolt.host
+0.0.0.0 index-page-redirect-bpcv.bolt.host
 0.0.0.0 index-server.com
 0.0.0.0 index-sso-ladger-wallet.webflow.io
 0.0.0.0 index-start-en-trzouer.github.io
@@ -511141,6 +511144,7 @@
 0.0.0.0 kelmantica.info
 0.0.0.0 kelmanyeventos.com.br
 0.0.0.0 kelmebrasil.com.br
+0.0.0.0 kelmoraxcapital.sbs
 0.0.0.0 kelnin08.github.io
 0.0.0.0 keloidal.pw
 0.0.0.0 keloland.com
@@ -669141,6 +669145,7 @@
 0.0.0.0 o154134483.top
 0.0.0.0 o17ohefl64tbbrdut1m58ofg.net
 0.0.0.0 o18.click
+0.0.0.0 o19872.sbs
 0.0.0.0 o1a.top
 0.0.0.0 o1b.top
 0.0.0.0 o1c.top
@@ -671907,6 +671912,7 @@
 0.0.0.0 oferta-74521681.cfd
 0.0.0.0 oferta-74526211.cfd
 0.0.0.0 oferta-74621143.cfd
+0.0.0.0 oferta-761268026.sbs
 0.0.0.0 oferta-7832.sbs
 0.0.0.0 oferta-8253.sbs
 0.0.0.0 oferta-82537481.cfd
@@ -878053,6 +878059,7 @@
 0.0.0.0 swivelsrus.com
 0.0.0.0 swixfabrikverkauf.com
 0.0.0.0 swixski.de
+0.0.0.0 swiy.co
 0.0.0.0 swizsupport.xyz
 0.0.0.0 swizzlebiz.biz
 0.0.0.0 swizzpotenz.org
@@ -919549,6 +919556,7 @@
 0.0.0.0 travelbags.stream
 0.0.0.0 travelbdsm.com
 0.0.0.0 travelbhutantours.com
+0.0.0.0 travelbizmonitor.com
 0.0.0.0 travelbook-magazine.com
 0.0.0.0 travelbook.de
 0.0.0.0 travelboysafrica.com
@@ -953261,6 +953269,7 @@
 0.0.0.0 videoflyover.com
 0.0.0.0 videofootball.ru
 0.0.0.0 videofunnys.com
+0.0.0.0 videofx.ru
 0.0.0.0 videogamecodes.info
 0.0.0.0 videogamer.com
 0.0.0.0 videogamerewardscentral.com
@@ -959582,6 +959591,7 @@
 0.0.0.0 volatilerainstorm.com
 0.0.0.0 volatilevessel.com
 0.0.0.0 volatitan-de.com
+0.0.0.0 volatitan-de.online
 0.0.0.0 volatitan-tr.site
 0.0.0.0 volatitan.digital
 0.0.0.0 volatitan.live
@@ -962250,7 +962260,6 @@
 0.0.0.0 vwugfpktabed.com
 0.0.0.0 vwvcb.info
 0.0.0.0 vwvdigital.site
-0.0.0.0 vwvhomeinternacional.site
 0.0.0.0 vwvinternacionalconsultas.site
 0.0.0.0 vwvvbbvia-consultaspe.com
 0.0.0.0 vwvw-apple.com

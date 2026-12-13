@@ -71,6 +71,12 @@ this repo's own curated domain data has nothing to name and stays empty. A
 `retained` row carries the URL of the fetch that failed. An aggregate row never
 will.
 
+The publisher enforces that split rather than trusting it: a fetched service that
+cannot name an upstream fails the build instead of publishing a file whose
+provenance a subscriber could never recover. So a service file with no `Source:`
+line is one of exactly two things - curated here, or a retained copy this run did
+not rewrite - and never a feed that quietly lost its attribution.
+
 | inventory `status` | meaning |
 | --- | --- |
 | `published` | written and validated in this build |

@@ -136,8 +136,41 @@ def test_the_written_header_names_each_upstream(tmp_path, monkeypatch):
     assert text.count("Source:") == 2
 
 
-def test_a_service_with_no_recorded_upstream_declares_none(tmp_path, monkeypatch):
-    text = _write_service(tmp_path, monkeypatch, source_urls=set())
+def test_a_fetched_service_that_cannot_name_its_upstream_is_refused(tmp_path, monkeypatch):
+    """The publisher must not write a file whose provenance is unrecoverable.
+
+    Before this gate the only thing standing between a dropped
+    ``record_source_url`` call and an unattributable feed was nobody noticing:
+    the file would publish with no ``Source:`` line and the inventory would
+    report the row's URLs as "unknown" forever.
+    """
+    with pytest.raises(RuntimeError) as excinfo:
+        _write_service(tmp_path, monkeypatch, source_urls=set())
+
+    message = str(excinfo.value)
+    assert "service records no upstream" in message
+    assert "threatfox.txt" in message
+    # The failed run must not leave the earlier file behind as if it published.
+    assert not (tmp_path / "lists" / "malware" / "threatfox.txt").exists()
+
+
+def test_a_curated_service_publishes_without_an_upstream(tmp_path, monkeypatch):
+    """A service whose domains live in this repo has no URL to name."""
+    profile = _profile_dirs(tmp_path)
+    monkeypatch.setattr(generator, "get_output_profile", lambda name: profile)
+    monkeypatch.setattr(generator, "build_profile_readme", lambda *a, **k: None)
+
+    services = make_services()
+    services["googleDNS"] = {
+        "group": "dns",
+        "name": "Google DNS",
+        "domains": {"dns.google.com"},
+        "source_urls": set(),
+    }
+    assert "googleDNS" in generator.curated_service_ids()
+
+    generator.generate_profile_outputs("services", services, "2026-12-13 00:00:00 UTC")
+    text = (profile["lists_dir"] / "dns" / "googleDNS.txt").read_text(encoding="utf-8")
 
     assert "Source:" not in text
     # Absence must not be dressed up as a value an operator could chase.

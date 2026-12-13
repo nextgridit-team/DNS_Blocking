@@ -57,12 +57,14 @@ def services_from_feeds(policies):
         "name": "BPL Tracking",
         "domains": generator.extract_domains_from_hosts_file(HOSTS_EXPORT),
         "preserve_subdomains": False,
+        "source_urls": {"https://feeds.example.invalid/tracking.txt"},
     }
     services["blp_ads"] = {
         "group": "tracking",
         "name": "BPL Ads",
         "domains": generator.extract_domains_from_plain_list(PLAIN_LIST),
         "preserve_subdomains": False,
+        "source_urls": {"https://feeds.example.invalid/ads.txt"},
     }
 
     generator.apply_source_policies(services, policies)
@@ -167,6 +169,7 @@ def test_an_exact_host_layer_drops_only_the_apex(tmp_path, monkeypatch):
         "name": "URLhaus",
         "domains": generator.extract_domains_from_hosts_file(HOSTS_EXPORT),
         "preserve_subdomains": False,
+        "source_urls": {"https://feeds.example.invalid/urlhaus.txt"},
     }
     generator.apply_source_policies(services, policies)
     generator.generate_profile_outputs("rpz", services, TIMESTAMP, policies)
@@ -190,6 +193,7 @@ def test_a_feed_that_is_only_the_excluded_apex_publishes_an_empty_file(tmp_path,
         "name": "Apex Only",
         "domains": {"github.com"},
         "preserve_subdomains": False,
+        "source_urls": {"https://feeds.example.invalid/apex.txt"},
     }
     generator.apply_source_policies(services, policies)
     generator.generate_profile_outputs("services", services, TIMESTAMP, policies)
@@ -211,6 +215,7 @@ def test_a_synthetic_policy_exclusion_is_honoured_the_same_way(tmp_path, monkeyp
         "name": "Synthetic",
         "domains": {"tracked.example", "a.tracked.example", "beacon.spy.example", "keep.example"},
         "preserve_subdomains": False,
+        "source_urls": {"https://feeds.example.invalid/synthetic.txt"},
     }
     generator.apply_source_policies(services, policies)
     generator.generate_profile_outputs("services", services, TIMESTAMP, policies)
