@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-13 20:12:04 UTC
+# Generated: 2026-12-13 20:36:44 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://data.phishtank.com/data/online-valid.json.gz
-# Original domains (before deduplication): 15434
+# Original domains (before deduplication): 15444
 
 0.0.0.0 00075887.site
 0.0.0.0 001k.pro
@@ -1002,6 +1002,7 @@
 0.0.0.0 atualizacaopjclientes.pro
 0.0.0.0 atualizaclienteempresa.click
 0.0.0.0 atualizaclienteempresa.digital
+0.0.0.0 atualizaclienteempresa.live
 0.0.0.0 atualizarcadastrob2.xyz
 0.0.0.0 atualizarclienteempresas.app
 0.0.0.0 atualizarnetempresa.app
@@ -2294,6 +2295,7 @@
 0.0.0.0 cetma.it
 0.0.0.0 cetprovrht.com
 0.0.0.0 cgd.pt
+0.0.0.0 ch-chatgpt-strategie.site
 0.0.0.0 ch265293.firebaseapp.com
 0.0.0.0 ch265293.web.app
 0.0.0.0 ch5-wanmeiworld.com
@@ -5156,6 +5158,7 @@
 0.0.0.0 incredible-treacle-da8133.netlify.app
 0.0.0.0 independent-popup-718824.framer.app
 0.0.0.0 index-page-redirect-2kbe.bolt.host
+0.0.0.0 index-page-redirect-bpcv.bolt.host
 0.0.0.0 index-support9.firebaseapp.com
 0.0.0.0 index-support9.web.app
 0.0.0.0 indianna-uplink.firebaseapp.com
@@ -5547,6 +5550,7 @@
 0.0.0.0 keeslerfcuonlin.firebaseapp.com
 0.0.0.0 keeslerfcuonlin.web.app
 0.0.0.0 kekikef168.wixsite.com
+0.0.0.0 kelmoraxcapital.sbs
 0.0.0.0 kelqira.com
 0.0.0.0 kemkes.go.id
 0.0.0.0 kennydodd01.wixsite.com
@@ -7323,6 +7327,7 @@
 0.0.0.0 o10304571.shop
 0.0.0.0 o107894802.shop
 0.0.0.0 o108940.shop
+0.0.0.0 o19872.sbs
 0.0.0.0 o1n5x8b.cyou
 0.0.0.0 o2-billing-recovery.firebaseapp.com
 0.0.0.0 o2-billing-recovery.web.app
@@ -7383,6 +7388,7 @@
 0.0.0.0 oferta-4902.sbs
 0.0.0.0 oferta-7281.sbs
 0.0.0.0 oferta-7354.sbs
+0.0.0.0 oferta-761268026.sbs
 0.0.0.0 oferta-9511.sbs
 0.0.0.0 oferta-9532.sbs
 0.0.0.0 oferta-lokalna592301.shop
@@ -8795,7 +8801,6 @@
 0.0.0.0 pub-3ce85788cd004428b1e8df68861cb250.r2.dev
 0.0.0.0 pub-3cf24fb9b2094f249e7749eb497d6449.r2.dev
 0.0.0.0 pub-3d0d2463275146329319b0ae11369bf8.r2.dev
-0.0.0.0 pub-3d729c9602e94c90bb9e1036ba488f8c.r2.dev
 0.0.0.0 pub-3df12b342ce3400ca173c3fcf972e70c.r2.dev
 0.0.0.0 pub-3ecb1e016e7a45ceafb9e4b20beb1e63.r2.dev
 0.0.0.0 pub-3ed8174ef961456b940e6e3a911f1f33.r2.dev
@@ -10995,6 +11000,7 @@
 0.0.0.0 swissquantai.net
 0.0.0.0 switch-mas1-btwebmail.pages.dev
 0.0.0.0 switzerlandu.web.app
+0.0.0.0 swiy.co
 0.0.0.0 swswss.shop
 0.0.0.0 swswsws.sbs
 0.0.0.0 sxyclygc.com
@@ -11339,6 +11345,7 @@
 0.0.0.0 travel-guardians.firebaseapp.com
 0.0.0.0 travel-guardians.web.app
 0.0.0.0 travelbhutantours.com
+0.0.0.0 travelbizmonitor.com
 0.0.0.0 travellerstavern.com
 0.0.0.0 travelwatchdog.com
 0.0.0.0 tray.com.br
@@ -11769,6 +11776,7 @@
 0.0.0.0 vided-s.web.app
 0.0.0.0 video-souscrip.com
 0.0.0.0 videoamzprime.com
+0.0.0.0 videofx.ru
 0.0.0.0 videoleadsmachine.com
 0.0.0.0 viecomcast5.vercel.app
 0.0.0.0 view.page
@@ -11825,6 +11833,7 @@
 0.0.0.0 voicemk.com
 0.0.0.0 voila.love
 0.0.0.0 voir-document.vercel.app
+0.0.0.0 volatitan-de.online
 0.0.0.0 volkewneg.firebaseapp.com
 0.0.0.0 volksbank-f26f8.firebaseapp.com
 0.0.0.0 volksbank-f26f8.web.app
@@ -11852,7 +11861,6 @@
 0.0.0.0 vvrl.cc
 0.0.0.0 vwjw-1ucvr-q2ql-16pc3-3sx8v8.pages.dev
 0.0.0.0 vwvdigital.site
-0.0.0.0 vwvhomeinternacional.site
 0.0.0.0 vwvinternacionalconsultas.site
 0.0.0.0 vwwinternacionalconsultas.site
 0.0.0.0 vwwinternacionalpersonas.site

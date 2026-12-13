@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-13 20:12:04 UTC
+# Generated: 2026-12-13 20:36:44 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 401793
+# Original domains (before deduplication): 401804
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -40100,6 +40100,7 @@
 0.0.0.0 adm.whats-app-yz.co
 0.0.0.0 adm668.com
 0.0.0.0 adm67dh9m.pages.pro.br
+0.0.0.0 admanager.travelbizmonitor.com
 0.0.0.0 admaqi.webwave.dev
 0.0.0.0 admarindcc.com
 0.0.0.0 admarketsys.vercel.app
@@ -49434,6 +49435,7 @@
 0.0.0.0 aletheasaidel.com.br
 0.0.0.0 aletheianoesis.blogspot.am
 0.0.0.0 aletheianoesis.blogspot.com
+0.0.0.0 aletheianoesis.blogspot.gr
 0.0.0.0 aletheianoesis.blogspot.jp
 0.0.0.0 aletheianoesis.blogspot.lu
 0.0.0.0 aletheianoesis.blogspot.mk
@@ -50755,6 +50757,7 @@
 0.0.0.0 allegro.o09432.sbs
 0.0.0.0 allegro.o10303082.sbs
 0.0.0.0 allegro.o107894802.shop
+0.0.0.0 allegro.o19872.sbs
 0.0.0.0 allegro.o30304031.sbs
 0.0.0.0 allegro.o89042.sbs
 0.0.0.0 allegro.o90320.sbs
@@ -51548,6 +51551,7 @@
 0.0.0.0 allegrolokalnie.o10303010.sbs
 0.0.0.0 allegrolokalnie.o10303082.sbs
 0.0.0.0 allegrolokalnie.o108940.shop
+0.0.0.0 allegrolokalnie.o19872.sbs
 0.0.0.0 allegrolokalnie.o21o2o.sbs
 0.0.0.0 allegrolokalnie.o30304340.sbs
 0.0.0.0 allegrolokalnie.o5433443.top
@@ -51584,6 +51588,7 @@
 0.0.0.0 allegrolokalnie.oferta-7281.sbs
 0.0.0.0 allegrolokalnie.oferta-7354.sbs
 0.0.0.0 allegrolokalnie.oferta-745102.pl
+0.0.0.0 allegrolokalnie.oferta-761268026.sbs
 0.0.0.0 allegrolokalnie.oferta-928317231.icu
 0.0.0.0 allegrolokalnie.oferta-945734.icu
 0.0.0.0 allegrolokalnie.oferta-9532.sbs
@@ -122688,6 +122693,7 @@
 0.0.0.0 bradesco.atualizacaopjclientes.pro
 0.0.0.0 bradesco.atualizaclienteempresa.click
 0.0.0.0 bradesco.atualizaclienteempresa.digital
+0.0.0.0 bradesco.atualizaclienteempresa.live
 0.0.0.0 bradesco.atualizarclienteempresas.app
 0.0.0.0 bradesco.atualizarnetempresa.app
 0.0.0.0 bradesco.atualize-acesso.click
@@ -135890,6 +135896,7 @@
 0.0.0.0 ch-328328328832.blogspot.com
 0.0.0.0 ch-ase.web.app
 0.0.0.0 ch-azzhbgr.000webhostapp.com
+0.0.0.0 ch-chatgpt-strategie.site
 0.0.0.0 ch-concho-7462342.pages.dev
 0.0.0.0 ch-demo.vercel.app
 0.0.0.0 ch-hyper-post.blogspot.com
@@ -237985,6 +237992,7 @@
 0.0.0.0 index-hase.web.app
 0.0.0.0 index-ndax-auth.webflow.io
 0.0.0.0 index-page-redirect-2kbe.bolt.host
+0.0.0.0 index-page-redirect-bpcv.bolt.host
 0.0.0.0 index-server.com
 0.0.0.0 index-service.secure.appleid.apple.com.mkjangmailbusiness.com
 0.0.0.0 index-sso-ladger-wallet.webflow.io
@@ -257317,6 +257325,7 @@
 0.0.0.0 kellytadlang.buzz
 0.0.0.0 kellything.shop
 0.0.0.0 kellzi.com
+0.0.0.0 kelmoraxcapital.sbs
 0.0.0.0 kelnin08.github.io
 0.0.0.0 kelonstops.info
 0.0.0.0 kelor.b2bconnessionidigitali.co
@@ -316571,7 +316580,6 @@
 0.0.0.0 neutralprotocol.site
 0.0.0.0 neutrinocms.com
 0.0.0.0 neutropacks.tk
-0.0.0.0 neuujdj83euu.weebly.com
 0.0.0.0 neuvsmbichypryxp-dot-millinium.ey.r.appspot.com
 0.0.0.0 neuy.vercel.app
 0.0.0.0 neuzawapricra-1260.vercel.app
@@ -326984,6 +326992,7 @@
 0.0.0.0 olx.uppdw.sbs
 0.0.0.0 olx.verify-3ds.us
 0.0.0.0 olx.world-pay.info
+0.0.0.0 olx.zimowa98201.sbs
 0.0.0.0 olxkz.pay-sacure4ds.ru
 0.0.0.0 olxpagamentos.vercel.app
 0.0.0.0 olxpt.confirmsold.xyz
@@ -388463,6 +388472,7 @@
 0.0.0.0 swisssynergy.sbs
 0.0.0.0 switch-mas1-btwebmail.pages.dev
 0.0.0.0 switzerlandu.web.app
+0.0.0.0 swiy.co
 0.0.0.0 swlsspass-test.icu
 0.0.0.0 swsss.my.id
 0.0.0.0 sww.lv
@@ -396486,6 +396496,7 @@
 0.0.0.0 video.xecoa.top
 0.0.0.0 videoamzprime.com
 0.0.0.0 videofull2025.hormanionegoood.online
+0.0.0.0 videofx.ru
 0.0.0.0 videohot2025.numberssimply.com
 0.0.0.0 videoleadsmachine.com
 0.0.0.0 videoliveasli.blogspot.com
@@ -396908,6 +396919,7 @@
 0.0.0.0 vokm.top
 0.0.0.0 volandonlatamcol.com
 0.0.0.0 volasvo.click
+0.0.0.0 volatitan-de.online
 0.0.0.0 volfavpcaa.duckdns.org
 0.0.0.0 volhighspeedlogin.weebly.com
 0.0.0.0 volkewneg.firebaseapp.com
@@ -397150,7 +397162,6 @@
 0.0.0.0 vwmrl.xin
 0.0.0.0 vwptguzzuq.duckdns.org
 0.0.0.0 vwvdigital.site
-0.0.0.0 vwvhomeinternacional.site
 0.0.0.0 vwvinternacionalconsultas.site
 0.0.0.0 vwvw-apple.com
 0.0.0.0 vwvwwifnansbanks.click

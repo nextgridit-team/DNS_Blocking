@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-13 20:12:04 UTC
+; Generated: 2026-12-13 20:36:44 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
 ; Original domains (before deduplication): 9936
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797192782 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797194249 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .

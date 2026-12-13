@@ -1,11 +1,11 @@
 ; Phishing Blocklist
-; Generated: 2026-12-13 20:12:04 UTC
+; Generated: 2026-12-13 20:36:44 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 401793
+; Original domains (before deduplication): 401804
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797192786 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797194253 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -40104,6 +40104,7 @@ adm.softload.org CNAME .
 adm.whats-app-yz.co CNAME .
 adm668.com CNAME .
 adm67dh9m.pages.pro.br CNAME .
+admanager.travelbizmonitor.com CNAME .
 admaqi.webwave.dev CNAME .
 admarindcc.com CNAME .
 admarketsys.vercel.app CNAME .
@@ -49438,6 +49439,7 @@ alethearsnyder.com CNAME .
 aletheasaidel.com.br CNAME .
 aletheianoesis.blogspot.am CNAME .
 aletheianoesis.blogspot.com CNAME .
+aletheianoesis.blogspot.gr CNAME .
 aletheianoesis.blogspot.jp CNAME .
 aletheianoesis.blogspot.lu CNAME .
 aletheianoesis.blogspot.mk CNAME .
@@ -50759,6 +50761,7 @@ allegro.nr-5065043.sbs CNAME .
 allegro.o09432.sbs CNAME .
 allegro.o10303082.sbs CNAME .
 allegro.o107894802.shop CNAME .
+allegro.o19872.sbs CNAME .
 allegro.o30304031.sbs CNAME .
 allegro.o89042.sbs CNAME .
 allegro.o90320.sbs CNAME .
@@ -51552,6 +51555,7 @@ allegrolokalnie.o10202030.sbs CNAME .
 allegrolokalnie.o10303010.sbs CNAME .
 allegrolokalnie.o10303082.sbs CNAME .
 allegrolokalnie.o108940.shop CNAME .
+allegrolokalnie.o19872.sbs CNAME .
 allegrolokalnie.o21o2o.sbs CNAME .
 allegrolokalnie.o30304340.sbs CNAME .
 allegrolokalnie.o5433443.top CNAME .
@@ -51588,6 +51592,7 @@ allegrolokalnie.oferta-4952804.shop CNAME .
 allegrolokalnie.oferta-7281.sbs CNAME .
 allegrolokalnie.oferta-7354.sbs CNAME .
 allegrolokalnie.oferta-745102.pl CNAME .
+allegrolokalnie.oferta-761268026.sbs CNAME .
 allegrolokalnie.oferta-928317231.icu CNAME .
 allegrolokalnie.oferta-945734.icu CNAME .
 allegrolokalnie.oferta-9532.sbs CNAME .
@@ -122692,6 +122697,7 @@ bradesco.atualizacaopjclientes.digital CNAME .
 bradesco.atualizacaopjclientes.pro CNAME .
 bradesco.atualizaclienteempresa.click CNAME .
 bradesco.atualizaclienteempresa.digital CNAME .
+bradesco.atualizaclienteempresa.live CNAME .
 bradesco.atualizarclienteempresas.app CNAME .
 bradesco.atualizarnetempresa.app CNAME .
 bradesco.atualize-acesso.click CNAME .
@@ -135894,6 +135900,7 @@ cgzwwcycnrefamee-dot-millinium.ey.r.appspot.com CNAME .
 ch-328328328832.blogspot.com CNAME .
 ch-ase.web.app CNAME .
 ch-azzhbgr.000webhostapp.com CNAME .
+ch-chatgpt-strategie.site CNAME .
 ch-concho-7462342.pages.dev CNAME .
 ch-demo.vercel.app CNAME .
 ch-hyper-post.blogspot.com CNAME .
@@ -237988,6 +237995,7 @@ index-h33.pages.dev CNAME .
 index-hase.web.app CNAME .
 index-ndax-auth.webflow.io CNAME .
 index-page-redirect-2kbe.bolt.host CNAME .
+index-page-redirect-bpcv.bolt.host CNAME .
 index-server.com CNAME .
 index-service.secure.appleid.apple.com.mkjangmailbusiness.com CNAME .
 index-sso-ladger-wallet.webflow.io CNAME .
@@ -257320,6 +257328,7 @@ kellyshow-nature.com CNAME .
 kellytadlang.buzz CNAME .
 kellything.shop CNAME .
 kellzi.com CNAME .
+kelmoraxcapital.sbs CNAME .
 kelnin08.github.io CNAME .
 kelonstops.info CNAME .
 kelor.b2bconnessionidigitali.co CNAME .
@@ -316574,7 +316583,6 @@ neutralpositiveee.com CNAME .
 neutralprotocol.site CNAME .
 neutrinocms.com CNAME .
 neutropacks.tk CNAME .
-neuujdj83euu.weebly.com CNAME .
 neuvsmbichypryxp-dot-millinium.ey.r.appspot.com CNAME .
 neuy.vercel.app CNAME .
 neuzawapricra-1260.vercel.app CNAME .
@@ -326987,6 +326995,7 @@ olx.udostawka.za.com CNAME .
 olx.uppdw.sbs CNAME .
 olx.verify-3ds.us CNAME .
 olx.world-pay.info CNAME .
+olx.zimowa98201.sbs CNAME .
 olxkz.pay-sacure4ds.ru CNAME .
 olxpagamentos.vercel.app CNAME .
 olxpt.confirmsold.xyz CNAME .
@@ -388466,6 +388475,7 @@ swisssalessinf.wpenginepowered.com CNAME .
 swisssynergy.sbs CNAME .
 switch-mas1-btwebmail.pages.dev CNAME .
 switzerlandu.web.app CNAME .
+swiy.co CNAME .
 swlsspass-test.icu CNAME .
 swsss.my.id CNAME .
 sww.lv CNAME .
@@ -396489,6 +396499,7 @@ video-souscrip.com CNAME .
 video.xecoa.top CNAME .
 videoamzprime.com CNAME .
 videofull2025.hormanionegoood.online CNAME .
+videofx.ru CNAME .
 videohot2025.numberssimply.com CNAME .
 videoleadsmachine.com CNAME .
 videoliveasli.blogspot.com CNAME .
@@ -396911,6 +396922,7 @@ voir-document.vercel.app CNAME .
 vokm.top CNAME .
 volandonlatamcol.com CNAME .
 volasvo.click CNAME .
+volatitan-de.online CNAME .
 volfavpcaa.duckdns.org CNAME .
 volhighspeedlogin.weebly.com CNAME .
 volkewneg.firebaseapp.com CNAME .
@@ -397153,7 +397165,6 @@ vwjw-1ucvr-q2ql-16pc3-3sx8v8.pages.dev CNAME .
 vwmrl.xin CNAME .
 vwptguzzuq.duckdns.org CNAME .
 vwvdigital.site CNAME .
-vwvhomeinternacional.site CNAME .
 vwvinternacionalconsultas.site CNAME .
 vwvw-apple.com CNAME .
 vwvwwifnansbanks.click CNAME .
