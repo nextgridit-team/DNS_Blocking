@@ -305,15 +305,74 @@ INVENTORY_PATH = "feed_inventory.json"
 #: good bytes are still being served.
 RETAINED_STATUS = "retained"
 
+#: Sources that have permanently stopped serving, recorded with the provider and
+#: the issue tracking them. A retention alarm that is red every day for a feed
+#: whose endpoint returns 410 Gone trains its reader to ignore it, which is the
+#: failure this whole gate exists to prevent — so a documented retirement is
+#: reported as retired, and anything else still fails.
+KNOWN_RETIRED_PATH = "scripts/known_retired_sources.json"
+
+
+def reason_agrees(entry: dict, retained_reason: str) -> bool:
+    """Does the recorded failure still match the reason the entry retired it for?
+
+    The register says *why* a source is gone (``410 Client Error: Gone``). A feed
+    that now reports something else — a timeout, a 503 — is a new failure that
+    happens to share a URL, so it must not inherit the exemption.
+    """
+    expected = str(entry.get("reason") or "").strip().lower()
+    return bool(expected) and expected in str(retained_reason).lower()
+
+
+def load_known_retired(path: Path) -> Tuple[dict, Optional[str]]:
+    """Return ({url: entry}, error) for the documented retired sources.
+
+    Fail-closed on a register that exists but cannot be read: a malformed
+    exemption list must not silently exempt anything, and must not silently fail
+    either — the operator asked for it, so they get told it is broken.
+    """
+    if not path.exists():
+        return {}, None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return {}, f"{path}: cannot read the known-retired register ({error})"
+    sources = data.get("sources") if isinstance(data, dict) else None
+    if not isinstance(sources, list):
+        return {}, f"{path}: the known-retired register has no 'sources' list"
+    register = {}
+    for entry in sources:
+        if not isinstance(entry, dict) or not entry.get("url"):
+            return {}, f"{path}: every 'sources' entry needs a 'url'"
+        missing = [field for field in ("provider", "reason", "tracked") if not entry.get(field)]
+        if missing:
+            # An entry without a reason cannot tell a retirement from a new
+            # failure, which is the whole guard; without `tracked` nobody owns it.
+            return {}, (
+                f"{path}: entry {entry['url']} is missing {', '.join(missing)}"
+            )
+        register[str(entry["url"])] = entry
+    return register, None
+
 
 def retained_rows(
-    inventory: Path, max_days: float, now: datetime
+    inventory: Path,
+    max_days: float,
+    now: datetime,
+    known_retired: Optional[dict] = None,
 ) -> Tuple[bool, List[str]]:
     """Return (ok, messages) for feeds retained longer than ``max_days``.
 
     Fail-closed: when this check is requested, an inventory that cannot be read
     means the age of every feed is unknown, and unknown is not fine.
+
+    ``known_retired`` maps a source URL to a register entry (provider, reason,
+    tracked issue). A feed whose recorded source is registered as permanently
+    gone is reported as retired and does not fail the gate; a feed retained past
+    the limit for any other reason still does.
     """
+    register = dict(known_retired or {})
+    matched = set()
     if not inventory.exists():
         return False, [
             f"{inventory}: per-feed inventory is missing, so retained feeds cannot be judged"
@@ -327,6 +386,7 @@ def retained_rows(
         return False, [f"{inventory}: the per-feed inventory has no 'feeds' list"]
 
     over: List[str] = []
+    retired: List[str] = []
     undated: List[str] = []
     retained = 0
     limit = max_days * 86400
@@ -342,28 +402,65 @@ def retained_rows(
         if age_seconds <= limit:
             continue
         reason = row.get("retained_reason") or "no reason recorded"
-        urls = row.get("source_urls") or []
+        urls = [str(url) for url in (row.get("source_urls") or [])]
+        # A registered URL is not enough: the entry records *why* the source is
+        # gone, and a feed that now fails for a different reason is a new event
+        # that inherits nothing. Two things have to agree — the URL and the
+        # reason the inventory recorded for the failure.
+        registered = [url for url in urls if url in register and reason_agrees(register[url], reason)]
+        mismatched = [url for url in urls if url in register and url not in registered]
+        if mismatched:
+            entry = register[mismatched[0]]
+            over.append(
+                f"{row.get('path')}: retained for {max(0.0, age_seconds) / 86400:.1f} days "
+                f"(since {row.get('retained_since')}) — {reason}; source {mismatched[0]} is "
+                f"registered as retired for '{entry.get('reason')}' "
+                f"({entry.get('tracked') or 'no issue recorded'}), which no longer "
+                "describes this failure — re-check the register"
+            )
+            continue
+        if registered:
+            matched.update(registered)
+            entry = register[registered[0]]
+            retired.append(
+                f"{row.get('path')}: retired — retained for "
+                f"{max(0.0, age_seconds) / 86400:.1f} days (since {row.get('retained_since')}) "
+                f"because {entry.get('provider') or 'the provider'} no longer serves "
+                f"{registered[0]} ({entry.get('reason') or reason}); "
+                f"tracked in {entry.get('tracked') or 'no issue recorded'}"
+            )
+            continue
         source = f"; source {urls[0]}" if urls else ""
         over.append(
             f"{row.get('path')}: retained for {max(0.0, age_seconds) / 86400:.1f} days "
             f"(since {row.get('retained_since')}) — {reason}{source}"
         )
 
-    messages = list(over)
+    messages = list(retired) + list(over)
     if undated:
         messages.append(
             "retained feeds with no usable retained_since, age unknown: "
             + ", ".join(sorted(undated))
+        )
+    stale_entries = sorted(set(register) - matched)
+    for url in stale_entries:
+        entry = register[url]
+        messages.append(
+            f"warning: known-retired entry matches no retained feed ({url}; "
+            f"tracked in {entry.get('tracked') or 'no issue recorded'}) — "
+            "the register can be shortened"
         )
     if not retained:
         messages.append(
             f"{inventory}: no feed is retained — every published row was rewritten"
         )
     elif not over:
-        messages.append(
-            f"{inventory}: {retained} retained feed(s), none older than the "
-            f"{max_days:g}-day retention limit"
+        detail = (
+            f", {len(retired)} of them past the limit but registered as retired"
+            if retired
+            else f", none older than the {max_days:g}-day retention limit"
         )
+        messages.append(f"{inventory}: {retained} retained feed(s){detail}")
     return not over, messages
 
 
@@ -438,6 +535,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help=f"per-feed inventory to read with --retained-max-days (default: {INVENTORY_PATH})",
     )
     parser.add_argument(
+        "--known-retired",
+        help=(
+            "register of sources documented as permanently gone; a feed retained past "
+            "the limit whose recorded source is registered reports as retired instead "
+            f"of failing (default: {KNOWN_RETIRED_PATH})"
+        ),
+    )
+    parser.add_argument(
         "--ref",
         help=(
             "read the 'Generated:' headers from this git revision instead of the "
@@ -468,7 +573,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.retained_max_days is not None:
         inventory = Path(args.inventory or INVENTORY_PATH)
         reference = now or datetime.now(timezone.utc)
-        retention = retained_rows(inventory, args.retained_max_days, reference)
+        register, register_error = load_known_retired(
+            Path(args.known_retired or KNOWN_RETIRED_PATH)
+        )
+        if register_error:
+            print(f"STALE: {register_error}", file=sys.stderr)
+            return 2
+        retention = retained_rows(
+            inventory, args.retained_max_days, reference, known_retired=register
+        )
         # Label with this check's own result: a fresh tree does not make an
         # over-limit feed fresh, and an over-limit feed does not make the tree
         # stale. Printing one global verdict against both lines said both.

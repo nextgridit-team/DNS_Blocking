@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "comment": [
+    "Upstream sources that have permanently stopped serving, with the provider",
+    "and the issue that tracks them. check_freshness.py --retained-max-days reads",
+    "this file so the retention alarm reports a documented retirement as retired",
+    "rather than as an unexplained stale feed it can never clear.",
+    "",
+    "An entry covers the exact source URL its feed records AND the reason recorded",
+    "with it: a feed that starts failing differently (a timeout, a 503) shares the",
+    "URL but is a new event, so it fails the gate and names the mismatch. A source",
+    "not listed here fails too. Every entry needs provider, reason and tracked:",
+    "this register is a record of a decision someone made, not a mute button."
+  ],
+  "sources": [
+    {
+      "url": "https://threatfox.abuse.ch/export/json/domains/recent/",
+      "provider": "abuse.ch",
+      "reason": "410 Client Error: Gone",
+      "since": "2026-10-21",
+      "tracked": "#55, #6"
+    },
+    {
+      "url": "https://urlhaus.abuse.ch/downloads/csv_recent/",
+      "provider": "abuse.ch",
+      "reason": "410 Client Error: Gone",
+      "since": "2026-10-21",
+      "tracked": "#55, #6"
+    }
+  ]
+}

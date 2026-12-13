@@ -271,11 +271,14 @@ Two consequences worth knowing:
   puts the four states, the current source exceptions and the pin/revert steps on
   one page; it is the place to start if you only read one of these.
   Per-file age is graded as well as per-tree age: the daily freshness monitor runs
-  `python3 scripts/check_freshness.py --max-age-days 3 --retained-max-days 30`,
-  so it fails when a tree's newest `Generated:` stamp is older than three days and
-  also when any `retained` row has been carried longer than thirty — which is what
-  the six frozen abuse.ch files read as today. The inventory says which files and
-  why; the monitor is what makes the waiting visible.
+  `python3 scripts/check_freshness.py --max-age-days 3 --retained-max-days 30
+  --known-retired scripts/known_retired_sources.json`, so it fails when a tree's
+  newest `Generated:` stamp is older than three days and also when a `retained`
+  row has been carried longer than thirty — except for a source recorded in the
+  known-retired register, which reports as retired and names its tracking issue.
+  The six frozen abuse.ch files are exactly that case: the inventory says which
+  files and why, `FEED_STATUS.md` says who owns the fix, and the register keeps
+  the monitor red only for a retention someone can act on.
 
 Four things can happen to a feed on a given build, and they look different from the
 subscriber's side:
