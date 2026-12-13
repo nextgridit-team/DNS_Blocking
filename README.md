@@ -99,10 +99,10 @@ For the 2026-12-13 build, the published files read:
 ```
 
 The third line names the format; the parenthetical is looser than what a hosts
-file can actually enforce, and the generator's wording is being corrected in
-#91. A hosts entry blocks the name it names: with `0.0.0.0 example.com` in the
-file, your resolver answers `0.0.0.0` for `example.com` and still resolves
-`www.example.com` through its upstream. The sources list the subdomains they
+file can actually enforce, and the shipped wording overstates it. A hosts entry
+blocks the name it names: with `0.0.0.0 example.com` in the file, your resolver
+answers `0.0.0.0` for `example.com` and still resolves `www.example.com` through
+its upstream. The sources list the subdomains they
 know, so coverage of a domain family is broad — but it is a list of names, never
 a wildcard. If you need wildcard coverage of a whole domain, take an RPZ file
 instead: those are generated with `*.domain CNAME .` records.
