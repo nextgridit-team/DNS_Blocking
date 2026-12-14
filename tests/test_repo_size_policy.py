@@ -146,6 +146,32 @@ def test_no_rule_quotes_a_measurement_it_cannot_keep_current():
     )
 
 
+def rule(number: int) -> str:
+    """One numbered rule from the policy, sliced by its own number."""
+    items = re.split(r"\n(?=\d+\. )", policy_section())
+    for item in items:
+        if item.lstrip().startswith(f"{number}. "):
+            return item
+    raise AssertionError(f"the policy has no rule {number}")
+
+
+def test_each_rule_states_the_cap_it_is_about():
+    """Rule 2 states the per-file cap, rule 3 the hand-maintained one, and only.
+
+    ``test_no_rule_quotes_a_measurement_it_cannot_keep_current`` is a subset check
+    (every figure in the rules is one of the caps), so it cannot tell the two caps
+    apart: swapping rule 3's ``2 MiB`` for ``40 MiB`` keeps that test green while
+    the rule now states the wrong ceiling for what it governs. This binds each cap
+    to the rule that quotes it.
+    """
+    per_file = f"**{MAX_FILE_BYTES // 1048576:.0f} MiB**"
+    hand = f"**{MAX_AUTHORED_BYTES // 1048576:.0f} MiB**"
+    assert per_file in rule(2), f"rule 2 (per-file cap) does not state {per_file}"
+    assert hand in rule(3), f"rule 3 (hand-maintained cap) does not state {hand}"
+    assert hand not in rule(2), f"rule 2 states the hand-maintained cap {hand}"
+    assert per_file not in rule(3), f"rule 3 states the per-file cap {per_file}"
+
+
 def test_no_tracked_file_exceeds_the_size_cap():
     oversized = {
         path: size for path, size in _tracked_files().items() if size > MAX_FILE_BYTES
