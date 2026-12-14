@@ -405,8 +405,11 @@ Two shapes, one tree:
 Text alternative for the diagram above:
 
 1. **Publisher** — GitHub Actions builds and validates `services/`, `security/`
-   and `rpz/` daily on the `main` branch. The feed is committed, not served
-   live.
+   and `rpz/` daily on the `main` branch, and the same run refreshes
+   `tunneling/`. `hardening/` follows its own schedule — four days a week, plus
+   a daily active-impersonation pass — so a hardening list can be a day or two
+   older than the rest without anything being broken. The feed is committed,
+   not served live.
 2. **Stable URLs** — the `main` URL always points at the newest build; a
    commit-pinned URL points at one frozen build. Neither address ever changes.
 3. **Resolver** — Pi-hole, AdGuard Home or Unbound subscribes to one of those
