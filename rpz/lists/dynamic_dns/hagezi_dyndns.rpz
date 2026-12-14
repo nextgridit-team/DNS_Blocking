@@ -1,12 +1,12 @@
 ; HaGeZi Dynamic DNS
 ; Category: dynamic_dns
-; Generated: 2026-12-14 03:31:12 UTC
+; Generated: 2026-12-14 17:09:42 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-; Original domains (before deduplication): 1421
+; Original domains (before deduplication): 1418
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797219164 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797268282 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -16,7 +16,6 @@ $TTL 300
 0x.no CNAME .
 100mountain.com CNAME .
 10dv.com CNAME .
-10x.es CNAME .
 120v.ac CNAME .
 123ddns.com CNAME .
 1337.cx CNAME .
@@ -1095,7 +1094,6 @@ ridespirals.com CNAME .
 ro.lt CNAME .
 robinhud.com CNAME .
 robot-armies.com CNAME .
-rockingwranchinc.com CNAME .
 ron.si CNAME .
 root.sx CNAME .
 root64.de CNAME .
@@ -1282,7 +1280,6 @@ tzo.net CNAME .
 tzo.org CNAME .
 ucvradio.cl CNAME .
 udp64.de CNAME .
-ufodns.com CNAME .
 ugo.si CNAME .
 uicp.cn CNAME .
 uicp.fun CNAME .

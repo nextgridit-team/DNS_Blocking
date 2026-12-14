@@ -1,9 +1,9 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-14 03:31:12 UTC
+# Generated: 2026-12-14 17:09:42 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-# Original domains (before deduplication): 1421
+# Original domains (before deduplication): 1418
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -12,7 +12,6 @@
 0.0.0.0 0x.no
 0.0.0.0 100mountain.com
 0.0.0.0 10dv.com
-0.0.0.0 10x.es
 0.0.0.0 120v.ac
 0.0.0.0 123ddns.com
 0.0.0.0 1337.cx
@@ -1091,7 +1090,6 @@
 0.0.0.0 ro.lt
 0.0.0.0 robinhud.com
 0.0.0.0 robot-armies.com
-0.0.0.0 rockingwranchinc.com
 0.0.0.0 ron.si
 0.0.0.0 root.sx
 0.0.0.0 root64.de
@@ -1278,7 +1276,6 @@
 0.0.0.0 tzo.org
 0.0.0.0 ucvradio.cl
 0.0.0.0 udp64.de
-0.0.0.0 ufodns.com
 0.0.0.0 ugo.si
 0.0.0.0 uicp.cn
 0.0.0.0 uicp.fun

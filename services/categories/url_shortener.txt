@@ -1,7 +1,7 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-14 03:31:12 UTC
+# Generated: 2026-12-14 17:09:42 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9405
+# Original domains (before deduplication): 9397
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -29,7 +29,6 @@
 0.0.0.0 0vo.me
 0.0.0.0 0x.re
 0.0.0.0 0x3.me
-0.0.0.0 0xy.me
 0.0.0.0 1000ps.to
 0.0.0.0 1001giris.com
 0.0.0.0 100freeonlinetools.vercel.app
@@ -110,7 +109,6 @@
 0.0.0.0 1u2.ru
 0.0.0.0 1un.fr
 0.0.0.0 1url.co.uk
-0.0.0.0 1url.com
 0.0.0.0 1url.cz
 0.0.0.0 1url.it
 0.0.0.0 1url.my
@@ -2307,7 +2305,6 @@
 0.0.0.0 entm.ag
 0.0.0.0 eohelp.link
 0.0.0.0 epicureanrecipevault.one
-0.0.0.0 eplt.net
 0.0.0.0 epmlnk.io
 0.0.0.0 epochtim.es
 0.0.0.0 ept.ms
@@ -2557,7 +2554,6 @@
 0.0.0.0 forr.com
 0.0.0.0 forsakenx.live
 0.0.0.0 fortheinfo.net
-0.0.0.0 fortunium.xyz
 0.0.0.0 fossibot.pro
 0.0.0.0 found.ee
 0.0.0.0 fourshort.com
@@ -2946,7 +2942,6 @@
 0.0.0.0 goodmoejo.art
 0.0.0.0 goodpics.net
 0.0.0.0 goodwinlink.com
-0.0.0.0 googl.my.id
 0.0.0.0 google-url.com
 0.0.0.0 googleidmaps.live
 0.0.0.0 goolink.cc
@@ -6229,7 +6224,6 @@
 0.0.0.0 rls.my
 0.0.0.0 rlu.ru
 0.0.0.0 rmmlink.com
-0.0.0.0 rmocy.com
 0.0.0.0 rmsc.io
 0.0.0.0 rmuti.me
 0.0.0.0 rmv.io
@@ -7499,7 +7493,6 @@
 0.0.0.0 t2r.lv
 0.0.0.0 t77reg.click
 0.0.0.0 ta.co
-0.0.0.0 ta.gd
 0.0.0.0 taajir.me
 0.0.0.0 taam.io
 0.0.0.0 taap.it
@@ -9307,7 +9300,6 @@
 0.0.0.0 zight-shortner.replit.app
 0.0.0.0 zight.com
 0.0.0.0 zik.link
-0.0.0.0 zim.ad
 0.0.0.0 zimy.pw
 0.0.0.0 zinlly.pro
 0.0.0.0 zip.link

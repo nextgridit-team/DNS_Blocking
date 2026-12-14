@@ -1,12 +1,12 @@
 ; HaGeZi Badware Hoster
 ; Category: badware_hoster
-; Generated: 2026-12-14 03:31:12 UTC
+; Generated: 2026-12-14 17:09:42 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-; Original domains (before deduplication): 1335
+; Original domains (before deduplication): 1334
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797219165 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797268283 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -836,7 +836,6 @@ macao.net CNAME .
 maddsites.com CNAME .
 mail.ht CNAME .
 majesticbank.at CNAME .
-majesticbank.de CNAME .
 maminforum.com CNAME .
 mashstaffing.com CNAME .
 mdbgo.io CNAME .

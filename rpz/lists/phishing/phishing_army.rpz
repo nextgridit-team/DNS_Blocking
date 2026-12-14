@@ -1,13 +1,13 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-14 03:31:12 UTC
+; Generated: 2026-12-14 17:09:42 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
 ; Original domains (before deduplication): 387045
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797219158 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797268276 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
