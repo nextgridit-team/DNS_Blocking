@@ -915,9 +915,27 @@ def humanize_service_name(service_id: str) -> str:
     return service_id.replace("_", " ").replace("-", " ").title()
 
 
+def github_slug(text: str) -> str:
+    """The anchor GitHub generates for a heading.
+
+    Lowercase; drop everything that is not a letter, digit, space, hyphen or underscore
+    (emoji and `&` go); then replace each space with a hyphen — one hyphen per space,
+    which is why "Abuse & Malvertising" anchors as `abuse--malvertising`, not
+    `abuse-malvertising`.
+    """
+    cleaned = re.sub(r"[^\w\- ]", "", text.lower())
+    return cleaned.replace(" ", "-")
+
+
 def get_category_anchor(group: str) -> str:
-    """Return the markdown anchor used for a category section heading."""
-    return "#" + group.replace("_", "-")
+    """Return the markdown anchor used for a category section heading.
+
+    The heading is emitted from the label (`### Abuse & Malvertising`), not from the
+    group id, so the anchor has to be the label's slug: `#abuse-hoster` never matched
+    `### Badware Hosters` and the category table's links went nowhere.
+    """
+    label = OUTPUT_CATEGORY_META.get(group, {}).get("label") or humanize_service_name(group)
+    return "#" + github_slug(label)
 
 
 def get_uklans_target(service_name: str, description: str = "") -> Dict[str, str]:
