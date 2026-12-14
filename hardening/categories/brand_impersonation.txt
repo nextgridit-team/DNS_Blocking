@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-14 04:26:57 UTC
+# Generated: 2026-12-14 05:06:46 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -1152,7 +1152,6 @@
 0.0.0.0 driopbox.com
 0.0.0.0 drlopbox.com
 0.0.0.0 drobpox.com
-0.0.0.0 drocker.com
 0.0.0.0 droipbox.com
 0.0.0.0 drombox.com
 0.0.0.0 droobox.com
@@ -1303,7 +1302,6 @@
 0.0.0.0 ebay6.com
 0.0.0.0 ebay7.com
 0.0.0.0 ebaya.com
-0.0.0.0 ebayc.com
 0.0.0.0 ebaycom.com
 0.0.0.0 ebayd.com
 0.0.0.0 ebaye.com
@@ -3965,7 +3963,6 @@
 0.0.0.0 slackt.com
 0.0.0.0 slacku.com
 0.0.0.0 slackx.com
-0.0.0.0 slacky.com
 0.0.0.0 slackz.com
 0.0.0.0 slacl.com
 0.0.0.0 slacle.com

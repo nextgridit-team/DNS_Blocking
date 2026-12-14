@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5320,
+      "count": 5317,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5320,
-      "union_count": 5582
+      "served_count": 5317,
+      "union_count": 5579
     }
   ],
-  "generated_at": "2026-12-14T04:36:03.850715+00:00",
+  "generated_at": "2026-12-14T05:15:48.750394+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -689,7 +689,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 91,
+      "count": 90,
       "had_skipped_seed": false,
       "name": "Slack",
       "path": "hardening/lists/brand_impersonation/slack.txt",
@@ -700,12 +700,12 @@
       ],
       "seed_results": [
         {
-          "count": 91,
+          "count": 90,
           "seed_domain": "slack.com",
           "skipped": false
         }
       ],
-      "served_count": 91,
+      "served_count": 90,
       "service_id": "slack"
     },
     {
@@ -920,7 +920,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 78,
+      "count": 77,
       "had_skipped_seed": false,
       "name": "Docker",
       "path": "hardening/lists/brand_impersonation/docker.txt",
@@ -931,12 +931,12 @@
       ],
       "seed_results": [
         {
-          "count": 78,
+          "count": 77,
           "seed_domain": "docker.com",
           "skipped": false
         }
       ],
-      "served_count": 78,
+      "served_count": 77,
       "service_id": "docker"
     },
     {
@@ -1109,7 +1109,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 114,
+      "count": 113,
       "had_skipped_seed": false,
       "name": "eBay",
       "path": "hardening/lists/brand_impersonation/ebay.txt",
@@ -1120,12 +1120,12 @@
       ],
       "seed_results": [
         {
-          "count": 114,
+          "count": 113,
           "seed_domain": "ebay.com",
           "skipped": false
         }
       ],
-      "served_count": 114,
+      "served_count": 113,
       "service_id": "ebay"
     },
     {
