@@ -73,9 +73,12 @@ packer to keep a short delta chain.
 A delta size is **not** a per-build cost, and this table cannot be turned into
 one: the same 26.5 MiB version of `family.txt` reads 9.13 MiB on one day and
 0.00 MiB on the next, because the figure follows the repacker's choice of base,
-not the feed. Per-build cost is measured by re-packing the history at each build —
-see [Revisit triggers](#revisit-triggers) and
-`scripts/pack_triggers.py`.
+not the feed. It also moves with the clone: reusing stored deltas, one commit
+packs to 931.7 MB in a long-lived local clone and 991.4 MB in a fresh one. A
+per-version cost therefore has to be read from a pack the measurement built
+itself — `scripts/pack_triggers.py` builds one with `--no-reuse-delta` and reads
+each version's stored size out of it. See
+[Revisit triggers](#revisit-triggers).
 
 ### The oversized history is early history
 
@@ -155,22 +158,27 @@ Open a follow-up issue (and start the migration below) when any of these holds:
   5 GiB.
 - Any generated file trips the 40 MiB cap, or `family.txt` keeps costing more
   than 5 MiB of pack per daily version for three consecutive runs — where the
-  figure is the mean growth of a **full re-pack** of the history across those
-  three builds, which is what `scripts/pack_triggers.py` prints. Delta sizes from
-  `git verify-pack` cannot answer this: they measure the packer's choice of base,
-  not the build (see [Where the pack actually goes](#where-the-pack-actually-goes)).
+  figure is each version's **stored size in a pack built for the measurement**
+  (`--no-reuse-delta`, one thread), which is what `scripts/pack_triggers.py`
+  prints. Delta sizes from `git verify-pack` on whatever pack the clone happens to
+  hold cannot answer this: they measure the packer's choice of base, not the build
+  (see [Where the pack actually goes](#where-the-pack-actually-goes)).
 
 Both size figures above are computed, not eyeballed: `scripts/pack_triggers.py`
-packs each build of the tracked file, prints the three thresholds beside the
-measured values, and exits non-zero under `--strict` when one trips.
-`tests/test_pack_triggers.py` reads the three numbers back out of this section, so
-the tool cannot compare a threshold this page stopped stating.
+builds that fresh pack once, prints the three thresholds beside the measured
+values, and exits non-zero under `--strict` when one trips. Building it takes
+about six minutes on this history; that is the price of a number that survives
+being re-run on another machine — two independent clones of the same commit
+measured 243.0 MiB and 242.6 MiB, while reuse-on packing of that commit differed
+by 6%. `tests/test_pack_triggers.py` reads the three
+numbers back out of this section, so the tool cannot compare a threshold this page
+stopped stating.
 
 ## How to re-measure
 
-    # the revisit triggers, in one command: pack size, largest file, per-build
-    # growth of the tracked file, and the verdict
-    python3 scripts/pack_triggers.py --commit origin/main --builds 4
+    # the revisit triggers, in one command: fresh pack size, largest file, the
+    # per-version stored cost of the tracked file, and the verdict
+    python3 scripts/pack_triggers.py --commit origin/main --builds 3
 
     # pack and object counts as the clone sees them
     git count-objects -vH
@@ -202,12 +210,12 @@ the tool cannot compare a threshold this page stopped stating.
         print(f"{packed/1048576:7.1f} MiB  {versions[path]:4d} versions  {path}")
     PY
 
-`scripts/pack_triggers.py` reads the repository only: it packs the reachable
-objects of each build to stdout and counts the bytes, so no checkout moves, no ref
-is created and nothing is pruned. It needs the full history (a shallow clone has
-nothing to compare), and it takes about a minute on this repository. The
-`count-objects` and `verify-pack` numbers still depend on the clone's own repack
-history, so compare them only against another full clone.
+`scripts/pack_triggers.py` reads the repository only: it writes its pack into a
+temporary directory, so no checkout moves, no ref is created and nothing in the
+repository is pruned. It needs the full history (a shallow clone cannot pack it),
+and it takes about six minutes on this repository. Its figures describe the
+commit; the `count-objects` and `verify-pack` numbers describe the clone, so
+compare those only against another full clone.
 
 ## Migration path
 
@@ -227,8 +235,9 @@ it happens:
 ## See also
 
 - `.github/workflows/update.yml` — the scheduled publisher that commits the feeds.
-- `scripts/pack_triggers.py` — measures the revisit triggers above (pack size,
-  largest tracked file, per-build growth of `family.txt`) and prints the verdict.
+- `scripts/pack_triggers.py` — measures the revisit triggers above (fresh pack
+  size, largest tracked file, per-version pack cost of `family.txt`) and prints the
+  verdict.
 - `tests/test_repo_size_policy.py` — the caps above, enforced on every PR.
 - `tests/test_pack_triggers.py` — the trigger figures above, read back out of this
   page and compared with the tool's constants on every PR.

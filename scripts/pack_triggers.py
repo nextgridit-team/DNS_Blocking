@@ -3,56 +3,88 @@
 
 ``PUBLISHING_POLICY.md`` asks, under "Revisit triggers", whether the pack has
 crossed 1.5 GiB and whether a single generated path is "costing more than 5 MiB of
-pack per daily version". The recipe printed beside it answers that with
-``git verify-pack`` per-object sizes, which cannot: verify-pack reports each
-object's *delta* against whichever base the repacker picked, so three consecutive
-daily versions of the same 26.5 MiB file read 9.13 MiB, 0.01 MiB and 0.00 MiB
-(#160). The figure moves with the clone's repack history, not with the feed.
+pack per daily version". Its printed recipe answers the second question with
+``git verify-pack`` on the clone's own ``.git/objects/pack/*.idx``, and that number
+does not describe the build. Two things move it instead of the feeds:
 
-What the trigger asks is how much the repository's pack grows per build. That is
-measurable directly and read-only: pack exactly the objects reachable from a given
-build —
+* ``verify-pack`` reports each object's **delta against whichever base the
+  repacker chose**, so three consecutive versions of the same 26.5 MiB file read
+  9.13 MiB, 0.01 MiB and 0.00 MiB (#160);
+* the pack the clone holds is whatever its repacker decided, and ``pack-objects``
+  **reuses existing deltas** when given a chance, so the same commit packs to
+  931.7 MB in a long-lived local clone, 991.4 MB in a fresh clone and 1094 MiB in
+  a third (measured 2026-12-14) — a spread wide enough to flip the trigger.
 
-    git rev-list --objects <commit> | git pack-objects --stdout --quiet | wc -c
+This script therefore builds the pack it measures, rather than reading whatever
+pack happens to be on disk:
 
-— and difference consecutive builds. The result is a property of the commit, not
-of the local clone, so it is the same number on any machine holding the history:
+    git rev-list --objects <commit> |
+      git -c pack.threads=1 pack-objects --quiet --no-reuse-delta --index-version=2 <dir>/pack
 
-    $ python3 scripts/pack_triggers.py --path services/recommended/family.txt
-    total pack            891.5 MiB   (trigger 1536.0 MiB)
-    largest tracked file   26.6 MiB   services/recommended/family.txt (trigger 40.0 MiB)
-    per-build growth, newest 3 build(s) of services/recommended/family.txt:
-      2026-12-13 22:02  f302450c7d     879.4 MiB
-      2026-12-14 02:53  1e8270667b     887.6 MiB       +8.2 MiB
-      2026-12-14 03:34  2bd78c9ef9     891.5 MiB       +3.9 MiB
-    mean per build           6.1 MiB   (trigger 5.0 MiB)
-    verdict: trigger tripped — mean growth 6.1 MiB/build > 5.0 MiB over 2 build(s)
+``--no-reuse-delta`` recomputes every delta from scratch and ``pack.threads=1``
+removes the thread-count sensitivity, so the pack is a function of the commit
+rather than of the clone's history of repacks. Then:
+
+* the pack's own size is the pack cost of that commit;
+* each version of the tracked file, looked up in that fresh pack, has one stored
+  size — and the mean of the last three is the "MiB of pack per daily version"
+  the policy's trigger names.
+
+Measured on ``origin/main`` at ``cd6d3a43a7``:
+
+    total pack (fresh, delta-recomputed)    243.0 MiB   (trigger 1536.0 MiB)
+    largest tracked file              26.7 MiB   services/recommended/aggressive.txt (trigger 40.0 MiB)
+    per-version pack cost of services/recommended/family.txt (newest 3):
+      2026-12-13 17:02  f302450c7d    0.0 MiB stored
+      2026-12-14 02:53  1e8270667b    0.4 MiB stored
+      2026-12-14 03:34  2bd78c9ef9    0.0 MiB stored
+    mean per version                   0.1 MiB   (trigger 5.0 MiB)
+    verdict: no revisit trigger tripped
     measured at cd6d3a43a7
 
-The repository is only read: no checkout is moved, no ref created, nothing pruned.
+``family.txt`` deltifies almost completely against its neighbours, which is why
+26.5 MiB versions store in tenths of a MiB and why the delta size of one version
+tells you nothing about the cost of the next.
+
+Repacking this history takes about six minutes; that is the price of a number
+that survives being re-run on another machine. Two independent clones of
+``cd6d3a43a7`` measured 243.0 MiB and 242.6 MiB (0.16% apart) with identical
+per-version rows, where reuse-on packing of the same commit differed by 6%.
+``family.txt``'s stored size is still a property of the pack it is read from — the
+figures above come from a pack this tool built, and from no other. The repository
+is only read.
 Thresholds default to the figures the policy states, and
-``tests/test_pack_triggers.py`` reads them back out of the policy text so the tool
-and the page cannot drift apart.
+``tests/test_pack_triggers.py`` reads them back out of the policy text.
 """
 
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 MIB = 1024 * 1024
 
-#: The three figures ``PUBLISHING_POLICY.md`` states as revisit triggers. The test
-#: reads them back out of the policy so a change on either side fails rather than
-#: leaving the tool comparing a threshold nobody published.
 #: The generated path the policy's per-version trigger names.
 TRACKED_PATH = "services/recommended/family.txt"
 
+#: The three figures ``PUBLISHING_POLICY.md`` states as revisit triggers. The test
+#: reads them back out of the policy so a change on either side fails rather than
+#: leaving the tool comparing a threshold nobody published.
 PACK_TRIGGER_MIB = 1.5 * 1024  # 1.5 GiB
-PER_BUILD_TRIGGER_MIB = 5.0
+PER_VERSION_TRIGGER_MIB = 5.0
 FILE_TRIGGER_MIB = 40.0
+
+#: Repo settings for the measured pack. Reusing deltas makes the number a property
+#: of the clone: with reuse on, one commit of this repository packed to 931.7 MB in
+#: a long-lived local clone and 991.4 MB in a fresh one (2026-12-14), because each
+#: clone kept the deltas its own repacker chose. Threads move the figure too, so
+#: both settings are pinned here and asserted by the test suite.
+PACK_CONFIG = ("-c", "pack.threads=1")
+PACK_ARGS = ("--quiet", "--no-reuse-delta", "--index-version=2")
 
 
 class GitError(RuntimeError):
@@ -65,13 +97,14 @@ def git(repo: Path, *args: str) -> str:
     )
     if result.returncode != 0:
         raise GitError(f"git {' '.join(args)} in {repo} failed: {result.stderr.strip()}")
-    return result.stdout
+    return result.stdout or ""
 
 
-def packed_size_bytes(repo: Path, commit: str) -> int:
-    """Bytes of a full pack of everything reachable from ``commit``.
+def write_fresh_pack(repo: Path, commit: str, directory: Path) -> tuple:
+    """Pack everything reachable from ``commit`` into ``directory``.
 
-    Streamed rather than captured: a real repository packs to hundreds of MiB.
+    Returns ``(pack bytes, {blob sha: stored bytes})``. Streamed rather than
+    captured: a real repository packs to hundreds of MiB.
     """
     listing = subprocess.run(
         ["git", "-C", str(repo), "rev-list", "--objects", commit],
@@ -79,27 +112,33 @@ def packed_size_bytes(repo: Path, commit: str) -> int:
     )
     assert listing.stdout is not None
     packer = subprocess.Popen(
-        ["git", "-C", str(repo), "pack-objects", "--stdout", "--quiet"],
+        ["git", "-C", str(repo), *PACK_CONFIG, "pack-objects", *PACK_ARGS,
+         str(directory / "pack")],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     )
-    total = 0
-    stdin, stdout, stderr = packer.stdin, packer.stdout, packer.stderr
-    assert stdin is not None and stdout is not None and stderr is not None
+    assert packer.stdin is not None and packer.stdout is not None
     try:
-        stdin.write(listing.stdout)
-        stdin.close()
-        while True:
-            chunk = stdout.read(1 << 20)
-            if not chunk:
-                break
-            total += len(chunk)
-        error = stderr.read()
+        packer.stdin.write(listing.stdout)
+        packer.stdin.close()
+        name = packer.stdout.read().decode().strip()
+        error = packer.stderr.read() if packer.stderr else b""
         if packer.wait() != 0:
             raise GitError(f"pack-objects failed: {error.decode(errors='replace')}")
     finally:
-        for stream in (stdout, stderr):
-            stream.close()
-    return total
+        for stream in (packer.stdout, packer.stderr):
+            if stream is not None:
+                stream.close()
+    pack = directory / f"pack-{name}.pack"
+    index = directory / f"pack-{name}.idx"
+    if not pack.exists() or not index.exists():
+        raise GitError(f"pack-objects wrote no pack/index in {directory}")
+
+    stored = {}
+    for line in git(repo, "verify-pack", "-v", str(index)).splitlines():
+        fields = line.split()
+        if len(fields) >= 4 and fields[1] == "blob":
+            stored[fields[0]] = int(fields[3])
+    return pack.stat().st_size, stored
 
 
 def largest_tracked_file(repo: Path, commit: str) -> tuple:
@@ -130,19 +169,32 @@ def build_commits(repo: Path, path: str, limit: int, commit: str = "HEAD") -> li
     return sorted(rows, key=lambda row: row[1])
 
 
-def measure(repo: Path, path: str, limit: int, commit: str = "HEAD") -> dict:
-    """Pack size at ``commit``, its largest tracked file, and the last builds' costs."""
+def measure(repo: Path, path: str, limit: int, commit: str = "HEAD",
+            keep: bool = False) -> dict:
+    """Pack ``commit`` afresh and read the trigger's figures out of that pack."""
     head = git(repo, "rev-parse", commit).strip()
-    rows = [
-        (build, epoch, packed_size_bytes(repo, build) / MIB)
-        for build, epoch in build_commits(repo, path, limit, head)
-    ]
-    return {
-        "head": head,
-        "total": packed_size_bytes(repo, head) / MIB,
-        "largest": largest_tracked_file(repo, head),
-        "builds": rows,
-    }
+    directory = Path(tempfile.mkdtemp(prefix="pack-triggers-"))
+    try:
+        total, stored = write_fresh_pack(repo, head, directory)
+        if keep:
+            print(f"pack kept in {directory}", file=sys.stderr)
+        versions = []
+        for build, epoch in build_commits(repo, path, limit, head):
+            try:
+                blob = git(repo, "rev-parse", f"{build}:{path}").strip()
+            except GitError:
+                continue  # the path was removed in this build
+            if blob in stored:
+                versions.append((build, epoch, stored[blob]))
+        return {
+            "head": head,
+            "total": total,
+            "largest": largest_tracked_file(repo, head),
+            "versions": versions,
+        }
+    finally:
+        if not keep:
+            shutil.rmtree(directory, ignore_errors=True)
 
 
 def commit_stamp(repo: Path, commit: str) -> str:
@@ -151,45 +203,42 @@ def commit_stamp(repo: Path, commit: str) -> str:
 
 def build_report(args, measured: dict) -> tuple:
     """The report text, and the trigger descriptions that tripped."""
-    total, largest, builds = measured["total"], measured["largest"], measured["builds"]
+    total, largest, versions = (
+        measured["total"], measured["largest"], measured["versions"]
+    )
     lines = [
-        f"total pack            {total:8.1f} MiB   "
+        f"total pack (fresh, delta-recomputed) {total / MIB:8.1f} MiB   "
         f"(trigger {args.pack_trigger_mib:.1f} MiB)",
-        f"largest tracked file  {largest[1] / MIB:8.1f} MiB   "
+        f"largest tracked file          {largest[1] / MIB:8.1f} MiB   "
         f"{largest[0]} (trigger {args.file_trigger_mib:.1f} MiB)",
     ]
-    deltas = []
-    if builds:
-        lines.append(f"per-build growth, newest {len(builds)} build(s) of {args.path}:")
-        previous = None
-        for commit, _epoch, pack in builds:
-            delta = "" if previous is None else f"   {pack - previous:+8.1f} MiB"
-            if previous is not None:
-                deltas.append(pack - previous)
+    if versions:
+        lines.append(f"per-version pack cost of {args.path} (newest {len(versions)}):")
+        for commit, _epoch, size in versions:
             lines.append(
-                f"  {commit_stamp(args.repo, commit)}  {commit[:10]}  {pack:8.1f} MiB{delta}"
+                f"  {commit_stamp(args.repo, commit)}  {commit[:10]}  "
+                f"{size / MIB:5.1f} MiB stored"
             )
-            previous = pack
-        mean = sum(deltas) / len(deltas) if deltas else 0.0
+        mean = sum(size for _c, _e, size in versions) / len(versions) / MIB
         lines.append(
-            f"mean per build        {mean:8.1f} MiB   "
-            f"(trigger {args.per_build_trigger_mib:.1f} MiB)"
+            f"mean per version              {mean:8.1f} MiB   "
+            f"(trigger {args.per_version_trigger_mib:.1f} MiB)"
         )
     else:
         mean = 0.0
-        lines.append(f"per-build growth      (no commits touch {args.path})")
+        lines.append(f"per-version pack cost        (no builds of {args.path} contain it)")
 
     tripped = []
-    if total > args.pack_trigger_mib:
-        tripped.append(f"total pack {total:.1f} MiB > {args.pack_trigger_mib:.1f} MiB")
+    if total / MIB > args.pack_trigger_mib:
+        tripped.append(f"fresh pack {total / MIB:.1f} MiB > {args.pack_trigger_mib:.1f} MiB")
     if largest[1] / MIB > args.file_trigger_mib:
         tripped.append(
             f"{largest[0]} is {largest[1] / MIB:.1f} MiB > {args.file_trigger_mib:.1f} MiB"
         )
-    if deltas and mean > args.per_build_trigger_mib:
+    if len(versions) >= 3 and mean > args.per_version_trigger_mib:
         tripped.append(
-            f"mean growth {mean:.1f} MiB/build > {args.per_build_trigger_mib:.1f} MiB "
-            f"over {len(deltas)} build(s)"
+            f"mean {mean:.1f} MiB/version > {args.per_version_trigger_mib:.1f} MiB "
+            f"over {len(versions)} builds"
         )
     verdict = (
         ("trigger tripped — " + "; ".join(tripped)) if tripped
@@ -207,15 +256,18 @@ def main(argv=None) -> int:
                         help="commit to measure (name origin/main to measure the "
                              "published tree whatever the local checkouts point at)")
     parser.add_argument("--path", default=TRACKED_PATH,
-                        help="generated path whose per-build cost the policy tracks")
+                        help="generated path whose per-version cost the policy tracks")
     parser.add_argument("--builds", type=int, default=3,
-                        help="how many recent builds of --path to pack")
+                        help="how many recent builds of --path to report (the policy's "
+                             "trigger needs three)")
     parser.add_argument("--pack-trigger-mib", type=float, default=PACK_TRIGGER_MIB)
-    parser.add_argument("--per-build-trigger-mib", type=float,
-                        default=PER_BUILD_TRIGGER_MIB)
+    parser.add_argument("--per-version-trigger-mib", type=float,
+                        default=PER_VERSION_TRIGGER_MIB)
     parser.add_argument("--file-trigger-mib", type=float, default=FILE_TRIGGER_MIB)
     parser.add_argument("--strict", action="store_true",
                         help="exit 1 when a trigger trips")
+    parser.add_argument("--keep-pack", action="store_true",
+                        help="leave the measured pack on disk for inspection")
     args = parser.parse_args(argv)
     args.repo = Path(args.repo).resolve()
 
@@ -224,7 +276,9 @@ def main(argv=None) -> int:
         return 2
 
     try:
-        measured = measure(args.repo, args.path, args.builds, args.commit)
+        measured = measure(
+            args.repo, args.path, args.builds, args.commit, args.keep_pack
+        )
     except (GitError, subprocess.CalledProcessError, OSError) as error:
         print(f"pack_triggers: {error}", file=sys.stderr)
         return 2
