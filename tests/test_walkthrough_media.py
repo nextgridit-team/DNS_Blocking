@@ -236,3 +236,29 @@ def test_the_verify_step_counts_a_subscription_of_either_format(tmp_path):
     assert counts == {"feed.txt": 2, "feed-rpz.txt": 2}, (
         f"the card's verify command does not count both formats: {counts}"
     )
+
+
+def test_the_note_names_the_recorded_update_step_as_pihole_only():
+    """The clip's step 2 ends "then update gravity" — on a card that lists AdGuard.
+
+    Read from the frames: `ffmpeg -i docs/media/walkthrough.mp4 -vf fps=1`, then a
+    5x upscaled crop of the step-2 block shows the same heading on f06 and f10.
+    "Update gravity" is Pi-hole's own term; the diagram was already changed to
+    "refresh the client" for naming three clients, and the recording is the asset
+    the README puts first. The note has to say whose step it is and where the other
+    clients' step lives, or a reader looks for a control their client lacks.
+    """
+    text = readme()
+    start = text.index("- The clip's step 2 heading ends")
+    bullet = text[start : text.index("\n- ", start + 1)]
+    flat = " ".join(bullet.split())
+    assert "then update gravity" in flat, (
+        "the walkthrough note no longer quotes the recorded step-2 heading"
+    )
+    for named in ("AdGuard", "Unbound"):
+        assert named in flat, f"the note bullet does not name {named}, a client the card covers"
+    assert "pihole -g" in flat, "the note does not name the Pi-hole command it means"
+    assert "reload" in flat or "list refresh" in flat, (
+        "the note does not say what the other clients do instead"
+    )
+    assert "Quick Start" in flat, "the note does not point at the written per-client step"

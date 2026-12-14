@@ -52,6 +52,13 @@ use the per-client checks below.
   current line says and how to test it. The on-screen menu paths are a snapshot
   too: the clip says `Settings` → `Blocklists`, which Pi-hole renamed to
   `Settings` → `Lists` in v6. The written steps below use the current labels.
+- The clip's step 2 heading ends "then update gravity", which is Pi-hole's own
+  step; the same card lists AdGuard Home, and [Start Here](#start-here) sends
+  Unbound to an RPZ zone. Neither has a gravity step — Quick Start step 3 below
+  gives each client its own: Pi-hole `Tools` → `Update Gravity` (or `pihole -g`),
+  AdGuard Home's list refresh, Unbound's reload. The recording names the Pi-hole
+  one because it was made against Pi-hole; take the update step from the written
+  instructions for your client.
 - Diagram: [`docs/media/subscription-flow.svg`](docs/media/subscription-flow.svg)
   — scalable, with a `<title>`/`<desc>` summary for screen readers and a written
   text alternative in [Subscription Flow](#subscription-flow).
