@@ -333,16 +333,16 @@
       "outputs": {
         "proxy": {
           "path": "tunneling/proxy",
-          "files": 3422
+          "files": 3417
         },
         "vpn": {
           "path": "tunneling/vpn",
-          "files": 3767
+          "files": 3557
         }
       },
       "totals": {
         "domains": null,
-        "files": 7189
+        "files": 6974
       }
     }
   },

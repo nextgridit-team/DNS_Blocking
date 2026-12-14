@@ -59,12 +59,27 @@ def domain_matches_keywords(domain: str, keywords: list[str]) -> bool:
         return False
     return True
 
+def domain_lines(text: str) -> list[str]:
+    """The domains in a published list body: no blanks, no `#` comment lines.
+
+    The upstream lists carry category and timestamp headers (`# Type: proxy_list`,
+    `# Updated 2026-12-14T00:21:36Z`). Treating a header as a domain made
+    `get_provider()` mint a provider out of it (`typeproxylist`) and advertised a
+    header-only file as a list of one entry, so the header is dropped here, at the
+    only boundary where upstream text enters the generator.
+    """
+    return [
+        line.strip()
+        for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+
 def fetch_list(url: str) -> list[str]:
-    """Download a simple text list"""
+    """Download a simple text list and return only the domains it carries."""
     print(f"Fetching: {url}")
     resp = requests.get(url, timeout=60)
     resp.raise_for_status()
-    return [line.strip() for line in resp.text.splitlines() if line.strip()]
+    return domain_lines(resp.text)
 
 def parse_umbrella_csv(csv_text: str) -> tuple[set[str], set[str]]:
     """Split Umbrella top-domain rows into (proxy-like, vpn-like) domains."""
@@ -102,16 +117,39 @@ def atomic_write_text(path: Path, content: str) -> None:
 
 
 def write_per_provider(domains: set[str], prefix: str, output_dir: Path) -> None:
-    """Write per-provider lists to the specified directory"""
+    """Write per-provider lists to the specified directory.
+
+    A provider that is no longer produced leaves its old file behind. Removing every
+    such file would be a policy change with a subscriber-visible blast radius (over
+    5,000 published lists disappear at once), so only the files that carry no domain at
+    all are removed here: those are upstream headers that used to be parsed as domains
+    (`# Type: proxy_list` → `proxy_typeproxylist`) plus the dated snapshots that
+    accumulated from them. A list that still holds domains is left for its owner to
+    retire; see the follow-up issue.
+    """
     providers = {}
     for domain in domains:
         provider = get_provider(domain)
         providers.setdefault(provider, set()).add(domain)
 
+    written = set()
     for provider, items in providers.items():
         filename = output_dir / f"{prefix}_{provider}.txt"
         atomic_write_text(filename, "".join(f"{d}\n" for d in sorted(items)))
+        written.add(filename.name)
         print(f"Wrote {len(items):>4} domains to {filename.relative_to(TUNNELING_DIR)}")
+
+    stale = sorted(
+        p
+        for p in output_dir.glob(f"{prefix}_*.txt")
+        if p.name not in written and not domain_lines(p.read_text(encoding="utf-8"))
+    )
+    for path in stale:
+        path.unlink()
+    if stale:
+        names = ", ".join(p.name for p in stale[:5])
+        more = "" if len(stale) <= 5 else f", … (+{len(stale) - 5} more)"
+        print(f"Removed {len(stale)} header-only {prefix} list(s): {names}{more}")
 
 def write_aggregated(path: Path, domains: set[str]) -> None:
     """Write one sorted aggregate list."""
@@ -127,7 +165,7 @@ def build_readme_section(timestamp: str) -> str:
     table_rows = []
     for f in sorted(TUNNELING_DIR.glob("*.txt")):
         name = f.stem
-        entry_count = sum(1 for _ in open(f, encoding="utf-8"))
+        entry_count = len(domain_lines(f.read_text(encoding="utf-8")))
         raw_url = f"https://raw.githubusercontent.com/{repo}/main/{TUNNELING_DIR}/{f.name}"
         table_rows.append(
             f"| {name} | {entry_count} | [{f.name}]({f.name}) | [Raw]({raw_url}) |"
@@ -137,7 +175,7 @@ def build_readme_section(timestamp: str) -> str:
     for subdir in [PROXY_DIR, VPN_DIR]:
         for f in sorted(subdir.glob("*.txt")):
             name = f.stem
-            entry_count = sum(1 for _ in open(f, encoding="utf-8"))
+            entry_count = len(domain_lines(f.read_text(encoding="utf-8")))
             rel_path = f.relative_to(TUNNELING_DIR)
             raw_url = f"https://raw.githubusercontent.com/{repo}/main/{TUNNELING_DIR}/{rel_path}"
             table_rows.append(
