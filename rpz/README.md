@@ -1,6 +1,6 @@
 # RPZ Security Policies
 
-**Generated:** 2026-12-13 21:23:29 UTC
+**Generated:** 2026-12-14 02:49:55 UTC
 
 **Audience:** Advanced / Unbound RPZ
 
@@ -26,7 +26,7 @@ Use these starter bundles if you want a fast, opinionated default instead of pic
 
 | Bundle | Best For | Entries | Includes | File | Raw URL |
 |--------|----------|---------|----------|------|---------|
-| **Security RPZ** | Unbound and RPZ-capable resolvers | 709,447 | Badware Hosters, Dynamic DNS, Malware & Threats, Phishing & Scam Sites, Scam & Fraud | [security.rpz](recommended/security.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/recommended/security.rpz) |
+| **Security RPZ** | Unbound and RPZ-capable resolvers | 709,471 | Badware Hosters, Dynamic DNS, Malware & Threats, Phishing & Scam Sites, Scam & Fraud | [security.rpz](recommended/security.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/recommended/security.rpz) |
 
 ## Why Trust This Layer
 
@@ -44,8 +44,8 @@ RPZ category bundles for exact-host security blocking.
 | [🗄️ Badware Hosters](#badware-hosters) | 1,335 | 1 | [badware_hoster.rpz](categories/badware_hoster.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/categories/badware_hoster.rpz) |
 | [🌐 Dynamic DNS](#dynamic-dns) | 1,421 | 1 | [dynamic_dns.rpz](categories/dynamic_dns.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/categories/dynamic_dns.rpz) |
 | [🦠 Malware & Threats](#malware--threats) | 1,904 | 1 | [malware.rpz](categories/malware.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/categories/malware.rpz) |
-| [🎣 Phishing & Scam Sites](#phishing--scam-sites) | 401,796 | 3 | [phishing.rpz](categories/phishing.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/categories/phishing.rpz) |
-| [💸 Scam & Fraud](#scam--fraud) | 303,241 | 3 | [scam.rpz](categories/scam.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/categories/scam.rpz) |
+| [🎣 Phishing & Scam Sites](#phishing--scam-sites) | 401,821 | 3 | [phishing.rpz](categories/phishing.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/categories/phishing.rpz) |
+| [💸 Scam & Fraud](#scam--fraud) | 303,240 | 3 | [scam.rpz](categories/scam.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/categories/scam.rpz) |
 
 ## Individual Sources
 
@@ -73,8 +73,8 @@ Per-source RPZ files are available if you want to map individual feeds into sepa
 
 | Source | Entries | File | Raw URL |
 |--------|---------|------|---------|
-| OpenPhish | 258 | [openphish.rpz](lists/phishing/openphish.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/phishing/openphish.rpz) |
-| PhishTank | 15,438 | [phishtank.rpz](lists/phishing/phishtank.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/phishing/phishtank.rpz) |
+| OpenPhish | 269 | [openphish.rpz](lists/phishing/openphish.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/phishing/openphish.rpz) |
+| PhishTank | 15,440 | [phishtank.rpz](lists/phishing/phishtank.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/phishing/phishtank.rpz) |
 | Phishing Army | 387,043 | [phishing_army.rpz](lists/phishing/phishing_army.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/phishing/phishing_army.rpz) |
 
 ### Scam & Fraud
@@ -83,7 +83,7 @@ Per-source RPZ files are available if you want to map individual feeds into sepa
 |--------|---------|------|---------|
 | Block List Project Fraud | 285,022 | [blp_fraud.rpz](lists/scam/blp_fraud.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/scam/blp_fraud.rpz) |
 | Block List Project Scam | 8,527 | [blp_scam.rpz](lists/scam/blp_scam.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/scam/blp_scam.rpz) |
-| HaGeZi Fake | 9,936 | [hagezi_fake.rpz](lists/scam/hagezi_fake.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/scam/hagezi_fake.rpz) |
+| HaGeZi Fake | 9,935 | [hagezi_fake.rpz](lists/scam/hagezi_fake.rpz) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/lists/scam/hagezi_fake.rpz) |
 
 ## Usage
 

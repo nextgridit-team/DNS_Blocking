@@ -1,9 +1,9 @@
 # HaGeZi URL Shortener
 # Category: url_shortener
-# Generated: 2026-12-13 21:23:29 UTC
+# Generated: 2026-12-14 02:49:55 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/urlshortener-onlydomains.txt
-# Original domains (before deduplication): 9403
+# Original domains (before deduplication): 9405
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -3054,6 +3054,7 @@
 0.0.0.0 ha4l.com
 0.0.0.0 haa.su
 0.0.0.0 hab.cx
+0.0.0.0 hadej.co
 0.0.0.0 hadshq.com
 0.0.0.0 hala.li
 0.0.0.0 halloit.eu
@@ -9226,6 +9227,7 @@
 0.0.0.0 yrkus.com
 0.0.0.0 ysear.ch
 0.0.0.0 yt.cool
+0.0.0.0 yt.vu
 0.0.0.0 yts.nu
 0.0.0.0 ytube.io
 0.0.0.0 ytubl.ink

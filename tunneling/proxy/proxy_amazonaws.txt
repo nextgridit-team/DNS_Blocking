@@ -1,4 +1,3 @@
-alb-onemap-haproxy-1697331389.ap-northeast-1.elb.amazonaws.com
 analytics-proxy-production-72829403.us-west-2.elb.amazonaws.com
 apiproxy-api-fast-vpc0-nlb-103017a815808492.elb.us-west-2.amazonaws.com
 apiproxy-api-fast-vpc0-nlb-41a65773b29b9841.elb.us-east-2.amazonaws.com
@@ -29,7 +28,6 @@ apiproxy-ftl-http-nlb-38738ca310a7b66b.elb.us-west-2.amazonaws.com
 apiproxy-ftl-http-nlb-9ca76ece395fe934.elb.us-east-1.amazonaws.com
 apiproxy-ftl-http-nlb-cc971c97dfc340e4.elb.eu-west-1.amazonaws.com
 apiproxy-helpcenter-nlb-8f45ed8b6aa9cee1.elb.us-east-1.amazonaws.com
-apiproxy-island-prod-nlb-d0597974a2822a9e.elb.us-east-1.amazonaws.com
 apiproxy-log-nlb-0dbe90394fe752bf.elb.us-west-2.amazonaws.com
 apiproxy-log-nlb-1f304af4d3ac01a4.elb.us-east-2.amazonaws.com
 apiproxy-log-nlb-72c5f7ae51b322e8.elb.us-east-1.amazonaws.com
@@ -92,6 +90,7 @@ apiproxy-prod-nlb-s1-8de05bbdc1a4b0b7.elb.eu-west-1.amazonaws.com
 apiproxy-prod-nlb-s1-d483e7998f43a4d2.elb.us-east-2.amazonaws.com
 apiproxy-sharkboot-nlb-05358f81db76a2e0.elb.us-west-2.amazonaws.com
 apiproxy-sharkboot-nlb-5934ca3ad1ed9264.elb.us-east-1.amazonaws.com
+apiproxy-sharkboot-nlb-798aac1ddb905ab9.elb.eu-west-1.amazonaws.com
 apiproxy-sharkboot-nlb-858cf48f255baf62.elb.us-east-2.amazonaws.com
 apiproxy-website-nlb-prod-1-5675d5ecda6efdd8.elb.eu-west-1.amazonaws.com
 apiproxy-website-nlb-prod-1-5a4080be4d9bee00.elb.us-east-1.amazonaws.com
@@ -109,7 +108,6 @@ apiproxy-website-nlb-staging-64dad1d1ae1b8502.elb.us-west-2.amazonaws.com
 blog-rt-proxy-prd-9be7b76b0fb012b7.elb.us-west-2.amazonaws.com
 brave-production-proxy-238320562.us-west-2.elb.amazonaws.com
 brazil-proxy-6dd3fa02e902f93c.elb.sa-east-1.amazonaws.com
-cf-proxy-cf-ca10-blue-0a9ca5600059de2d.elb.ca-central-1.amazonaws.com
 cf-proxy-cf-eu10-004-blue-e4d250dbe63ce81b.elb.eu-central-1.amazonaws.com
 cf-proxy-cf-eu10-005-blue-f87047f2423f3807.elb.eu-central-1.amazonaws.com
 cf-proxy-hcp-live-eu10-blue-6246c0d093c7b379.elb.eu-central-1.amazonaws.com
@@ -122,6 +120,10 @@ collector-proxy-alb-219327045.eu-west-2.elb.amazonaws.com
 collector-proxy-alb-744229001.ap-southeast-2.elb.amazonaws.com
 connect-prod-rev-proxy-1939600382.us-east-1.elb.amazonaws.com
 consproxy-usw2-prod-alb-655411174.us-west-2.elb.amazonaws.com
+cortex-reuterspictures-prod-proxies.s3.dualstack.us-east-1.amazonaws.com
+cortex-reuterspictures-prod-proxies.s3.us-east-1.amazonaws.com
+cortex-universityofcalgary-prod-proxies.s3.ca-central-1.amazonaws.com
+cortex-universityofcalgary-prod-proxies.s3.dualstack.ca-central-1.amazonaws.com
 ct-phoenix-proxy-it-prod-v6-44d1f2230a55cb76.elb.eu-west-3.amazonaws.com
 ecr-haproxy-prod-network-lb-1866656a79c6f789.elb.us-east-1.amazonaws.com
 ecr-haproxy-prod-network-lb-644baca4840ef47f.elb.ap-northeast-1.amazonaws.com
@@ -135,7 +137,6 @@ external-usw1-kproxy-1-1404359753.us-west-1.elb.amazonaws.com
 fipsproxy-usw2-prod-nlb-442bf2da15bf2e5a.elb.us-west-2.amazonaws.com
 frp-prod-proxy-nlb-da3e8610d1790f30.elb.us-east-1.amazonaws.com
 gbproxy-lb-666270904.us-west-2.elb.amazonaws.com
-ghost-mcp-proxy-bp8hit8vqa.gateway.bedrock-agentcore.us-west-2.amazonaws.com
 haproxy-prod-link-nlb-9484743b55d7f6b1.elb.us-east-1.amazonaws.com
 haproxywildnlb-2e3f6bff22e84a79.elb.us-west-2.amazonaws.com
 ingress-sticky-haproxy-mt1-912d8b7308f82d6c.elb.us-east-1.amazonaws.com

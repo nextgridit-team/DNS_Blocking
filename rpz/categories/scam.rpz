@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-13 21:23:29 UTC
+; Generated: 2026-12-14 02:49:55 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 303241
+; Original domains (before deduplication): 303240
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797197057 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797216709 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -71521,7 +71521,6 @@ heatingrelax.icu CNAME .
 heatlyhot.com CNAME .
 heato.info CNAME .
 heatprofit.com CNAME .
-heatsy-hamburg.de CNAME .
 heavenlyorgans.com CNAME .
 heavenonearthminipuppies.com CNAME .
 heavenshirt.com CNAME .
@@ -72769,7 +72768,6 @@ hiranovainsaat.com CNAME .
 hirdchyngnn.bid CNAME .
 hire-fire.stream CNAME .
 hire-pro-de.click CNAME .
-hirecker.com CNAME .
 hireessaywriter.org CNAME .
 hirelivechatsupportexperts.wordpress.com CNAME .
 hiremicrosoftexpert.com CNAME .
@@ -79955,7 +79953,6 @@ invest-system.ws CNAME .
 invest-tracing.com CNAME .
 invest.garant.exchange CNAME .
 invest.livaxxen.org CNAME .
-invest.luxtious.net CNAME .
 invest15.ru CNAME .
 invest3ai.live CNAME .
 investai-app.live CNAME .
@@ -95602,6 +95599,7 @@ marliter.stream CNAME .
 marlowbend.eu CNAME .
 marly-amsterdam.nl CNAME .
 marmosethaven.com CNAME .
+marmot-deutschland.de CNAME .
 marnevance-ai-fr.com CNAME .
 marnevance-fr.live CNAME .
 maroon-sheilah-32.tiiny.site CNAME .
@@ -107496,6 +107494,7 @@ notencouraging.tk CNAME .
 notenoughmy.tk CNAME .
 notenwelt24.com CNAME .
 noteofsadness.tk CNAME .
+notepadplus.org CNAME .
 noteproductionlab.com CNAME .
 notermoyen.tk CNAME .
 notesglow.host CNAME .
@@ -112027,6 +112026,8 @@ orbitio.pro CNAME .
 orbitra.top CNAME .
 orbtmint.info CNAME .
 orbydeck.site CNAME .
+orca.in.net CNAME .
+orcaslicer.in.net CNAME .
 orcasproperties.com CNAME .
 orchardcoins.com CNAME .
 orchardplain.eu CNAME .
@@ -132421,7 +132422,6 @@ schonique.com CNAME .
 schoollt.cn CNAME .
 schoorimpi.cyou CNAME .
 schraderbilliger.com CNAME .
-schrank-shop.com CNAME .
 schraubenhub.de CNAME .
 schrebergarten-finden.de CNAME .
 schreibwarenbecker.de CNAME .
@@ -132567,7 +132567,6 @@ screen-error.info CNAME .
 screen-help-alrt.info CNAME .
 screen-netwrk-alert.info CNAME .
 screenacy.co CNAME .
-screenfreedays.com CNAME .
 screenname-aol-com.world CNAME .
 screenname-aol-com0.world CNAME .
 screenname-aol-com1.world CNAME .
@@ -154665,7 +154664,6 @@ thermitesix.pw CNAME .
 thermitone.pw CNAME .
 thermohands.de CNAME .
 thermomix.world CNAME .
-thermoscup-shop.com CNAME .
 thermostwo.pw CNAME .
 thermotrix.de CNAME .
 thermradio.cyou CNAME .
@@ -156466,6 +156464,7 @@ toni-greif.de CNAME .
 tonic.dnsd.info CNAME .
 tonicbay.com CNAME .
 tonies-de.com CNAME .
+toniesrabattde.com CNAME .
 toniesshop-de.com CNAME .
 toniesspielzeug.com CNAME .
 toniesweb.com CNAME .
@@ -157330,7 +157329,6 @@ tradeaibot.live CNAME .
 tradeaibot10.live CNAME .
 tradeaisystem.live CNAME .
 tradealertservice.com CNAME .
-tradealles.com CNAME .
 tradearmanielitesystem.com CNAME .
 tradeavapro.com CNAME .
 tradebillionaires.com CNAME .
@@ -163377,6 +163375,7 @@ vepcsswlpolz.com CNAME .
 veplasyorin.info CNAME .
 vera-mode.com CNAME .
 veraai-app.com CNAME .
+veracrypt.app CNAME .
 veractvactbca.site CNAME .
 veralo.de CNAME .
 veramodehaus.de CNAME .

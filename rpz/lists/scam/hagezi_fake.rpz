@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-13 21:23:29 UTC
+; Generated: 2026-12-14 02:49:55 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9936
+; Original domains (before deduplication): 9935
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797197052 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797216704 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -3962,7 +3962,6 @@ heatexchangesauna.com CNAME .
 heathwyn.com CNAME .
 heatingcontainers.com CNAME .
 heatingonsale.com CNAME .
-heatsy-hamburg.de CNAME .
 hebero.de CNAME .
 hechtkloth-brennholz.com CNAME .
 heckmeist.shop CNAME .
@@ -4160,7 +4159,6 @@ hinato-tech.de CNAME .
 hindpharma.org CNAME .
 hintergrunds.com CNAME .
 hire-pro-de.click CNAME .
-hirecker.com CNAME .
 hitenergysolar.online CNAME .
 hitzehaus.com CNAME .
 hixberger-zeltlager.de CNAME .
@@ -4530,7 +4528,6 @@ intimewatches.de CNAME .
 intimissimiat.at CNAME .
 intothelightsolar.com CNAME .
 invest.livaxxen.org CNAME .
-invest.luxtious.net CNAME .
 investbook.fr CNAME .
 investcapitalmarkets.com CNAME .
 investcapitalworld.co CNAME .
@@ -5689,6 +5686,7 @@ marktpro.de CNAME .
 marktsmart.de CNAME .
 markvexo-ai.com CNAME .
 marly-amsterdam.nl CNAME .
+marmot-deutschland.de CNAME .
 martin-luther-kindergarten-arnsberg.de CNAME .
 marvelcasino-online.de CNAME .
 marveliona.com CNAME .
@@ -6437,6 +6435,7 @@ norwaynewstoday.com CNAME .
 norxonline.biz CNAME .
 notebooknetzteileshop.de CNAME .
 notenwelt24.com CNAME .
+notepadplus.org CNAME .
 nouwd.com CNAME .
 nova-finance.net CNAME .
 novafin.org CNAME .
@@ -6707,6 +6706,8 @@ optionsxo.com CNAME .
 orbi-mount.com CNAME .
 orbisolyx.com CNAME .
 orbitdealsflowtoday.online CNAME .
+orca.in.net CNAME .
+orcaslicer.in.net CNAME .
 orchidblazebeauty.com CNAME .
 orchidnailpooler.com CNAME .
 ordercarecenter.shop CNAME .
@@ -7807,7 +7808,6 @@ schoeppe-heizoel.de CNAME .
 schoneswetter.de CNAME .
 schonique.com CNAME .
 schraderbilliger.com CNAME .
-schrank-shop.com CNAME .
 schraubenhub.de CNAME .
 schrebergarten-finden.de CNAME .
 schreibwarenbecker.de CNAME .
@@ -7836,7 +7836,6 @@ scotlandnewstoday.com CNAME .
 scoutandspark.shop CNAME .
 scpieurope.com CNAME .
 screenacy.co CNAME .
-screenfreedays.com CNAME .
 screenwithenvy.de CNAME .
 se-sthqntm-64.com CNAME .
 se-vignette-france.com CNAME .
@@ -8753,7 +8752,6 @@ theratouch.shop CNAME .
 thermentausch-gwhs.at CNAME .
 thermohands.de CNAME .
 thermomix.world CNAME .
-thermoscup-shop.com CNAME .
 thermotrix.de CNAME .
 therushlightstore.com CNAME .
 thesissystore.com CNAME .
@@ -8863,6 +8861,7 @@ tondratex.com CNAME .
 tonedo.de CNAME .
 toni-greif.de CNAME .
 tonies-de.com CNAME .
+toniesrabattde.com CNAME .
 toniesshop-de.com CNAME .
 toniesspielzeug.com CNAME .
 tonmann.net CNAME .
@@ -8950,7 +8949,6 @@ trade-shop.online CNAME .
 trade-x.net CNAME .
 trade.republicgestion.cc CNAME .
 trade.republicgestion.com CNAME .
-tradealles.com CNAME .
 tradeavapro.com CNAME .
 tradecapexapp.com CNAME .
 tradecapital.net CNAME .
@@ -9274,6 +9272,7 @@ venuefashion.com CNAME .
 veok.de CNAME .
 veosbikes.de CNAME .
 vera-mode.com CNAME .
+veracrypt.app CNAME .
 veralo.de CNAME .
 veramodehaus.de CNAME .
 verbraucherfokus-test.de CNAME .

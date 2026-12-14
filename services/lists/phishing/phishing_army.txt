@@ -1,6 +1,6 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-13 21:23:29 UTC
+# Generated: 2026-12-14 02:49:55 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
 # Original domains (before deduplication): 387045
@@ -46039,7 +46039,6 @@
 0.0.0.0 asddjasdfaskfl.blogspot.com
 0.0.0.0 asdegypt.com
 0.0.0.0 asderyr.com.cn
-0.0.0.0 asdet.ntdll.top
 0.0.0.0 asdewq1.wpenginepowered.com
 0.0.0.0 asdf--hagane1.repl.co
 0.0.0.0 asdf-amfcu.web.app
@@ -88047,7 +88046,6 @@
 0.0.0.0 client-verify-now-your-id2.vercel.app
 0.0.0.0 client-verifyaccount-help-contact.vercel.app
 0.0.0.0 client-webhook-dot-qp-keybank-rrva-2020-04.uc.r.appspot.com
-0.0.0.0 client-wetransfer-login.ntdll.top
 0.0.0.0 client.jp
 0.0.0.0 client09temporary.ddnsking.com
 0.0.0.0 client9481.pl
@@ -130945,7 +130943,6 @@
 0.0.0.0 freexgroup43.duckdns.org
 0.0.0.0 freexjoin47.duckdns.org
 0.0.0.0 freexnxx1.ownip.net
-0.0.0.0 freexnxx4.ntdll.top
 0.0.0.0 freexsuit.in
 0.0.0.0 freexsuit.xyz
 0.0.0.0 freextesla.com
@@ -201060,7 +201057,6 @@
 0.0.0.0 midasbuyeurope.com
 0.0.0.0 midasbuyeventsmt.soundcast.me
 0.0.0.0 midasbuyeventsnow.com
-0.0.0.0 midasbuyevetns.ntdll.top
 0.0.0.0 midasbuyexchange.my.id
 0.0.0.0 midasbuyexchanger.com
 0.0.0.0 midasbuygameshop.com
@@ -204020,7 +204016,6 @@
 0.0.0.0 mobrandsglobal.com
 0.0.0.0 mobremerbrese.firebaseapp.com
 0.0.0.0 mobretu12.ca
-0.0.0.0 mobsaidsercc.ntdll.top
 0.0.0.0 mobsbots-f58.pages.dev
 0.0.0.0 mobswatch.top
 0.0.0.0 mobup.tech
@@ -218059,6 +218054,7 @@
 0.0.0.0 ntd1-add.pages.dev
 0.0.0.0 ntdex.cn
 0.0.0.0 ntdfaff60485ab.com
+0.0.0.0 ntdll.top
 0.0.0.0 ntdqzgmokewozkyn-dot-millinium.ey.r.appspot.com
 0.0.0.0 ntek.online
 0.0.0.0 ntekonqmbmyxzekx-dot-millinium.ey.r.appspot.com

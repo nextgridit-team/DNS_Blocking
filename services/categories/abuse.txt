@@ -1,5 +1,5 @@
 # Abuse Blocklist
-# Generated: 2026-12-13 21:23:29 UTC
+# Generated: 2026-12-14 02:49:55 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Original domains (before deduplication): 434661
 
@@ -28612,7 +28612,6 @@
 0.0.0.0 bedhome.com
 0.0.0.0 bedioger.com
 0.0.0.0 bedkg2swgxmg5drz.trade
-0.0.0.0 bedmal.ntdll.top
 0.0.0.0 bednbreakfasthotel.com
 0.0.0.0 bedorm.com
 0.0.0.0 bedous.cf
@@ -153075,6 +153074,7 @@
 0.0.0.0 ntcetc.cn
 0.0.0.0 ntcor.com
 0.0.0.0 ntdjj.cn
+0.0.0.0 ntdll.top
 0.0.0.0 ntdns.cn
 0.0.0.0 ntduattgboduk.com
 0.0.0.0 ntdzkj.com
