@@ -45,28 +45,40 @@ So the pack is 2.9x the size of the tree it renders, over 942 commits of which
 
 ### Where the pack actually goes
 
-`git verify-pack` sizes attributed back to paths, top ten:
+`git verify-pack` sizes attributed back to paths, top ten. The numbers are the
+sizes `verify-pack` reports for each blob — i.e. the blob's delta against whatever
+base the repacker chose, not what the path costs when packed on its own — so the
+table says *where the bytes in the current pack sit*, and nothing about per-build
+cost:
 
-| Path | Pack | Blob versions | Cost per daily version |
-|------|------|---------------|------------------------|
-| `services/recommended/family.txt` | 206.6 MiB | 77 | 2.68 MiB |
-| `services/categories/phishing.txt` | 116.6 MiB | 201 | 0.58 MiB |
-| `security/categories/phishing.txt` | 106.2 MiB | 86 | 1.24 MiB |
-| `services/lists/phishing/phishing_army.txt` | 59.8 MiB | 172 | 0.35 MiB |
-| `services/recommended/aggressive.txt` | 21.0 MiB | 77 | 0.27 MiB |
-| `services/lists/abuse/blp_abuse.txt` | 19.0 MiB | 79 | 0.24 MiB |
-| `services/recommended/home_safe.txt` | 18.5 MiB | 77 | 0.24 MiB |
-| `services/lists/phishing_army.txt` | 18.5 MiB | 30 | 0.62 MiB |
-| `rpz/recommended/security.rpz` | 18.0 MiB | 77 | 0.23 MiB |
-| `security/recommended/security.txt` | 18.0 MiB | 77 | 0.23 MiB |
+| Path | Pack bytes reported | Blob versions |
+|------|---------------------|---------------|
+| `services/recommended/family.txt` | 206.6 MiB | 77 |
+| `services/categories/phishing.txt` | 116.6 MiB | 201 |
+| `security/categories/phishing.txt` | 106.2 MiB | 86 |
+| `services/lists/phishing/phishing_army.txt` | 59.8 MiB | 172 |
+| `services/recommended/aggressive.txt` | 21.0 MiB | 77 |
+| `services/lists/abuse/blp_abuse.txt` | 19.0 MiB | 79 |
+| `services/recommended/home_safe.txt` | 18.5 MiB | 77 |
+| `services/lists/phishing_army.txt` | 18.5 MiB | 30 |
+| `rpz/recommended/security.rpz` | 18.0 MiB | 77 |
+| `security/recommended/security.txt` | 18.0 MiB | 77 |
 
 Delta compression is doing its job: a daily commit changes well under 1% of any
 file (between the last two scheduled runs `home_safe.txt` moved 1265/1088 lines
-out of 933611, 0.25%), and a version of a well-behaved 24.8 MiB profile costs
-0.24 MiB of pack. `family.txt` is the outlier at 2.68 MiB per version — 25% of
-the whole pack in 77 blobs — because it is a filtered blend whose ordering is
-not stable enough for the packer to keep a short delta chain. That is a delta
-problem worth its own issue; it is not a reason to rewrite history.
+out of 933611, 0.25%). `family.txt` is the outlier — 25% of the whole pack in 77
+blobs — because it is a filtered blend whose ordering is not stable enough for the
+packer to keep a short delta chain.
+
+A delta size is **not** a per-build cost, and this table cannot be turned into
+one: the same 26.5 MiB version of `family.txt` reads 9.13 MiB on one day and
+0.00 MiB on the next, because the figure follows the repacker's choice of base,
+not the feed. It also moves with the clone: reusing stored deltas, one commit
+packs to 931.7 MB in a long-lived local clone and 991.4 MB in a fresh one. A
+per-version cost therefore has to be read from a pack the measurement built
+itself — `scripts/pack_triggers.py` builds one with `--no-reuse-delta` and reads
+each version's stored size out of it. See
+[Revisit triggers](#revisit-triggers).
 
 ### The oversized history is early history
 
@@ -141,15 +153,40 @@ Open a follow-up issue (and start the migration below) when any of these holds:
 
 - `git count-objects -vH` reports `size-pack` above **1.5 GiB** after
   `git gc` on a full clone — roughly double today, i.e. several more months of
-  daily commits.
+  daily commits. "After `git gc` on a full clone" is part of the measurement, not
+  decoration: `size-pack` summarises however many packs the clone holds, and one
+  commit reads 957.9 MiB in a fresh clone, 891.5 MiB in that clone after
+  `git gc`, and 1883.2 MiB in a working tree carrying fifteen packs.
+  `scripts/pack_triggers.py` prints that figure, reports how many packs it covers,
+  and **refuses to compare a multi-pack number against this trigger** rather than
+  reporting a verdict it cannot support.
 - GitHub starts warning about clone size, or reports the repository above
   5 GiB.
 - Any generated file trips the 40 MiB cap, or `family.txt` keeps costing more
-  than 5 MiB of pack per daily version for three consecutive runs.
+  than 5 MiB of pack per daily version for three consecutive runs — where the
+  figure is each version's **stored size in a pack built for the measurement**
+  (`--no-reuse-delta`, one thread), which is what `scripts/pack_triggers.py`
+  prints. Delta sizes from `git verify-pack` on whatever pack the clone happens to
+  hold cannot answer this: they measure the packer's choice of base, not the build
+  (see [Where the pack actually goes](#where-the-pack-actually-goes)).
+
+Both size figures above are computed, not eyeballed: `scripts/pack_triggers.py`
+builds that fresh pack once, prints the three thresholds beside the measured
+values, and exits non-zero under `--strict` when one trips. Building it takes
+about six minutes on this history; that is the price of a number that survives
+being re-run on another machine — two independent clones of the same commit
+measured 243.0 MiB and 242.6 MiB, while reuse-on packing of that commit differed
+by 6%. `tests/test_pack_triggers.py` reads the three
+numbers back out of this section, so the tool cannot compare a threshold this page
+stopped stating.
 
 ## How to re-measure
 
-    # pack and object counts
+    # the revisit triggers, in one command: fresh pack size, largest file, the
+    # per-version stored cost of the tracked file, and the verdict
+    python3 scripts/pack_triggers.py --commit origin/main --builds 3
+
+    # pack and object counts as the clone sees them
     git count-objects -vH
 
     # tracked tree: files and bytes, split into generated vs authored
@@ -157,7 +194,7 @@ Open a follow-up issue (and start the migration below) when any of these holds:
       awk -v OFS='\t' '{ if ($2 ~ /^(services|security|rpz|tunneling|hardening)\//) {g+=$1; gn++} else {c+=$1; cn++} }
         END { printf "generated: %d files %.1f MiB\nauthored:  %d files %.2f MiB\n", gn, g/1048576, cn, c/1048576 }'
 
-    # pack bytes attributed to each path (needs a full clone, not a shallow one)
+    # where the bytes in the current pack sit (delta sizes; not per-build cost)
     git verify-pack -v .git/objects/pack/*.idx | awk '$2=="blob"{print $1, $4}' > /tmp/packblobs.txt
     git rev-list --objects --all > /tmp/sha2path.txt
     python3 - <<'PY'
@@ -179,8 +216,12 @@ Open a follow-up issue (and start the migration below) when any of these holds:
         print(f"{packed/1048576:7.1f} MiB  {versions[path]:4d} versions  {path}")
     PY
 
-Pack numbers differ from a fresh `actions/checkout` (shallow, server-repacked);
-always measure on a full clone.
+`scripts/pack_triggers.py` reads the repository only: it writes its pack into a
+temporary directory, so no checkout moves, no ref is created and nothing in the
+repository is pruned. It needs the full history (a shallow clone cannot pack it),
+and it takes about six minutes on this repository. Its figures describe the
+commit; the `count-objects` and `verify-pack` numbers describe the clone, so
+compare those only against another full clone.
 
 ## Migration path
 
@@ -200,4 +241,9 @@ it happens:
 ## See also
 
 - `.github/workflows/update.yml` — the scheduled publisher that commits the feeds.
+- `scripts/pack_triggers.py` — measures the revisit triggers above (fresh pack
+  size, largest tracked file, per-version pack cost of `family.txt`) and prints the
+  verdict.
 - `tests/test_repo_size_policy.py` — the caps above, enforced on every PR.
+- `tests/test_pack_triggers.py` — the trigger figures above, read back out of this
+  page and compared with the tool's constants on every PR.
