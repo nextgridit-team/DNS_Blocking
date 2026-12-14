@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-14 02:49:55 UTC
+; Generated: 2026-12-14 03:31:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Original domains (before deduplication): 1335
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797216705 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797219167 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .

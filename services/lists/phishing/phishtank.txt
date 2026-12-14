@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-14 02:49:55 UTC
+# Generated: 2026-12-14 03:31:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://data.phishtank.com/data/online-valid.json
-# Original domains (before deduplication): 15440
+# Original domains (before deduplication): 15439
 
 0.0.0.0 00075887.site
 0.0.0.0 001k.pro
@@ -3785,7 +3785,6 @@
 0.0.0.0 eslineskim.firebaseapp.com
 0.0.0.0 esms.vn
 0.0.0.0 espace-assurance.info
-0.0.0.0 espace-essais-prime-video.com
 0.0.0.0 espace-remboursement-sante.com
 0.0.0.0 espacegestion01.com
 0.0.0.0 espacegestion02.com
@@ -5562,7 +5561,6 @@
 0.0.0.0 keystonesupport.pages.dev
 0.0.0.0 kh3a.de
 0.0.0.0 khalidhassan832.github.io
-0.0.0.0 khaltoka.blogspot.com
 0.0.0.0 khanmarine.blob.core.windows.net
 0.0.0.0 khlom41.shop
 0.0.0.0 ki-rechenzentren-investment-fest-teilmehrung.online
@@ -7988,7 +7986,6 @@
 0.0.0.0 pl-637263.click
 0.0.0.0 pl-6435523432.shop
 0.0.0.0 pl-643639l4.cfd
-0.0.0.0 pl-657458.sbs
 0.0.0.0 pl-786hbjfds78afbshj.sbs
 0.0.0.0 pl-80387.click
 0.0.0.0 pl-830293242.shop
@@ -9948,7 +9945,6 @@
 0.0.0.0 rezerwacja785221.click
 0.0.0.0 rezerwacja891673.click
 0.0.0.0 rezerwacja902778.click
-0.0.0.0 rezerwacja93755.click
 0.0.0.0 reztorge.firebaseapp.com
 0.0.0.0 reztorge.web.app
 0.0.0.0 rf.gd
@@ -10933,6 +10929,7 @@
 0.0.0.0 support-creneauoption.com
 0.0.0.0 support-csm.eu.cc
 0.0.0.0 support-htxx-cd.wixstudio.com
+0.0.0.0 support-info-renouvellementcom.com
 0.0.0.0 support-metabusiness-centers.pages.dev
 0.0.0.0 support-myaccountaccess.com
 0.0.0.0 support-netflix-konto.com
@@ -12237,6 +12234,7 @@
 0.0.0.0 yourtaxdepot.com
 0.0.0.0 youthegratusegood.firebaseapp.com
 0.0.0.0 youthegratusegood.web.app
+0.0.0.0 youthful-overlay-139409.framer.app
 0.0.0.0 youthop.com
 0.0.0.0 yoydzs.blogspot.com
 0.0.0.0 ypovolioikonomikon.firebaseapp.com

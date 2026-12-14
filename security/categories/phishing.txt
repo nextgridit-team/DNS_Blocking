@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-14 02:49:55 UTC
+# Generated: 2026-12-14 03:31:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 401823
+# Original domains (before deduplication): 401820
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -50746,6 +50746,7 @@
 0.0.0.0 allegro.o19872.sbs
 0.0.0.0 allegro.o30304031.sbs
 0.0.0.0 allegro.o89042.sbs
+0.0.0.0 allegro.o90320.sbs
 0.0.0.0 allegro.o90439.sbs
 0.0.0.0 allegro.ofaie43546.cfd
 0.0.0.0 allegro.ofartaa-944312.top
@@ -50844,7 +50845,6 @@
 0.0.0.0 allegro.pl-562891.icu
 0.0.0.0 allegro.pl-567f786.sbs
 0.0.0.0 allegro.pl-6435523432.shop
-0.0.0.0 allegro.pl-657458.sbs
 0.0.0.0 allegro.pl-6723.cfd
 0.0.0.0 allegro.pl-786hbjfds78afbshj.sbs
 0.0.0.0 allegro.pl-83345.click
@@ -52052,7 +52052,6 @@
 0.0.0.0 allegrolokalnie.rezerwacja468173.click
 0.0.0.0 allegrolokalnie.rezerwacja8888.icu
 0.0.0.0 allegrolokalnie.rezerwacja902778.click
-0.0.0.0 allegrolokalnie.rezerwacja93755.click
 0.0.0.0 allegrolokalnie.rozne-398575722.sbs
 0.0.0.0 allegrolokalnie.s2eb93uy28bc946mepy.cfd
 0.0.0.0 allegrolokalnie.sdspds.sbs
@@ -179276,7 +179275,6 @@
 0.0.0.0 espace-contactvocale.firebaseapp.com
 0.0.0.0 espace-creditagricole.fr
 0.0.0.0 espace-disneyplus.fr
-0.0.0.0 espace-essais-prime-video.com
 0.0.0.0 espace-facturation-9c8a01.ingress-erytho.easywp.com
 0.0.0.0 espace-facture.cl08452.tmweb.ru
 0.0.0.0 espace-free-mobile.freemo8c.beget.tech
@@ -257957,7 +257955,6 @@
 0.0.0.0 khalouazogbe.com
 0.0.0.0 khaloudplace.com
 0.0.0.0 khalsa.digital
-0.0.0.0 khaltoka.blogspot.com
 0.0.0.0 khammouane.gov.la
 0.0.0.0 khamosihyan.com
 0.0.0.0 khan-nargis.github.io

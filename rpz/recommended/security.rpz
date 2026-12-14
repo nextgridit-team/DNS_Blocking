@@ -1,12 +1,12 @@
 ; Security RPZ
-; Generated: 2026-12-14 02:49:55 UTC
+; Generated: 2026-12-14 03:31:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Included categories: badware_hoster, dynamic_dns, malware, phishing, scam
-; Original domains (before deduplication): 709473
+; Original domains (before deduplication): 709468
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797216710 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797219172 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -64169,6 +64169,7 @@ allegro.o30304031.sbs CNAME .
 allegro.o45ih452.lol CNAME .
 allegro.o4o23-200.xyz CNAME .
 allegro.o89042.sbs CNAME .
+allegro.o90320.sbs CNAME .
 allegro.o90439.sbs CNAME .
 allegro.ochrona-dla-kupujacych-ogloszenie1263746298.sbs CNAME .
 allegro.ofaie43546.cfd CNAME .
@@ -64425,7 +64426,6 @@ allegro.pl-5981085912342.sbs CNAME .
 allegro.pl-5co4p.sbs CNAME .
 allegro.pl-60459034.click CNAME .
 allegro.pl-6435523432.shop CNAME .
-allegro.pl-657458.sbs CNAME .
 allegro.pl-65891248791243.sbs CNAME .
 allegro.pl-67.sbs CNAME .
 allegro.pl-6723.cfd CNAME .
@@ -67435,7 +67435,6 @@ allegrolokalnie.rezerwacja5962.click CNAME .
 allegrolokalnie.rezerwacja7692.sbs CNAME .
 allegrolokalnie.rezerwacja8888.icu CNAME .
 allegrolokalnie.rezerwacja902778.click CNAME .
-allegrolokalnie.rezerwacja93755.click CNAME .
 allegrolokalnie.rezerwacja95081274.sbs CNAME .
 allegrolokalnie.rovsdfkck.sbs CNAME .
 allegrolokalnie.rozne-398575722.sbs CNAME .
@@ -236033,7 +236032,6 @@ espace-contact-sms.web.app CNAME .
 espace-contactvocale.firebaseapp.com CNAME .
 espace-creditagricole.fr CNAME .
 espace-disneyplus.fr CNAME .
-espace-essais-prime-video.com CNAME .
 espace-facturation-9c8a01.ingress-erytho.easywp.com CNAME .
 espace-facture.cl08452.tmweb.ru CNAME .
 espace-free-mobile.freemo8c.beget.tech CNAME .
@@ -345928,7 +345926,6 @@ khalnadjtr.com CNAME .
 khalouazogbe.com CNAME .
 khaloudplace.com CNAME .
 khalsa.digital CNAME .
-khaltoka.blogspot.com CNAME .
 khammouane.gov.la CNAME .
 khamosihyan.com CNAME .
 khan-nargis.github.io CNAME .
@@ -522420,7 +522417,6 @@ shewassimply.tk CNAME .
 shewasthirty.tk CNAME .
 shewrote.tk CNAME .
 shexq.phiachiphe.ru CNAME .
-shezone257.com CNAME .
 shf.pilot45.com CNAME .
 shfiioaepaidosfdaff.site CNAME .
 shfreepdf.site CNAME .
@@ -575743,7 +575739,6 @@ wilmarkt.ru CNAME .
 wilmingtonroof.com CNAME .
 wilobululut.top CNAME .
 wilroincan.cyou CNAME .
-wilson.co.at CNAME .
 wilsonbrook.eu CNAME .
 wilsonspets.ca CNAME .
 wilsonspetsupply.ca CNAME .

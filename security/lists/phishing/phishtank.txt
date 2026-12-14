@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-14 02:49:55 UTC
+# Generated: 2026-12-14 03:31:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://data.phishtank.com/data/online-valid.json
-# Original domains (before deduplication): 15440
+# Original domains (before deduplication): 15439
 
 0.0.0.0 0-lix-a8sbqnxt.d1cdej.top
 0.0.0.0 0.gravatar.com
@@ -1144,6 +1144,7 @@
 0.0.0.0 allegro.o19872.sbs
 0.0.0.0 allegro.o30304031.sbs
 0.0.0.0 allegro.o89042.sbs
+0.0.0.0 allegro.o90320.sbs
 0.0.0.0 allegro.o90439.sbs
 0.0.0.0 allegro.ofaie43546.cfd
 0.0.0.0 allegro.ofartaa-944312.top
@@ -1218,7 +1219,6 @@
 0.0.0.0 allegro.pl-434733.sbs
 0.0.0.0 allegro.pl-567f786.sbs
 0.0.0.0 allegro.pl-6435523432.shop
-0.0.0.0 allegro.pl-657458.sbs
 0.0.0.0 allegro.pl-786hbjfds78afbshj.sbs
 0.0.0.0 allegro.pl-83345.click
 0.0.0.0 allegro.pl-879523879.sbs
@@ -1912,7 +1912,6 @@
 0.0.0.0 allegrolokalnie.rezerwacja242798.click
 0.0.0.0 allegrolokalnie.rezerwacja468173.click
 0.0.0.0 allegrolokalnie.rezerwacja902778.click
-0.0.0.0 allegrolokalnie.rezerwacja93755.click
 0.0.0.0 allegrolokalnie.s2eb93uy28bc946mepy.cfd
 0.0.0.0 allegrolokalnie.sdspds.sbs
 0.0.0.0 allegrolokalnie.sharelink.click
@@ -5655,7 +5654,6 @@
 0.0.0.0 eslineskim.firebaseapp.com
 0.0.0.0 espace-abonnement-pv.kimi.page
 0.0.0.0 espace-assurance.info
-0.0.0.0 espace-essais-prime-video.com
 0.0.0.0 espace-remboursement-sante.com
 0.0.0.0 espacegestion01.com
 0.0.0.0 espacegestion02.com
@@ -7727,7 +7725,6 @@
 0.0.0.0 keystonesupport.pages.dev
 0.0.0.0 kh3a.de
 0.0.0.0 khalidhassan832.github.io
-0.0.0.0 khaltoka.blogspot.com
 0.0.0.0 khanmarine.blob.core.windows.net
 0.0.0.0 khd.649.mytemp.website
 0.0.0.0 khemaissia.urge843284.pro
@@ -13462,6 +13459,7 @@
 0.0.0.0 support-eu.lionnets.com
 0.0.0.0 support-htxx-cd.wixstudio.com
 0.0.0.0 support-inc-sylc.weebly.com
+0.0.0.0 support-info-renouvellementcom.com
 0.0.0.0 support-metabusiness-centers.pages.dev
 0.0.0.0 support-myaccountaccess.com
 0.0.0.0 support-netflix-konto.com
@@ -15267,6 +15265,7 @@
 0.0.0.0 youssef.oper5303662.pro
 0.0.0.0 youthegratusegood.firebaseapp.com
 0.0.0.0 youthegratusegood.web.app
+0.0.0.0 youthful-overlay-139409.framer.app
 0.0.0.0 youthop.com
 0.0.0.0 yoydzs.blogspot.com
 0.0.0.0 yoydzs.blogspot.de

@@ -14,7 +14,7 @@ This directory contains curated lists of VPN and proxy provider domains.
 <!-- START:tunneling -->
 *(auto-generated section — do not edit manually)*
 
-Generated: 2026-12-14 03:07 UTC
+Generated: 2026-12-14 03:34 UTC
 
 | List | Entries | File | Raw URL |
 |------|----------|------|---------|

@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-14 02:49:55 UTC
+; Generated: 2026-12-14 03:31:12 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 303240
+; Original domains (before deduplication): 303238
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797216709 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797219171 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -135645,7 +135645,6 @@ shewantmall.com CNAME .
 shewassimply.tk CNAME .
 shewasthirty.tk CNAME .
 shewrote.tk CNAME .
-shezone257.com CNAME .
 shfiioaepaidosfdaff.site CNAME .
 shfreepdf.site CNAME .
 shg.support CNAME .
@@ -172174,7 +172173,6 @@ wilmarkt.ru CNAME .
 wilmingtonroof.com CNAME .
 wilobululut.top CNAME .
 wilroincan.cyou CNAME .
-wilson.co.at CNAME .
 wilsonbrook.eu CNAME .
 wilsonspets.ca CNAME .
 wilsonspetsupply.ca CNAME .

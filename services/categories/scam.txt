@@ -1,7 +1,7 @@
 # Scam Blocklist
-# Generated: 2026-12-14 02:49:55 UTC
+# Generated: 2026-12-14 03:31:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 303240
+# Original domains (before deduplication): 303238
 
 0.0.0.0 0-0-----------------------------------------------------------0.com
 0.0.0.0 0-google.com
@@ -131786,7 +131786,6 @@
 0.0.0.0 shewassimply.tk
 0.0.0.0 shewasthirty.tk
 0.0.0.0 shewrote.tk
-0.0.0.0 shezone257.com
 0.0.0.0 shfiioaepaidosfdaff.site
 0.0.0.0 shfreepdf.site
 0.0.0.0 shg.support
@@ -168453,7 +168452,6 @@
 0.0.0.0 wilmingtonroof.com
 0.0.0.0 wilobululut.top
 0.0.0.0 wilroincan.cyou
-0.0.0.0 wilson.co.at
 0.0.0.0 wilsonbrook.eu
 0.0.0.0 wilsonsgreenhouse.ca
 0.0.0.0 wilsonspets.ca

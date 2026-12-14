@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-14 02:49:55 UTC
+; Generated: 2026-12-14 03:31:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9935
+; Original domains (before deduplication): 9933
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797216704 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797219166 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -7903,7 +7903,6 @@ shatech.de CNAME .
 shebaike.com CNAME .
 shellandsproutshop.com CNAME .
 shevode.com CNAME .
-shezone257.com CNAME .
 shil.net CNAME .
 shinehomedecor.com CNAME .
 shinelampenshop.com CNAME .
@@ -9657,7 +9656,6 @@ wilhelm-daume-gmbh.myshopify.com CNAME .
 wilhelmfoodshop.com CNAME .
 wilkesarahwelpen.de CNAME .
 willms-forsttechnik.de CNAME .
-wilson.co.at CNAME .
 wiltonsale.com CNAME .
 win2daycasino.at CNAME .
 windride.de CNAME .

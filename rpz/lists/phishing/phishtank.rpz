@@ -1,12 +1,12 @@
 ; PhishTank
 ; Category: phishing
-; Generated: 2026-12-14 02:49:55 UTC
+; Generated: 2026-12-14 03:31:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://data.phishtank.com/data/online-valid.json
-; Original domains (before deduplication): 15440
+; Original domains (before deduplication): 15439
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797216698 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797219160 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-lix-a8sbqnxt.d1cdej.top CNAME .
@@ -1148,6 +1148,7 @@ allegro.o107894802.shop CNAME .
 allegro.o19872.sbs CNAME .
 allegro.o30304031.sbs CNAME .
 allegro.o89042.sbs CNAME .
+allegro.o90320.sbs CNAME .
 allegro.o90439.sbs CNAME .
 allegro.ofaie43546.cfd CNAME .
 allegro.ofartaa-944312.top CNAME .
@@ -1222,7 +1223,6 @@ allegro.pl-412542.cfd CNAME .
 allegro.pl-434733.sbs CNAME .
 allegro.pl-567f786.sbs CNAME .
 allegro.pl-6435523432.shop CNAME .
-allegro.pl-657458.sbs CNAME .
 allegro.pl-786hbjfds78afbshj.sbs CNAME .
 allegro.pl-83345.click CNAME .
 allegro.pl-879523879.sbs CNAME .
@@ -1916,7 +1916,6 @@ allegrolokalnie.rezerwacja2048.sbs CNAME .
 allegrolokalnie.rezerwacja242798.click CNAME .
 allegrolokalnie.rezerwacja468173.click CNAME .
 allegrolokalnie.rezerwacja902778.click CNAME .
-allegrolokalnie.rezerwacja93755.click CNAME .
 allegrolokalnie.s2eb93uy28bc946mepy.cfd CNAME .
 allegrolokalnie.sdspds.sbs CNAME .
 allegrolokalnie.sharelink.click CNAME .
@@ -5659,7 +5658,6 @@ esjuneli.firebaseapp.com CNAME .
 eslineskim.firebaseapp.com CNAME .
 espace-abonnement-pv.kimi.page CNAME .
 espace-assurance.info CNAME .
-espace-essais-prime-video.com CNAME .
 espace-remboursement-sante.com CNAME .
 espacegestion01.com CNAME .
 espacegestion02.com CNAME .
@@ -7731,7 +7729,6 @@ key23456-698e6.web.app CNAME .
 keystonesupport.pages.dev CNAME .
 kh3a.de CNAME .
 khalidhassan832.github.io CNAME .
-khaltoka.blogspot.com CNAME .
 khanmarine.blob.core.windows.net CNAME .
 khd.649.mytemp.website CNAME .
 khemaissia.urge843284.pro CNAME .
@@ -13466,6 +13463,7 @@ support-csm.eu.cc CNAME .
 support-eu.lionnets.com CNAME .
 support-htxx-cd.wixstudio.com CNAME .
 support-inc-sylc.weebly.com CNAME .
+support-info-renouvellementcom.com CNAME .
 support-metabusiness-centers.pages.dev CNAME .
 support-myaccountaccess.com CNAME .
 support-netflix-konto.com CNAME .
@@ -15271,6 +15269,7 @@ yourdesires.shop CNAME .
 youssef.oper5303662.pro CNAME .
 youthegratusegood.firebaseapp.com CNAME .
 youthegratusegood.web.app CNAME .
+youthful-overlay-139409.framer.app CNAME .
 youthop.com CNAME .
 yoydzs.blogspot.com CNAME .
 yoydzs.blogspot.de CNAME .

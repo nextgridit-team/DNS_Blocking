@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-14 02:49:55 UTC
+# Generated: 2026-12-14 03:31:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 401823
+# Original domains (before deduplication): 401820
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -121379,7 +121379,6 @@
 0.0.0.0 espace-contactvocale.firebaseapp.com
 0.0.0.0 espace-creditagricole.fr
 0.0.0.0 espace-disneyplus.fr
-0.0.0.0 espace-essais-prime-video.com
 0.0.0.0 espace-gestionservice.com
 0.0.0.0 espace-infor.de
 0.0.0.0 espace-messagerie-orange11.yolasite.com
@@ -178152,7 +178151,6 @@
 0.0.0.0 khalouazogbe.com
 0.0.0.0 khaloudplace.com
 0.0.0.0 khalsa.digital
-0.0.0.0 khaltoka.blogspot.com
 0.0.0.0 khamarid95.workers.dev
 0.0.0.0 khammouane.gov.la
 0.0.0.0 khamosihyan.com
@@ -240167,7 +240165,6 @@
 0.0.0.0 pl-6435523432.shop
 0.0.0.0 pl-643639l4.cfd
 0.0.0.0 pl-643734.cyou
-0.0.0.0 pl-657458.sbs
 0.0.0.0 pl-6723.cfd
 0.0.0.0 pl-689329.xyz
 0.0.0.0 pl-71241.icu
@@ -263906,7 +263903,6 @@
 0.0.0.0 rezerwacja8888.icu
 0.0.0.0 rezerwacja891673.click
 0.0.0.0 rezerwacja902778.click
-0.0.0.0 rezerwacja93755.click
 0.0.0.0 rezfive.co.uk
 0.0.0.0 rezfor.co.uk
 0.0.0.0 rezkybintangcakrawala.my.id
