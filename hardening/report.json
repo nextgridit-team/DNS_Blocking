@@ -18,6 +18,7 @@
       "name": "Adobe",
       "path": "hardening/lists/brand_impersonation/adobe.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "adobe.com",
         "acrobat.com"
@@ -34,6 +35,7 @@
           "skipped": false
         }
       ],
+      "served_count": 177,
       "service_id": "adobe"
     },
     {
@@ -43,6 +45,7 @@
       "name": "Amazon",
       "path": "hardening/lists/brand_impersonation/amazon.txt",
       "published": false,
+      "retained_since": "2026-06-07 07:58:35",
       "seed_domains": [
         "amazon.com"
       ],
@@ -53,6 +56,7 @@
           "skipped": true
         }
       ],
+      "served_count": 262,
       "service_id": "amazon"
     },
     {
@@ -62,6 +66,7 @@
       "name": "Apple",
       "path": "hardening/lists/brand_impersonation/apple.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "apple.com",
         "icloud.com"
@@ -78,6 +83,7 @@
           "skipped": false
         }
       ],
+      "served_count": 330,
       "service_id": "apple"
     },
     {
@@ -87,6 +93,7 @@
       "name": "DocuSign",
       "path": "hardening/lists/brand_impersonation/docusign.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "docusign.com"
       ],
@@ -97,6 +104,7 @@
           "skipped": false
         }
       ],
+      "served_count": 87,
       "service_id": "docusign"
     },
     {
@@ -106,6 +114,7 @@
       "name": "Dropbox",
       "path": "hardening/lists/brand_impersonation/dropbox.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "dropbox.com",
         "hellosign.com"
@@ -122,6 +131,7 @@
           "skipped": false
         }
       ],
+      "served_count": 100,
       "service_id": "dropbox"
     },
     {
@@ -131,6 +141,7 @@
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "google.com",
         "gmail.com"
@@ -147,6 +158,7 @@
           "skipped": false
         }
       ],
+      "served_count": 509,
       "service_id": "google"
     },
     {
@@ -156,6 +168,7 @@
       "name": "GitHub",
       "path": "hardening/lists/brand_impersonation/github.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "github.com"
       ],
@@ -166,6 +179,7 @@
           "skipped": false
         }
       ],
+      "served_count": 148,
       "service_id": "github"
     },
     {
@@ -175,6 +189,7 @@
       "name": "Atlassian",
       "path": "hardening/lists/brand_impersonation/atlassian.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "atlassian.com"
       ],
@@ -185,6 +200,7 @@
           "skipped": false
         }
       ],
+      "served_count": 40,
       "service_id": "atlassian"
     },
     {
@@ -194,6 +210,7 @@
       "name": "Jira",
       "path": "hardening/lists/brand_impersonation/jira.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "jira.com"
       ],
@@ -204,6 +221,7 @@
           "skipped": false
         }
       ],
+      "served_count": 90,
       "service_id": "jira"
     },
     {
@@ -213,6 +231,7 @@
       "name": "Auth0",
       "path": "hardening/lists/brand_impersonation/auth0.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "auth0.com"
       ],
@@ -223,6 +242,7 @@
           "skipped": false
         }
       ],
+      "served_count": 183,
       "service_id": "auth0"
     },
     {
@@ -232,6 +252,7 @@
       "name": "OneLogin",
       "path": "hardening/lists/brand_impersonation/onelogin.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "onelogin.com"
       ],
@@ -242,6 +263,7 @@
           "skipped": false
         }
       ],
+      "served_count": 21,
       "service_id": "onelogin"
     },
     {
@@ -251,6 +273,7 @@
       "name": "Ping Identity",
       "path": "hardening/lists/brand_impersonation/pingidentity.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "pingidentity.com"
       ],
@@ -261,6 +284,7 @@
           "skipped": false
         }
       ],
+      "served_count": 29,
       "service_id": "pingidentity"
     },
     {
@@ -270,6 +294,7 @@
       "name": "ServiceNow",
       "path": "hardening/lists/brand_impersonation/servicenow.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "servicenow.com"
       ],
@@ -280,6 +305,7 @@
           "skipped": false
         }
       ],
+      "served_count": 33,
       "service_id": "servicenow"
     },
     {
@@ -289,6 +315,7 @@
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "microsoft.com",
         "microsoftonline.com",
@@ -323,6 +350,7 @@
           "skipped": false
         }
       ],
+      "served_count": 887,
       "service_id": "microsoft"
     },
     {
@@ -332,6 +360,7 @@
       "name": "Okta",
       "path": "hardening/lists/brand_impersonation/okta.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "okta.com"
       ],
@@ -342,6 +371,7 @@
           "skipped": false
         }
       ],
+      "served_count": 102,
       "service_id": "okta"
     },
     {
@@ -351,6 +381,7 @@
       "name": "PayPal",
       "path": "hardening/lists/brand_impersonation/paypal.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "paypal.com"
       ],
@@ -361,6 +392,7 @@
           "skipped": false
         }
       ],
+      "served_count": 200,
       "service_id": "paypal"
     },
     {
@@ -370,6 +402,7 @@
       "name": "Salesforce",
       "path": "hardening/lists/brand_impersonation/salesforce.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "salesforce.com"
       ],
@@ -380,6 +413,7 @@
           "skipped": false
         }
       ],
+      "served_count": 101,
       "service_id": "salesforce"
     },
     {
@@ -389,6 +423,7 @@
       "name": "Slack",
       "path": "hardening/lists/brand_impersonation/slack.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "slack.com"
       ],
@@ -399,6 +434,7 @@
           "skipped": false
         }
       ],
+      "served_count": 91,
       "service_id": "slack"
     },
     {
@@ -408,6 +444,7 @@
       "name": "Stripe",
       "path": "hardening/lists/brand_impersonation/stripe.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "stripe.com"
       ],
@@ -418,6 +455,7 @@
           "skipped": false
         }
       ],
+      "served_count": 95,
       "service_id": "stripe"
     },
     {
@@ -427,6 +465,7 @@
       "name": "Venmo",
       "path": "hardening/lists/brand_impersonation/venmo.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "venmo.com"
       ],
@@ -437,6 +476,7 @@
           "skipped": false
         }
       ],
+      "served_count": 71,
       "service_id": "venmo"
     },
     {
@@ -446,6 +486,7 @@
       "name": "Coinbase",
       "path": "hardening/lists/brand_impersonation/coinbase.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "coinbase.com"
       ],
@@ -456,6 +497,7 @@
           "skipped": false
         }
       ],
+      "served_count": 235,
       "service_id": "coinbase"
     },
     {
@@ -465,6 +507,7 @@
       "name": "Intuit",
       "path": "hardening/lists/brand_impersonation/intuit.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "intuit.com"
       ],
@@ -475,6 +518,7 @@
           "skipped": false
         }
       ],
+      "served_count": 128,
       "service_id": "intuit"
     },
     {
@@ -484,6 +528,7 @@
       "name": "QuickBooks",
       "path": "hardening/lists/brand_impersonation/quickbooks.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "quickbooks.com"
       ],
@@ -494,6 +539,7 @@
           "skipped": false
         }
       ],
+      "served_count": 164,
       "service_id": "quickbooks"
     },
     {
@@ -503,6 +549,7 @@
       "name": "TurboTax",
       "path": "hardening/lists/brand_impersonation/turbotax.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "turbotax.com"
       ],
@@ -513,6 +560,7 @@
           "skipped": false
         }
       ],
+      "served_count": 144,
       "service_id": "turbotax"
     },
     {
@@ -522,6 +570,7 @@
       "name": "Zoom",
       "path": "hardening/lists/brand_impersonation/zoom.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "zoom.us"
       ],
@@ -532,6 +581,7 @@
           "skipped": false
         }
       ],
+      "served_count": 75,
       "service_id": "zoom"
     },
     {
@@ -541,6 +591,7 @@
       "name": "Duo",
       "path": "hardening/lists/brand_impersonation/duo.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "duo.com"
       ],
@@ -551,6 +602,7 @@
           "skipped": false
         }
       ],
+      "served_count": 98,
       "service_id": "duo"
     },
     {
@@ -560,6 +612,7 @@
       "name": "Cloudflare",
       "path": "hardening/lists/brand_impersonation/cloudflare.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "cloudflare.com"
       ],
@@ -570,6 +623,7 @@
           "skipped": false
         }
       ],
+      "served_count": 150,
       "service_id": "cloudflare"
     },
     {
@@ -579,6 +633,7 @@
       "name": "GitLab",
       "path": "hardening/lists/brand_impersonation/gitlab.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "gitlab.com"
       ],
@@ -589,6 +644,7 @@
           "skipped": false
         }
       ],
+      "served_count": 65,
       "service_id": "gitlab"
     },
     {
@@ -598,6 +654,7 @@
       "name": "Docker",
       "path": "hardening/lists/brand_impersonation/docker.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "docker.com"
       ],
@@ -608,6 +665,7 @@
           "skipped": false
         }
       ],
+      "served_count": 78,
       "service_id": "docker"
     },
     {
@@ -617,6 +675,7 @@
       "name": "Box",
       "path": "hardening/lists/brand_impersonation/box.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "box.com"
       ],
@@ -627,6 +686,7 @@
           "skipped": false
         }
       ],
+      "served_count": 96,
       "service_id": "box"
     },
     {
@@ -636,6 +696,7 @@
       "name": "Notion",
       "path": "hardening/lists/brand_impersonation/notion.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "notion.so"
       ],
@@ -646,6 +707,7 @@
           "skipped": false
         }
       ],
+      "served_count": 7,
       "service_id": "notion"
     },
     {
@@ -655,6 +717,7 @@
       "name": "Figma",
       "path": "hardening/lists/brand_impersonation/figma.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "figma.com"
       ],
@@ -665,6 +728,7 @@
           "skipped": false
         }
       ],
+      "served_count": 75,
       "service_id": "figma"
     },
     {
@@ -674,6 +738,7 @@
       "name": "Zendesk",
       "path": "hardening/lists/brand_impersonation/zendesk.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "zendesk.com"
       ],
@@ -684,6 +749,7 @@
           "skipped": false
         }
       ],
+      "served_count": 51,
       "service_id": "zendesk"
     },
     {
@@ -693,6 +759,7 @@
       "name": "UPS",
       "path": "hardening/lists/brand_impersonation/ups.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "ups.com"
       ],
@@ -703,6 +770,7 @@
           "skipped": false
         }
       ],
+      "served_count": 93,
       "service_id": "ups"
     },
     {
@@ -712,6 +780,7 @@
       "name": "USPS",
       "path": "hardening/lists/brand_impersonation/usps.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "usps.com"
       ],
@@ -722,6 +791,7 @@
           "skipped": false
         }
       ],
+      "served_count": 92,
       "service_id": "usps"
     },
     {
@@ -731,6 +801,7 @@
       "name": "DHL",
       "path": "hardening/lists/brand_impersonation/dhl.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "dhl.com"
       ],
@@ -741,6 +812,7 @@
           "skipped": false
         }
       ],
+      "served_count": 95,
       "service_id": "dhl"
     },
     {
@@ -750,6 +822,7 @@
       "name": "Shopify",
       "path": "hardening/lists/brand_impersonation/shopify.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "shopify.com"
       ],
@@ -760,6 +833,7 @@
           "skipped": false
         }
       ],
+      "served_count": 82,
       "service_id": "shopify"
     },
     {
@@ -769,6 +843,7 @@
       "name": "eBay",
       "path": "hardening/lists/brand_impersonation/ebay.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "ebay.com"
       ],
@@ -779,6 +854,7 @@
           "skipped": false
         }
       ],
+      "served_count": 114,
       "service_id": "ebay"
     },
     {
@@ -788,6 +864,7 @@
       "name": "FedEx",
       "path": "hardening/lists/brand_impersonation/fedex.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "fedex.com"
       ],
@@ -798,6 +875,7 @@
           "skipped": false
         }
       ],
+      "served_count": 125,
       "service_id": "fedex"
     },
     {
@@ -807,6 +885,7 @@
       "name": "Trello",
       "path": "hardening/lists/brand_impersonation/trello.txt",
       "published": true,
+      "retained_since": null,
       "seed_domains": [
         "trello.com"
       ],
@@ -817,6 +896,7 @@
           "skipped": false
         }
       ],
+      "served_count": 61,
       "service_id": "trello"
     }
   ],

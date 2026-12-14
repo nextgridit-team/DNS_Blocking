@@ -7,6 +7,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -33,6 +34,12 @@ HARDENING_README_PATH = HARDENING_DIR / "README.md"
 HARDENING_REPORT_PATH = HARDENING_DIR / "report.json"
 
 HOSTS_PREFIX = "0.0.0.0 "
+#: ``# Generated: 2026-06-07 07:58:35`` — the stamp every writer puts in a file,
+#: used here to date the bytes a retained list still serves.
+GENERATED_HEADER_RE = re.compile(
+    r"^[#;*]+\s*Generated:?\**\s*(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2})",
+    re.IGNORECASE | re.MULTILINE,
+)
 DNS_KEYS = ("dns_a", "dns_aaaa", "dns_ns", "dns_mx")
 #: dnstwist reports per-record lookup failures as markers such as "!ServFail"
 #: inside the dns_* lists. Those are not records and must never count as "live".
@@ -447,6 +454,41 @@ def render_hosts_file(domains: Iterable[str], header: str) -> Tuple[str, int]:
     return content, len(unique_domains)
 
 
+def published_list_evidence(path: Path) -> Dict[str, Optional[object]]:
+    """Read what the list already on disk serves, from its own bytes.
+
+    A target that generates no live lookalike this run keeps its previously
+    published file rather than publishing an empty one. The run's ``count`` is then
+    0 while a subscriber downloads hundreds of hosts, so the report has to carry
+    the file's own numbers: ``count`` answers "what did this run produce", and
+    ``served_count`` / ``retained_since`` answer "what does my subscription get".
+    Reading the file is the only way to be right about the second question; a
+    previous report row is a claim, and a missing file is 0 with no stamp.
+    """
+    if not path.exists():
+        return {"served_count": 0, "retained_since": None}
+
+    text = path.read_text(encoding="utf-8", errors="replace")
+    stamp = GENERATED_HEADER_RE.search(text)
+    served = sum(
+        1
+        for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith(("#", ";", "*"))
+    )
+    return {"served_count": served, "retained_since": stamp.group(1) if stamp else None}
+
+def target_evidence(out_path: Path, count: int) -> Dict[str, Optional[object]]:
+    """What a subscriber downloads for one target once this run is finished.
+
+    A published row is this run's own output. A row that produced nothing still
+    serves the file the run left in place, so its numbers have to come from that
+    file — never from ``count``, which would report a 262-host list as empty.
+    """
+    if count:
+        return {"served_count": count, "retained_since": None}
+    return published_list_evidence(out_path)
+
+
 def prune_unexpected_outputs(expected_paths: Iterable[Path]) -> List[Path]:
     """Delete generated list files this run did not write.
 
@@ -572,13 +614,23 @@ def generate_readme(
         )
     lines.append("")
     lines.append("## Per-Target Lists\n")
-    lines.append("| Target | Seeds | Exact Hosts | File | Raw URL |")
-    lines.append("|--------|-------|-------------|------|---------|")
+    lines.append(
+        "`Exact Hosts` is what your subscription gets. `Status` says where it came from: "
+        "`published` means this run rebuilt the list, `retained since <stamp>` means the run "
+        "produced nothing live for that target and the previously published list is still "
+        "the one being served — still blocking what it knew, not learning new names. Both "
+        "numbers are in [`report.json`](report.json) as `count` (produced this run), "
+        "`served_count` (in the file) and `retained_since`.\n"
+    )
+    lines.append("| Target | Seeds | Exact Hosts | Status | File | Raw URL |")
+    lines.append("|--------|-------|-------------|--------|------|---------|")
     for item in sorted(stats, key=lambda row: row["name"]):
         rel_path = f"lists/{item['category']}/{item['service_id']}.txt"
         raw_url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/hardening/{rel_path}"
+        served = item.get("served_count", item["count"])
+        status = "published" if item["published"] else f"retained since {item.get('retained_since') or 'unknown'}"
         lines.append(
-            f"| {item['name']} | {len(item['seed_domains'])} | {item['count']:,} | "
+            f"| {item['name']} | {len(item['seed_domains'])} | {served:,} | {status} | "
             f"[{item['service_id']}.txt]({rel_path}) | [Raw]({raw_url}) |"
         )
     lines.append("")
@@ -690,6 +742,9 @@ def main() -> int:
         else:
             pending_writes.append((out_path, content, count))
 
+        # What a subscriber actually downloads, not only what this run produced.
+        evidence = target_evidence(out_path, count)
+
         target_stats.append(
             {
                 "category": target["category"],
@@ -698,6 +753,8 @@ def main() -> int:
                 "seed_domains": target["seed_domains"],
                 "count": count,
                 "published": count > 0,
+                "served_count": evidence["served_count"],
+                "retained_since": evidence["retained_since"],
                 "path": str(out_path.relative_to(REPO_ROOT)),
                 "seed_results": seed_results,
                 "had_skipped_seed": skipped,

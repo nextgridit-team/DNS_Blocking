@@ -250,3 +250,104 @@ def test_require_build_resolver_leaves_doh_urls_to_dnstwist(monkeypatch):
     monkeypatch.setattr(generate_twisted.build_resolver, "probe", unexpected_probe)
 
     generate_twisted.require_build_resolver("https://dns.google/dns-query")
+
+
+# --- a retained list is not an empty one -------------------------------------
+
+RETAINED = """# Amazon Brand Impersonation Hardening
+# Category: brand_impersonation
+# Generated: 2026-06-07 07:58:35
+# Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
+# Seed domains: amazon.com
+
+0.0.0.0 1amazon.com
+0.0.0.0 2amazon.com
+0.0.0.0 a-azon.com
+"""
+
+
+def test_a_retained_list_reports_what_it_serves_not_what_the_run_produced(tmp_path):
+    """``count`` is this run's output; the file is what a subscriber downloads."""
+    kept = tmp_path / "amazon.txt"
+    kept.write_text(RETAINED, encoding="utf-8")
+
+    evidence = generate_twisted.published_list_evidence(kept)
+
+    assert evidence["served_count"] == 3
+    assert evidence["retained_since"] == "2026-06-07 07:58:35"
+
+
+def test_a_missing_list_serves_nothing_and_has_no_stamp(tmp_path):
+    evidence = generate_twisted.published_list_evidence(tmp_path / "absent.txt")
+
+    assert evidence == {"served_count": 0, "retained_since": None}
+
+
+def test_comment_lines_are_not_counted_as_served_hosts(tmp_path):
+    kept = tmp_path / "semicolon.txt"
+    kept.write_text("; Generated: 2026-01-02 03:04:05\n; a note\n\n0.0.0.0 a.example\n", encoding="utf-8")
+
+    evidence = generate_twisted.published_list_evidence(kept)
+
+    assert evidence["served_count"] == 1
+    assert evidence["retained_since"] == "2026-01-02 03:04:05"
+
+
+def committed_report() -> dict:
+    return json.loads((REPO_ROOT / "hardening" / "report.json").read_text(encoding="utf-8"))
+
+
+def served_hosts(path: Path) -> int:
+    return sum(
+        1
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines()
+        if line.strip() and not line.lstrip().startswith(("#", ";", "*"))
+    )
+
+
+def test_every_report_row_states_what_its_file_serves():
+    """A row whose number describes a file the reader has not opened must be right."""
+    rows = committed_report()["targets"]
+    assert rows, "no hardening targets reported"
+
+    for row in rows:
+        assert "served_count" in row, f"{row['name']}: no served_count"
+        actual = served_hosts(REPO_ROOT / row["path"])
+        assert row["served_count"] == actual, (
+            f"{row['name']}: report says {row['served_count']} served, file holds {actual}"
+        )
+        if row["published"]:
+            assert row["served_count"] == row["count"], row["name"]
+            assert row["retained_since"] is None, row["name"]
+        else:
+            assert row["retained_since"], f"{row['name']}: retained row has no stamp"
+
+
+def test_the_readme_status_agrees_with_the_report():
+    """The operator-facing table and the machine-readable rows must not disagree."""
+    readme = (REPO_ROOT / "hardening" / "README.md").read_text(encoding="utf-8")
+    for row in committed_report()["targets"]:
+        expected = (
+            "published"
+            if row["published"]
+            else f"retained since {row['retained_since'] or 'unknown'}"
+        )
+        line = next(
+            (ln for ln in readme.splitlines() if ln.startswith(f"| {row['name']} |")),
+            None,
+        )
+        assert line, f"{row['name']}: no row in hardening/README.md"
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        assert cells[2].replace(",", "") == str(row["served_count"]), (row["name"], cells)
+        assert cells[3] == expected, (row["name"], cells[3], expected)
+
+
+def test_the_row_for_a_target_that_produced_nothing_carries_the_files_numbers(tmp_path):
+    kept = tmp_path / "amazon.txt"
+    kept.write_text(RETAINED, encoding="utf-8")
+
+    retained = generate_twisted.target_evidence(kept, 0)
+    assert retained == {"served_count": 3, "retained_since": "2026-06-07 07:58:35"}
+
+    published = generate_twisted.target_evidence(kept, 5)
+    assert published == {"served_count": 5, "retained_since": None}
