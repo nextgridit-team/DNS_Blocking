@@ -111,8 +111,8 @@ Option D remains the documented escape hatch if a revisit trigger trips — see
    were the oversize `services/categories/phishing.txt` blobs recorded under
    [measured state](#measured-state-at-the-decision-2026-12-06).
    `tests/test_repo_size_policy.py` enforces the cap on every pull request, and it
-   takes both the cap and that file name from the tree rather than from this
-   sentence, so the two cannot disagree.
+   takes the file name from the tree and the cap from its own constant, so neither
+   can disagree with this sentence without a test failing.
 3. Hand-maintained content — every tracked file outside the five generated roots,
    *excluding* the build outputs committed at the repo root — stays under **2 MiB**
    total. Those root build outputs (`feed_inventory.json` today) are held to their
