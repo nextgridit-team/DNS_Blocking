@@ -8,6 +8,14 @@ inside GitHub Actions, where `GITHUB_REPOSITORY` is set.
 
 Both are checked here from the committed README, and the generator is exercised too, so a
 re-run cannot reintroduce either without a red test.
+
+What "the Raw URL resolves" means has to follow the publisher's order of operations: the
+daily run regenerates this tree, runs the tests, and only then commits. A provider list
+written by *this* run is therefore on disk but not yet in the index when the suite runs —
+requiring a tracked path turned the build red the first day upstream added sources (run
+49194302145, 11 new files, nothing published). The promise is narrower and checkable: the
+URL names a file that exists, and that file is either tracked now or inside a path the
+workflow stages before it pushes.
 """
 
 from __future__ import annotations
@@ -20,6 +28,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 README = REPO_ROOT / "tunneling" / "README.md"
+WORKFLOW = REPO_ROOT / ".github" / "workflows" / "update.yml"
 REPO = "nextgridit-team/DNS_Blocking"
 RAW_PREFIX = f"https://raw.githubusercontent.com/{REPO}/main/"
 
@@ -60,6 +69,13 @@ def tracked_files() -> set:
     return set(out)
 
 
+def staged_paths(workflow: Path = WORKFLOW) -> list:
+    """The paths `git add` names before the publisher pushes."""
+    match = re.search(r"git add ([^\n]+)", workflow.read_text(encoding="utf-8"))
+    assert match, "update.yml no longer stages anything with `git add`"
+    return match.group(1).split()
+
+
 def test_every_file_link_resolves_from_the_readme_it_sits_in():
     rows = row_links(generated_section())
     assert rows, "the generated section has no table rows"
@@ -71,18 +87,34 @@ def test_every_file_link_resolves_from_the_readme_it_sits_in():
     assert not broken, f"{len(broken)} of {len(rows)} File links do not resolve from tunneling/README.md, e.g. {broken[:3]}"
 
 
-def test_every_raw_url_names_this_repository_and_a_tracked_path():
+def test_every_raw_url_names_this_repository_and_a_path_the_run_publishes():
     rows = row_links(generated_section())
     tracked = tracked_files()
+    staged = [p.rstrip("/") for p in staged_paths()]
     bad = []
     for _, url in rows:
         if not url.startswith(RAW_PREFIX):
             bad.append((url, "not this repository"))
             continue
         path = url[len(RAW_PREFIX):]
-        if path not in tracked:
-            bad.append((url, "path not tracked"))
-    assert not bad, f"{len(bad)} Raw URLs do not name a tracked path in {REPO}, e.g. {bad[:3]}"
+        if not (REPO_ROOT / path).is_file():
+            bad.append((url, "no such file in the tree"))
+        elif path in tracked:
+            continue
+        elif any(path == prefix or path.startswith(prefix + "/") for prefix in staged):
+            continue  # written by this run, staged by the step that pushes it
+        else:
+            bad.append((url, "neither tracked nor staged by update.yml"))
+    assert not bad, f"{len(bad)} Raw URLs name a path the publisher will not publish, e.g. {bad[:3]}"
+
+
+def test_the_workflow_still_stages_the_tree_this_table_describes():
+    """The rule above is only honest while the publisher commits what it regenerates."""
+    staged = [p.rstrip("/") for p in staged_paths()]
+    assert any(p == "tunneling" or p.startswith("tunneling/") for p in staged), (
+        "update.yml no longer stages tunneling/, so this README advertises paths the daily "
+        f"run leaves uncommitted: {staged}"
+    )
 
 
 def test_the_generator_emits_the_same_links_whatever_the_build_environment(monkeypatch, tmp_path):
