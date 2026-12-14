@@ -106,7 +106,7 @@ statement that they are current:
 
 | tree | what it is | where its state is recorded | refresh |
 | --- | --- | --- | --- |
-| `hardening/categories/*.txt` | DNSTwist-derived lookalike blocking | [`hardening/README.md`](hardening/README.md), with per-category and per-target `published` flags in [`hardening/report.json`](hardening/report.json) | on demand, when the hardening build runs |
+| `hardening/categories/*.txt` | DNSTwist-derived lookalike blocking | [`hardening/README.md`](hardening/README.md), with per-category and per-target `published` flags in [`hardening/report.json`](hardening/report.json) — and `count` (produced this run) next to `served_count` / `retained_since`, because a target that produced nothing keeps its previous list published and a `count: 0` alone would read as an empty list | on demand, when the hardening build runs |
 | `hardening/active_impersonation/` | conservatively promoted live impersonation blocking | [`hardening/active_impersonation/README.md`](hardening/active_impersonation/README.md) and its review queue | several times a day |
 | `tunneling/` | proxy lists, not a blocking feed | [`tunneling/README.md`](tunneling/README.md) | on demand |
 
