@@ -790,6 +790,211 @@ def test_a_row_whose_stamp_the_file_does_not_carry_is_reported(tmp_path):
     assert _stamp_mismatches(committed, tmp_path) == []
 
 
+def _freshness_mismatches(committed):
+    """Rows whose freshness verdict cannot be derived from the artifact's own clock.
+
+    A subscriber reads `fresh` / `freshness` / `age_days` to decide whether a feed
+    they subscribe to is current. All three are computed at build time from three
+    numbers the artifact also publishes -- the run clock (`generated_at`), the
+    feed's own `published_at`, and the limit it graded against
+    (`max_age_days`) -- so every one of them is checkable after the fact, and
+    nothing checked them. `_byte_mismatches` cannot answer this (a stale feed and a
+    fresh one can carry identical bytes) and `_stamp_mismatches` stops at the
+    stamp without grading it.
+    """
+    mismatched = []
+    clock = feed_inventory.parse_stamp_text(committed.get("generated_at") or "")
+    if clock is None:
+        return [f"generated_at {committed.get('generated_at')!r} is not a timestamp"]
+    limit = committed.get("max_age_days")
+    if not isinstance(limit, (int, float)) or limit <= 0:
+        mismatched.append(f"max_age_days {limit!r} cannot grade anything")
+
+    for row in committed["feeds"]:
+        path = str(row.get("path"))
+        published = feed_inventory.parse_stamp_text(row.get("published_at") or "")
+        age = row.get("age_days")
+        freshness = row.get("freshness")
+        fresh = row.get("fresh")
+
+        if published is None:
+            if age is not None:
+                mismatched.append(f"{path}: age_days {age!r} with no published_at to measure it")
+            if freshness != feed_inventory.UNKNOWN or fresh:
+                mismatched.append(
+                    f"{path}: freshness {freshness!r}/fresh {fresh!r} for a row with no stamp"
+                )
+            continue
+
+        if published > clock:
+            mismatched.append(
+                f"{path}: published_at {row.get('published_at')} is later than "
+                f"generated_at {committed.get('generated_at')}"
+            )
+            continue
+        expected_age = (clock - published).total_seconds() / 86400.0
+        if age is None:
+            mismatched.append(f"{path}: published_at {row.get('published_at')} but no age_days")
+            continue
+        if abs(age - expected_age) > 0.002:
+            mismatched.append(
+                f"{path}: age_days {age}, but generated_at - published_at is "
+                f"{expected_age:.3f} days"
+            )
+        expected = feed_inventory.STALE if expected_age > limit else feed_inventory.FRESH
+        if freshness != expected:
+            mismatched.append(
+                f"{path}: freshness {freshness!r}, but {expected_age:.2f} days against a "
+                f"{limit} day limit is {expected!r}"
+            )
+        if bool(fresh) != (expected == feed_inventory.FRESH):
+            mismatched.append(
+                f"{path}: fresh {fresh!r} disagrees with freshness {freshness!r}"
+            )
+    return mismatched
+
+
+def test_the_committed_freshness_verdict_is_recomputable_from_the_clock_it_records():
+    """The verdict a subscriber reads has to follow from the numbers beside it.
+
+    `summary.stale`, `summary.all_fresh` and each row's `fresh` are the fields
+    README and FEED_STATUS tell a reader to trust, and they are relative numbers:
+    they only mean anything against the instant the run recorded as
+    `generated_at`. A row that says `fresh` while its own age exceeds the
+    artifact's own `max_age_days` is an answer a subscriber cannot reproduce --
+    which is the one property that makes the field worth reading.
+    """
+    committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    lag, generated, newest = feed_inventory.inventory_lag_days(committed, REPO_ROOT)
+    if lag > feed_inventory.INVENTORY_LAG_LIMIT_DAYS:
+        pytest.fail(
+            f"throttled regeneration: inventory generated {generated} but the tree's newest "
+            f"feed is {newest} ({lag:.1f} days behind, limit "
+            f"{feed_inventory.INVENTORY_LAG_LIMIT_DAYS}); run `python scripts/feed_inventory.py` "
+            f"and commit the result"
+        )
+    mismatched = _freshness_mismatches(committed)
+    if lag > 0:
+        pytest.skip(
+            f"inventory generated {generated}, tree newest {newest} ({lag:.2f} days behind): "
+            f"{len(mismatched)} row(s) grade against a clock the tree has moved past; the next "
+            f"publish regenerates it and this check runs again then"
+        )
+    assert not mismatched, (
+        "committed inventory freshness does not follow from its own clock and limit; "
+        "run `python scripts/feed_inventory.py` and commit the result: "
+        + "; ".join(mismatched[:5])
+    )
+
+
+def _summary_drift(committed):
+    """Where the committed `summary` disagrees with what its own rows produce.
+
+    `summarize()` is the publisher's function, so re-running it over the rows
+    checks the block without restating the rule: a hand-edited `all_fresh`, a
+    `stale_paths` list that omits a row, or a count that moved when the rows did
+    all show up here.
+    """
+    expected = feed_inventory.summarize(
+        committed.get("feeds") or [], committed.get("summary", {}).get("incomplete_reports") or []
+    )
+    summary = committed.get("summary") or {}
+    return [
+        f"{key}: committed {summary.get(key)!r}, rows say {value!r}"
+        for key, value in expected.items()
+        if summary.get(key) != value
+    ]
+
+
+def test_the_committed_summary_is_the_one_its_rows_produce():
+    """Read the totals from the summary block, so the block must be the rows' own."""
+    committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    drift = _summary_drift(committed)
+    assert not drift, (
+        "committed summary is not what its own rows produce: " + "; ".join(drift[:5])
+    )
+
+
+def test_a_summary_its_own_rows_do_not_produce_is_reported(tmp_path):
+    """A block that says all-fresh over a stale row is the answer this catches."""
+    feeds = [
+        {"path": "services/lists/a/current.txt", "status": feed_inventory.PUBLISHED,
+         "freshness": feed_inventory.FRESH, "required": True},
+        {"path": "services/lists/a/old.txt", "status": feed_inventory.RETAINED,
+         "freshness": feed_inventory.STALE, "required": False},
+    ]
+    honest = {"summary": feed_inventory.summarize(feeds), "feeds": feeds}
+    assert _summary_drift(honest) == []
+    assert honest["summary"]["stale"] == 1
+    assert honest["summary"]["all_fresh"] is False
+
+    for key, wrong in (
+        ("all_fresh", True),
+        ("stale", 0),
+        ("stale_paths", []),
+        ("retained", 0),
+        ("feeds", 1),
+    ):
+        drifted = {"summary": dict(honest["summary"], **{key: wrong}), "feeds": feeds}
+        assert any(
+            entry.startswith(f"{key}:") for entry in _summary_drift(drifted)
+        ), f"a summary claiming {key}={wrong!r} was not reported"
+
+
+def test_a_verdict_its_own_clock_does_not_support_is_reported(tmp_path):
+    """Each way the block can drift from the rows is caught by name."""
+    clock = "2026-12-09 01:55:00 UTC"
+
+    def row(relative, published_at, age_days, freshness, fresh):
+        return {
+            "path": relative,
+            "status": feed_inventory.PUBLISHED,
+            "published_at": published_at,
+            "age_days": age_days,
+            "freshness": freshness,
+            "fresh": fresh,
+        }
+
+    committed = {
+        "generated_at": clock,
+        "max_age_days": 1.0,
+        "feeds": [
+            # honest: 1 hour old against a 1 day limit
+            row("services/lists/a/ec.txt", "2026-12-09 00:55:00 UTC", 0.0417,
+                feed_inventory.FRESH, True),
+            # 2 days old but recorded as fresh: the clock says stale
+            row("services/lists/a/two-days.txt", "2026-12-07 01:55:00 UTC", 2.0,
+                feed_inventory.FRESH, True),
+            # age_days that its own two stamps do not produce
+            row("services/lists/a/skew.txt", "2026-12-08 01:55:00 UTC", 0.5,
+                feed_inventory.FRESH, True),
+            # a stamp in the future of the clock that measures it
+            row("services/lists/a/future.txt", "2026-12-10 01:55:00 UTC", 0.0,
+                feed_inventory.FRESH, True),
+            # no stamp at all, graded anyway
+            row("services/lists/a/unstamped.txt", None, 3.0,
+                feed_inventory.STALE, False),
+        ],
+    }
+
+    reported = "\n".join(_freshness_mismatches(committed))
+    assert "services/lists/a/ec.txt" not in reported, "an honest row was reported"
+    assert "two-days.txt" in reported, "a row graded fresh past its own limit was not reported"
+    assert "skew.txt" in reported, "an age_days its own stamps do not produce was not reported"
+    assert "future.txt" in reported, "a stamp later than the run clock was not reported"
+    assert "later than" in reported, (
+        "a future stamp was graded by arithmetic instead of being named as one"
+    )
+    assert "unstamped.txt" in reported, "a row graded without a stamp was not reported"
+
+    committed["feeds"] = [committed["feeds"][0]]
+    committed["feeds"].append(
+        row("services/lists/a/old.txt", "2026-12-06 01:55:00 UTC", 3.0,
+            feed_inventory.STALE, False)
+    )
+    assert _freshness_mismatches(committed) == []
+
+
 def test_a_merge_window_is_measured_not_assumed(tmp_path):
     """Lag is derived from the artifact and the bytes, so a merge excuses nothing by name."""
     root = tmp_path
