@@ -338,15 +338,17 @@ Two consequences worth knowing:
   under `unavailable_sources` — one entry per upstream with `service`, `url` and
   `reason` (`"410 Client Error: Gone for url: …"`), **not** per file: one dead
   source can leave several files frozen. To see *which* files that is, read
-  [`feed_inventory.json`](feed_inventory.json): the rows for that `service` are
-  the ones with `status: retained` and a stale `age_days`. That is what a
-  retained feed looks like today. Every row carries `path`, `entries`, `bytes`,
-  `sha256`, `published_at`, `age_days`, `freshness` (`fresh`/`stale`) and
-  `status` (`published`/`retained`), plus a top-level
-  `summary` (`published`, `retained`, `missing`, `all_fresh`). Read the totals
-  from that `summary` block rather than from a number here — it moves when a
-  source is added or retired, and its `age_days` for a retained row grows every
-  day. [`FEED_STATUS.md`](FEED_STATUS.md)
+  [`feed_inventory.json`](feed_inventory.json) and look at
+  `summary` → `stale_paths`: it lists every frozen file by path, so you do not
+  have to grade rows yourself. (If you want the evidence per file, the rows for
+  that `service` are the ones with `status: retained` and a stale `age_days`.)
+  That is what a retained feed looks like today. Every row carries `path`,
+  `entries`, `bytes`, `sha256`, `published_at`, `age_days`, `freshness`
+  (`fresh`/`stale`) and `status` (`published`/`retained`), and the top-level
+  `summary` block holds the counts — `published`, `retained`, `missing`,
+  `stale` and the rest of that block's fields. Read the totals from `summary`
+  rather than from a number here — it moves when a source is added or retired,
+  and a retained row's `age_days` grows every day. [`FEED_STATUS.md`](FEED_STATUS.md)
   puts the four states, the current source exceptions and the pin/revert steps on
   one page; it is the place to start if you only read one of these.
   Per-file age is graded as well as per-tree age: the daily freshness monitor runs
