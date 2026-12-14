@@ -36,6 +36,23 @@ that marker, so the exception cannot drift back in silently.
 | --- | --- | --- |
 | _(none)_ | | No workflow chains into another; publishers run their own tests. |
 
+## Upstream credentials
+
+The only upstream that needs one is abuse.ch. Since **2026-10-21** their file
+exports answer `410 Gone` without an `Auth-Key` header (their API answers
+`401`), which is why `threatfox`, `urlhaus` and `sslbl` stopped updating (#6).
+The key is free:
+
+1. Register at <https://auth.abuse.ch/> (email + password, no payment).
+2. `gh secret set ABUSE_CH_AUTH_KEY --repo nextgridit-team/DNS_Blocking` and
+   paste the key. For a run outside Actions, export the same variable.
+3. The generator sends it only to `*.abuse.ch` hosts, so it never leaks to the
+   third-party mirrors and CDNs the build also fetches.
+
+With no secret set the build still succeeds: those three feeds are optional
+sources, so their last good published files are kept and the run log carries an
+explicit warning naming the signup URL. The files do **not** silently empty.
+
 ## Where jobs run
 
 `update.yml` (the daily publisher) and the hardening publishers run on the

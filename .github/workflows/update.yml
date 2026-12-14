@@ -36,6 +36,10 @@ jobs:
       # The generator writes one report per run; the summary and alarm steps
       # below turn it into a job summary and a named failure issue.
       DNSB_RUN_SUMMARY: ${{ github.workspace }}/run-summary.json
+      # abuse.ch file exports answer 410 without a free Auth-Key (issue #6).
+      # Empty until the secret exists: the two feeds then fail as optional
+      # sources and their last good published files are kept.
+      ABUSE_CH_AUTH_KEY: ${{ secrets.ABUSE_CH_AUTH_KEY }}
 
     steps:
       - name: Checkout repository
