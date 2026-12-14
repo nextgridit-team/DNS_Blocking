@@ -685,6 +685,111 @@ def test_the_committed_inventory_describes_the_bytes_it_ships_with():
     )
 
 
+def _stamp_mismatches(committed, root):
+    """Rows whose `published_at` is not the stamp the file itself carries.
+
+    `published_at` is documented as the feed's own `# Generated:` line, which is
+    what a subscriber compares across a tree to tell a rebuilt file from a
+    carried-over one. Bytes and sha256 cannot answer that: an upstream that
+    serves identical content under a newer stamp produces the same bytes, and a
+    retained feed is defined by its stamp *not* advancing.
+    """
+    mismatched = []
+    for row in committed["feeds"]:
+        if row["status"] not in (feed_inventory.PUBLISHED, feed_inventory.RETAINED):
+            continue
+        path = pathlib.Path(root) / row["path"]
+        if not path.is_file():
+            continue  # `_byte_mismatches` already reports a published row with no file
+        recorded = feed_inventory.parse_stamp_text(row.get("published_at") or "")
+        carried = feed_inventory.read_generated_stamp(path)
+        if carried is None:
+            mismatched.append(f"{row['path']}: file carries no Generated: stamp to compare")
+        elif recorded is None or recorded != carried:
+            mismatched.append(
+                f"{row['path']}: published_at {row.get('published_at')!r} but the file says "
+                f"{carried.strftime('%Y-%m-%d %H:%M:%S')}"
+            )
+    return mismatched
+
+
+def test_the_committed_inventory_stamps_match_the_files_they_describe():
+    """The field subscribers read to judge freshness has to come from the bytes.
+
+    `FEED_STATUS.md` tells a reader to compare `# Generated:` stamps inside one
+    tree, and `published_at` is that stamp. The byte test beside this one cannot
+    police it - identical content under a new stamp has identical bytes - so
+    without this the one field that distinguishes fresh from retained is the one
+    field nothing re-derives from the tree.
+    """
+    committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    lag, generated, newest = feed_inventory.inventory_lag_days(committed, REPO_ROOT)
+    if lag > feed_inventory.INVENTORY_LAG_LIMIT_DAYS:
+        pytest.fail(
+            f"throttled regeneration: inventory generated {generated} but the tree's newest "
+            f"feed is {newest} ({lag:.1f} days behind, limit "
+            f"{feed_inventory.INVENTORY_LAG_LIMIT_DAYS}); run `python scripts/feed_inventory.py` "
+            f"and commit the result"
+        )
+    mismatched = _stamp_mismatches(committed, REPO_ROOT)
+    if lag > 0:
+        pytest.skip(
+            f"inventory generated {generated}, tree newest {newest} ({lag:.2f} days behind): "
+            f"{len(mismatched)} row(s) disagree with their file's stamp; the next publish "
+            f"regenerates it and this check runs again then"
+        )
+    assert not mismatched, (
+        "committed inventory stamps do not match the files it describes; "
+        "run `python scripts/feed_inventory.py` and commit the result: " + "; ".join(mismatched[:5])
+    )
+
+
+def test_a_row_whose_stamp_the_file_does_not_carry_is_reported(tmp_path):
+    """A row that names a build its file never carried is the drift this closes."""
+    published = "services/lists/tracking/current.txt"
+    write_feed(tmp_path, published, generated=NOW, domains=["a.invalid"])
+    retained = "services/lists/tracking/stale.txt"
+    write_feed(tmp_path, retained, generated=NOW - timedelta(days=40), domains=["b.invalid"])
+    unstamped = "services/lists/tracking/unstamped.txt"
+    (tmp_path / unstamped).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / unstamped).write_text("# Title: no stamp here\n0.0.0.0 c.invalid\n", encoding="utf-8")
+    same_day = "services/lists/tracking/same_day.txt"
+    write_feed(tmp_path, same_day, generated=NOW - timedelta(minutes=30), domains=["d.invalid"])
+
+    committed = {
+        "feeds": [
+            {"path": published, "status": feed_inventory.PUBLISHED,
+             "published_at": NOW.strftime("%Y-%m-%d %H:%M:%S UTC")},
+            {"path": retained, "status": feed_inventory.RETAINED,
+             "published_at": NOW.strftime("%Y-%m-%d %H:%M:%S UTC")},
+            {"path": unstamped, "status": feed_inventory.PUBLISHED,
+             "published_at": NOW.strftime("%Y-%m-%d %H:%M:%S UTC")},
+            # two builds on one day differ only in the time: the daily publisher
+            # runs more than once, so a date-only comparison would pass this
+            {"path": same_day, "status": feed_inventory.PUBLISHED,
+             "published_at": NOW.strftime("%Y-%m-%d %H:%M:%S UTC")},
+        ]
+    }
+
+    mismatched = _stamp_mismatches(committed, tmp_path)
+    reported = "\n".join(mismatched)
+    assert published not in reported, "a row that matches its own file was reported"
+    assert retained in reported, (
+        "a retained row whose file is 40 days older than its recorded stamp was not reported"
+    )
+    assert unstamped in reported, "a row pointing at a file with no stamp was not reported"
+    assert same_day in reported, (
+        "a row claiming a later build the same day was not reported: the stamp is a "
+        "timestamp, not a date"
+    )
+
+    # and the same rows pass once the record tells the truth
+    committed["feeds"][1]["published_at"] = (NOW - timedelta(days=40)).strftime("%Y-%m-%d %H:%M:%S UTC")
+    committed["feeds"][3]["published_at"] = (NOW - timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M:%S UTC")
+    committed["feeds"].pop(2)
+    assert _stamp_mismatches(committed, tmp_path) == []
+
+
 def test_a_merge_window_is_measured_not_assumed(tmp_path):
     """Lag is derived from the artifact and the bytes, so a merge excuses nothing by name."""
     root = tmp_path
