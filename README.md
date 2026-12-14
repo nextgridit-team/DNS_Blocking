@@ -308,8 +308,10 @@ yesterday, which is safer than a file that suddenly matches nothing.
 Two consequences worth knowing:
 
 - **The repo badge moving does not mean your file moved.** The badge is the newest
-  build; a per-source file has its own `Generated:` line. Compare *your* file's
-  line with the date to see whether that feed is still advancing.
+  commit on `main`, whichever kind it is — a build, or a documentation merge that
+  publishes nothing. A per-source file has its own `Generated:` line; compare
+  *your* file's line with the newest build's stamp to see whether that feed is
+  still advancing.
 - **A frozen feed is visible, not silent.** Compare *your* file's `Generated:`
   line with a sibling's across two builds: a feed that stops advancing keeps the
   old date while the others move. In the published tree the dead *source* is
