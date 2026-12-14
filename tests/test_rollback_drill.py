@@ -235,3 +235,91 @@ def test_the_drill_refuses_answers_it_did_not_produce(tmp_path):
             foreign.wait(timeout=10)
         except subprocess.TimeoutExpired:
             foreign.kill()
+
+
+DRILL_PAGE = REPO_ROOT / "docs" / "ROLLBACK_DRILL.md"
+
+#: How the page prints a recorded answer, per backend. The record keeps the raw
+#: observation (`0.0.0.0`, `NXDOMAIN/none`, `NOERROR/198.51.100.7`); the table
+#: prints what a subscriber reads off their own resolver.
+ANSWER_PRINTING = {
+    "hosts": lambda observed: "denied" if observed == "0.0.0.0" else "allowed",
+    "rpz": lambda observed: "NOERROR " + observed.split("/", 1)[1]
+    if observed.startswith("NOERROR/") and observed.split("/", 1)[1] != STUB_IP
+    else observed.split("/", 1)[0],
+}
+
+
+def page_tables() -> dict:
+    """`{backend: [(step label, [sha, *answers])]}` parsed from the page's tables.
+
+    Rows are keyed by the label the page prints ("install v1"), not by the
+    generation, because `install v1` and `revert v1` serve the same generation
+    and a generation-keyed dict silently drops one of them.
+    """
+    text = DRILL_PAGE.read_text(encoding="utf-8")
+    out = {}
+    for backend, marker in (("hosts", "### Hosts feed"), ("rpz", "### RPZ feed")):
+        section = text.split(marker, 1)[1].split("### ", 1)[0]
+        rows = []
+        for line in section.splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if len(cells) < 7 or "…" not in cells[1]:
+                continue
+            rows.append((cells[0], cells))
+        out[backend] = rows
+    return out
+
+
+#: Which recorded generation a printed step serves.
+STEP_GENERATION = {"install v1": "v1", "update v2": "v2", "revert v1": "v1"}
+
+
+def test_the_page_prints_the_checksum_the_record_recorded():
+    """A `served sha256` the record does not contain cannot be reproduced by anyone.
+
+    The hosts rows kept the pre-`04aa6a1299` fixture hashes after the fixtures
+    were rewritten and the record regenerated in that same commit, so the page
+    and the machine-readable record beside it disagreed. The RPZ rows were
+    correct, which made the hosts rows look verified at a glance.
+    """
+    tables = page_tables()
+    for backend, rows in tables.items():
+        assert [label for label, _ in rows] == list(STEP_GENERATION), (
+            f"ROLLBACK_DRILL.md's {backend} table no longer prints the three "
+            f"drill steps: {[label for label, _ in rows]}"
+        )
+        for label, cells in rows:
+            printed = cells[1].strip("`").rstrip("…")
+            recorded = RECORD["feeds"][backend]["generations"][STEP_GENERATION[label]]["sha256"]
+            assert printed == recorded[: len(printed)], (
+                f"ROLLBACK_DRILL.md's {backend} {label} row prints served sha256 "
+                f"{printed!r}, but docs/rollback-drill.json records {recorded[:12]!r} "
+                f"for that generation - regenerate the table with the record"
+            )
+
+
+def test_the_page_prints_only_answers_the_record_supports():
+    """Every cell in the two tables is a query the drill actually made."""
+    tables = page_tables()
+    probes = ["blocked-one", "blocked-two", "blocked-three", "unrelated", "excepted"]
+    recorded = {
+        (row["backend"], row["generation"], row["probe"]): row["observed"] for row in RECORD["queries"]
+    }
+
+    for backend, rows in tables.items():
+        for label, cells in rows:
+            generation = STEP_GENERATION[label]
+            for probe, cell in zip(probes, cells[2:]):
+                observed = recorded.get((backend, generation, probe))
+                assert observed is not None, (
+                    f"ROLLBACK_DRILL.md's {backend} {label} row prints {probe}={cell.strip('`')}, "
+                    f"but the record has no such query"
+                )
+                expected = ANSWER_PRINTING[backend](observed)
+                assert cell.strip("`") == expected, (
+                    f"ROLLBACK_DRILL.md's {backend} {label} {probe} reads {cell.strip('`')!r}; "
+                    f"the record observed {observed!r} (printed as {expected!r})"
+                )
