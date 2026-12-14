@@ -1,6 +1,6 @@
 # DNSTwist Hardening Lists
 
-**Generated:** 2026-12-14 04:26:57 UTC
+**Generated:** 2026-12-14 04:26:57
 
 This section contains optional high-sensitivity blocklists generated from curated brand seeds with [dnstwist](https://github.com/elceef/dnstwist).
 
@@ -60,9 +60,11 @@ That resolver must **not** be the filtering resolver these lists feed: a blocked
 
 ## Categories
 
-| Category | Exact Hosts | File | Raw URL |
-|----------|-------------|------|---------|
-| Brand Impersonation | 5,320 | [brand_impersonation.txt](categories/brand_impersonation.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/categories/brand_impersonation.txt) |
+| Category | Exact Hosts | All Targets | Covers Every Target? | File | Raw URL |
+|----------|-------------|-------------|----------------------|------|---------|
+| Brand Impersonation | 5,320 | 5,582 | no — 262 from Amazon | [brand_impersonation.txt](categories/brand_impersonation.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/categories/brand_impersonation.txt) |
+
+`Exact Hosts` is what the category file serves and `All Targets` is what the same category serves across every per-target list added together. They differ when a target produced nothing this run and kept its previous list (see `Status` under Per-Target Lists): the category file is built from freshly collected names only, so it does not re-state those older names. **To block everything published for a category, subscribe to the per-target lists as well as the category file** — or subscribe to the per-target lists alone. Both numbers are in [`report.json`](report.json) as `served_count`, `union_count` and `missing_from_aggregate`.
 
 ## Per-Target Lists
 
