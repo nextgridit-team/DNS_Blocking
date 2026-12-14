@@ -78,12 +78,16 @@ at `198.51.100.7`.
 
 | step | served sha256 | blocked-one | blocked-two | blocked-three | unrelated | excepted |
 | --- | --- | --- | --- | --- | --- | --- |
-| install v1 | `f3ae0b09…` | denied | denied | allowed | allowed | allowed |
-| update v2 | `d0149d63…` | denied | allowed | denied | allowed | allowed |
-| revert v1 | `f3ae0b09…` | denied | denied | allowed | allowed | allowed |
+| install v1 | `afb89570…` | denied | denied | allowed | allowed | allowed |
+| update v2 | `dd4b8a5c…` | denied | allowed | denied | allowed | allowed |
+| revert v1 | `afb89570…` | denied | denied | allowed | allowed | allowed |
 
 Denied means the resolver answered `0.0.0.0`; allowed means the name reached the
-stub upstream and resolved to `93.184.216.34`.
+stub upstream and resolved to `93.184.216.34`. The `served sha256` column is the
+feed file this step served — the fixture bytes, the record's `sha256` field.
+dnsmasq does not read that file directly: it reads a copy with the operator's
+exception line appended, which the record keeps separately as
+`local_exception_copy_sha256` (`d7ac454c…` for v1, `c364f117…` for v2).
 
 ### RPZ feed (`rpz/recommended/security.rpz`)
 
