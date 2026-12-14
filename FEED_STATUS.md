@@ -52,6 +52,26 @@ those bytes were last actually retrieved as `retrieved_at`, and the two status
 fields. `sha256` is the same number `sha256sum` gives you on the file you
 downloaded, so a subscription and the inventory can be compared directly.
 
+The file also carries a top-level block, and every number in it is relative to
+one of those fields:
+
+| field | what it is |
+| --- | --- |
+| `generated_at` | the instant this file was built. Every `age_days`, `freshness` and `summary.stale` inside it is measured against this clock, not against now |
+| `max_age_days` | the limit those freshness verdicts were graded against (`1.0` unless the build overrode it) |
+| `profiles` | the profiles the rows cover — `services`, `security`, `rpz` |
+| `schema_version` | the row layout, so a reader can tell when a field was added rather than guessing |
+| `run_id` | the GitHub Actions run that built it, present when it was built in CI |
+| `summary` | totals over the rows: counts per status, `stale`, `stale_paths` and `all_fresh` |
+| `feeds` | the rows themselves |
+
+**Is this file itself current?** Compare `generated_at` with the clock on your
+own machine: the publisher rebuilds it every day, so an artifact more than a
+day old means the build has stopped, and the `fresh` verdicts inside it describe
+the instant it was written, not right now. A feed can be `fresh` in a two-day-old
+inventory and stale today; the file's own `published_at` and your `date` are
+enough to check that without trusting either verdict.
+
 `source_urls` holds the upstream the publisher fetched this feed from, so a feed
 that stops moving can be checked at its source instead of ours. The URL is the
 `Source:` line in the feed's own header, which means the file you downloaded

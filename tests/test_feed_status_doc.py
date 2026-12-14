@@ -184,6 +184,34 @@ def test_relative_links_resolve():
         assert (REPO_ROOT / target.split("#")[0]).exists(), f"broken link: {target}"
 
 
+def inventory_section() -> str:
+    """The `## The machine-readable version` section, sliced by its own heading."""
+    start = DOC.index("## The machine-readable version")
+    end = DOC.find("\n## ", start + 1)
+    return DOC[start:] if end == -1 else DOC[start:end]
+
+
+def test_the_page_documents_the_inventory_block_it_points_at():
+    """Every top-level field a reader meets is named, and the clock is explained.
+
+    The page sent readers to `feed_inventory.json` and described the rows, but not
+    the block above them: nothing said that `age_days`, `freshness` and
+    `summary.stale` are measured against `generated_at` rather than "now", which is
+    the one thing that tells a reader the file itself can be out of date.
+    """
+    committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    section = inventory_section()
+    missing = sorted(f"`{key}`" for key in committed if f"`{key}`" not in section)
+    assert not missing, f"the page does not name the inventory's own fields: {missing}"
+
+    assert "relative to" in section and "measured against this clock" in section, (
+        "the page no longer says what the freshness verdicts are measured against"
+    )
+    assert "Is this file itself current" in section, (
+        "the page does not tell a reader how to notice the artifact itself is stale"
+    )
+
+
 def test_the_page_points_at_the_inventory_instead_of_asking_for_arithmetic():
     """The four-state table is a fallback; the file is the answer."""
     assert "feed_inventory.json" in DOC
