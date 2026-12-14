@@ -68,6 +68,12 @@ checksums, resolver versions, the published path each format is served from, and
 every observed answer. Re-run the drill and regenerate the record when the
 fixtures change; the tests fail otherwise.
 
+`docs/rollback-drill-results.txt` is the drill's own output from that run, headed
+with the command and the revision it ran in. The tests require every
+`feed sha256`, `local copy sha256` and answer line in it to match the record, so
+a fixture change that regenerates one and not the other fails instead of leaving
+two files that disagree about what a subscriber was served.
+
 Resolvers used: **dnsmasq 2.93** (hosts backend, `--addn-hosts` over a
 Pi-hole-style local copy) and **mvance/unbound:1.22.0** (RPZ backend,
 `module-config: "respip iterator"`). Stub upstream: dnsmasq answering every A
