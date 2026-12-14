@@ -1,6 +1,6 @@
 # Stripe Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-13 18:56:49 UTC
+# Generated: 2026-12-14 04:26:57 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: stripe.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -14,6 +14,7 @@
 0.0.0.0 qstripe.com
 0.0.0.0 s-tripe.com
 0.0.0.0 s6ripe.com
+0.0.0.0 satripe.com
 0.0.0.0 spripe.com
 0.0.0.0 sripe.com
 0.0.0.0 srtipe.com

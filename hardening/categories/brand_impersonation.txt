@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-13 18:56:49 UTC
+# Generated: 2026-12-14 04:26:57 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -3826,6 +3826,7 @@
 0.0.0.0 salwsforce.com
 0.0.0.0 saoesforce.com
 0.0.0.0 sapple.com
+0.0.0.0 satripe.com
 0.0.0.0 sbay.com
 0.0.0.0 sdack.com
 0.0.0.0 sdhl.com
@@ -4626,6 +4627,7 @@
 0.0.0.0 xn--bx-lka.com
 0.0.0.0 xn--cinbase-10a.com
 0.0.0.0 xn--cinbase-2mb.com
+0.0.0.0 xn--cinbase-5lb.com
 0.0.0.0 xn--cinbase-90a.com
 0.0.0.0 xn--cinbase-cx4c.com
 0.0.0.0 xn--cinbase-d0a.com
@@ -4696,6 +4698,7 @@
 0.0.0.0 xn--coinbse-30c.com
 0.0.0.0 xn--coinbse-9wa.com
 0.0.0.0 xn--coinbse-d4a.com
+0.0.0.0 xn--coinbse-dwa.com
 0.0.0.0 xn--coinbse-ixa.com
 0.0.0.0 xn--coinbse-lwa.com
 0.0.0.0 xn--coinbse-rgc.com
@@ -4945,6 +4948,7 @@
 0.0.0.0 xn--mcrsoft-7ya0d.com
 0.0.0.0 xn--micosof-emd9545d.com
 0.0.0.0 xn--micosoft-pf0d.com
+0.0.0.0 xn--micosoftonline-iwc.com
 0.0.0.0 xn--micosot-21b1347d.com
 0.0.0.0 xn--microoft-l9c.com
 0.0.0.0 xn--microoft-rwb.com
@@ -4972,6 +4976,7 @@
 0.0.0.0 xn--micrsoft-pec.com
 0.0.0.0 xn--micrsoft-y3a.com
 0.0.0.0 xn--mil-9ka71a.com
+0.0.0.0 xn--mil-9oa2n.com
 0.0.0.0 xn--mil-qla7z.com
 0.0.0.0 xn--mirosoft-18a.com
 0.0.0.0 xn--mirosoft-hw7c.com

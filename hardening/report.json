@@ -2,12 +2,12 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5315,
+      "count": 5320,
       "path": "hardening/categories/brand_impersonation.txt",
       "published": true
     }
   ],
-  "generated_at": "2026-12-13T19:06:39.858232+00:00",
+  "generated_at": "2026-12-14T04:36:03.850715+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -136,7 +136,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 509,
+      "count": 510,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -153,12 +153,12 @@
           "skipped": false
         },
         {
-          "count": 231,
+          "count": 232,
           "seed_domain": "gmail.com",
           "skipped": false
         }
       ],
-      "served_count": 509,
+      "served_count": 510,
       "service_id": "google"
     },
     {
@@ -310,7 +310,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 887,
+      "count": 888,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -330,7 +330,7 @@
           "skipped": false
         },
         {
-          "count": 175,
+          "count": 176,
           "seed_domain": "microsoftonline.com",
           "skipped": false
         },
@@ -350,7 +350,7 @@
           "skipped": false
         }
       ],
-      "served_count": 887,
+      "served_count": 888,
       "service_id": "microsoft"
     },
     {
@@ -439,7 +439,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 95,
+      "count": 96,
       "had_skipped_seed": false,
       "name": "Stripe",
       "path": "hardening/lists/brand_impersonation/stripe.txt",
@@ -450,12 +450,12 @@
       ],
       "seed_results": [
         {
-          "count": 95,
+          "count": 96,
           "seed_domain": "stripe.com",
           "skipped": false
         }
       ],
-      "served_count": 95,
+      "served_count": 96,
       "service_id": "stripe"
     },
     {
@@ -481,7 +481,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 235,
+      "count": 237,
       "had_skipped_seed": false,
       "name": "Coinbase",
       "path": "hardening/lists/brand_impersonation/coinbase.txt",
@@ -492,12 +492,12 @@
       ],
       "seed_results": [
         {
-          "count": 235,
+          "count": 237,
           "seed_domain": "coinbase.com",
           "skipped": false
         }
       ],
-      "served_count": 235,
+      "served_count": 237,
       "service_id": "coinbase"
     },
     {

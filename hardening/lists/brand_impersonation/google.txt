@@ -1,6 +1,6 @@
 # Google Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-13 18:56:49 UTC
+# Generated: 2026-12-14 04:26:57 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: google.com, gmail.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -485,6 +485,7 @@
 0.0.0.0 xn--mail-kxa.com
 0.0.0.0 xn--mail-pwa.com
 0.0.0.0 xn--mil-9ka71a.com
+0.0.0.0 xn--mil-9oa2n.com
 0.0.0.0 xn--mil-qla7z.com
 0.0.0.0 xn--ooge-21a88g.com
 0.0.0.0 xn--ooge-9wa1p.com

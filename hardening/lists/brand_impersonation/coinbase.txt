@@ -1,6 +1,6 @@
 # Coinbase Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-13 18:56:49 UTC
+# Generated: 2026-12-14 04:26:57 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: coinbase.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -176,6 +176,7 @@
 0.0.0.0 xcoinbase.com
 0.0.0.0 xn--cinbase-10a.com
 0.0.0.0 xn--cinbase-2mb.com
+0.0.0.0 xn--cinbase-5lb.com
 0.0.0.0 xn--cinbase-90a.com
 0.0.0.0 xn--cinbase-cx4c.com
 0.0.0.0 xn--cinbase-d0a.com
@@ -219,6 +220,7 @@
 0.0.0.0 xn--coinbse-30c.com
 0.0.0.0 xn--coinbse-9wa.com
 0.0.0.0 xn--coinbse-d4a.com
+0.0.0.0 xn--coinbse-dwa.com
 0.0.0.0 xn--coinbse-ixa.com
 0.0.0.0 xn--coinbse-lwa.com
 0.0.0.0 xn--coinbse-rgc.com
