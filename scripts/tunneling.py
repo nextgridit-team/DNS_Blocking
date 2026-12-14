@@ -24,6 +24,11 @@ from datetime import datetime, timezone
 # === Configuration ===
 TUNNELING_DIR = Path("tunneling")
 
+#: The repository that publishes these lists. The README's Raw column is a promise
+#: to a reader, so it may not fall back to a template placeholder when the build runs
+#: outside GitHub Actions (which is how the committed README is produced).
+REPO = "nextgridit-team/DNS_Blocking"
+
 # Create subdirectories for proxy and vpn
 PROXY_DIR = TUNNELING_DIR / "proxy"
 VPN_DIR = TUNNELING_DIR / "vpn"
@@ -115,16 +120,17 @@ def write_aggregated(path: Path, domains: set[str]) -> None:
 def build_readme_section(timestamp: str) -> str:
     """Build the generated tunneling section for the README."""
     # Get repository info from environment
-    repo = os.environ.get('GITHUB_REPOSITORY', 'YOUR_USERNAME/YOUR_REPO')
+    repo = os.environ.get('GITHUB_REPOSITORY') or REPO
 
-    # Build table rows for tunneling files (aggregated files only)
+    # Links are written from README.md, which lives inside TUNNELING_DIR: a link that
+    # repeats that directory name resolves to tunneling/tunneling/… and 404s.
     table_rows = []
     for f in sorted(TUNNELING_DIR.glob("*.txt")):
         name = f.stem
         entry_count = sum(1 for _ in open(f, encoding="utf-8"))
         raw_url = f"https://raw.githubusercontent.com/{repo}/main/{TUNNELING_DIR}/{f.name}"
         table_rows.append(
-            f"| {name} | {entry_count} | [{f.name}]({TUNNELING_DIR}/{f.name}) | [Raw]({raw_url}) |"
+            f"| {name} | {entry_count} | [{f.name}]({f.name}) | [Raw]({raw_url}) |"
         )
 
     # Add per-provider files from subdirectories
@@ -135,7 +141,7 @@ def build_readme_section(timestamp: str) -> str:
             rel_path = f.relative_to(TUNNELING_DIR)
             raw_url = f"https://raw.githubusercontent.com/{repo}/main/{TUNNELING_DIR}/{rel_path}"
             table_rows.append(
-                f"| {name} | {entry_count} | [{f.name}]({TUNNELING_DIR}/{rel_path}) | [Raw]({raw_url}) |"
+                f"| {name} | {entry_count} | [{f.name}]({rel_path}) | [Raw]({raw_url}) |"
             )
 
     return f"""<!-- START:tunneling -->
