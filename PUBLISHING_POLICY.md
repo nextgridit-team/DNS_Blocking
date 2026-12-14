@@ -83,6 +83,11 @@ The same file is 9.6 MiB today, roughly ten times smaller than its worst
 version. The pipeline defect that produced those blobs is already fixed; only
 their bytes remain in history.
 
+These are the figures **at the decision**, kept as a historical record. They are
+not re-derived: `tests/test_repo_size_policy.py` enforces the two caps and the
+name of the largest file, and never compares this block against the tree. For the
+current numbers, run the commands under [How to re-measure](#how-to-re-measure).
+
 ## Options considered
 
 | Option | Effect | Why not now |
@@ -101,14 +106,19 @@ Option D remains the documented escape hatch if a revisit trigger trips — see
    `raw.githubusercontent.com/<owner>/DNS_Blocking/main/<path>`. Those URLs are
    a public interface: do not rename or move a published path without a
    redirect plan.
-2. No single tracked file may exceed **40 MiB**. Today's largest is
-   `services/recommended/aggressive.txt` at 26.9 MiB, so the cap leaves ~48%
-   headroom and still catches the class of regression that produced the 97.7
-   MiB blobs. `tests/test_repo_size_policy.py` enforces it on every pull
-   request.
-3. Authored content (everything outside the five generated roots) stays under
-   **2 MiB** total. It is 0.48 MiB today; the budget exists so a stray dump
-   (`results.tsv`, a report JSON) cannot quietly become tracked source.
+2. No single tracked file may exceed **40 MiB**. The largest generated file
+   is `services/recommended/aggressive.txt`, and the regressions this cap catches
+   were the oversize `services/categories/phishing.txt` blobs recorded under
+   [measured state](#measured-state-at-the-decision-2026-12-06).
+   `tests/test_repo_size_policy.py` enforces the cap on every pull request, and it
+   takes both the cap and that file name from the tree rather than from this
+   sentence, so the two cannot disagree.
+3. Hand-maintained content — every tracked file outside the five generated roots,
+   *excluding* the build outputs committed at the repo root — stays under **2 MiB**
+   total. Those root build outputs (`feed_inventory.json` today) are held to their
+   own per-file ceiling instead, because they are written by the build and grow with
+   the number of published feeds. The budget exists so a stray dump (`results.tsv`, a
+   report JSON) cannot quietly become tracked source.
 4. Anything that would need a bigger file than the cap goes to a release asset
    or a new issue first — never into a pull request that raises the cap.
 5. Do not add generated feeds to `.gitignore` or `.gitattributes` as a size
