@@ -995,6 +995,90 @@ def test_a_verdict_its_own_clock_does_not_support_is_reported(tmp_path):
     assert _freshness_mismatches(committed) == []
 
 
+def _block_mismatches(committed):
+    """Where the artifact's own top-level block disagrees with its rows or its schema.
+
+    `profiles` is a coverage claim: it says which profiles the rows cover, and
+    the page points a reader at it to know the scope. `schema_version` says which
+    layout the rows use, so a reader can tell whether a field was added instead
+    of guessing. Neither was checked against the rows or against the module that
+    writes them, and both are cheap to bind.
+    """
+    mismatched = []
+    if committed.get("schema_version") != feed_inventory.SCHEMA_VERSION:
+        mismatched.append(
+            f"schema_version {committed.get('schema_version')!r}, but this tree writes "
+            f"{feed_inventory.SCHEMA_VERSION}"
+        )
+    if feed_inventory.parse_stamp_text(committed.get("generated_at") or "") is None:
+        mismatched.append(f"generated_at {committed.get('generated_at')!r} is not a timestamp")
+    limit = committed.get("max_age_days")
+    if not isinstance(limit, (int, float)) or limit <= 0:
+        mismatched.append(f"max_age_days {limit!r} cannot grade anything")
+    if not isinstance(committed.get("feeds"), list) or not committed["feeds"]:
+        mismatched.append("feeds is not a non-empty list")
+    if not isinstance(committed.get("summary"), dict):
+        mismatched.append("summary is not an object")
+    run_id = committed.get("run_id")
+    if run_id is not None and not (isinstance(run_id, str) and run_id.isdigit()):
+        mismatched.append(f"run_id {run_id!r} is not a workflow run id")
+
+    declared = committed.get("profiles")
+    if not isinstance(declared, list) or not declared:
+        return mismatched + [f"profiles {declared!r} is not a non-empty list"]
+    carried = {str(row.get("profile")) for row in committed["feeds"] if row.get("profile")}
+    unlisted = sorted(carried - set(map(str, declared)))
+    phantom = sorted(set(map(str, declared)) - carried)
+    if unlisted:
+        mismatched.append(f"rows carry profiles the block does not list: {unlisted}")
+    if phantom:
+        mismatched.append(f"the block lists profiles no row carries: {phantom}")
+    return mismatched
+
+
+def test_the_committed_inventory_block_describes_the_rows_it_ships():
+    """The block a reader consults for scope and layout has to match the rows."""
+    committed = json.loads((REPO_ROOT / "feed_inventory.json").read_text(encoding="utf-8"))
+    mismatched = _block_mismatches(committed)
+    assert not mismatched, (
+        "committed inventory block does not describe its own rows; "
+        "run `python scripts/feed_inventory.py` and commit the result: "
+        + "; ".join(mismatched[:5])
+    )
+
+
+def test_a_block_that_misdescribes_its_rows_is_reported(tmp_path):
+    """A profile list that names a profile no row carries is the drift this closes."""
+    feeds = [
+        {"path": "services/lists/a/one.txt", "status": feed_inventory.PUBLISHED, "profile": "services"},
+        {"path": "rpz/lists/a/two.rpz", "status": feed_inventory.PUBLISHED, "profile": "rpz"},
+    ]
+    honest = {
+        "schema_version": feed_inventory.SCHEMA_VERSION,
+        "generated_at": NOW.strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "max_age_days": 1.0,
+        "profiles": ["rpz", "services"],
+        "run_id": "49205851706",
+        "summary": feed_inventory.summarize(feeds),
+        "feeds": feeds,
+    }
+    assert _block_mismatches(honest) == []
+
+    for key, wrong, fragment in (
+        ("profiles", ["rpz", "services", "security"], "no row carries"),
+        ("profiles", ["rpz"], "does not list"),
+        ("schema_version", feed_inventory.SCHEMA_VERSION + 1, "schema_version"),
+        ("generated_at", "yesterday", "not a timestamp"),
+        ("max_age_days", 0, "cannot grade"),
+        ("run_id", "run-49205851706", "workflow run id"),
+        ("feeds", [], "non-empty"),
+        ("summary", None, "not an object"),
+    ):
+        drifted = dict(honest, **{key: wrong})
+        reported = "\n".join(_block_mismatches(drifted))
+        assert fragment in reported, f"{key}={wrong!r} was not reported: {reported!r}"
+
+
 def test_a_merge_window_is_measured_not_assumed(tmp_path):
     """Lag is derived from the artifact and the bytes, so a merge excuses nothing by name."""
     root = tmp_path
