@@ -24,17 +24,20 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 POLICY = REPO_ROOT / "PUBLISHING_POLICY.md"
 README = REPO_ROOT / "README.md"
 
-#: Ceiling for one tracked file. Today's largest is
-#: ``services/recommended/aggressive.txt`` at 26.9 MiB, and the regressions this
-#: guards against were 41.8-97.7 MiB ``services/categories/phishing.txt`` blobs.
+#: Ceiling for one tracked file. The largest is ``services/recommended/aggressive.txt``
+#: and the tests below take that name from the tree, not from this comment, so the
+#: policy text and the tree cannot drift apart. The regressions this guards against
+#: were 41.8-97.7 MiB ``services/categories/phishing.txt`` blobs.
 MAX_FILE_BYTES = 40 * 1024 * 1024
 
-#: Ceiling for everything outside the generated roots (authored source, docs,
-#: workflows, tests). 0.47 MiB today; the budget stops a stray report dump from
-#: becoming tracked source.
+#: Ceiling for hand-maintained content: every tracked file outside the generated
+#: roots, minus the build outputs committed at the repo root. The budget stops a
+#: stray report dump from becoming tracked source; the build outputs have their own
+#: ceiling below, because they grow with the number of published feeds.
 MAX_AUTHORED_BYTES = 2 * 1024 * 1024
 
-#: Roots the pipeline writes. Everything else counts as authored content.
+#: Roots the pipeline writes. Everything outside them is hand-maintained content,
+#: except the root-level build outputs listed below.
 GENERATED_ROOTS = ("services/", "security/", "rpz/", "tunneling/", "hardening/")
 
 #: Generated files that live at the repo root rather than inside a layer root.
@@ -80,6 +83,67 @@ def test_policy_document_records_the_decision():
 def test_readme_links_the_publishing_policy():
     text = README.read_text(encoding="utf-8")
     assert "PUBLISHING_POLICY.md" in text, "README does not link the publishing policy"
+
+
+def policy_section() -> str:
+    """The numbered rules of the policy, sliced by their own headings."""
+    text = POLICY.read_text(encoding="utf-8")
+    start = text.index("## The policy")
+    end = text.find("\n## ", start + 1)
+    return text[start:] if end == -1 else text[start:end]
+
+
+def largest_tracked_file() -> str:
+    tracked = _tracked_files()
+    return max(tracked, key=lambda path: tracked[path])
+
+
+def test_the_policy_names_the_largest_tracked_file_that_actually_is_largest():
+    """Rule 2's file name is a claim about the tree, so read it from the tree.
+
+    The rule said "today's largest is `aggressive.txt` at 26.9 MiB" while the file
+    measured 26.7 MiB, and nothing compared the two. The name stays in the prose
+    (it tells a reader what the cap is defending); the size does not, and this test
+    is what keeps the name honest when a bundle overtakes it.
+    """
+    largest = largest_tracked_file()
+    claim = f"is `{largest}`"
+    assert claim in policy_section(), (
+        f"the policy's largest-file claim does not name the largest tracked file "
+        f"({largest}); re-measure with the commands under 'How to re-measure'"
+    )
+
+
+def test_the_policy_states_the_exclusion_its_budget_actually_applies():
+    """The documented authored set and the enforced one have to be the same set.
+
+    Rule 3 read "authored content (everything outside the five generated roots)",
+    which includes the root build outputs — 2.07 MiB at the time of writing, so the
+    rule as written was already violated while the test passed. The test excludes
+    those outputs; the prose now has to say so, and to name them.
+    """
+    rules = policy_section()
+    tracked = _tracked_files()
+    for path in GENERATED_FILES:
+        assert path in tracked, f"{path} is excluded from the budget but is not tracked"
+        assert f"`{path}`" in rules, (
+            f"the budget excludes {path} but the policy never names it"
+        )
+    assert "excluding" in rules and "build outputs" in rules, (
+        "the policy no longer distinguishes build outputs from hand-maintained content"
+    )
+
+
+def test_no_rule_quotes_a_measurement_it_cannot_keep_current():
+    """Rule figures must be caps. Measurements belong in the dated, pinned block."""
+    rules = policy_section()
+    figures = set(re.findall(r"([\d.]+) ?MiB", rules))
+    caps = {str(MAX_FILE_BYTES // 1048576), str(MAX_AUTHORED_BYTES // 1048576)}
+    stale = sorted(figures - caps)
+    assert not stale, (
+        "the rules quote measurement(s) that drift with every commit: "
+        f"{stale} MiB; put them under 'Measured state at the decision' instead"
+    )
 
 
 def test_no_tracked_file_exceeds_the_size_cap():
