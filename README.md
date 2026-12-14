@@ -100,15 +100,27 @@ ingestion against the resolver itself.
 ### What the feed contains
 
 A recent build's header reads (the `Generated:` line on your own copy will be
-newer — it is the build you downloaded, not this one):
+newer — it is the build you downloaded, not this one; the category list is
+elided because it is the build's own answer, and the next paragraph says how to
+read yours):
 
 ```
 # Home Safe
 # Generated: 2026-12-13 01:50:10 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Included categories: abuse, adult, malware, phishing
+# Included categories: abuse, …, tracking
 # Original domains (before deduplication): ...
 ```
+
+`Included categories:` is that build's own list of merged groups, and it is the
+one header line worth checking before you subscribe, because it decides what you
+actually get: `Home Safe` covers abuse, badware hosting, dynamic DNS, malware,
+phishing, redirect and scam names plus tracking — it does **not** include adult,
+dating, gambling, drugs or vaping content. Those categories exist and are
+published on their own (`services/categories/adult.txt` and its siblings), and
+the `Family` bundle merges them together with the Home Safe groups. Read the
+line in the file you downloaded rather than this page: the bundles are re-tuned
+as sources change, so a category list copied into a document goes stale.
 
 That is a recommended bundle. A single service list carries two more lines, and
 they tell you where the names came from and which group the file belongs to:
