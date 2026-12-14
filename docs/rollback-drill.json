@@ -1,5 +1,5 @@
 {
-  "drill_utc": "2026-12-13T18:46:23Z",
+  "drill_utc": "2026-12-14T07:27:14Z",
   "exception_address": "198.51.100.7",
   "feeds": {
     "hosts": {
@@ -239,8 +239,8 @@
       "probe": "excepted"
     }
   ],
-  "recorded_on_note": "tree revision the drill ran in, an ancestor of the PR head: the fixtures and harness it exercised are pinned by the SHA-256 values recorded in this file, not by the revision",
-  "recorded_on_revision": "93e74fbca15ac776912d44369f0c842e3b14ca32",
+  "recorded_on_note": "tree revision the drill ran in: the fixtures and harness it exercised are pinned by the SHA-256 values recorded in this file, not by the revision",
+  "recorded_on_revision": "cfebd595e6b23a20928229aea33bfacb0e917370",
   "resolvers": {
     "hosts": "Dnsmasq version 2.93  Copyright (c) 2000-2026 Simon Kelley",
     "rpz": "mvance/unbound:1.22.0 (container, --network=host, respip iterator)"

@@ -1,16 +1,18 @@
-# Verified run 2026-12-13 (HOSTS_PORT=5471 RPZ_PORT=5481 STUB_PORT=5490 — 5371/5381 were held by other processes)
+# Verified run 2026-12-14T07:27:14Z, revision cfebd595e6b23a20928229aea33bfacb0e917370
+# Command: HOSTS_PORT=5471 RPZ_PORT=5481 STUB_PORT=5490 scripts/rollback_drill.sh <scratch-dir>
+# 5381 was held by an unrelated process on the recording host, so the drill ran on 5471/5481/5490.
 == hosts backend: dnsmasq 2.93 ==
 generation 1 install
-  feed sha256       f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2
-  local copy sha256 ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9
+  feed sha256       afb8957041ad43e54046b2b38f71373303134ebd2979b9340a5ad7dc04da5104
+  local copy sha256 d7ac454cb27d00be4570522a383938a4483eca0ae494450ce2f5536e94d751ff
   blocked-one=0.0.0.0 blocked-two=0.0.0.0 blocked-three=93.184.216.34 unrelated=93.184.216.34 excepted=93.184.216.34
 generation 2 update
-  feed sha256       d0149d63b74fa98d4ec63086cac53a8b60e809bb1f9f5c1f32bfc434c03dbc14
-  local copy sha256 93f46512524bf9e85d676da362ee546b20c21eb8a152685a0cf472d0750a48fc
+  feed sha256       dd4b8a5ca03e775d07fcc14ee65aece8d3028595ada80b20497d0a0248a4ce23
+  local copy sha256 c364f117df438553a3fb57e45b4dc71db258e9fc4f7ab5c916a00191cb740b58
   blocked-one=0.0.0.0 blocked-two=93.184.216.34 blocked-three=0.0.0.0 unrelated=93.184.216.34 excepted=93.184.216.34
 revert to generation 1
-  feed sha256       f3ae0b09b3925b34f3a03ce0c28d4c847eddba138414b35b5d8b8bfba1a579d2
-  local copy sha256 ef4f402d684ef91ad4c92c5b46ac7f89871a2ea7acc9fd830e82d4ceeffd21f9
+  feed sha256       afb8957041ad43e54046b2b38f71373303134ebd2979b9340a5ad7dc04da5104
+  local copy sha256 d7ac454cb27d00be4570522a383938a4483eca0ae494450ce2f5536e94d751ff
   blocked-one=0.0.0.0 blocked-two=0.0.0.0 blocked-three=93.184.216.34 unrelated=93.184.216.34 excepted=93.184.216.34
 
 == RPZ backend: unbound (mvance/unbound:1.22.0), respip module ==

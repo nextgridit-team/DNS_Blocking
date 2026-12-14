@@ -323,3 +323,108 @@ def test_the_page_prints_only_answers_the_record_supports():
                     f"ROLLBACK_DRILL.md's {backend} {label} {probe} reads {cell.strip('`')!r}; "
                     f"the record observed {observed!r} (printed as {expected!r})"
                 )
+
+
+DRILL_LOG = REPO_ROOT / "docs" / "rollback-drill-results.txt"
+
+#: The log prints each step as a phrase; the record keys the same step by
+#: generation. `revert` is spelled out because it serves v1 again.
+LOG_STEPS = {"generation 1 install": "v1", "generation 2 update": "v2", "revert to generation 1": "revert"}
+
+
+def drill_log() -> dict:
+    """`{backend: {generation: {"feed": sha, "local": sha|None, "answers": {probe: raw}}}}`.
+
+    Parsed from `scripts/rollback_drill.sh`'s own output format, so a change to
+    the script's `say` calls breaks this test rather than silently emptying it.
+    """
+    backend = None
+    step = None
+    out = {}
+    for line in DRILL_LOG.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("== hosts backend"):
+            backend, out[backend] = "hosts", {}
+        elif stripped.startswith("== RPZ backend"):
+            backend, out[backend] = "rpz", {}
+        elif stripped in LOG_STEPS:
+            step = LOG_STEPS[stripped]
+            out[backend][step] = {"feed": None, "local": None, "answers": {}}
+        elif stripped.startswith("feed sha256"):
+            out[backend][step]["feed"] = stripped.split()[-1]
+        elif stripped.startswith("local copy sha256"):
+            out[backend][step]["local"] = stripped.split()[-1]
+        elif "=" in stripped and stripped.split("=", 1)[0] in {
+            "blocked-one",
+            "blocked-two",
+            "blocked-three",
+            "unrelated",
+            "excepted",
+        }:
+            for pair in stripped.split():
+                name, _, value = pair.partition("=")
+                out[backend][step]["answers"][name] = value
+    return out
+
+
+def test_the_committed_log_prints_the_bytes_the_record_records():
+    """The raw output beside the record is evidence only while the two agree.
+
+    `docs/rollback-drill-results.txt` was committed with #66 and not regenerated
+    when #117 rewrote the hosts fixtures and regenerated the record, so it printed
+    `f3ae0b09…` for a file that hashes to `afb89570…`. The RPZ block matched,
+    which is what made the hosts block look checked.
+    """
+    log = drill_log()
+    assert set(log) == {"hosts", "rpz"}, f"the log has no run for {set(log) ^ {'hosts', 'rpz'}}"
+    for backend, steps in log.items():
+        assert set(steps) == {"v1", "v2", "revert"}, (
+            f"the log's {backend} run records {sorted(steps)} instead of the three steps"
+        )
+        for generation, entry in steps.items():
+            recorded = RECORD["feeds"][backend]["generations"][generation]["sha256"]
+            assert entry["feed"] == recorded, (
+                f"docs/rollback-drill-results.txt prints {backend} {generation} feed sha256 "
+                f"{entry['feed']}, but the record says {recorded} - regenerate the log by running "
+                f"scripts/rollback_drill.sh, do not copy the record's values into it"
+            )
+            if backend == "hosts":
+                local = RECORD["local_exception_copy_sha256"]["hosts"][generation]["sha256"]
+                assert entry["local"] == local, (
+                    f"docs/rollback-drill-results.txt prints {backend} {generation} local copy "
+                    f"sha256 {entry['local']}, but the record says {local}"
+                )
+            else:
+                assert entry["local"] is None, "the RPZ log grew a local copy line the drill never prints"
+
+
+def test_the_committed_log_answers_are_the_ones_the_record_recorded():
+    """Every probe in the log is the recorded observation, not a hand-typed one."""
+    log = drill_log()
+    probes = {"blocked-one", "blocked-two", "blocked-three", "unrelated", "excepted"}
+    for backend, steps in log.items():
+        for generation, entry in steps.items():
+            assert set(entry["answers"]) == probes, (
+                f"the log's {backend} {generation} line answers {sorted(entry['answers'])}"
+            )
+            for probe, value in entry["answers"].items():
+                recorded = observed(backend, generation, probe)
+                assert value == recorded, (
+                    f"docs/rollback-drill-results.txt records {backend} {generation} {probe}={value}; "
+                    f"the record says {recorded}"
+                )
+
+
+def test_the_committed_log_names_the_run_it_came_from():
+    """A log without its command and revision cannot be reproduced or dated."""
+    head = DRILL_LOG.read_text(encoding="utf-8").splitlines()[:3]
+    assert head and head[0].startswith("# Verified run "), (
+        "docs/rollback-drill-results.txt does not open with the run it records"
+    )
+    assert RECORD["drill_utc"] in head[0], (
+        f"the log's header does not carry the record's drill_utc {RECORD['drill_utc']}"
+    )
+    assert RECORD["recorded_on_revision"] in head[0], (
+        f"the log's header does not carry the record's revision {RECORD['recorded_on_revision']}"
+    )
+    assert "scripts/rollback_drill.sh" in head[1], "the log does not name the command that produced it"
