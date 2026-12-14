@@ -29,7 +29,7 @@ The repository is meant to be a one-stop source instead of requiring users to co
 | Security | 1,422,348 | 16 | 2026-12-14T02:52:08.998942+00:00 (passed) |
 | RPZ | 1,422,344 | 16 | 2026-12-14T02:52:17.233709+00:00 (passed) |
 | Hardening | 5,345 | 3 | none (counted from the tree) |
-| Tunneling | n/a | 7,189 | none (counted from the tree) |
+| Tunneling | n/a | 6,974 | none (counted from the tree) |
 
 Domain counts are per-file sums before cross-file deduplication, exactly as the validator reports them in `summary.total_domains`.
 
@@ -148,8 +148,8 @@ VPN and proxy-related DNS blocking outputs for bypass reduction.
 
 Outputs:
 
-- `proxy` - `tunneling/proxy` (3,422 files)
-- `vpn` - `tunneling/vpn` (3,767 files)
+- `proxy` - `tunneling/proxy` (3,417 files)
+- `vpn` - `tunneling/vpn` (3,557 files)
 
 Docs:
 

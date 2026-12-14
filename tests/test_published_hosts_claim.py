@@ -35,15 +35,23 @@ PUBLISHED_ROOTS = ("services", "security", "rpz")
 
 
 def tracked(pattern: str) -> list[Path]:
-    """Return repo-relative paths of tracked files matching one git pathspec."""
-    out = subprocess.run(
-        ["git", "ls-files", pattern],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.split()
-    return [REPO_ROOT / rel for rel in out]
+    """Return repo-relative paths of tracked files matching one git pathspec.
+
+    A file the current run deleted is still in the index until the publisher commits,
+    and the suite runs before that commit. Those paths are dropped here: a generated
+    tree that removes a file must not fail the tests that read the tree.
+    """
+    def ls(*extra: str) -> list[str]:
+        return subprocess.run(
+            ["git", "ls-files", "-z", *extra, pattern],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.split("\0")
+
+    deleted = set(ls("--deleted"))
+    return [REPO_ROOT / rel for rel in ls() if rel and rel not in deleted]
 
 
 def header_lines(path: Path) -> list[str]:
