@@ -284,9 +284,16 @@ You do not have to do anything after the first subscription.
   Home has an auto-update interval per list, Unbound reloads the RPZ it
   includes. Set that interval to daily or slower; there is nothing to gain from
   fetching a file that changes once a day.
-- **To confirm a new build arrived**, compare the feed's `Generated:` line with
-  the badge at the top of this README, or ask the client how many entries it
-  holds now versus the last time you looked.
+- **To confirm a new build arrived**, compare the feed's `Generated:` line with a
+  build, not with a commit date. The `Last Updated` badge at the top counts every
+  commit on `main`, and a documentation merge moves it without republishing a
+  single feed — so read the badge as "something landed", never as "a build
+  happened". The committed answer is `published_at` in
+  [`feed_inventory.json`](feed_inventory.json), which only a build writes, and the
+  newest run on the [publish workflow](https://github.com/nextgridit-team/DNS_Blocking/actions/workflows/update.yml)
+  says when that build started. Neither of those is the same question as "did my
+  client load it": for that, ask the client how many entries it holds now versus
+  the last time you looked.
 - **If a build ever misbehaves**, roll back with the pinned-URL method below —
   the previous build stays downloadable forever.
 
