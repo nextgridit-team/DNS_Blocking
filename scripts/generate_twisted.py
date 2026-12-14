@@ -477,6 +477,18 @@ def published_list_evidence(path: Path) -> Dict[str, Optional[object]]:
     )
     return {"served_count": served, "retained_since": stamp.group(1) if stamp else None}
 
+def list_domains(path: Path) -> Set[str]:
+    """The exact hostnames a hosts-format list serves, from its own bytes."""
+    if not path.exists():
+        return set()
+    domains: Set[str] = set()
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if line and not line.startswith(("#", ";", "*")):
+            domains.add(line.split()[-1])
+    return domains
+
+
 def target_evidence(out_path: Path, count: int) -> Dict[str, Optional[object]]:
     """What a subscriber downloads for one target once this run is finished.
 
@@ -603,16 +615,34 @@ def generate_readme(
         "unbound on `127.0.0.1:5354` (container-internal only) for exactly this job.\n"
     )
     lines.append("## Categories\n")
-    lines.append("| Category | Exact Hosts | File | Raw URL |")
-    lines.append("|----------|-------------|------|---------|")
+    lines.append("| Category | Exact Hosts | All Targets | Covers Every Target? | File | Raw URL |")
+    lines.append("|----------|-------------|-------------|----------------------|------|---------|")
     for category in sorted(category_stats, key=lambda item: item["category"]):
         rel_path = f"categories/{category['category']}.txt"
         raw_url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/hardening/{rel_path}"
+        served = category.get("served_count", category["count"])
+        missing = len(category.get("missing_from_aggregate") or [])
+        if missing:
+            absent = ", ".join(category.get("retained_targets_not_in_aggregate") or []) or "a retained target"
+            covers = f"no — {missing:,} from {absent}"
+        else:
+            covers = "yes"
         lines.append(
-            f"| {render_category_name(category['category'])} | {category['count']:,} | "
+            f"| {render_category_name(category['category'])} | {served:,} | "
+            f"{category.get('union_count', served):,} | {covers} | "
             f"[{category['category']}.txt]({rel_path}) | [Raw]({raw_url}) |"
         )
     lines.append("")
+    lines.append(
+        "`Exact Hosts` is what the category file serves and `All Targets` is what the same category "
+        "serves across every per-target list added together. They differ when a target produced "
+        "nothing this run and kept its previous list (see `Status` under Per-Target Lists): the "
+        "category file is built from freshly collected names only, so it does not re-state those "
+        "older names. **To block everything published for a category, subscribe to the per-target "
+        "lists as well as the category file** — or subscribe to the per-target lists alone. Both "
+        "numbers are in [`report.json`](report.json) as `served_count`, `union_count` and "
+        "`missing_from_aggregate`.\n"
+    )
     lines.append("## Per-Target Lists\n")
     lines.append(
         "`Exact Hosts` is what your subscription gets. `Status` says where it came from: "
@@ -680,6 +710,10 @@ def main() -> int:
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     target_stats: List[Dict] = []
     category_domains: Dict[str, Set[str]] = defaultdict(set)
+    # Domains each target's *file* serves (this run's output, or the kept file),
+    # so the category aggregate can be compared against what a subscriber can
+    # actually download rather than against this run's production alone.
+    served_domains: Dict[str, Set[str]] = defaultdict(set)
     warnings: List[str] = []
     pending_writes: List[Tuple[Path, str, int]] = []
     kept_previous: List[Path] = []
@@ -761,6 +795,7 @@ def main() -> int:
             }
         )
         category_domains[target["category"]].update(collected)
+        served_domains[target["category"]].update(collected if count else list_domains(out_path))
 
     category_stats: List[Dict] = []
     for category, domains in sorted(category_domains.items()):
@@ -779,11 +814,26 @@ def main() -> int:
             kept_previous.append(out_path)
         else:
             pending_writes.append((out_path, content, count))
+        # The aggregate is built from this run's collected names only: a retained
+        # target's older list is published beside it but is not re-stated here, so
+        # record the difference instead of letting the file imply full coverage.
+        aggregate = domains if count else list_domains(out_path)
+        union = served_domains[category]
+        missing = sorted(union - aggregate)
+        evidence = target_evidence(out_path, count)
         category_stats.append(
             {
                 "category": category,
                 "count": count,
                 "published": count > 0,
+                "served_count": evidence["served_count"],
+                "retained_since": evidence["retained_since"],
+                "union_count": len(union),
+                "matches_union": not missing,
+                "missing_from_aggregate": missing,
+                "retained_targets_not_in_aggregate": sorted(
+                    row["name"] for row in target_stats if row["category"] == category and not row["published"]
+                ),
                 "path": str(out_path.relative_to(REPO_ROOT)),
             }
         )

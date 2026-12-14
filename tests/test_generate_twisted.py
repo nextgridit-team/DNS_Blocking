@@ -351,3 +351,165 @@ def test_the_row_for_a_target_that_produced_nothing_carries_the_files_numbers(tm
 
     published = generate_twisted.target_evidence(kept, 5)
     assert published == {"served_count": 5, "retained_since": None}
+
+
+def list_hosts(path: Path) -> set:
+    return set(
+        line.strip().split()[-1]
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines()
+        if line.strip() and not line.lstrip().startswith(("#", ";", "*"))
+    )
+
+
+def test_list_domains_reads_hosts_files_and_ignores_headers(tmp_path):
+    path = tmp_path / "list.txt"
+    path.write_text(RETAINED, encoding="utf-8")
+    assert generate_twisted.list_domains(path) == {"1amazon.com", "2amazon.com", "a-azon.com"}
+    assert generate_twisted.list_domains(tmp_path / "absent.txt") == set()
+
+
+def test_every_category_row_states_what_it_covers():
+    """A category file is not the union of the per-target files, and must say so.
+
+    The aggregate is built from what the run collected, so a target that kept its
+    previous list is published beside it but absent from the category file. A row
+    that claimed full coverage would send a subscriber after a file that blocks
+    less than the page promises.
+    """
+    report = committed_report()
+    rows = report["targets"]
+    assert report["categories"], "no hardening categories reported"
+
+    for category in report["categories"]:
+        for field in ("served_count", "union_count", "matches_union", "missing_from_aggregate"):
+            assert field in category, f"{category['category']}: no {field}"
+
+        aggregate = list_hosts(REPO_ROOT / category["path"])
+        union = set()
+        for row in rows:
+            if row["category"] == category["category"]:
+                union |= list_hosts(REPO_ROOT / row["path"])
+
+        assert category["served_count"] == len(aggregate), category["category"]
+        assert category["union_count"] == len(union), (category["category"], category["union_count"], len(union))
+        assert sorted(category["missing_from_aggregate"]) == sorted(union - aggregate), category["category"]
+        assert category["matches_union"] is (not (union - aggregate)), category["category"]
+
+        retained = sorted(r["name"] for r in rows if r["category"] == category["category"] and not r["published"])
+        assert category["retained_targets_not_in_aggregate"] == retained, category["category"]
+
+
+def test_the_readme_category_row_agrees_with_the_report():
+    report = committed_report()
+    readme = (REPO_ROOT / "hardening" / "README.md").read_text(encoding="utf-8")
+
+    for category in report["categories"]:
+        label = generate_twisted.render_category_name(category["category"])
+        line = next((ln for ln in readme.splitlines() if ln.startswith(f"| {label} |")), None)
+        assert line, f"{category['category']}: no row in hardening/README.md"
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        assert cells[1].replace(",", "") == str(category["served_count"]), (label, cells[1])
+        assert cells[2].replace(",", "") == str(category["union_count"]), (label, cells[2])
+
+        missing = len(category["missing_from_aggregate"])
+        if missing:
+            assert cells[3].startswith(f"no — {missing:,}"), (label, cells[3])
+            for name in category["retained_targets_not_in_aggregate"]:
+                assert name in cells[3], (label, cells[3])
+        else:
+            assert cells[3] == "yes", (label, cells[3])
+
+    # The page must tell the operator what to do about the gap, not only that it exists.
+    assert "subscribe to the per-target lists as well as the category file" in readme
+    for field in ("served_count", "union_count", "missing_from_aggregate"):
+        assert f"`{field}`" in readme, field
+
+
+def test_a_category_file_states_that_it_omits_a_retained_targets_list(monkeypatch, tmp_path):
+    """Building the aggregate from this run's names is fine — not saying so is not."""
+    hardening_dir = tmp_path / "hardening"
+    lists_dir = hardening_dir / "lists" / "brand_impersonation"
+    lists_dir.mkdir(parents=True)
+    (lists_dir / "paypal.txt").write_text(
+        "# old run\n\n0.0.0.0 paypa1.example\n0.0.0.0 paypa11.example\n", encoding="utf-8"
+    )
+
+    _point_module_at(monkeypatch, hardening_dir)
+    config = _write_hardening_config(
+        tmp_path / "targets.json",
+        [
+            {"service_id": "adobe", "name": "Adobe", "seed_domains": ["adobe.com"]},
+            {"service_id": "paypal", "name": "PayPal", "seed_domains": ["paypal.com"]},
+        ],
+    )
+
+    def fake_execute_seed_jobs(targets, nameservers, thread_override, job_count):
+        return {
+            (0, 0): {"seed_domain": "adobe.com", "count": 1, "skipped": False, "domains": {"ad0be.com"}, "warning": None},
+            (1, 0): {"seed_domain": "paypal.com", "count": 0, "skipped": False, "domains": set(), "warning": None},
+        }, []
+
+    monkeypatch.setattr(generate_twisted, "execute_seed_jobs", fake_execute_seed_jobs)
+    monkeypatch.setattr(sys, "argv", ["generate_twisted.py", "--config", str(config)])
+    assert generate_twisted.main() == 0
+
+    category = json.loads((hardening_dir / "report.json").read_text(encoding="utf-8"))["categories"][0]
+    assert category["served_count"] == 1
+    assert category["union_count"] == 3
+    assert category["missing_from_aggregate"] == ["paypa1.example", "paypa11.example"]
+    assert category["matches_union"] is False
+    assert category["retained_targets_not_in_aggregate"] == ["PayPal"]
+
+    readme = (hardening_dir / "README.md").read_text(encoding="utf-8")
+    row = next(line for line in readme.splitlines() if line.startswith("| Brand Impersonation |"))
+    cells = [cell.strip() for cell in row.strip("|").split("|")]
+    assert cells[1] == "1" and cells[2] == "3", cells
+    assert cells[3] == "no — 2 from PayPal", cells[3]
+
+
+def test_a_category_built_from_nothing_prints_what_its_kept_file_serves(monkeypatch, tmp_path):
+    """Same trap as the per-target table: count 0 must not read as an empty list."""
+    hardening_dir = tmp_path / "hardening"
+    other = hardening_dir / "lists" / "other_brand"
+    other.mkdir(parents=True)
+    (other / "acme.txt").write_text("# old run\n\n0.0.0.0 acme-l0gin.example\n", encoding="utf-8")
+    kept_category = hardening_dir / "categories" / "other_brand.txt"
+    kept_category.parent.mkdir(parents=True)
+    kept_category.write_text(
+        "# Other Brand Hardening\n# Generated: 2026-05-01 09:00:00\n\n0.0.0.0 acme-l0gin.example\n", encoding="utf-8"
+    )
+
+    _point_module_at(monkeypatch, hardening_dir)
+    config = _write_hardening_config(
+        tmp_path / "targets.json",
+        [
+            {"service_id": "adobe", "name": "Adobe", "seed_domains": ["adobe.com"]},
+            {"service_id": "acme", "name": "Acme", "seed_domains": ["acme.example"], "category": "other_brand"},
+        ],
+    )
+
+    def fake_execute_seed_jobs(targets, nameservers, thread_override, job_count):
+        return {
+            (0, 0): {"seed_domain": "adobe.com", "count": 1, "skipped": False, "domains": {"ad0be.com"}, "warning": None},
+            (1, 0): {"seed_domain": "acme.example", "count": 0, "skipped": False, "domains": set(), "warning": None},
+        }, []
+
+    monkeypatch.setattr(generate_twisted, "execute_seed_jobs", fake_execute_seed_jobs)
+    monkeypatch.setattr(sys, "argv", ["generate_twisted.py", "--config", str(config)])
+    assert generate_twisted.main() == 0
+
+    rows = {
+        row["category"]: row
+        for row in json.loads((hardening_dir / "report.json").read_text(encoding="utf-8"))["categories"]
+    }
+    retained = rows["other_brand"]
+    assert retained["count"] == 0 and retained["published"] is False
+    assert retained["served_count"] == 1
+    assert retained["retained_since"] == "2026-05-01 09:00:00"
+    assert retained["union_count"] == 1 and retained["matches_union"] is True
+
+    readme = (hardening_dir / "README.md").read_text(encoding="utf-8")
+    row = next(line for line in readme.splitlines() if line.startswith("| Other Brand |"))
+    cells = [cell.strip() for cell in row.strip("|").split("|")]
+    assert cells[1] == "1", cells
+    assert cells[3] == "yes", cells[3]
