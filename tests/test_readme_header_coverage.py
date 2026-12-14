@@ -52,6 +52,16 @@ DOCUMENTED = {
 }
 
 
+#: Header keys whose `README.md` row scopes them to *some* lists rather than the
+#: whole tree. The row is a claim about which files carry the line, so it is
+#: measured against the files: a layer that ships the key and is left out of the
+#: row is the same defect as a row naming a layer that ships nothing.
+SCOPED_KEYS = ("Source", "Category")
+
+#: How the rows name a layer: by the directory its per-source lists sit in.
+LAYER_LISTS_PATH = re.compile(r"\b(?P<layer>[a-z_]+)/lists/")
+
+
 def published_files() -> list:
     """Files our publisher wrote: those it stamped with a `Generated:` line."""
     found = []
@@ -147,6 +157,55 @@ def test_the_page_says_the_generated_stamp_is_ours_not_the_upstream_s():
     text = README.read_text(encoding="utf-8")
 
     assert "our clock, not the upstream's" in text
+
+
+def ships_key(path: Path, key: str) -> bool:
+    """True when this published file's header carries a `<key>:` line."""
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[:HEADER_SCAN_LINES]:
+        match = KEY_LINE.match(line)
+        if match and match.group("key").strip() == key:
+            return True
+    return False
+
+
+def layers_shipping(key: str) -> set:
+    """Top-level layer of every published file whose header carries `key:`."""
+    return {path.relative_to(REPO_ROOT).parts[0] for path in published_files() if ships_key(path, key)}
+
+
+def readme_table_row(text: str, key: str) -> str:
+    match = re.search(rf"^\|\s*`{re.escape(key)}:`\s*\|(?P<row>.*)\|\s*$", text, re.M)
+    assert match, f"README.md has no `{key}:` table row to scope-check"
+    return match.group("row")
+
+
+def test_each_scoped_header_row_names_exactly_the_layers_that_ship_it():
+    """A row that narrows a key to `services/` misleads the reader of every other tree.
+
+    `Source:` once read "service lists only" and `Category:` "service and hardening
+    lists", while `security/lists/**` and `rpz/lists/**` ship both keys on every
+    per-source file. A reader opening `rpz/lists/malware/threatfox.rpz` then meets a
+    line the page implies should not be there.
+    """
+    text = README.read_text(encoding="utf-8")
+
+    for key in SCOPED_KEYS:
+        shipping = layers_shipping(key)
+        row = readme_table_row(text, key)
+        named = {match.group("layer") for match in LAYER_LISTS_PATH.finditer(row)}
+
+        missing = sorted(shipping - named)
+        assert not missing, (
+            f"README.md scopes `{key}:` to {sorted(named) or 'no named layer'}, but "
+            f"{len(missing)} layer(s) outside that row ship the line: {missing} - "
+            f"name their `lists/` paths in the `{key}:` row"
+        )
+        surplus = sorted(named - shipping)
+        assert not surplus, (
+            f"README.md's `{key}:` row names layer(s) that ship no `{key}:` line at all: "
+            f"{surplus} - the row is a claim about the bytes"
+        )
+
 
 def retained_rows() -> list:
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
