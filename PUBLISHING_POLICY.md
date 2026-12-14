@@ -153,7 +153,13 @@ Open a follow-up issue (and start the migration below) when any of these holds:
 
 - `git count-objects -vH` reports `size-pack` above **1.5 GiB** after
   `git gc` on a full clone — roughly double today, i.e. several more months of
-  daily commits.
+  daily commits. "After `git gc` on a full clone" is part of the measurement, not
+  decoration: `size-pack` summarises however many packs the clone holds, and one
+  commit reads 957.9 MiB in a fresh clone, 891.5 MiB in that clone after
+  `git gc`, and 1883.2 MiB in a working tree carrying fifteen packs.
+  `scripts/pack_triggers.py` prints that figure, reports how many packs it covers,
+  and **refuses to compare a multi-pack number against this trigger** rather than
+  reporting a verdict it cannot support.
 - GitHub starts warning about clone size, or reports the repository above
   5 GiB.
 - Any generated file trips the 40 MiB cap, or `family.txt` keeps costing more

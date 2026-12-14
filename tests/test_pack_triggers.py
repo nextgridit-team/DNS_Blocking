@@ -16,6 +16,7 @@ against are the figures the policy states.
 
 from __future__ import annotations
 
+import argparse
 import random
 import re
 import shutil
@@ -70,6 +71,7 @@ def build_repo(path: Path, versions: int = 3) -> Path:
         lines[:50] = block
         target.write_text("\n".join(lines) + "\n")
         commit_all(path, f"Update blocklists - {index}")
+    run("gc", "--quiet", "--prune=now", cwd=path)
     return path
 
 
@@ -304,6 +306,38 @@ def test_strict_exit_tracks_the_verdict(growing_repo):
 
     assert tripped == 1
     assert clear == 0
+
+
+def _report(size_pack_mib, packs, total_mib=200.0, pack_trigger=1536.0):
+    args = argparse.Namespace(
+        repo=Path("."), path=TRIGGERS_PATH, pack_trigger_mib=pack_trigger,
+        per_version_trigger_mib=5.0, file_trigger_mib=40.0,
+    )
+    measured = {
+        "head": "cd6d3a43a7945393858d91a8d2d485e7da9f421e",
+        "total": int(total_mib * pack_triggers.MIB),
+        "size_pack": int(size_pack_mib * pack_triggers.MIB),
+        "packs": packs,
+        "largest": ("services/recommended/aggressive.txt", 26 * pack_triggers.MIB),
+        "versions": [],
+    }
+    return pack_triggers.build_report(args, measured)
+
+
+def test_the_size_trigger_reads_size_pack_and_not_the_fresh_pack():
+    """The bullet names `git count-objects -vH`; the fresh pack is a different number."""
+    report, tripped = _report(size_pack_mib=1600.0, packs=1, total_mib=243.0)
+    assert "size-pack 1600.0 MiB > 1536.0 MiB" in tripped, report
+
+    report, tripped = _report(size_pack_mib=200.0, packs=1, total_mib=1700.0)
+    assert tripped == [], f"a large fresh pack tripped a trigger about size-pack: {report}"
+
+
+def test_a_multi_pack_repository_is_told_it_cannot_answer_the_size_trigger():
+    report, tripped = _report(size_pack_mib=1883.2, packs=15)
+    assert tripped == [], report
+    assert "not evaluated" in report and "15 packs" in report
+    assert "not comparable to the trigger" in report
 
 
 def test_a_per_version_cost_over_the_trigger_trips(growing_repo):

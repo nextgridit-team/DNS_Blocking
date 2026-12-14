@@ -30,17 +30,26 @@ rather than of the clone's history of repacks. Then:
   size — and the mean of the last three is the "MiB of pack per daily version"
   the policy's trigger names.
 
-Measured on ``origin/main`` at ``cd6d3a43a7``:
+Measured on ``origin/main`` at ``cd6d3a43a7``, in the 15-pack worktree this was
+written in:
 
-    total pack (fresh, delta-recomputed)    243.0 MiB   (trigger 1536.0 MiB)
+    fresh pack (delta-recomputed)     243.0 MiB   (trigger 1536.0 MiB)
+    clone size-pack                  1883.2 MiB   git count-objects -v, 15 packs — not comparable to the trigger, see below
     largest tracked file              26.7 MiB   services/recommended/aggressive.txt (trigger 40.0 MiB)
     per-version pack cost of services/recommended/family.txt (newest 3):
       2026-12-13 17:02  f302450c7d    0.0 MiB stored
       2026-12-14 02:53  1e8270667b    0.4 MiB stored
       2026-12-14 03:34  2bd78c9ef9    0.0 MiB stored
     mean per version                   0.1 MiB   (trigger 5.0 MiB)
+    size trigger: not evaluated — this repository holds 15 packs, so size-pack summarises its repack history; run the check in a full clone repacked by `git gc`
     verdict: no revisit trigger tripped
     measured at cd6d3a43a7
+
+The policy's size trigger is ``size-pack`` above 1.5 GiB *after ``git gc`` on a
+full clone*, and that measurement is the one the tool will not fake: a fresh clone
+of the same commit reports 957.9 MiB there (891.5 MiB once ``git gc`` repacks it),
+so a multi-pack worktree's 1883.2 MiB describes fifteen packs of repack history,
+not the published figure. The tool prints it and declines to compare.
 
 ``family.txt`` deltifies almost completely against its neighbours, which is why
 26.5 MiB versions store in tenths of a MiB and why the delta size of one version
@@ -169,6 +178,29 @@ def build_commits(repo: Path, path: str, limit: int, commit: str = "HEAD") -> li
     return sorted(rows, key=lambda row: row[1])
 
 
+def clone_pack_state(repo: Path) -> tuple:
+    """``git count-objects -v``'s ``size-pack`` (bytes) and ``packs`` (count).
+
+    The policy's first trigger is ``size-pack`` above 1.5 GiB *after ``git gc`` on
+    a full clone*, i.e. with the whole history in one pack. That finiteness is the
+    whole point: ``size-pack`` is not a property of the commit. On ``cd6d3a43a7``
+    it reads 980,882 KiB (957.9 MiB) in a fresh clone, 891.5 MiB in that clone
+    after ``git gc``, and 1,928,432 KiB (1883.2 MiB) in a worktree carrying fifteen
+    packs. So this reports the figure and how many packs it summarises, and the
+    caller refuses to compare a multi-pack number against the trigger.
+    """
+    size_pack = packs = None
+    for line in git(repo, "count-objects", "-v").splitlines():
+        name, _, value = line.partition(": ")
+        if name == "size-pack":
+            size_pack = int(value) * 1024
+        elif name == "packs":
+            packs = int(value)
+    if size_pack is None or packs is None:
+        raise GitError(f"git count-objects -v in {repo} reported no size-pack/packs")
+    return size_pack, packs
+
+
 def measure(repo: Path, path: str, limit: int, commit: str = "HEAD",
             keep: bool = False) -> dict:
     """Pack ``commit`` afresh and read the trigger's figures out of that pack."""
@@ -186,9 +218,12 @@ def measure(repo: Path, path: str, limit: int, commit: str = "HEAD",
                 continue  # the path was removed in this build
             if blob in stored:
                 versions.append((build, epoch, stored[blob]))
+        size_pack, packs = clone_pack_state(repo)
         return {
             "head": head,
             "total": total,
+            "size_pack": size_pack,
+            "packs": packs,
             "largest": largest_tracked_file(repo, head),
             "versions": versions,
         }
@@ -206,9 +241,19 @@ def build_report(args, measured: dict) -> tuple:
     total, largest, versions = (
         measured["total"], measured["largest"], measured["versions"]
     )
+    size_pack, packs = measured["size_pack"], measured["packs"]
+    size_pack_line = (
+        f"clone size-pack                {size_pack / MIB:8.1f} MiB   "
+        f"git count-objects -v, {packs} pack{'s' if packs != 1 else ''}"
+    )
+    if packs == 1:
+        size_pack_line += f" (trigger {args.pack_trigger_mib:.1f} MiB)"
+    else:
+        size_pack_line += " — not comparable to the trigger, see below"
     lines = [
-        f"total pack (fresh, delta-recomputed) {total / MIB:8.1f} MiB   "
+        f"fresh pack (delta-recomputed)  {total / MIB:8.1f} MiB   "
         f"(trigger {args.pack_trigger_mib:.1f} MiB)",
+        size_pack_line,
         f"largest tracked file          {largest[1] / MIB:8.1f} MiB   "
         f"{largest[0]} (trigger {args.file_trigger_mib:.1f} MiB)",
     ]
@@ -229,8 +274,16 @@ def build_report(args, measured: dict) -> tuple:
         lines.append(f"per-version pack cost        (no builds of {args.path} contain it)")
 
     tripped = []
-    if total / MIB > args.pack_trigger_mib:
-        tripped.append(f"fresh pack {total / MIB:.1f} MiB > {args.pack_trigger_mib:.1f} MiB")
+    if packs == 1 and size_pack / MIB > args.pack_trigger_mib:
+        tripped.append(
+            f"size-pack {size_pack / MIB:.1f} MiB > {args.pack_trigger_mib:.1f} MiB"
+        )
+    elif packs != 1:
+        lines.append(
+            f"size trigger: not evaluated — this repository holds {packs} packs, so "
+            "size-pack summarises its repack history; run the check in a full clone "
+            "repacked by `git gc`"
+        )
     if largest[1] / MIB > args.file_trigger_mib:
         tripped.append(
             f"{largest[0]} is {largest[1] / MIB:.1f} MiB > {args.file_trigger_mib:.1f} MiB"
