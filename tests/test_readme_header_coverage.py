@@ -260,3 +260,65 @@ def test_the_page_does_not_claim_every_hardening_list_names_its_seeds():
         f"{len(seedless)} hardening file(s) name no seeds ({seedless[:3]}), and README.md does not "
         f"tell the reader which hardening files are seedless"
     )
+
+
+BUNDLE_DIR = REPO_ROOT / "services" / "recommended"
+
+
+def bundle_categories() -> dict:
+    """`{bundle file: set of merged groups}` read from each bundle's own header."""
+    out = {}
+    for path in sorted(BUNDLE_DIR.glob("*.txt")):
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[:HEADER_SCAN_LINES]:
+            if "Included categories:" in line:
+                out[path.name] = {part.strip() for part in line.split(":", 1)[1].split(",") if part.strip()}
+                break
+    return out
+
+
+def test_the_bundle_example_does_not_pin_a_category_list():
+    """A category list copied into the page goes stale the next time a bundle is tuned.
+
+    The example header read `# Included categories: abuse, adult, malware,
+    phishing` while `Home Safe` shipped eight groups and carried no `adult` at
+    all - so a reader was told the everyday bundle blocks adult content, which it
+    does not. The line has to stay a shape, not an answer.
+    """
+    text = README.read_text(encoding="utf-8")
+
+    example = header_block(text, "# Home Safe")
+    lines = [line for line in example.splitlines() if "Included categories:" in line]
+    assert lines, "README.md's bundle example no longer shows an `Included categories:` line"
+    assert any(mark in lines[0] for mark in ("…", "...")), (
+        "README.md's bundle example pins a concrete category list "
+        f"({lines[0]!r}); elide it - the shipped bundles and their groups are "
+        f"the answer: {bundle_categories()}"
+    )
+
+
+def test_the_page_sends_adult_blocking_to_a_bundle_that_carries_it():
+    """The page's 'this bundle has no adult' claim is measured against the bundles."""
+    categories = bundle_categories()
+    assert "home_safe.txt" in categories and "family.txt" in categories, categories
+    assert "adult" not in categories["home_safe.txt"], (
+        f"Home Safe now merges adult; README.md says it does not: {sorted(categories['home_safe.txt'])}"
+    )
+    assert "adult" in categories["family.txt"], (
+        f"README.md sends adult blocking to `Family`, but Family does not merge adult: "
+        f"{sorted(categories['family.txt'])}"
+    )
+
+    text = README.read_text(encoding="utf-8")
+    example = header_block(text, "# Home Safe")
+    after = text[text.index(example) + len(example):]
+    for boundary in ("\nThat is a recommended bundle.", "\n## "):
+        if boundary in after:
+            after = after[: after.index(boundary)]
+
+    assert "does **not** include adult" in after, (
+        "README.md no longer tells the reader that Home Safe excludes adult content"
+    )
+    assert "`Family`" in after, "README.md does not name the bundle that adds adult content"
+    assert "services/categories/adult.txt" in after, (
+        "README.md does not name the subscribable adult category list"
+    )
