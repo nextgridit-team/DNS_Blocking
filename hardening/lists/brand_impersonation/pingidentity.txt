@@ -1,6 +1,6 @@
 # Ping Identity Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-14 05:06:46 UTC
+# Generated: 2026-12-16 00:09:33 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: pingidentity.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening

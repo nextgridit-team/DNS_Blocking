@@ -1,6 +1,6 @@
 # Docker Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-14 05:06:46 UTC
+# Generated: 2026-12-16 00:09:33 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: docker.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -69,6 +69,7 @@
 0.0.0.0 doocker.com
 0.0.0.0 dosker.com
 0.0.0.0 doxker.com
+0.0.0.0 drocker.com
 0.0.0.0 ducker.com
 0.0.0.0 edocker.com
 0.0.0.0 elocker.com

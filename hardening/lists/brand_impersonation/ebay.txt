@@ -1,6 +1,6 @@
 # eBay Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-14 05:06:46 UTC
+# Generated: 2026-12-16 00:09:33 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: ebay.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -41,6 +41,7 @@
 0.0.0.0 ebay6.com
 0.0.0.0 ebay7.com
 0.0.0.0 ebaya.com
+0.0.0.0 ebayc.com
 0.0.0.0 ebaycom.com
 0.0.0.0 ebayd.com
 0.0.0.0 ebaye.com

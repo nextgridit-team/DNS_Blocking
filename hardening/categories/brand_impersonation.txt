@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-14 05:06:46 UTC
+# Generated: 2026-12-16 00:09:33 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -1152,6 +1152,7 @@
 0.0.0.0 driopbox.com
 0.0.0.0 drlopbox.com
 0.0.0.0 drobpox.com
+0.0.0.0 drocker.com
 0.0.0.0 droipbox.com
 0.0.0.0 drombox.com
 0.0.0.0 droobox.com
@@ -1302,6 +1303,7 @@
 0.0.0.0 ebay6.com
 0.0.0.0 ebay7.com
 0.0.0.0 ebaya.com
+0.0.0.0 ebayc.com
 0.0.0.0 ebaycom.com
 0.0.0.0 ebayd.com
 0.0.0.0 ebaye.com
@@ -1846,7 +1848,6 @@
 0.0.0.0 gmailn.com
 0.0.0.0 gmailo.com
 0.0.0.0 gmailp.com
-0.0.0.0 gmailq.com
 0.0.0.0 gmailr.com
 0.0.0.0 gmailt.com
 0.0.0.0 gmailu.com
@@ -2280,6 +2281,7 @@
 0.0.0.0 inttit.com
 0.0.0.0 inttuit.com
 0.0.0.0 intu-it.com
+0.0.0.0 intu.it.com
 0.0.0.0 intuat.com
 0.0.0.0 intuet.com
 0.0.0.0 intuhit.com
@@ -2850,7 +2852,6 @@
 0.0.0.0 microsooftonline.com
 0.0.0.0 microsopft.com
 0.0.0.0 microsorft.com
-0.0.0.0 microsorftonline.com
 0.0.0.0 microsort.com
 0.0.0.0 microsortonline.com
 0.0.0.0 micrososft.com
@@ -2880,7 +2881,6 @@
 0.0.0.0 microyoft.com
 0.0.0.0 microzoft.com
 0.0.0.0 microzsoft.com
-0.0.0.0 micrposoft.com
 0.0.0.0 micrpsoft.com
 0.0.0.0 micrpsoftonline.com
 0.0.0.0 micrrosoft.com
@@ -3221,7 +3221,6 @@
 0.0.0.0 oneogin.com
 0.0.0.0 onfice.com
 0.0.0.0 onlogin.com
-0.0.0.0 onrlogin.com
 0.0.0.0 ontuit.com
 0.0.0.0 oogle.com
 0.0.0.0 ookta.com
@@ -3963,6 +3962,7 @@
 0.0.0.0 slackt.com
 0.0.0.0 slacku.com
 0.0.0.0 slackx.com
+0.0.0.0 slacky.com
 0.0.0.0 slackz.com
 0.0.0.0 slacl.com
 0.0.0.0 slacle.com
@@ -4646,7 +4646,6 @@
 0.0.0.0 xn--cloud-ysa.com
 0.0.0.0 xn--cloudfare-qtb.com
 0.0.0.0 xn--cloudfare-vub.com
-0.0.0.0 xn--cloudflae-7fe.com
 0.0.0.0 xn--cloudflae-7n6d.com
 0.0.0.0 xn--cloudflae-x0b.com
 0.0.0.0 xn--cloudflar-3f7d.com
@@ -4695,7 +4694,6 @@
 0.0.0.0 xn--coinbse-30c.com
 0.0.0.0 xn--coinbse-9wa.com
 0.0.0.0 xn--coinbse-d4a.com
-0.0.0.0 xn--coinbse-dwa.com
 0.0.0.0 xn--coinbse-ixa.com
 0.0.0.0 xn--coinbse-lwa.com
 0.0.0.0 xn--coinbse-rgc.com
@@ -5231,6 +5229,7 @@
 0.0.0.0 zemdesk.com
 0.0.0.0 zen-desk.com
 0.0.0.0 zenbesk.com
+0.0.0.0 zendask.com
 0.0.0.0 zendcsk.com
 0.0.0.0 zenddesk.com
 0.0.0.0 zendeck.com

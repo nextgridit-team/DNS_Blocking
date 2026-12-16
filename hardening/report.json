@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5317,
+      "count": 5316,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5317,
-      "union_count": 5579
+      "served_count": 5316,
+      "union_count": 5578
     }
   ],
-  "generated_at": "2026-12-14T05:15:48.750394+00:00",
+  "generated_at": "2026-12-16T00:18:08.623470+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -407,7 +407,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 510,
+      "count": 509,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -424,12 +424,12 @@
           "skipped": false
         },
         {
-          "count": 232,
+          "count": 231,
           "seed_domain": "gmail.com",
           "skipped": false
         }
       ],
-      "served_count": 510,
+      "served_count": 509,
       "service_id": "google"
     },
     {
@@ -518,7 +518,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 21,
+      "count": 20,
       "had_skipped_seed": false,
       "name": "OneLogin",
       "path": "hardening/lists/brand_impersonation/onelogin.txt",
@@ -529,12 +529,12 @@
       ],
       "seed_results": [
         {
-          "count": 21,
+          "count": 20,
           "seed_domain": "onelogin.com",
           "skipped": false
         }
       ],
-      "served_count": 21,
+      "served_count": 20,
       "service_id": "onelogin"
     },
     {
@@ -581,7 +581,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 888,
+      "count": 886,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -596,12 +596,12 @@
       ],
       "seed_results": [
         {
-          "count": 263,
+          "count": 262,
           "seed_domain": "microsoft.com",
           "skipped": false
         },
         {
-          "count": 176,
+          "count": 175,
           "seed_domain": "microsoftonline.com",
           "skipped": false
         },
@@ -621,7 +621,7 @@
           "skipped": false
         }
       ],
-      "served_count": 888,
+      "served_count": 886,
       "service_id": "microsoft"
     },
     {
@@ -689,7 +689,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 90,
+      "count": 91,
       "had_skipped_seed": false,
       "name": "Slack",
       "path": "hardening/lists/brand_impersonation/slack.txt",
@@ -700,12 +700,12 @@
       ],
       "seed_results": [
         {
-          "count": 90,
+          "count": 91,
           "seed_domain": "slack.com",
           "skipped": false
         }
       ],
-      "served_count": 90,
+      "served_count": 91,
       "service_id": "slack"
     },
     {
@@ -752,7 +752,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 237,
+      "count": 236,
       "had_skipped_seed": false,
       "name": "Coinbase",
       "path": "hardening/lists/brand_impersonation/coinbase.txt",
@@ -763,17 +763,17 @@
       ],
       "seed_results": [
         {
-          "count": 237,
+          "count": 236,
           "seed_domain": "coinbase.com",
           "skipped": false
         }
       ],
-      "served_count": 237,
+      "served_count": 236,
       "service_id": "coinbase"
     },
     {
       "category": "brand_impersonation",
-      "count": 128,
+      "count": 129,
       "had_skipped_seed": false,
       "name": "Intuit",
       "path": "hardening/lists/brand_impersonation/intuit.txt",
@@ -784,12 +784,12 @@
       ],
       "seed_results": [
         {
-          "count": 128,
+          "count": 129,
           "seed_domain": "intuit.com",
           "skipped": false
         }
       ],
-      "served_count": 128,
+      "served_count": 129,
       "service_id": "intuit"
     },
     {
@@ -878,7 +878,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 150,
+      "count": 149,
       "had_skipped_seed": false,
       "name": "Cloudflare",
       "path": "hardening/lists/brand_impersonation/cloudflare.txt",
@@ -889,12 +889,12 @@
       ],
       "seed_results": [
         {
-          "count": 150,
+          "count": 149,
           "seed_domain": "cloudflare.com",
           "skipped": false
         }
       ],
-      "served_count": 150,
+      "served_count": 149,
       "service_id": "cloudflare"
     },
     {
@@ -920,7 +920,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 77,
+      "count": 78,
       "had_skipped_seed": false,
       "name": "Docker",
       "path": "hardening/lists/brand_impersonation/docker.txt",
@@ -931,12 +931,12 @@
       ],
       "seed_results": [
         {
-          "count": 77,
+          "count": 78,
           "seed_domain": "docker.com",
           "skipped": false
         }
       ],
-      "served_count": 77,
+      "served_count": 78,
       "service_id": "docker"
     },
     {
@@ -1004,7 +1004,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 51,
+      "count": 52,
       "had_skipped_seed": false,
       "name": "Zendesk",
       "path": "hardening/lists/brand_impersonation/zendesk.txt",
@@ -1015,12 +1015,12 @@
       ],
       "seed_results": [
         {
-          "count": 51,
+          "count": 52,
           "seed_domain": "zendesk.com",
           "skipped": false
         }
       ],
-      "served_count": 51,
+      "served_count": 52,
       "service_id": "zendesk"
     },
     {
@@ -1109,7 +1109,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 113,
+      "count": 114,
       "had_skipped_seed": false,
       "name": "eBay",
       "path": "hardening/lists/brand_impersonation/ebay.txt",
@@ -1120,12 +1120,12 @@
       ],
       "seed_results": [
         {
-          "count": 113,
+          "count": 114,
           "seed_domain": "ebay.com",
           "skipped": false
         }
       ],
-      "served_count": 113,
+      "served_count": 114,
       "service_id": "ebay"
     },
     {
