@@ -1,7 +1,7 @@
 ; Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-; Generated: 2026-12-16T01:40:03.551561+00:00
+; Generated: 2026-12-16T16:28:16.543586+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 62
+; Entries: 63
 
 acrodat.com CNAME .
 koutlook.com CNAME .
@@ -63,5 +63,6 @@ xn--offce-doc.com CNAME .
 xn--ooge-21a88g.com CNAME .
 xn--ooge-9wa5r.com CNAME .
 xn--outlok-7wb.com CNAME .
+xn--outlok-lqc.com CNAME .
 xn--rncrosoft-wpb.com CNAME .
 xn--rnicrosft-67a.com CNAME .

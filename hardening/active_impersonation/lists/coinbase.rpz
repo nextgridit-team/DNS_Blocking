@@ -1,7 +1,0 @@
-; Coinbase Active Impersonation Blocklist
-; Generated: 2026-12-16T01:40:03.551561+00:00
-; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 2
-
-coinhase.com CNAME .
-cuinbase.com CNAME .
