@@ -1,6 +1,6 @@
 # Block List Project Abuse
 # Category: abuse
-# Generated: 2026-12-15 01:50:19 UTC
+# Generated: 2026-12-17 01:50:18 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/blocklistproject/Lists/master/abuse.txt
 # Original domains (before deduplication): 434661
@@ -19707,7 +19707,6 @@
 0.0.0.0 antiworm2008.com
 0.0.0.0 antiwpa.info
 0.0.0.0 antiwpa11.tk
-0.0.0.0 antiyzm.sinaapp.com
 0.0.0.0 antjava.co.id
 0.0.0.0 antjvir.de
 0.0.0.0 antlions.stream
@@ -51227,7 +51226,6 @@
 0.0.0.0 coolservecorp.net
 0.0.0.0 coolshader.com
 0.0.0.0 coolsite.club
-0.0.0.0 coolsnow.sinaapp.com
 0.0.0.0 coolstats1.net
 0.0.0.0 coolstorybroproductions.com
 0.0.0.0 coolstuff2013.in
@@ -83198,7 +83196,6 @@
 0.0.0.0 flyingcarts.com
 0.0.0.0 flyingcroc.com
 0.0.0.0 flyingcroc.net
-0.0.0.0 flyingdog.sinaapp.com
 0.0.0.0 flyingelephantstudios.com
 0.0.0.0 flyingeye.co.za
 0.0.0.0 flyinghippo.com
@@ -191051,6 +191048,7 @@
 0.0.0.0 sina.cn
 0.0.0.0 sina.com
 0.0.0.0 sina.com.cn
+0.0.0.0 sinaapp.com
 0.0.0.0 sinacewehekard.tk
 0.0.0.0 sinacloud.net
 0.0.0.0 sinaco.com.pk

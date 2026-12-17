@@ -1,7 +1,7 @@
 # Streaming Blocklist
-# Generated: 2026-12-15 01:50:19 UTC
+# Generated: 2026-12-17 01:50:18 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 478
+# Original domains (before deduplication): 483
 
 0.0.0.0 937theriver.com
 0.0.0.0 a2z.com
@@ -123,7 +123,11 @@
 0.0.0.0 ext-twitch.tv
 0.0.0.0 fast.com
 0.0.0.0 fifa.com
+0.0.0.0 fifa.gg
+0.0.0.0 fifafoundation.org
+0.0.0.0 fifamuseum.com
 0.0.0.0 fifaplus.com
+0.0.0.0 fifatrainingcentre.com
 0.0.0.0 gccrunchyroll.com
 0.0.0.0 ggpht.cn
 0.0.0.0 ggpht.com
@@ -209,6 +213,7 @@
 0.0.0.0 paramountplus.com
 0.0.0.0 peacock.com
 0.0.0.0 peacocktv.com
+0.0.0.0 playfifaheroes.com
 0.0.0.0 plex.bz
 0.0.0.0 plex.direct
 0.0.0.0 plex.tv

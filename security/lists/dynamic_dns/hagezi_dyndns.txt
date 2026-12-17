@@ -1,9 +1,9 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-15 01:50:19 UTC
+# Generated: 2026-12-17 01:50:18 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-# Original domains (before deduplication): 1418
+# Original domains (before deduplication): 1403
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -119,7 +119,6 @@
 0.0.0.0 astraltech.org
 0.0.0.0 asuscomm.com
 0.0.0.0 atholdinginc.com
-0.0.0.0 atlantatruckdrivingschool.us
 0.0.0.0 auraria.org
 0.0.0.0 authorizeddns.net
 0.0.0.0 authorizeddns.org
@@ -222,7 +221,6 @@
 0.0.0.0 conditsis.com
 0.0.0.0 contepsa.com
 0.0.0.0 coolpage.biz
-0.0.0.0 coplien.org
 0.0.0.0 corbina.ru
 0.0.0.0 coreytech.com
 0.0.0.0 counterlight.com
@@ -341,7 +339,6 @@
 0.0.0.0 dray-dns.de
 0.0.0.0 draydns.de
 0.0.0.0 dream.org.il
-0.0.0.0 dropfiles.net
 0.0.0.0 drunkensailor.org
 0.0.0.0 dsmtp.com
 0.0.0.0 dtdns.com
@@ -453,7 +450,6 @@
 0.0.0.0 epac.to
 0.0.0.0 epicgamer.org
 0.0.0.0 epicmilk.com
-0.0.0.0 eptechguys.com
 0.0.0.0 esmtp.biz
 0.0.0.0 essentialventure.com
 0.0.0.0 essexregional.org
@@ -500,7 +496,6 @@
 0.0.0.0 flashserv.net
 0.0.0.0 flat4free.com
 0.0.0.0 flazzard.com
-0.0.0.0 fleetmanagement.biz
 0.0.0.0 flexiblegeeks.com
 0.0.0.0 flick2.me
 0.0.0.0 flick2.net
@@ -582,7 +577,6 @@
 0.0.0.0 ham.gd
 0.0.0.0 hamshack.info
 0.0.0.0 happyforever.com
-0.0.0.0 hatenboer.org
 0.0.0.0 hbmc.net
 0.0.0.0 her.name
 0.0.0.0 herodias.net
@@ -627,7 +621,6 @@
 0.0.0.0 humboldtoils.com
 0.0.0.0 humorvisite.eu
 0.0.0.0 hunnur.com
-0.0.0.0 hyperhost.icu
 0.0.0.0 iamgr.com
 0.0.0.0 iask.in
 0.0.0.0 ics.tw
@@ -969,7 +962,6 @@
 0.0.0.0 onmypc.net
 0.0.0.0 onmypc.org
 0.0.0.0 onmypc.us
-0.0.0.0 opior.com
 0.0.0.0 oray.com
 0.0.0.0 oray.com.cn
 0.0.0.0 oray.in
@@ -1082,7 +1074,6 @@
 0.0.0.0 recruitment7.com
 0.0.0.0 recyclesolutionsllc.com
 0.0.0.0 redundantdns.com
-0.0.0.0 reijn.org
 0.0.0.0 remoteaccess.me
 0.0.0.0 remotecam.nu
 0.0.0.0 remotewire.net
@@ -1122,7 +1113,6 @@
 0.0.0.0 seo.id.lv
 0.0.0.0 sequoiapartners.com
 0.0.0.0 serendipityshores.com
-0.0.0.0 serprise.com
 0.0.0.0 serveo.net
 0.0.0.0 servernux.com
 0.0.0.0 serverpit.com
@@ -1232,17 +1222,14 @@
 0.0.0.0 tempors.com
 0.0.0.0 texasdollies.com
 0.0.0.0 tftpd.net
-0.0.0.0 tgssys.com
 0.0.0.0 thatip.com
 0.0.0.0 thddns.net
 0.0.0.0 the-button.com
 0.0.0.0 thehomeserver.net
-0.0.0.0 themcmillans.org
 0.0.0.0 thenest.org
 0.0.0.0 thenme.net
 0.0.0.0 theoceanforest.com
 0.0.0.0 thesemmels.com
-0.0.0.0 thingsnewandused.com
 0.0.0.0 ticp.net
 0.0.0.0 ticp.vip
 0.0.0.0 tinyrealm.com
@@ -1290,7 +1277,6 @@
 0.0.0.0 uni.cx
 0.0.0.0 unibutton.com
 0.0.0.0 unitedhardwood.com
-0.0.0.0 universalonline.com
 0.0.0.0 updatecache.net
 0.0.0.0 upperrealm.com
 0.0.0.0 us.to
@@ -1395,7 +1381,6 @@
 0.0.0.0 ydns.io
 0.0.0.0 ygto.com
 0.0.0.0 yi.org
-0.0.0.0 yiannamarie.com
 0.0.0.0 yiff.fi
 0.0.0.0 yn.lt
 0.0.0.0 yngling.com

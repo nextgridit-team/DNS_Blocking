@@ -1,9 +1,14 @@
 # FIFA
 # Category: streaming
-# Generated: 2026-12-15 01:50:19 UTC
+# Generated: 2026-12-17 01:50:18 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://adguardteam.github.io/HostlistsRegistry/assets/services.json
-# Original domains (before deduplication): 2
+# Original domains (before deduplication): 7
 
 0.0.0.0 fifa.com
+0.0.0.0 fifa.gg
+0.0.0.0 fifafoundation.org
+0.0.0.0 fifamuseum.com
 0.0.0.0 fifaplus.com
+0.0.0.0 fifatrainingcentre.com
+0.0.0.0 playfifaheroes.com

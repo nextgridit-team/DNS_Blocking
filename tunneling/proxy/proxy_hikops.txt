@@ -153,7 +153,6 @@ sslproxy.gateway-v.cvs-login-aws.hikops.com
 sslproxy.gateway-v.cvs-login-loginteam-v.hikops.com
 sslproxy.gateway-v.cvs-login.hikops.com
 sslproxy.gateway-v.cvs.hikops.com
-sslproxy.gateway-v.hikops.com
 sslproxy.gateway-v.panel-v.hikops.com
 sslproxy.gateway-v.prod-login-login-gatewayclient-login2.hikops.com
 sslproxy.gateway-v.prod.hikops.com
@@ -260,6 +259,7 @@ sslproxy.gateway3-login.storageprod-v.hikops.com
 sslproxy.gateway3-login.watson-v-vcvs.hikops.com
 sslproxy.gateway3-v.ccloudapp-login.hikops.com
 sslproxy.gateway3-v.cvs.hikops.com
+sslproxy.gateway3.appcvs.hikops.com
 sslproxy.gateway3.cdn-v-v.hikops.com
 sslproxy.gateway3.ckubernetes-v.hikops.com
 sslproxy.gateway3.cmsaops-login.hikops.com

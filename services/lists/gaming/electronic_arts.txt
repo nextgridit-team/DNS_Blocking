@@ -1,13 +1,15 @@
 # Electronic Arts
 # Category: gaming
-# Generated: 2026-12-15 01:50:19 UTC
+# Generated: 2026-12-17 01:50:18 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://adguardteam.github.io/HostlistsRegistry/assets/services.json
-# Original domains (before deduplication): 6
+# Original domains (before deduplication): 8
 
 0.0.0.0 ea.com
 0.0.0.0 eamobile.com
 0.0.0.0 easports.com
 0.0.0.0 nearpolar.com
+0.0.0.0 origin-a.akamaihd.net
 0.0.0.0 swtor.com
+0.0.0.0 thesims3.com
 0.0.0.0 tnt-ea.com

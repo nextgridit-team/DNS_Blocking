@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-15 01:50:19 UTC
+; Generated: 2026-12-17 01:50:18 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1418
+; Original domains (before deduplication): 1403
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797299477 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797472277 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -121,7 +121,6 @@ astrabus.ru CNAME .
 astraltech.org CNAME .
 asuscomm.com CNAME .
 atholdinginc.com CNAME .
-atlantatruckdrivingschool.us CNAME .
 auraria.org CNAME .
 authorizeddns.net CNAME .
 authorizeddns.org CNAME .
@@ -224,7 +223,6 @@ con-ip.com CNAME .
 conditsis.com CNAME .
 contepsa.com CNAME .
 coolpage.biz CNAME .
-coplien.org CNAME .
 corbina.ru CNAME .
 coreytech.com CNAME .
 counterlight.com CNAME .
@@ -343,7 +341,6 @@ dpcube.com CNAME .
 dray-dns.de CNAME .
 draydns.de CNAME .
 dream.org.il CNAME .
-dropfiles.net CNAME .
 drunkensailor.org CNAME .
 dsmtp.com CNAME .
 dtdns.com CNAME .
@@ -455,7 +452,6 @@ eolicatalinay.cl CNAME .
 epac.to CNAME .
 epicgamer.org CNAME .
 epicmilk.com CNAME .
-eptechguys.com CNAME .
 esmtp.biz CNAME .
 essentialventure.com CNAME .
 essexregional.org CNAME .
@@ -502,7 +498,6 @@ flashhub.net CNAME .
 flashserv.net CNAME .
 flat4free.com CNAME .
 flazzard.com CNAME .
-fleetmanagement.biz CNAME .
 flexiblegeeks.com CNAME .
 flick2.me CNAME .
 flick2.net CNAME .
@@ -584,7 +579,6 @@ hackx.com CNAME .
 ham.gd CNAME .
 hamshack.info CNAME .
 happyforever.com CNAME .
-hatenboer.org CNAME .
 hbmc.net CNAME .
 her.name CNAME .
 herodias.net CNAME .
@@ -629,7 +623,6 @@ hulichicken.com CNAME .
 humboldtoils.com CNAME .
 humorvisite.eu CNAME .
 hunnur.com CNAME .
-hyperhost.icu CNAME .
 iamgr.com CNAME .
 iask.in CNAME .
 ics.tw CNAME .
@@ -971,7 +964,6 @@ onmypc.info CNAME .
 onmypc.net CNAME .
 onmypc.org CNAME .
 onmypc.us CNAME .
-opior.com CNAME .
 oray.com CNAME .
 oray.com.cn CNAME .
 oray.in CNAME .
@@ -1084,7 +1076,6 @@ rebatesrule.net CNAME .
 recruitment7.com CNAME .
 recyclesolutionsllc.com CNAME .
 redundantdns.com CNAME .
-reijn.org CNAME .
 remoteaccess.me CNAME .
 remotecam.nu CNAME .
 remotewire.net CNAME .
@@ -1124,7 +1115,6 @@ sendsmtp.com CNAME .
 seo.id.lv CNAME .
 sequoiapartners.com CNAME .
 serendipityshores.com CNAME .
-serprise.com CNAME .
 serveo.net CNAME .
 servernux.com CNAME .
 serverpit.com CNAME .
@@ -1234,17 +1224,14 @@ tekkennetwork.com CNAME .
 tempors.com CNAME .
 texasdollies.com CNAME .
 tftpd.net CNAME .
-tgssys.com CNAME .
 thatip.com CNAME .
 thddns.net CNAME .
 the-button.com CNAME .
 thehomeserver.net CNAME .
-themcmillans.org CNAME .
 thenest.org CNAME .
 thenme.net CNAME .
 theoceanforest.com CNAME .
 thesemmels.com CNAME .
-thingsnewandused.com CNAME .
 ticp.net CNAME .
 ticp.vip CNAME .
 tinyrealm.com CNAME .
@@ -1292,7 +1279,6 @@ undo.it CNAME .
 uni.cx CNAME .
 unibutton.com CNAME .
 unitedhardwood.com CNAME .
-universalonline.com CNAME .
 updatecache.net CNAME .
 upperrealm.com CNAME .
 us.to CNAME .
@@ -1397,7 +1383,6 @@ ydns.eu CNAME .
 ydns.io CNAME .
 ygto.com CNAME .
 yi.org CNAME .
-yiannamarie.com CNAME .
 yiff.fi CNAME .
 yn.lt CNAME .
 yngling.com CNAME .

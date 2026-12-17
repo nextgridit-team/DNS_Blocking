@@ -1,7 +1,7 @@
 # Badware Hoster Blocklist
-# Generated: 2026-12-15 01:50:19 UTC
+# Generated: 2026-12-17 01:50:18 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 1334
+# Original domains (before deduplication): 1326
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -93,7 +93,6 @@
 0.0.0.0 350.com
 0.0.0.0 351.at
 0.0.0.0 36f.de
-0.0.0.0 3blogger.com
 0.0.0.0 3ya.de
 0.0.0.0 4.je
 0.0.0.0 42t.com
@@ -115,7 +114,6 @@
 0.0.0.0 66ghz.com
 0.0.0.0 6te.net
 0.0.0.0 7.je
-0.0.0.0 741.com
 0.0.0.0 766.at
 0.0.0.0 7m.pl
 0.0.0.0 8.je
@@ -367,7 +365,6 @@
 0.0.0.0 chat3.de
 0.0.0.0 city.tl
 0.0.0.0 citybios.sa.com
-0.0.0.0 cixx6.com
 0.0.0.0 ciy.de
 0.0.0.0 cl.gp
 0.0.0.0 cl4n.org
@@ -378,7 +375,6 @@
 0.0.0.0 clandomain.de
 0.0.0.0 clandomain.org
 0.0.0.0 cli.re
-0.0.0.0 clipser.com
 0.0.0.0 cloudwaysapps.com
 0.0.0.0 club-area.de
 0.0.0.0 club.lc
@@ -552,7 +548,6 @@
 0.0.0.0 formbuddy.com
 0.0.0.0 forum.lc
 0.0.0.0 forum7.de
-0.0.0.0 forumil.com
 0.0.0.0 fotos.lc
 0.0.0.0 fr.am
 0.0.0.0 fr.gp
@@ -582,7 +577,6 @@
 0.0.0.0 freeweb.me
 0.0.0.0 freewebhosting4u.com
 0.0.0.0 freewebhostingarea.com
-0.0.0.0 freewebhostmost.com
 0.0.0.0 freewebpages.org
 0.0.0.0 freewebportal.com
 0.0.0.0 freewebs.com
@@ -625,7 +619,6 @@
 0.0.0.0 gr.gp
 0.0.0.0 gr.kg
 0.0.0.0 grabify.org
-0.0.0.0 graffiti.net
 0.0.0.0 gratis.lc
 0.0.0.0 great-site.net
 0.0.0.0 greatnow.com
@@ -1108,7 +1101,6 @@
 0.0.0.0 sviluppo.host
 0.0.0.0 swtest.ru
 0.0.0.0 sxx.in
-0.0.0.0 sylu.cc
 0.0.0.0 sylu.net
 0.0.0.0 synergize.co
 0.0.0.0 t.gp

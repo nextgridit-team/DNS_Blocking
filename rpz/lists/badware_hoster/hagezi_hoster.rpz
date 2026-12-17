@@ -1,12 +1,12 @@
 ; HaGeZi Badware Hoster
 ; Category: badware_hoster
-; Generated: 2026-12-15 01:50:19 UTC
+; Generated: 2026-12-17 01:50:18 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-; Original domains (before deduplication): 1334
+; Original domains (before deduplication): 1326
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797299474 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797472274 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -98,7 +98,6 @@ $TTL 300
 350.com CNAME .
 351.at CNAME .
 36f.de CNAME .
-3blogger.com CNAME .
 3ya.de CNAME .
 4.je CNAME .
 42t.com CNAME .
@@ -120,7 +119,6 @@ $TTL 300
 66ghz.com CNAME .
 6te.net CNAME .
 7.je CNAME .
-741.com CNAME .
 766.at CNAME .
 7m.pl CNAME .
 8.je CNAME .
@@ -373,7 +371,6 @@ chat.dj CNAME .
 chat3.de CNAME .
 city.tl CNAME .
 citybios.sa.com CNAME .
-cixx6.com CNAME .
 ciy.de CNAME .
 cl.gp CNAME .
 cl4n.org CNAME .
@@ -384,7 +381,6 @@ clan.mn CNAME .
 clandomain.de CNAME .
 clandomain.org CNAME .
 cli.re CNAME .
-clipser.com CNAME .
 cloudwaysapps.com CNAME .
 club-area.de CNAME .
 club.lc CNAME .
@@ -557,7 +553,6 @@ for-ladys.de CNAME .
 formbuddy.com CNAME .
 forum.lc CNAME .
 forum7.de CNAME .
-forumil.com CNAME .
 fotos.lc CNAME .
 fr.am CNAME .
 fr.gp CNAME .
@@ -588,7 +583,6 @@ freevar.com CNAME .
 freeweb.me CNAME .
 freewebhosting4u.com CNAME .
 freewebhostingarea.com CNAME .
-freewebhostmost.com CNAME .
 freewebpages.org CNAME .
 freewebportal.com CNAME .
 freewebs.com CNAME .
@@ -633,7 +627,6 @@ gr-site.com CNAME .
 gr.gp CNAME .
 gr.kg CNAME .
 grabify.org CNAME .
-graffiti.net CNAME .
 gratis.lc CNAME .
 great-site.net CNAME .
 greatnow.com CNAME .
@@ -1118,7 +1111,6 @@ sv.gp CNAME .
 sviluppo.host CNAME .
 swtest.ru CNAME .
 sxx.in CNAME .
-sylu.cc CNAME .
 sylu.net CNAME .
 synergize.co CNAME .
 t.gp CNAME .
