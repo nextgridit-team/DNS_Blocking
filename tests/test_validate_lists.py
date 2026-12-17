@@ -164,3 +164,96 @@ def test_rpz_parser_dedupes_and_strips_wildcards():
 
     assert domains == ["wild.example", "plain.example"]
     assert errors == ["line 6: expected '<domain> CNAME .'"]
+
+
+# The drift gate compares a file against the last committed generation, so it
+# cannot tell an upstream expansion from an upstream bug by itself. When the
+# growth is real the cap is raised for that one service; these tests pin that
+# exception to the growth it was raised for, and keep it from becoming a blanket
+# loosening.
+#
+# Recorded instance (#163): the AdGuard service registry's Mastodon entry grew
+# from the 97 registrable domains published on 2026-12-15 to 199, a 105.15% jump
+# that the default 50% cap refused, which stopped every other feed from
+# publishing for two days.
+RECORDED_MASTODON_COUNTS = (97, 199)
+
+
+def _recorded_mastodon_delta_pct() -> float:
+    before, after = RECORDED_MASTODON_COUNTS
+    return round(abs(after - before) * 100 / before, 2)
+
+
+def test_the_recorded_mastodon_growth_is_what_the_default_cap_refused():
+    """The premise of the exception: the default cap is what stopped the run."""
+    policies = generator.load_source_policies()
+    defaults = generator.merge_policy_layers(policies.get("defaults"))
+
+    assert _recorded_mastodon_delta_pct() > defaults["max_delta_pct"]
+
+
+def test_the_mastodon_override_admits_the_recorded_growth():
+    policies = generator.load_source_policies()
+    cap = generator.get_effective_policy(policies, "social_network", "mastodon")[
+        "max_delta_pct"
+    ]
+
+    assert cap is not None, "mastodon has no drift cap, so nothing would stop a bad build"
+    assert _recorded_mastodon_delta_pct() <= cap, (
+        f"cap {cap}% still refuses the verified expansion of "
+        f"{_recorded_mastodon_delta_pct()}%"
+    )
+
+
+def test_the_grant_lives_in_the_services_layer_not_in_the_defaults():
+    """The exception is attributed to the service it names, not to the tree."""
+    policies = generator.load_source_policies()
+    defaults = generator.merge_policy_layers(policies.get("defaults"))
+    cap = generator.get_effective_policy(policies, "social_network", "mastodon")[
+        "max_delta_pct"
+    ]
+
+    assert policies["services"]["mastodon"]["max_delta_pct"] == cap, (
+        "mastodon's cap is not the one its own services-layer entry states"
+    )
+    assert defaults["max_delta_pct"] < cap, (
+        "the default already admits the growth, so the per-service grant is dead code"
+    )
+
+
+def test_the_drift_gate_still_stops_mastodon_above_its_cap(tmp_path, monkeypatch):
+    """The exception moves the threshold; it does not remove it."""
+    policies = generator.load_source_policies()
+    cap = generator.get_effective_policy(policies, "social_network", "mastodon")[
+        "max_delta_pct"
+    ]
+    profile = make_profile(tmp_path)
+    before, _ = RECORDED_MASTODON_COUNTS
+    tripled = before * 3
+    target = write_hosts(
+        profile["lists_dir"] / "social_network" / "mastodon.txt",
+        [f"instance{i}.example" for i in range(tripled)],
+    )
+    baseline = "".join(f"0.0.0.0 instance{i}.example\n" for i in range(before))
+    monkeypatch.setattr(validate_lists, "load_head_text", lambda path: baseline)
+
+    summary, issues = validate_lists.validate_file(target, "services", profile, policies)
+
+    assert summary["delta_pct"] == 200.0
+    assert summary["delta_pct"] > cap
+    assert [issue["message"] for issue in issues] == [
+        f"domain count drift 200.0% exceeds limit {cap}%"
+    ]
+
+
+def test_the_feed_status_page_states_the_cap_in_force():
+    """The page's number is read back from the policy, not quoted by hand."""
+    policies = generator.load_source_policies()
+    cap = generator.get_effective_policy(policies, "social_network", "mastodon")[
+        "max_delta_pct"
+    ]
+    text = (REPO_ROOT / "FEED_STATUS.md").read_text(encoding="utf-8")
+
+    assert f"`max_delta_pct: {cap}`" in text, (
+        "FEED_STATUS.md no longer states the mastodon cap the policy applies"
+    )

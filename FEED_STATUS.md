@@ -34,6 +34,19 @@ hardening generator. A required feed failing one of them stops the whole build,
 so "quarantined" is the one state you notice by the *absence* of a build rather
 than by looking at a file.
 
+### When the drift cap is the wrong answer
+
+`max_delta_pct` compares a file against its own previously committed generation,
+so it cannot tell a real upstream expansion from an upstream bug. When the growth
+is real, the cap is raised for that one service and not for the tree: the
+`mastodon` service list carries `max_delta_pct: 150` because the AdGuard service
+registry grew that entry from the 97 registrable domains published on 2026-12-15
+to 199 (recorded in #163), a 105% jump the 50% default refused. The exception is
+raised only after the new output has been reproduced offline from the upstream the
+file names, using the generator's own rule-to-domain conversion. Above the raised
+cap the gate still stops the build, and `tests/test_validate_lists.py` reads this
+page's number back out of the policy file so the two cannot disagree.
+
 ## The machine-readable version: `feed_inventory.json`
 
 Everything the four-state table asks you to infer by comparing stamps is also
