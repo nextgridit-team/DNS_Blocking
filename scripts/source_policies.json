@@ -281,6 +281,9 @@
       "max_delta_pct": 70,
       "min_entries": 2500
     },
+    "mastodon": {
+      "max_delta_pct": 150
+    },
     "netflix": {
       "group": "streaming",
       "must_exist": true,
