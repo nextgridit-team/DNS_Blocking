@@ -1,9 +1,10 @@
 # Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-# Generated: 2026-12-16T16:28:16.543586+00:00
+# Generated: 2026-12-17T12:04:12.015445+00:00
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Entries: 63
+# Entries: 62
 
 0.0.0.0 acrodat.com
+0.0.0.0 iicrosoft.com
 0.0.0.0 koutlook.com
 0.0.0.0 kutlook.com
 0.0.0.0 live4.com
@@ -22,7 +23,6 @@
 0.0.0.0 outhook.com
 0.0.0.0 outl0ok.com
 0.0.0.0 outlook3.com
-0.0.0.0 outlook5.com
 0.0.0.0 outlookj.com
 0.0.0.0 outlookm.com
 0.0.0.0 outlookn.com
@@ -63,6 +63,5 @@
 0.0.0.0 xn--ooge-21a88g.com
 0.0.0.0 xn--ooge-9wa5r.com
 0.0.0.0 xn--outlok-7wb.com
-0.0.0.0 xn--outlok-lqc.com
 0.0.0.0 xn--rncrosoft-wpb.com
 0.0.0.0 xn--rnicrosft-67a.com
