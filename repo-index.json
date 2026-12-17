@@ -82,8 +82,8 @@
         "scam",
         "tracking"
       ],
-      "original_domains": 1386108,
-      "generated_at": "2026-12-17 01:50:18 UTC"
+      "original_domains": 1386039,
+      "generated_at": "2026-12-17 08:16:51 UTC"
     },
     {
       "id": "family",
@@ -107,8 +107,8 @@
         "tracking",
         "vaping"
       ],
-      "original_domains": 1551909,
-      "generated_at": "2026-12-17 01:50:18 UTC"
+      "original_domains": 1551868,
+      "generated_at": "2026-12-17 08:16:51 UTC"
     },
     {
       "id": "aggressive",
@@ -135,8 +135,8 @@
         "tracking",
         "vaping"
       ],
-      "original_domains": 1556919,
-      "generated_at": "2026-12-17 01:50:18 UTC"
+      "original_domains": 1556878,
+      "generated_at": "2026-12-17 08:16:51 UTC"
     },
     {
       "id": "security",
@@ -152,8 +152,8 @@
         "phishing",
         "scam"
       ],
-      "original_domains": 709046,
-      "generated_at": "2026-12-17 01:50:18 UTC"
+      "original_domains": 708976,
+      "generated_at": "2026-12-17 08:16:51 UTC"
     },
     {
       "id": "security_rpz",
@@ -169,8 +169,8 @@
         "phishing",
         "scam"
       ],
-      "original_domains": 709046,
-      "generated_at": "2026-12-17 01:50:18 UTC"
+      "original_domains": 708976,
+      "generated_at": "2026-12-17 08:16:51 UTC"
     }
   ],
   "layers": {
@@ -212,19 +212,19 @@
       ],
       "counts": {
         "files_checked": 1411,
-        "domains": 2133114,
+        "domains": 2133309,
         "status": "passed",
-        "generated_at": "2026-12-17T01:51:28.585228+00:00",
+        "generated_at": "2026-12-17T08:18:12.274212+00:00",
         "category_domains": {
           "abuse": 481292,
-          "adult": 162991,
+          "adult": 163005,
           "ai": 60,
           "badware_hoster": 2644,
           "cdn": 48,
           "crypto": 2538,
           "dating": 2912,
           "dns": 4,
-          "dns_bypass": 30458,
+          "dns_bypass": 30776,
           "drugs": 36634,
           "dynamic_dns": 2806,
           "gambling": 122,
@@ -232,11 +232,11 @@
           "hosting": 66,
           "malware": 4943,
           "messenger": 112,
-          "phishing": 596107,
+          "phishing": 596010,
           "piracy": 2132,
           "privacy": 12,
           "redirect": 198404,
-          "scam": 349578,
+          "scam": 349546,
           "shopping": 1134,
           "smart_tv": 140,
           "social_network": 1885,
@@ -244,7 +244,7 @@
           "streaming": 922,
           "torrent": 4380,
           "tracking": 231496,
-          "url_shortener": 18684,
+          "url_shortener": 18676,
           "vaping": 64
         }
       }
@@ -262,15 +262,15 @@
       ],
       "counts": {
         "files_checked": 16,
-        "domains": 1421475,
+        "domains": 1421330,
         "status": "passed",
-        "generated_at": "2026-12-17T01:51:34.916693+00:00",
+        "generated_at": "2026-12-17T08:18:19.621869+00:00",
         "category_domains": {
           "badware_hoster": 2652,
           "dynamic_dns": 2806,
           "malware": 5535,
-          "phishing": 804352,
-          "scam": 606130
+          "phishing": 804239,
+          "scam": 606098
         }
       }
     },
@@ -287,15 +287,15 @@
       ],
       "counts": {
         "files_checked": 16,
-        "domains": 1421471,
+        "domains": 1421326,
         "status": "passed",
-        "generated_at": "2026-12-17T01:51:42.237196+00:00",
+        "generated_at": "2026-12-17T08:18:28.226567+00:00",
         "category_domains": {
           "badware_hoster": 2652,
           "dynamic_dns": 2806,
           "malware": 5535,
-          "phishing": 804348,
-          "scam": 606130
+          "phishing": 804235,
+          "scam": 606098
         }
       }
     },

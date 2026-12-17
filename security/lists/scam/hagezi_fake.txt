@@ -1,9 +1,9 @@
 # HaGeZi Fake
 # Category: scam
-# Generated: 2026-12-17 01:50:18 UTC
+# Generated: 2026-12-17 08:16:51 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-# Original domains (before deduplication): 9638
+# Original domains (before deduplication): 9622
 
 0.0.0.0 01crypto.com
 0.0.0.0 0dgwn.bemobtrcks.com
@@ -673,7 +673,6 @@
 0.0.0.0 autoteileonlineshop.com
 0.0.0.0 autoteilepilotpluss.de
 0.0.0.0 autoteilepreisvergleich.org
-0.0.0.0 autoteilewerkzeug.com
 0.0.0.0 autotoolmaster24.com
 0.0.0.0 autry-deutschland.de
 0.0.0.0 autryjapan.net
@@ -886,7 +885,6 @@
 0.0.0.0 belagus.com
 0.0.0.0 beleuchtung-online.com
 0.0.0.0 beleuchtungprada.com
-0.0.0.0 beleuchtungrabatt.com
 0.0.0.0 belezapreventiva.com
 0.0.0.0 beliebteapotheken.com
 0.0.0.0 belizal.com
@@ -1007,6 +1005,7 @@
 0.0.0.0 betrendy.site
 0.0.0.0 betrugs-check.de
 0.0.0.0 betrugsrecht.de
+0.0.0.0 bettbezugrabatt.com
 0.0.0.0 bettwarenundtextilien.com
 0.0.0.0 bewerberzentrale.com
 0.0.0.0 bewerte-den-shop.de
@@ -1101,7 +1100,6 @@
 0.0.0.0 billigesanitaerwerkzeuge.com
 0.0.0.0 billigesfahrrad.com
 0.0.0.0 billigeuhren.com
-0.0.0.0 billiggarten.com
 0.0.0.0 billighandyhullen.de
 0.0.0.0 billigmoebel.de
 0.0.0.0 billigmountainbike.com
@@ -1229,7 +1227,6 @@
 0.0.0.0 bonvya.com
 0.0.0.0 bookspot.shop
 0.0.0.0 boomaya.com
-0.0.0.0 boostedbuys.com
 0.0.0.0 borde-brennholzpaulusgmbh.com
 0.0.0.0 borofund.com
 0.0.0.0 borvane.com
@@ -1461,7 +1458,6 @@
 0.0.0.0 campinglagern.com
 0.0.0.0 campingpas.de
 0.0.0.0 campingspezialisten.com
-0.0.0.0 camptool-shop.com
 0.0.0.0 canada-pharmacy-24h.com
 0.0.0.0 canadadrugsdirect.com
 0.0.0.0 canadadrugstore.com
@@ -1527,7 +1523,6 @@
 0.0.0.0 carvana-team.com
 0.0.0.0 casaamarela.store
 0.0.0.0 casagetyard.com
-0.0.0.0 casagomart.com
 0.0.0.0 casaivora.com
 0.0.0.0 casamarkt.de
 0.0.0.0 casamo.shop
@@ -2338,8 +2333,6 @@
 0.0.0.0 dwellcollect.com
 0.0.0.0 dwellglory.com
 0.0.0.0 dwellhavenly.com
-0.0.0.0 dwellingix.com
-0.0.0.0 dwellinguse.com
 0.0.0.0 dwellivory.com
 0.0.0.0 dwellserene.com
 0.0.0.0 dwgbeautyshop.com
@@ -2465,7 +2458,6 @@
 0.0.0.0 eichhholtzsale.com
 0.0.0.0 ein-kaffee.de
 0.0.0.0 einfach-oel.com
-0.0.0.0 einfacherkredit.com
 0.0.0.0 einfachknorke.de
 0.0.0.0 einfachlagerverwaltung.de
 0.0.0.0 einfachmobel.com
@@ -2608,7 +2600,6 @@
 0.0.0.0 epoxyworkshop.de
 0.0.0.0 equi-shop.cz
 0.0.0.0 equipamentoscasarejos.com.br
-0.0.0.0 equipdiscount24.com
 0.0.0.0 equity-cap.com
 0.0.0.0 equitycapitals.com
 0.0.0.0 erad-sport.de
@@ -2825,7 +2816,6 @@
 0.0.0.0 fahrradzentrum.com
 0.0.0.0 fahrradzubehor-prada.com
 0.0.0.0 fahrradzubehorschritte.com
-0.0.0.0 fahrspab.com
 0.0.0.0 fahrzeugcamp.com
 0.0.0.0 fahrzeugkomfort.de
 0.0.0.0 fahrzeugteile-shop.com
@@ -2836,6 +2826,7 @@
 0.0.0.0 fakegoldengoose.net
 0.0.0.0 faketasche.de
 0.0.0.0 falinas.at
+0.0.0.0 falinas.de
 0.0.0.0 falkeco.de
 0.0.0.0 falken-stein.de
 0.0.0.0 falkenstahl.de
@@ -2843,6 +2834,7 @@
 0.0.0.0 famigo24.de
 0.0.0.0 familieenhaustiere.de
 0.0.0.0 familienbegleiterin.de
+0.0.0.0 familienzeltneu.com
 0.0.0.0 family-drugs.net
 0.0.0.0 familyhistoryjamaica.com
 0.0.0.0 familyshoptop.com
@@ -4565,7 +4557,6 @@
 0.0.0.0 k4-kulturgarten.de
 0.0.0.0 ka-pharma.com
 0.0.0.0 kabahinfo.net
-0.0.0.0 kabelschuhekaufen.com
 0.0.0.0 kabilon.com
 0.0.0.0 kadiwo.de
 0.0.0.0 kadoshops.de
@@ -4611,6 +4602,7 @@
 0.0.0.0 kamagra-akce.eu
 0.0.0.0 kamagra-cz.cz
 0.0.0.0 kamagra-eshop-cesko.cz
+0.0.0.0 kamagra-eshop.cz
 0.0.0.0 kamagra-eshop.eu
 0.0.0.0 kamagra-eshop.sk
 0.0.0.0 kamagra-goedkoop.nl
@@ -4638,7 +4630,6 @@
 0.0.0.0 kamagra.net
 0.0.0.0 kamagra.sk
 0.0.0.0 kamagra.trade
-0.0.0.0 kamagra1.cz
 0.0.0.0 kamagra365.cz
 0.0.0.0 kamagra4australia.com
 0.0.0.0 kamagrabestellen.eu
@@ -5001,12 +4992,14 @@
 0.0.0.0 lampenbillig.com
 0.0.0.0 lampendream.com
 0.0.0.0 lampeplus.de
+0.0.0.0 lampeverkauf.com
 0.0.0.0 lan-gensallz.com
 0.0.0.0 lan-gensalz.com
 0.0.0.0 lan-gensalz.de
 0.0.0.0 landkaffee.com
 0.0.0.0 landmaschinen-deutschland.de
 0.0.0.0 landtechnikdirekt.com
+0.0.0.0 landwirtschaftlicheegbr.com
 0.0.0.0 landwirtschaftshop.com
 0.0.0.0 lanetjanst.com
 0.0.0.0 lankeleisi.de
@@ -5853,9 +5846,7 @@
 0.0.0.0 mohieldeenpharmacy.com
 0.0.0.0 mojakamagra.sk
 0.0.0.0 moje-lekarna.com
-0.0.0.0 mojekamagra.com
 0.0.0.0 mojekamagra.cz
-0.0.0.0 mojekamagra.eu
 0.0.0.0 mojekamagra.pro
 0.0.0.0 mojekamagra.store
 0.0.0.0 mojekamagra.top
@@ -6747,7 +6738,6 @@
 0.0.0.0 pharmrx-1.com
 0.0.0.0 pharmuno.com
 0.0.0.0 philippsthomas.com
-0.0.0.0 phippstrailer.com
 0.0.0.0 phoenix-elektro.com
 0.0.0.0 phone-pool.de
 0.0.0.0 photoschneider.de
@@ -7109,7 +7099,6 @@
 0.0.0.0 rattzekatz.com
 0.0.0.0 rauchen-jetzt.de
 0.0.0.0 raum-lust.de
-0.0.0.0 raumbauteile.com
 0.0.0.0 raumduftpflegebedarf.com
 0.0.0.0 ravenciax.shop
 0.0.0.0 raytomore.com
@@ -7524,7 +7513,6 @@
 0.0.0.0 schildbaum-gartencenter.de
 0.0.0.0 schirmlieb.store
 0.0.0.0 schlafglanz.com
-0.0.0.0 schlaftabletten-rezeptfrei.org
 0.0.0.0 schleichsite.com
 0.0.0.0 schleifenpolieren.com
 0.0.0.0 schloss-pichler.at
@@ -7623,6 +7611,7 @@
 0.0.0.0 sensecap.io
 0.0.0.0 senvix.de
 0.0.0.0 sepgoal.com
+0.0.0.0 sepkicks.com
 0.0.0.0 serenitybookshop.com
 0.0.0.0 seriesplus.org
 0.0.0.0 serndalle.com
@@ -7837,7 +7826,6 @@
 0.0.0.0 smartelampen.com
 0.0.0.0 smartelektroshop.com
 0.0.0.0 smartesteckdosen.de
-0.0.0.0 smarthauswerk.com
 0.0.0.0 smartheizer.de
 0.0.0.0 smartinvestorvision.com
 0.0.0.0 smartinvestsas.com
@@ -7909,7 +7897,6 @@
 0.0.0.0 solarpanelshartfordct.com
 0.0.0.0 solarpanelspalmbayfl.com
 0.0.0.0 solarplatten24.de
-0.0.0.0 solarpowerde.com
 0.0.0.0 solarprofi-shop.com
 0.0.0.0 solarpvwerkzeug.com
 0.0.0.0 solarsinc.com
@@ -8005,7 +7992,6 @@
 0.0.0.0 spfpharmacy.com
 0.0.0.0 spidem-kaffee.de
 0.0.0.0 spiderbaby.xyz
-0.0.0.0 spiegellhaus.de
 0.0.0.0 spielbank-badenwurttemberg.de
 0.0.0.0 spielburgen.com
 0.0.0.0 spiele-grotte.de
@@ -8058,6 +8044,7 @@
 0.0.0.0 squeezetoys.de
 0.0.0.0 srmsaleskpi.com
 0.0.0.0 srprisk.com
+0.0.0.0 srylab.bio
 0.0.0.0 sslzertifikatkaufen.de
 0.0.0.0 ssrbjc.org
 0.0.0.0 stabileersatzteile.com
@@ -8378,7 +8365,6 @@
 0.0.0.0 techno-x.de
 0.0.0.0 technologykr.com
 0.0.0.0 technopers.com
-0.0.0.0 techsupportchat.de
 0.0.0.0 techswap.de
 0.0.0.0 techtraum.com
 0.0.0.0 techviy.com
@@ -8478,7 +8464,6 @@
 0.0.0.0 thequintnewstoday.com
 0.0.0.0 theralogixonline.com
 0.0.0.0 therapieschaukel.com
-0.0.0.0 theratouch.shop
 0.0.0.0 thermentausch-gwhs.at
 0.0.0.0 thermohands.de
 0.0.0.0 thermomix.world
@@ -8673,7 +8658,6 @@
 0.0.0.0 trade-call.com
 0.0.0.0 trade-pro.io
 0.0.0.0 trade-republic.acces-online.com
-0.0.0.0 trade-shop.online
 0.0.0.0 trade-x.net
 0.0.0.0 trade.republicgestion.cc
 0.0.0.0 trade.republicgestion.com

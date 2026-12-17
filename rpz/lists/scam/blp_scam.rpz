@@ -1,12 +1,12 @@
 ; Block List Project Scam
 ; Category: scam
-; Generated: 2026-12-17 01:50:18 UTC
+; Generated: 2026-12-17 08:16:51 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/blocklistproject/Lists/master/scam.txt
 ; Original domains (before deduplication): 8527
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797472270 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797495468 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-google.com CNAME .

@@ -1,9 +1,9 @@
 # HaGeZi URL Shortener
 # Category: url_shortener
-# Generated: 2026-12-17 01:50:18 UTC
+# Generated: 2026-12-17 08:16:51 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/urlshortener-onlydomains.txt
-# Original domains (before deduplication): 9342
+# Original domains (before deduplication): 9338
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -2167,7 +2167,6 @@
 0.0.0.0 earnestwiles.com
 0.0.0.0 earnfly.net
 0.0.0.0 earnpays.com
-0.0.0.0 earnshort.site
 0.0.0.0 earnshorter.com
 0.0.0.0 earnshortly.com
 0.0.0.0 earnwithlink.com
@@ -3444,7 +3443,6 @@
 0.0.0.0 itapipo.ca
 0.0.0.0 itari.co
 0.0.0.0 itdad.info
-0.0.0.0 itdmusic.top
 0.0.0.0 iterasi.net
 0.0.0.0 ithuxi.com
 0.0.0.0 iti.bz
@@ -7716,7 +7714,6 @@
 0.0.0.0 tinyuri.com
 0.0.0.0 tinyurl.com
 0.0.0.0 tinyurl.dev
-0.0.0.0 tinyurl.direct
 0.0.0.0 tinyurl.ee
 0.0.0.0 tinyurl.hu
 0.0.0.0 tinyurl.mobi
@@ -8795,7 +8792,6 @@
 0.0.0.0 webcataloger.com
 0.0.0.0 webcut.net
 0.0.0.0 webdevtutor.net
-0.0.0.0 webi.li
 0.0.0.0 webinfos.info
 0.0.0.0 weblink.biz
 0.0.0.0 webmienphi.net

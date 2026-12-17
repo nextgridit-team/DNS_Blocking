@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-17 01:50:18 UTC
+; Generated: 2026-12-17 08:16:51 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9638
+; Original domains (before deduplication): 9622
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797472275 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797495473 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -677,7 +677,6 @@ autoteilefachmarkt.de CNAME .
 autoteileonlineshop.com CNAME .
 autoteilepilotpluss.de CNAME .
 autoteilepreisvergleich.org CNAME .
-autoteilewerkzeug.com CNAME .
 autotoolmaster24.com CNAME .
 autry-deutschland.de CNAME .
 autryjapan.net CNAME .
@@ -890,7 +889,6 @@ bekos.at CNAME .
 belagus.com CNAME .
 beleuchtung-online.com CNAME .
 beleuchtungprada.com CNAME .
-beleuchtungrabatt.com CNAME .
 belezapreventiva.com CNAME .
 beliebteapotheken.com CNAME .
 belizal.com CNAME .
@@ -1011,6 +1009,7 @@ betrailo.com CNAME .
 betrendy.site CNAME .
 betrugs-check.de CNAME .
 betrugsrecht.de CNAME .
+bettbezugrabatt.com CNAME .
 bettwarenundtextilien.com CNAME .
 bewerberzentrale.com CNAME .
 bewerte-den-shop.de CNAME .
@@ -1105,7 +1104,6 @@ billigerstore.de CNAME .
 billigesanitaerwerkzeuge.com CNAME .
 billigesfahrrad.com CNAME .
 billigeuhren.com CNAME .
-billiggarten.com CNAME .
 billighandyhullen.de CNAME .
 billigmoebel.de CNAME .
 billigmountainbike.com CNAME .
@@ -1233,7 +1231,6 @@ bonsaiexperte.com CNAME .
 bonvya.com CNAME .
 bookspot.shop CNAME .
 boomaya.com CNAME .
-boostedbuys.com CNAME .
 borde-brennholzpaulusgmbh.com CNAME .
 borofund.com CNAME .
 borvane.com CNAME .
@@ -1465,7 +1462,6 @@ campinglagea.com CNAME .
 campinglagern.com CNAME .
 campingpas.de CNAME .
 campingspezialisten.com CNAME .
-camptool-shop.com CNAME .
 canada-pharmacy-24h.com CNAME .
 canadadrugsdirect.com CNAME .
 canadadrugstore.com CNAME .
@@ -1531,7 +1527,6 @@ carvana-mgr.com CNAME .
 carvana-team.com CNAME .
 casaamarela.store CNAME .
 casagetyard.com CNAME .
-casagomart.com CNAME .
 casaivora.com CNAME .
 casamarkt.de CNAME .
 casamo.shop CNAME .
@@ -2342,8 +2337,6 @@ dw-energieholz.de CNAME .
 dwellcollect.com CNAME .
 dwellglory.com CNAME .
 dwellhavenly.com CNAME .
-dwellingix.com CNAME .
-dwellinguse.com CNAME .
 dwellivory.com CNAME .
 dwellserene.com CNAME .
 dwgbeautyshop.com CNAME .
@@ -2469,7 +2462,6 @@ eibxyijt.shop CNAME .
 eichhholtzsale.com CNAME .
 ein-kaffee.de CNAME .
 einfach-oel.com CNAME .
-einfacherkredit.com CNAME .
 einfachknorke.de CNAME .
 einfachlagerverwaltung.de CNAME .
 einfachmobel.com CNAME .
@@ -2612,7 +2604,6 @@ epicoolerklima.shop CNAME .
 epoxyworkshop.de CNAME .
 equi-shop.cz CNAME .
 equipamentoscasarejos.com.br CNAME .
-equipdiscount24.com CNAME .
 equity-cap.com CNAME .
 equitycapitals.com CNAME .
 erad-sport.de CNAME .
@@ -2829,7 +2820,6 @@ fahrradwerkzeuge-de.com CNAME .
 fahrradzentrum.com CNAME .
 fahrradzubehor-prada.com CNAME .
 fahrradzubehorschritte.com CNAME .
-fahrspab.com CNAME .
 fahrzeugcamp.com CNAME .
 fahrzeugkomfort.de CNAME .
 fahrzeugteile-shop.com CNAME .
@@ -2840,6 +2830,7 @@ fakebinance.com CNAME .
 fakegoldengoose.net CNAME .
 faketasche.de CNAME .
 falinas.at CNAME .
+falinas.de CNAME .
 falkeco.de CNAME .
 falken-stein.de CNAME .
 falkenstahl.de CNAME .
@@ -2847,6 +2838,7 @@ falthammer-markt.com CNAME .
 famigo24.de CNAME .
 familieenhaustiere.de CNAME .
 familienbegleiterin.de CNAME .
+familienzeltneu.com CNAME .
 family-drugs.net CNAME .
 familyhistoryjamaica.com CNAME .
 familyshoptop.com CNAME .
@@ -4569,7 +4561,6 @@ k-apotheke.de CNAME .
 k4-kulturgarten.de CNAME .
 ka-pharma.com CNAME .
 kabahinfo.net CNAME .
-kabelschuhekaufen.com CNAME .
 kabilon.com CNAME .
 kadiwo.de CNAME .
 kadoshops.de CNAME .
@@ -4615,6 +4606,7 @@ kama-kral.cz CNAME .
 kamagra-akce.eu CNAME .
 kamagra-cz.cz CNAME .
 kamagra-eshop-cesko.cz CNAME .
+kamagra-eshop.cz CNAME .
 kamagra-eshop.eu CNAME .
 kamagra-eshop.sk CNAME .
 kamagra-goedkoop.nl CNAME .
@@ -4642,7 +4634,6 @@ kamagra.love CNAME .
 kamagra.net CNAME .
 kamagra.sk CNAME .
 kamagra.trade CNAME .
-kamagra1.cz CNAME .
 kamagra365.cz CNAME .
 kamagra4australia.com CNAME .
 kamagrabestellen.eu CNAME .
@@ -5005,12 +4996,14 @@ lamp-laboratory.com CNAME .
 lampenbillig.com CNAME .
 lampendream.com CNAME .
 lampeplus.de CNAME .
+lampeverkauf.com CNAME .
 lan-gensallz.com CNAME .
 lan-gensalz.com CNAME .
 lan-gensalz.de CNAME .
 landkaffee.com CNAME .
 landmaschinen-deutschland.de CNAME .
 landtechnikdirekt.com CNAME .
+landwirtschaftlicheegbr.com CNAME .
 landwirtschaftshop.com CNAME .
 lanetjanst.com CNAME .
 lankeleisi.de CNAME .
@@ -5857,9 +5850,7 @@ moflin.net CNAME .
 mohieldeenpharmacy.com CNAME .
 mojakamagra.sk CNAME .
 moje-lekarna.com CNAME .
-mojekamagra.com CNAME .
 mojekamagra.cz CNAME .
-mojekamagra.eu CNAME .
 mojekamagra.pro CNAME .
 mojekamagra.store CNAME .
 mojekamagra.top CNAME .
@@ -6751,7 +6742,6 @@ pharmatheke-europe.com CNAME .
 pharmrx-1.com CNAME .
 pharmuno.com CNAME .
 philippsthomas.com CNAME .
-phippstrailer.com CNAME .
 phoenix-elektro.com CNAME .
 phone-pool.de CNAME .
 photoschneider.de CNAME .
@@ -7113,7 +7103,6 @@ rattmmotor.shop CNAME .
 rattzekatz.com CNAME .
 rauchen-jetzt.de CNAME .
 raum-lust.de CNAME .
-raumbauteile.com CNAME .
 raumduftpflegebedarf.com CNAME .
 ravenciax.shop CNAME .
 raytomore.com CNAME .
@@ -7528,7 +7517,6 @@ schiffbootsteile.com CNAME .
 schildbaum-gartencenter.de CNAME .
 schirmlieb.store CNAME .
 schlafglanz.com CNAME .
-schlaftabletten-rezeptfrei.org CNAME .
 schleichsite.com CNAME .
 schleifenpolieren.com CNAME .
 schloss-pichler.at CNAME .
@@ -7627,6 +7615,7 @@ senkkopfschraube.com CNAME .
 sensecap.io CNAME .
 senvix.de CNAME .
 sepgoal.com CNAME .
+sepkicks.com CNAME .
 serenitybookshop.com CNAME .
 seriesplus.org CNAME .
 serndalle.com CNAME .
@@ -7841,7 +7830,6 @@ smartejobs.de CNAME .
 smartelampen.com CNAME .
 smartelektroshop.com CNAME .
 smartesteckdosen.de CNAME .
-smarthauswerk.com CNAME .
 smartheizer.de CNAME .
 smartinvestorvision.com CNAME .
 smartinvestsas.com CNAME .
@@ -7913,7 +7901,6 @@ solarnachweis.de CNAME .
 solarpanelshartfordct.com CNAME .
 solarpanelspalmbayfl.com CNAME .
 solarplatten24.de CNAME .
-solarpowerde.com CNAME .
 solarprofi-shop.com CNAME .
 solarpvwerkzeug.com CNAME .
 solarsinc.com CNAME .
@@ -8009,7 +7996,6 @@ spezialwerkzeug-profi.com CNAME .
 spfpharmacy.com CNAME .
 spidem-kaffee.de CNAME .
 spiderbaby.xyz CNAME .
-spiegellhaus.de CNAME .
 spielbank-badenwurttemberg.de CNAME .
 spielburgen.com CNAME .
 spiele-grotte.de CNAME .
@@ -8062,6 +8048,7 @@ squarexchange.com CNAME .
 squeezetoys.de CNAME .
 srmsaleskpi.com CNAME .
 srprisk.com CNAME .
+srylab.bio CNAME .
 sslzertifikatkaufen.de CNAME .
 ssrbjc.org CNAME .
 stabileersatzteile.com CNAME .
@@ -8382,7 +8369,6 @@ techno-maximus.de CNAME .
 techno-x.de CNAME .
 technologykr.com CNAME .
 technopers.com CNAME .
-techsupportchat.de CNAME .
 techswap.de CNAME .
 techtraum.com CNAME .
 techviy.com CNAME .
@@ -8482,7 +8468,6 @@ theprivategroup.net CNAME .
 thequintnewstoday.com CNAME .
 theralogixonline.com CNAME .
 therapieschaukel.com CNAME .
-theratouch.shop CNAME .
 thermentausch-gwhs.at CNAME .
 thermohands.de CNAME .
 thermomix.world CNAME .
@@ -8677,7 +8662,6 @@ trade-24.com CNAME .
 trade-call.com CNAME .
 trade-pro.io CNAME .
 trade-republic.acces-online.com CNAME .
-trade-shop.online CNAME .
 trade-x.net CNAME .
 trade.republicgestion.cc CNAME .
 trade.republicgestion.com CNAME .

@@ -1,12 +1,12 @@
 ; OpenPhish
 ; Category: phishing
-; Generated: 2026-12-17 01:50:18 UTC
+; Generated: 2026-12-17 08:16:51 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://openphish.com/feed.txt
 ; Original domains (before deduplication): 270
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797472268 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797495466 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 00fjt-16q-dfug-oib2x-12122026-aa.pages.dev CNAME .
