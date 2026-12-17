@@ -278,7 +278,7 @@
       "union_count": 5578
     }
   ],
-  "generated_at": "2026-12-16T00:18:08.623470+00:00",
+  "generated_at": "2026-12-17T11:00:24.890634+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -407,7 +407,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 509,
+      "count": 508,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -424,12 +424,12 @@
           "skipped": false
         },
         {
-          "count": 231,
+          "count": 230,
           "seed_domain": "gmail.com",
           "skipped": false
         }
       ],
-      "served_count": 509,
+      "served_count": 508,
       "service_id": "google"
     },
     {
@@ -518,7 +518,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 20,
+      "count": 21,
       "had_skipped_seed": false,
       "name": "OneLogin",
       "path": "hardening/lists/brand_impersonation/onelogin.txt",
@@ -529,12 +529,12 @@
       ],
       "seed_results": [
         {
-          "count": 20,
+          "count": 21,
           "seed_domain": "onelogin.com",
           "skipped": false
         }
       ],
-      "served_count": 20,
+      "served_count": 21,
       "service_id": "onelogin"
     },
     {
@@ -581,7 +581,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 886,
+      "count": 884,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -611,7 +611,7 @@
           "skipped": false
         },
         {
-          "count": 170,
+          "count": 168,
           "seed_domain": "outlook.com",
           "skipped": false
         },
@@ -621,7 +621,7 @@
           "skipped": false
         }
       ],
-      "served_count": 886,
+      "served_count": 884,
       "service_id": "microsoft"
     },
     {
@@ -899,7 +899,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 65,
+      "count": 66,
       "had_skipped_seed": false,
       "name": "GitLab",
       "path": "hardening/lists/brand_impersonation/gitlab.txt",
@@ -910,12 +910,12 @@
       ],
       "seed_results": [
         {
-          "count": 65,
+          "count": 66,
           "seed_domain": "gitlab.com",
           "skipped": false
         }
       ],
-      "served_count": 65,
+      "served_count": 66,
       "service_id": "gitlab"
     },
     {
@@ -1067,7 +1067,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 95,
+      "count": 96,
       "had_skipped_seed": false,
       "name": "DHL",
       "path": "hardening/lists/brand_impersonation/dhl.txt",
@@ -1078,12 +1078,12 @@
       ],
       "seed_results": [
         {
-          "count": 95,
+          "count": 96,
           "seed_domain": "dhl.com",
           "skipped": false
         }
       ],
-      "served_count": 95,
+      "served_count": 96,
       "service_id": "dhl"
     },
     {

@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-16 00:09:33 UTC
+# Generated: 2026-12-17 10:52:06 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -1747,6 +1747,7 @@
 0.0.0.0 gitla.com
 0.0.0.0 gitlab6.com
 0.0.0.0 gitlab8.com
+0.0.0.0 gitlabb.com
 0.0.0.0 gitlabs.com
 0.0.0.0 gitlabz.com
 0.0.0.0 gitlad.com
@@ -1875,7 +1876,6 @@
 0.0.0.0 gmaol.com
 0.0.0.0 gmaqil.com
 0.0.0.0 gmasil.com
-0.0.0.0 gmauil.com
 0.0.0.0 gmaul.com
 0.0.0.0 gmawil.com
 0.0.0.0 gmayil.com
@@ -3221,6 +3221,7 @@
 0.0.0.0 oneogin.com
 0.0.0.0 onfice.com
 0.0.0.0 onlogin.com
+0.0.0.0 onrlogin.com
 0.0.0.0 ontuit.com
 0.0.0.0 oogle.com
 0.0.0.0 ookta.com
@@ -3306,7 +3307,6 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
-0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -4566,6 +4566,7 @@
 0.0.0.0 xhl.com
 0.0.0.0 xlack.com
 0.0.0.0 xn--0ffce-vsa.com
+0.0.0.0 xn--74a4b2i.com
 0.0.0.0 xn--80aa0cbo65f.com
 0.0.0.0 xn--80ak6aa92e.com
 0.0.0.0 xn--80atlr.com
@@ -5021,7 +5022,6 @@
 0.0.0.0 xn--outlok-7wb.com
 0.0.0.0 xn--outlok-exa.com
 0.0.0.0 xn--outlok-fxa.com
-0.0.0.0 xn--outlok-lqc.com
 0.0.0.0 xn--outlok-tl8b.com
 0.0.0.0 xn--outloo-1bb.com
 0.0.0.0 xn--papa1-3va.com

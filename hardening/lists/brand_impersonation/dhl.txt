@@ -1,6 +1,6 @@
 # DHL Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-16 00:09:33 UTC
+# Generated: 2026-12-17 10:52:06 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: dhl.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -98,5 +98,6 @@
 0.0.0.0 shl.com
 0.0.0.0 thl.com
 0.0.0.0 xhl.com
+0.0.0.0 xn--74a4b2i.com
 0.0.0.0 xn--dh-zoa.com
 0.0.0.0 xn--hl-pss.com

@@ -1,6 +1,6 @@
 # GitLab Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-16 00:09:33 UTC
+# Generated: 2026-12-17 10:52:06 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: gitlab.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -32,6 +32,7 @@
 0.0.0.0 gitla.com
 0.0.0.0 gitlab6.com
 0.0.0.0 gitlab8.com
+0.0.0.0 gitlabb.com
 0.0.0.0 gitlabs.com
 0.0.0.0 gitlabz.com
 0.0.0.0 gitlad.com
