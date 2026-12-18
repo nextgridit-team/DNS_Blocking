@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-18 01:50:11 UTC
+# Generated: 2026-12-18 07:58:13 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Source: https://data.phishtank.com/data/online-valid.json.gz
-# Original domains (before deduplication): 15246
+# Source: https://data.phishtank.com/data/online-valid.json
+# Original domains (before deduplication): 15218
 
 0.0.0.0 00075887.site
 0.0.0.0 001k.pro
@@ -20,7 +20,6 @@
 0.0.0.0 06egte3.top
 0.0.0.0 099kkjhyy.buzz
 0.0.0.0 0ee9711ad2ec6d4cff432a62.workers.dev
-0.0.0.0 0ferta73618.top
 0.0.0.0 0hi.me
 0.0.0.0 0i8rreu.pics
 0.0.0.0 0lx.net
@@ -201,7 +200,6 @@
 0.0.0.0 6789452.lat
 0.0.0.0 679black.wixsite.com
 0.0.0.0 68-210-102-85.cprapid.com
-0.0.0.0 6879545.lol
 0.0.0.0 68975430.lol
 0.0.0.0 6e6248522346e7b34cdee839.workers.dev
 0.0.0.0 6gg2q2zqzea04-pages-dev.translate.goog
@@ -1232,7 +1230,6 @@
 0.0.0.0 bauhyged.com
 0.0.0.0 baunachrichten.at
 0.0.0.0 bbdbw.shop
-0.0.0.0 bbddb.shop
 0.0.0.0 bbest-pt.web.app
 0.0.0.0 bbi8ae-wwwdrrpeu-9268.site.rb-hosting.io
 0.0.0.0 bbxcavrbbwxpynpqx.firebaseapp.com
@@ -1351,7 +1348,6 @@
 0.0.0.0 bhcglobal-1d831.web.app
 0.0.0.0 bhd-financing-hub.lovable.app
 0.0.0.0 bhdenlinea2026.lovable.app
-0.0.0.0 bhdenlineacreditos-206--benefi7cios2026.replit.app
 0.0.0.0 bhdwebpage.vercel.app
 0.0.0.0 bhtexas.wixsite.com
 0.0.0.0 bhvao.shop
@@ -1655,7 +1651,6 @@
 0.0.0.0 brt-ans.eu.cc
 0.0.0.0 brt-anu.eu.cc
 0.0.0.0 brt-anx.eu.cc
-0.0.0.0 brt-asn.eu.cc
 0.0.0.0 brt-asv.eu.cc
 0.0.0.0 brt-asx.eu.cc
 0.0.0.0 brt-avi.eu.cc
@@ -1686,7 +1681,6 @@
 0.0.0.0 brt-cxb.eu.cc
 0.0.0.0 brt-cxc.eu.cc
 0.0.0.0 brt-cxe.eu.cc
-0.0.0.0 brt-cxn.eu.cc
 0.0.0.0 brt-cxs.eu.cc
 0.0.0.0 brt-cxv.eu.cc
 0.0.0.0 brt-cxw.eu.cc
@@ -1788,7 +1782,6 @@
 0.0.0.0 brt-nti.eu.cc
 0.0.0.0 brt-nui.eu.cc
 0.0.0.0 brt-nvi.eu.cc
-0.0.0.0 brt-nza.eu.cc
 0.0.0.0 brt-nzs.eu.cc
 0.0.0.0 brt-oea.eu.cc
 0.0.0.0 brt-oeb.eu.cc
@@ -1823,7 +1816,6 @@
 0.0.0.0 brt-rct.eu.cc
 0.0.0.0 brt-rcv.eu.cc
 0.0.0.0 brt-rcx.eu.cc
-0.0.0.0 brt-rcz.eu.cc
 0.0.0.0 brt-rua.eu.cc
 0.0.0.0 brt-ruc.eu.cc
 0.0.0.0 brt-rue.eu.cc
@@ -2204,7 +2196,6 @@
 0.0.0.0 cayeuxvinc.com
 0.0.0.0 cbgemcredentialorg.web.app
 0.0.0.0 cbn.li
-0.0.0.0 cbncrdigital-cr.bolt.host
 0.0.0.0 cbrmedical.com.br
 0.0.0.0 cbsnjerpso.firebaseapp.com
 0.0.0.0 cbsnjerpso.web.app
@@ -2481,7 +2472,6 @@
 0.0.0.0 clientepresent.click
 0.0.0.0 clientes-pj.site
 0.0.0.0 clientesbnc.onrender.com
-0.0.0.0 clientesclara-pe.click
 0.0.0.0 clientify.com
 0.0.0.0 clients-2.com
 0.0.0.0 clisplusinicio.vercel.app
@@ -2663,7 +2653,6 @@
 0.0.0.0 connexgri.web.app
 0.0.0.0 connexion-document.firebaseapp.com
 0.0.0.0 connexion-document.web.app
-0.0.0.0 connexion-files.de
 0.0.0.0 connexion-passecurite.bolt.host
 0.0.0.0 considerate-marketing-034963.framer.app
 0.0.0.0 consolation5.firebaseapp.com
@@ -5027,6 +5016,7 @@
 0.0.0.0 id-wzyk21fx.cfd
 0.0.0.0 id10096285154118510511.firebaseapp.com
 0.0.0.0 id1265.com
+0.0.0.0 id4782531.shop
 0.0.0.0 id48572394823472512.firebaseapp.com
 0.0.0.0 id48572394823472512.web.app
 0.0.0.0 id53455.shop
@@ -5292,7 +5282,6 @@
 0.0.0.0 itrustcapitellogin.webflow.io
 0.0.0.0 its77.cfd
 0.0.0.0 itsbio.link
-0.0.0.0 itsme-nlfr.myvnc.com
 0.0.0.0 iuj772.sbs
 0.0.0.0 iuparadas.org
 0.0.0.0 iuvskjhrpkmhl.firebaseapp.com
@@ -6179,7 +6168,6 @@
 0.0.0.0 marticoglobal.com
 0.0.0.0 martilehnard.firebaseapp.com
 0.0.0.0 martilehnard.web.app
-0.0.0.0 martumaskloggi.webflow.io
 0.0.0.0 marv-iceberg.firebaseapp.com
 0.0.0.0 marv-iceberg.web.app
 0.0.0.0 marwawater.com
@@ -6251,7 +6239,6 @@
 0.0.0.0 maxis-org.biz.id
 0.0.0.0 maxis-points.biz.id
 0.0.0.0 maxis-points.shop
-0.0.0.0 maxis-points.web.id
 0.0.0.0 maxis-r.my.id
 0.0.0.0 maxis-s.biz.id
 0.0.0.0 maxis-s.eu.cc
@@ -6726,6 +6713,7 @@
 0.0.0.0 monespace03.com
 0.0.0.0 monespace04.com
 0.0.0.0 monespaces-santes.com
+0.0.0.0 monespacesvideos.com
 0.0.0.0 moneyfusion.net
 0.0.0.0 mongrilo.firebaseapp.com
 0.0.0.0 monkey.exchange
@@ -6956,7 +6944,6 @@
 0.0.0.0 mynewtonmfg.web.app
 0.0.0.0 myoffice365.ninja
 0.0.0.0 myp-sharedocu-statements-projects-e1565c5e.vercel.app
-0.0.0.0 mypecwebmail.ew.r.appspot.com
 0.0.0.0 myportal-user.com
 0.0.0.0 myportfolio.com
 0.0.0.0 myppl-ppl-id.com
@@ -7443,7 +7430,6 @@
 0.0.0.0 olx-of3rta993652.sbs
 0.0.0.0 olx-pagamentos.vercel.app
 0.0.0.0 olx-pay-tan.vercel.app
-0.0.0.0 olx-paypal-6435264.icu
 0.0.0.0 olx-verificacao.vercel.app
 0.0.0.0 olxcomprasegura.vercel.app
 0.0.0.0 olxpag.wixsite.com
@@ -7967,7 +7953,6 @@
 0.0.0.0 pl-oferta1835915.click
 0.0.0.0 pl-oferta19027150.sbs
 0.0.0.0 pl-oferta19374.bond
-0.0.0.0 pl-oferta194842.shop
 0.0.0.0 pl-oferta1962365.cfd
 0.0.0.0 pl-oferta201859.sbs
 0.0.0.0 pl-oferta217429.sbs
@@ -8463,7 +8448,6 @@
 0.0.0.0 prwtsupportbpfr.firebaseapp.com
 0.0.0.0 prywanm8549j.casa
 0.0.0.0 prywatne483291.baby
-0.0.0.0 prywatne53289012.shop
 0.0.0.0 pryweanm65j9233.forum
 0.0.0.0 przelewy24.pl
 0.0.0.0 przzslk.online
@@ -9294,7 +9278,6 @@
 0.0.0.0 pub-e76f4606b9374613a8694aa4fda5c453.r2.dev
 0.0.0.0 pub-e7be145935f648eaa59329583c5ab8b4.r2.dev
 0.0.0.0 pub-e83e5f8cebea4d3eb7a23a44c47d9d83.r2.dev
-0.0.0.0 pub-e8583bd7c3574b5b8171769cd95518de.r2.dev
 0.0.0.0 pub-e882f84017744d8893e3a04d49e2a45c.r2.dev
 0.0.0.0 pub-e88e982cd8064e6ea04036542a4b719e.r2.dev
 0.0.0.0 pub-e8f17e788a3a4f988099dbde1cc0bd5c.r2.dev
@@ -10084,6 +10067,7 @@
 0.0.0.0 scribehow.com
 0.0.0.0 sd0z5d4.blogspot.com
 0.0.0.0 sd5hup4yo5vj7p5g35l36m843brzhpj.pages.dev
+0.0.0.0 sdddde.sbs
 0.0.0.0 sdf-fatfat.de
 0.0.0.0 sdfgete.eu.cc
 0.0.0.0 sdgvsdvsdvs.blogspot.com
@@ -10544,7 +10528,6 @@
 0.0.0.0 solucita-ya.lovable.app
 0.0.0.0 solucoes-rener-fatura.blogspot.com
 0.0.0.0 somoscorujasbraz.blogspot.com
-0.0.0.0 somosplaz.skin
 0.0.0.0 sonatahouse.school
 0.0.0.0 sonidosvivos.com
 0.0.0.0 sonnoao.it
@@ -10575,7 +10558,6 @@
 0.0.0.0 sp11ct-hormek-biz8-velnix-drasor.pages.dev
 0.0.0.0 sp11ct-janvik-biz8-torsel-venkar.pages.dev
 0.0.0.0 sp11ct-kovrek-biz8-zelnik-morsan.pages.dev
-0.0.0.0 sp11ct-kravix-biz8-selnor-morzan.pages.dev
 0.0.0.0 sp11ct-melsar-biz8-ronvek-ladrix.pages.dev
 0.0.0.0 sp11ct-polnix-biz8-zarsel-havrek.pages.dev
 0.0.0.0 sp11ct-quarsik-biz8-drelon-maxvir.pages.dev
@@ -10584,7 +10566,6 @@
 0.0.0.0 sp11ct-zorven-biz8-fralto-menvik.pages.dev
 0.0.0.0 sp12ct-harsik-biz-voldek-pramel.pages.dev
 0.0.0.0 sp12ct-kamdor-biz-fresik-harnel.pages.dev
-0.0.0.0 sp12ct-lavrek-biz-prandor-zelsok.pages.dev
 0.0.0.0 sp12ct-lordik-biz-prandel-hensor.pages.dev
 0.0.0.0 sp12ct-morsel-biz-kavren-holdik.pages.dev
 0.0.0.0 sp12ct-vardor-biz-helsik-zamnor.pages.dev
@@ -10848,7 +10829,6 @@
 0.0.0.0 swiceth-cim0-redir.pages.dev
 0.0.0.0 swieta-2026-85439.sbs
 0.0.0.0 swiftpage.marketing
-0.0.0.0 swipstore.cc
 0.0.0.0 swish-ld.firebaseapp.com
 0.0.0.0 swish-ld.web.app
 0.0.0.0 swiss-federal-railways.web.app
@@ -10866,7 +10846,6 @@
 0.0.0.0 swsjws.sbs
 0.0.0.0 swswss.shop
 0.0.0.0 swswsws.sbs
-0.0.0.0 sxyclygc.com
 0.0.0.0 symlmy.com
 0.0.0.0 sympla-app.vercel.app
 0.0.0.0 sympla.vercel.app
@@ -11478,7 +11457,6 @@
 0.0.0.0 v0-albumcentauro.vercel.app
 0.0.0.0 v0-exodus-wallet-app.vercel.app
 0.0.0.0 v0-ff-advance.vercel.app
-0.0.0.0 v0-fritadeira-eletrica-gaabor.vercel.app
 0.0.0.0 v0-portalsodresantoro.vercel.app
 0.0.0.0 v0-product-page-with-timer.vercel.app
 0.0.0.0 v0-superoddth2.vercel.app
@@ -11491,7 +11469,6 @@
 0.0.0.0 vainc-c4377.firebaseapp.com
 0.0.0.0 vainc-c4377.web.app
 0.0.0.0 valadar.ru
-0.0.0.0 valerameladzekkq.shop
 0.0.0.0 validacaocadastral.online
 0.0.0.0 validacaocadastro.app
 0.0.0.0 validacaoempresas.live
@@ -11805,7 +11782,6 @@
 0.0.0.0 webogram.org
 0.0.0.0 webprivado.site
 0.0.0.0 webreception.eu
-0.0.0.0 webser99-mxhost997.vercel.app
 0.0.0.0 webseth.com
 0.0.0.0 website-development-x78k.bolt.host
 0.0.0.0 websites-reactiva.click
@@ -12031,7 +12007,6 @@
 0.0.0.0 xxudxwo.square.site
 0.0.0.0 xyfmxx.com
 0.0.0.0 xyfvvfyy.elementor.cloud
-0.0.0.0 xyptscps.com
 0.0.0.0 xyzevalutenoviembre.info
 0.0.0.0 xzsmoloutra.web.app
 0.0.0.0 xzx0q0.csb.app

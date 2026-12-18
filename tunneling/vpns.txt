@@ -125,7 +125,6 @@
 0af28c09118d.edge4.867732738.xyz
 0aki4.severity.uk
 0aqcf.severity.uk
-0b0bcabc.edge4.867732738.xyz
 0b16c1d0.edge1.867732738.xyz
 0b85c00e.edge1.867732738.xyz
 0bacfd7a.edge1.867732738.xyz
@@ -202,6 +201,7 @@
 0rsyl.severity.uk
 0s4k7.severity.uk
 0sebb.openips.cc
+0ssnu.openips.cc
 0tryb.severity.uk
 0u0fh.openips.cc
 0uezf.openips.cc
@@ -919,6 +919,7 @@
 45555xhyrrsno99pa1l5t4hje.vpn.azure.com
 456e0b5dbdba.edge4.867732738.xyz
 459c004d2f7e.edge3.867732738.xyz
+45a9d3693efc.edge4.867732738.xyz
 45cd318b39dd.edge3.867732738.xyz
 45ebd4576122.edge1.867732738.xyz
 462d37611e4f.edge3.867732738.xyz
@@ -1073,7 +1074,6 @@
 50b9b5b42dae.edge3.867732738.xyz
 50c860f4.edge3.867732738.xyz
 50fnz.severity.uk
-51504a84.edge3.867732738.xyz
 5196c6aa.edge1.867732738.xyz
 519db2fe1ea4.edge4.867732738.xyz
 51a77b88.edge1.867732738.xyz
@@ -1188,9 +1188,9 @@
 5adav.openips.cc
 5aewm.openips.cc
 5auxg.openips.cc
+5b2431a2.edge4.867732738.xyz
 5b44010f588a.edge1.867732738.xyz
 5b51848b.edge3.867732738.xyz
-5b75db299506.edge4.867732738.xyz
 5b78a5c7.edge3.867732738.xyz
 5b79fe20.edge1.867732738.xyz
 5b82c2fe.edge1.867732738.xyz
@@ -1403,7 +1403,6 @@
 6d4qt.severity.uk
 6d6my.openips.cc
 6d78d41902fa.edge3.867732738.xyz
-6d8c18f4b90a.edge1.867732738.xyz
 6d9374cd.edge1.867732738.xyz
 6db6514854b8.edge4.867732738.xyz
 6dcb5bfc.edge1.867732738.xyz
@@ -1443,7 +1442,6 @@
 6phav.openips.cc
 6pr2k.severity.uk
 6pyxx.severity.uk
-6s5hk.severity.uk
 6ta5b.severity.uk
 6ts3d.severity.uk
 6ujyk6lwq5zu9ewi7tiooggka.vpn.azure.com
@@ -1573,7 +1571,6 @@
 7d5c22a88ce4.edge3.867732738.xyz
 7da2c8e1.edge1.867732738.xyz
 7da2ecfe.edge1.867732738.xyz
-7da81e83841f.edge3.867732738.xyz
 7dae130d.edge3.867732738.xyz
 7db6ea25.edge1.867732738.xyz
 7dc1y.severity.uk
@@ -1650,6 +1647,7 @@
 8197a8338b4d.edge3.867732738.xyz
 81aa1451cad6.edge3.867732738.xyz
 81c1836f.edge3.867732738.xyz
+81c82f9c.edge4.867732738.xyz
 81ed995446c9.edge3.867732738.xyz
 81faa12f.edge3.867732738.xyz
 81xdo.openips.cc
@@ -1805,6 +1803,7 @@
 8n0co.severity.uk
 8n1es.severity.uk
 8nzjs.openips.cc
+8ox8w.severity.uk
 8p1tb.severity.uk
 8pghp.openips.cc
 8qbnx.severity.uk
@@ -1924,7 +1923,6 @@
 9ba6e6af.edge3.867732738.xyz
 9bc44c5b.edge1.867732738.xyz
 9c2311f2.edge1.867732738.xyz
-9c4f7579fa28.edge3.867732738.xyz
 9c5acb54.edge3.867732738.xyz
 9c653da4.edge1.867732738.xyz
 9c6fe88d.edge3.867732738.xyz
@@ -2198,6 +2196,7 @@ adl-354-ike.deepstateplatypus.com
 adl-354-ike.staticnetcontent.com
 adl-354-ike.totallyacdn.com
 adl-354-ike.whiskergalaxy.com
+adl-354-ike.windscribe.com
 adl-354-wg.whiskergalaxy.com
 adl-354.staticnetcontent.com
 adl-354.totallyacdn.com
@@ -3106,6 +3105,7 @@ b5eed7d7.edge4.867732738.xyz
 b5f9695cb54b.edge1.867732738.xyz
 b5g7c.openips.cc
 b5v01.openips.cc
+b605299ca2fd.edge3.867732738.xyz
 b6321cf59bc0.edge3.867732738.xyz
 b641107f.edge1.867732738.xyz
 b6533ac0.edge1.867732738.xyz
@@ -3463,7 +3463,6 @@ blade1.losangeles-rack422.nodes.gen4.ninja
 blade1.macau-rack402.nodes.gen4.ninja
 blade1.madrid-rack408.nodes.gen4.ninja
 blade1.manchester-rack407.nodes.gen4.ninja
-blade1.manchester-rack408.nodes.gen4.ninja
 blade1.manchester-rack409.nodes.gen4.ninja
 blade1.manchester-rack454.nodes.gen4.ninja
 blade1.manila-rack402.nodes.gen4.ninja
@@ -3511,7 +3510,6 @@ blade1.tirana-rack404.nodes.gen4.ninja
 blade1.tokyo-rack450.nodes.gen4.ninja
 blade1.toronto-rack405.nodes.gen4.ninja
 blade1.ulaanbaatar-rack403.nodes.gen4.ninja
-blade1.vaduz-rack402.nodes.gen4.ninja
 blade1.vaduz-rack403.nodes.gen4.ninja
 blade1.valletta-rack402.nodes.gen4.ninja
 blade1.vienna-rack401.nodes.gen4.ninja
@@ -3623,7 +3621,6 @@ blade10.tirana-rack404.nodes.gen4.ninja
 blade10.tokyo-rack408.nodes.gen4.ninja
 blade10.toronto-rack405.nodes.gen4.ninja
 blade10.ulaanbaatar-rack403.nodes.gen4.ninja
-blade10.vaduz-rack402.nodes.gen4.ninja
 blade10.vaduz-rack403.nodes.gen4.ninja
 blade10.valletta-rack402.nodes.gen4.ninja
 blade10.vienna-rack401.nodes.gen4.ninja
@@ -3720,7 +3717,6 @@ blade11.tirana-rack404.nodes.gen4.ninja
 blade11.tokyo-rack408.nodes.gen4.ninja
 blade11.toronto-rack405.nodes.gen4.ninja
 blade11.ulaanbaatar-rack403.nodes.gen4.ninja
-blade11.vaduz-rack402.nodes.gen4.ninja
 blade11.vaduz-rack403.nodes.gen4.ninja
 blade11.valletta-rack402.nodes.gen4.ninja
 blade11.vienna-rack401.nodes.gen4.ninja
@@ -3819,7 +3815,6 @@ blade12.tehran-rack402.nodes.gen4.ninja
 blade12.tirana-rack403.nodes.gen4.ninja
 blade12.tirana-rack404.nodes.gen4.ninja
 blade12.tokyo-rack408.nodes.gen4.ninja
-blade12.vaduz-rack402.nodes.gen4.ninja
 blade12.vaduz-rack403.nodes.gen4.ninja
 blade12.valletta-rack402.nodes.gen4.ninja
 blade12.vienna-rack401.nodes.gen4.ninja
@@ -4091,6 +4086,7 @@ blade18.helsinki-rack405.nodes.gen4.ninja
 blade18.hongkong-rack402.nodes.gen4.ninja
 blade18.hongkong-rack405.nodes.gen4.ninja
 blade18.jerusalem-rack401.nodes.gen4.ninja
+blade18.kiev-rack401.nodes.gen4.ninja
 blade18.lisbon-rack405.nodes.gen4.ninja
 blade18.lisbon-rack406.nodes.gen4.ninja
 blade18.manila-rack402.nodes.gen4.ninja
@@ -4256,7 +4252,6 @@ blade2.tirana-rack404.nodes.gen4.ninja
 blade2.tokyo-rack408.nodes.gen4.ninja
 blade2.tokyo-rack450.nodes.gen4.ninja
 blade2.toronto-rack405.nodes.gen4.ninja
-blade2.vaduz-rack402.nodes.gen4.ninja
 blade2.valletta-rack402.nodes.gen4.ninja
 blade2.vienna-rack401.nodes.gen4.ninja
 blade2.vienna-rack403.nodes.gen4.ninja
@@ -4492,7 +4487,6 @@ blade27.milano-rack402.nodes.gen4.ninja
 blade27.milano-rack404.nodes.gen4.ninja
 blade27.paris-rack438.nodes.gen4.ninja
 blade27.sofia-rack403.nodes.gen4.ninja
-blade27.stockholm-rack415.nodes.gen4.ninja
 blade27.vienna-rack410.nodes.gen4.ninja
 blade27.vienna-rack412.nodes.gen4.ninja
 blade27.zurich-rack402.nodes.gen4.ninja
@@ -4613,7 +4607,6 @@ blade3.toronto-rack405.nodes.gen4.ninja
 blade3.ulaanbaatar-rack403.nodes.gen4.ninja
 blade3.vaduz-rack402.nodes.gen4.ninja
 blade3.vaduz-rack403.nodes.gen4.ninja
-blade3.valletta-rack402.nodes.gen4.ninja
 blade3.vienna-rack401.nodes.gen4.ninja
 blade3.vienna-rack403.nodes.gen4.ninja
 blade3.vienna-rack404.nodes.gen4.ninja
@@ -4642,6 +4635,7 @@ blade35.stockholm-rack415.nodes.gen4.ninja
 blade35.washington-rack423.nodes.gen4.ninja
 blade35.zurich-rack401.nodes.gen4.ninja
 blade36.stockholm-rack415.nodes.gen4.ninja
+blade39.washington-rack421.nodes.gen4.ninja
 blade4.algiers-rack402.nodes.gen4.ninja
 blade4.amsterdam-rack401.nodes.gen4.ninja
 blade4.amsterdam-rack409.nodes.gen4.ninja
@@ -4696,7 +4690,6 @@ blade4.manila-rack451.nodes.gen4.ninja
 blade4.mexicocity-rack405.nodes.gen4.ninja
 blade4.mexicocity-rack406.nodes.gen4.ninja
 blade4.milano-rack402.nodes.gen4.ninja
-blade4.milano-rack403.nodes.gen4.ninja
 blade4.milano-rack404.nodes.gen4.ninja
 blade4.milano-rack405.nodes.gen4.ninja
 blade4.milano-rack406.nodes.gen4.ninja
@@ -4743,7 +4736,6 @@ blade4.tokyo-rack408.nodes.gen4.ninja
 blade4.tokyo-rack450.nodes.gen4.ninja
 blade4.toronto-rack405.nodes.gen4.ninja
 blade4.ulaanbaatar-rack403.nodes.gen4.ninja
-blade4.vaduz-rack402.nodes.gen4.ninja
 blade4.vaduz-rack403.nodes.gen4.ninja
 blade4.valletta-rack402.nodes.gen4.ninja
 blade4.vienna-rack401.nodes.gen4.ninja
@@ -4788,7 +4780,6 @@ blade5.caracas-rack402.nodes.gen4.ninja
 blade5.chicago-rack404.nodes.gen4.ninja
 blade5.chicago-rack408.nodes.gen4.ninja
 blade5.chicago-rack409.nodes.gen4.ninja
-blade5.chisinau-rack451.nodes.gen4.ninja
 blade5.colombo-rack402.nodes.gen4.ninja
 blade5.copenhagen-rack407.nodes.gen4.ninja
 blade5.copenhagen-rack408.nodes.gen4.ninja
@@ -4866,7 +4857,6 @@ blade5.tokyo-rack408.nodes.gen4.ninja
 blade5.tokyo-rack450.nodes.gen4.ninja
 blade5.toronto-rack405.nodes.gen4.ninja
 blade5.ulaanbaatar-rack403.nodes.gen4.ninja
-blade5.vaduz-rack402.nodes.gen4.ninja
 blade5.vaduz-rack403.nodes.gen4.ninja
 blade5.valletta-rack402.nodes.gen4.ninja
 blade5.vienna-rack401.nodes.gen4.ninja
@@ -5064,6 +5054,7 @@ blade7.moscow-rack406.nodes.gen4.ninja
 blade7.moscow-rack407.nodes.gen4.ninja
 blade7.moscow-rack408.nodes.gen4.ninja
 blade7.mumbai-rack403.nodes.gen4.ninja
+blade7.nicosia-rack402.nodes.gen4.ninja
 blade7.nuuk-rack402.nodes.gen4.ninja
 blade7.oslo-rack407.nodes.gen4.ninja
 blade7.oslo-rack409.nodes.gen4.ninja
@@ -5096,7 +5087,6 @@ blade7.tirana-rack403.nodes.gen4.ninja
 blade7.tirana-rack404.nodes.gen4.ninja
 blade7.toronto-rack405.nodes.gen4.ninja
 blade7.ulaanbaatar-rack403.nodes.gen4.ninja
-blade7.vaduz-rack402.nodes.gen4.ninja
 blade7.valletta-rack402.nodes.gen4.ninja
 blade7.vienna-rack401.nodes.gen4.ninja
 blade7.vienna-rack403.nodes.gen4.ninja
@@ -5118,6 +5108,7 @@ blade8.algiers-rack401.nodes.gen4.ninja
 blade8.algiers-rack402.nodes.gen4.ninja
 blade8.amsterdam-rack401.nodes.gen4.ninja
 blade8.amsterdam-rack409.nodes.gen4.ninja
+blade8.astana-rack401.nodes.gen4.ninja
 blade8.astana-rack402.nodes.gen4.ninja
 blade8.bangkok-rack401.nodes.gen4.ninja
 blade8.bangkok-rack402.nodes.gen4.ninja
@@ -5181,7 +5172,6 @@ blade8.paris-rack403.nodes.gen4.ninja
 blade8.paris-rack404.nodes.gen4.ninja
 blade8.paris-rack438.nodes.gen4.ninja
 blade8.phnompenh-rack401.nodes.gen4.ninja
-blade8.phnompenh-rack402.nodes.gen4.ninja
 blade8.prague-rack402.nodes.gen4.ninja
 blade8.riga-rack401.nodes.gen4.ninja
 blade8.riga-rack402.nodes.gen4.ninja
@@ -5205,7 +5195,6 @@ blade8.tirana-rack402.nodes.gen4.ninja
 blade8.tirana-rack404.nodes.gen4.ninja
 blade8.tokyo-rack408.nodes.gen4.ninja
 blade8.ulaanbaatar-rack403.nodes.gen4.ninja
-blade8.vaduz-rack402.nodes.gen4.ninja
 blade8.vaduz-rack403.nodes.gen4.ninja
 blade8.valletta-rack402.nodes.gen4.ninja
 blade8.vienna-rack401.nodes.gen4.ninja
@@ -5290,7 +5279,6 @@ blade9.paris-rack438.nodes.gen4.ninja
 blade9.paris-rack462.nodes.gen4.ninja
 blade9.phnompenh-rack401.nodes.gen4.ninja
 blade9.podgorica-rack402.nodes.gen4.ninja
-blade9.prague-rack401.nodes.gen4.ninja
 blade9.rabat-rack402.nodes.gen4.ninja
 blade9.riga-rack402.nodes.gen4.ninja
 blade9.saopaulo-rack401.nodes.gen4.ninja
@@ -5308,7 +5296,6 @@ blade9.tehran-rack402.nodes.gen4.ninja
 blade9.tirana-rack403.nodes.gen4.ninja
 blade9.tokyo-rack408.nodes.gen4.ninja
 blade9.toronto-rack405.nodes.gen4.ninja
-blade9.vaduz-rack402.nodes.gen4.ninja
 blade9.vaduz-rack403.nodes.gen4.ninja
 blade9.valletta-rack402.nodes.gen4.ninja
 blade9.vienna-rack401.nodes.gen4.ninja
@@ -5368,6 +5355,7 @@ bne-357-ike.deepstateplatypus.com
 bne-357-ike.staticnetcontent.com
 bne-357-ike.totallyacdn.com
 bne-357-ike.whiskergalaxy.com
+bne-357-ike.windscribe.com
 bne-357-wg.whiskergalaxy.com
 bne-357.staticnetcontent.com
 bne-357.totallyacdn.com
@@ -5485,6 +5473,7 @@ braof.severity.uk
 brd-ns-a.hola.org
 brd-ns2-a.hola.org
 brianna.npvu.me
+brightdata.com
 brightvpn.com
 bro-ru.com
 brow5.severity.uk
@@ -6163,6 +6152,7 @@ cfvpn.kdns.fr
 cfvpn.my.id
 cfvx0.severity.uk
 cfz0c.openips.cc
+cg0jq.openips.cc
 cg6-content.cyberghostvpn.com
 cgcrn.severity.uk
 cgcz2.openips.cc
@@ -6179,7 +6169,6 @@ cgk-391-ike.totallyacdn.com
 cgk-391-ike.whiskergalaxy.com
 cgk-391-ike.windscribe.com
 cgk-391-wg.whiskergalaxy.com
-cgk-391.staticnetcontent.com
 cgk-391.totallyacdn.com
 cgk-391.whiskergalaxy.com
 cgk-391.windscribe.com
@@ -6238,7 +6227,6 @@ ch-022.totallyacdn.com
 ch-022.whiskergalaxy.com
 ch-022.windscribe.com
 ch-023.block-only-if-you-have-a-small-pee-pee.io
-ch-023.deepstateplatypus.com
 ch-023.totallyacdn.com
 ch-023.whiskergalaxy.com
 ch-023.windscribe.com
@@ -6416,7 +6404,6 @@ ch-it-04c.protonvpn.net
 ch-it-04d.protonvpn.net
 ch-it-04e.protonvpn.net
 ch-jp-01a.protonvpn.net
-ch-jp-01b.protonvpn.net
 ch-jp-01c.protonvpn.net
 ch-jp-04a.protonvpn.net
 ch-jp-04b.protonvpn.net
@@ -6617,7 +6604,6 @@ ch-us-04r.protonvpn.net
 ch-us-04s.protonvpn.net
 ch-us-04t.protonvpn.net
 ch-us-04u.protonvpn.net
-ch-us-04v.protonvpn.net
 ch-us-04w.protonvpn.net
 ch-us-04x.protonvpn.net
 ch-us-04y.protonvpn.net
@@ -6695,6 +6681,7 @@ ch359.nordvpn.com
 ch360.nordvpn.com
 ch360.proxy.nordvpn.com
 ch361.nordvpn.com
+ch362.nordvpn.com
 ch362.proxy.nordvpn.com
 ch363.nordvpn.com
 ch363.proxy.nordvpn.com
@@ -6776,7 +6763,6 @@ chk.surfshark.com
 chn-staging.windscribe.com
 chn.windscribe.com
 choices.run
-chpzm.severity.uk
 chqqg.severity.uk
 chswu.severity.uk
 cht-staging-3-77b8e3a311bcb6ec5e96.privateinternetaccess.com
@@ -7087,7 +7073,6 @@ cy.staticnetcontent.com
 cy.totallyacdn.com
 cy.whiskergalaxy.com
 cy.windscribe.com
-cy10.datadispatch.xyz
 cy30.nordvpn.com
 cy31.nordvpn.com
 cy35.nordvpn.com
@@ -7164,6 +7149,7 @@ cz161.nordvpn.com
 cz7.cdnnetwork.live
 cz93.nordvpn.com
 cz93.proxy.nordvpn.com
+cze-staging-3-77b8e3a311bcb6ec5e96.privateinternetaccess.com
 czech.privacy.network
 czjyw.severity.uk
 cztij.openips.cc
@@ -7428,6 +7414,7 @@ dc-553.pointtoserver.com
 dc-554.pointtoserver.com
 dc-555.pointtoserver.com
 dc-556.pointtoserver.com
+dc-558.pointtoserver.com
 dc-568.pointtoserver.com
 dc-569.pointtoserver.com
 dc-570.pointtoserver.com
@@ -7451,7 +7438,6 @@ dc-600.pointtoserver.com
 dc-602.pointtoserver.com
 dc-603.pointtoserver.com
 dc-607.pointtoserver.com
-dc-609.pointtoserver.com
 dc-610.pointtoserver.com
 dc-611.pointtoserver.com
 dc-612.pointtoserver.com
@@ -7511,7 +7497,6 @@ dc-677.pointtoserver.com
 dc-678.pointtoserver.com
 dc-680.pointtoserver.com
 dc-681.pointtoserver.com
-dc-682.pointtoserver.com
 dc-683.pointtoserver.com
 dc-684.pointtoserver.com
 dc-685.pointtoserver.com
@@ -7559,7 +7544,6 @@ dc-742.pointtoserver.com
 dc-743.pointtoserver.com
 dc-744.pointtoserver.com
 dc-745.pointtoserver.com
-dc-746.pointtoserver.com
 dc-747.pointtoserver.com
 dc-748.pointtoserver.com
 dc-750.pointtoserver.com
@@ -7721,6 +7705,7 @@ de-stc-002.deepstateplatypus.com
 de-stc-002.totallyacdn.com
 de-stc-002.windscribe.com
 de.1clickvpn.net
+de.block-only-if-you-have-a-small-pee-pee.io
 de.deepstateplatypus.com
 de.staticnetcontent.com
 de.totallyacdn.com
@@ -7932,6 +7917,7 @@ development.frmdom.com
 devhttest8hideip.testhideip.0.wanyol.com.obs.cn-north-1.myhuaweicloud.com
 devhttest8hideip.testhideip.0.wanyol.com.obs.myhuaweicloud.com
 devpngate02.adidas-group.com
+df1837ccd14b.edge1.867732738.xyz
 df6f3053.edge1.867732738.xyz
 df7fd288.edge4.867732738.xyz
 df94d29a17a1.edge4.867732738.xyz
@@ -8299,6 +8285,7 @@ e32a2d20e06e.edge1.867732738.xyz
 e32fdb3e45d6.edge3.867732738.xyz
 e339ff808a6c.edge3.867732738.xyz
 e33c57fbb32b.edge1.867732738.xyz
+e34048e31033.edge3.867732738.xyz
 e36bb09036d2.edge3.867732738.xyz
 e36ff4725ebd.edge1.867732738.xyz
 e3b142e888c3.edge4.867732738.xyz
@@ -8354,7 +8341,6 @@ e843e4e06931.edge3.867732738.xyz
 e85813f968f9.edge1.867732738.xyz
 e871ee8b.edge3.867732738.xyz
 e8783c0ea064.edge4.867732738.xyz
-e8dc92611010.edge4.867732738.xyz
 e8dd18fd.edge1.867732738.xyz
 e8ixu.openips.cc
 e927d39d.edge4.867732738.xyz
@@ -8521,7 +8507,6 @@ em8es.severity.uk
 email.mg.windscribe.com
 email.privateinternetaccess.com
 email2.accounts.privateinternetaccess.com
-email2.offers.privateinternetaccess.com
 email2.privateinternetaccess.com
 embsr.severity.uk
 emcbx.severity.uk
@@ -9034,7 +9019,6 @@ fn-cdn.com
 fn3af.openips.cc
 fndmj.severity.uk
 fnkbn.severity.uk
-fo8eg.severity.uk
 focki.openips.cc
 focus.meet-backup.int.windscribe.com
 focuses.cc
@@ -9817,6 +9801,7 @@ hk.staticnetcontent.com
 hk.totallyacdn.com
 hk.vpn.hola.org
 hk.vpnunlimitedapp.com
+hk.whiskergalaxy.com
 hk.windscribe.com
 hk11.edgeaccelerator.website
 hk16.cdnnetwork.live
@@ -9839,6 +9824,7 @@ hk319.proxy.nordvpn.com
 hk320.nordvpn.com
 hk321.nordvpn.com
 hk322.nordvpn.com
+hkg-189-ike.block-only-if-you-have-a-small-pee-pee.io
 hkg-189-ike.deepstateplatypus.com
 hkg-189-ike.staticnetcontent.com
 hkg-189-ike.totallyacdn.com
@@ -9899,6 +9885,7 @@ ho-app.cyberghostvpn.com
 hockeybet.org
 hohce.severity.uk
 hola-client-cdn4.b-cdn.net
+hola-compat.com
 hola-sitepic.b-cdn.net
 hola-vpn-api.bro-transsion.com
 hola-vpn.com
@@ -10093,6 +10080,7 @@ icax.hanging.cc
 icax.paxil.fun
 icax.pointed.cc
 icax.scanners.fun
+icax.serve-zshops.cc
 icax.talked.run
 icffe.severity.uk
 icgc3.severity.uk
@@ -10781,7 +10769,6 @@ is-us-02d.protonvpn.net
 is-us-02e.protonvpn.net
 is-us-02f.protonvpn.net
 is-us-02g.protonvpn.net
-is-us-02h.protonvpn.net
 is-us-02i.protonvpn.net
 is-us-02j.protonvpn.net
 is-us-02k.protonvpn.net
@@ -10965,7 +10952,6 @@ j3dgm.openips.cc
 j5afa.severity.uk
 j6qig.openips.cc
 j6wi3.severity.uk
-j87aj.severity.uk
 j8d95.severity.uk
 j8sq5.openips.cc
 j9fsp.openips.cc
@@ -11633,6 +11619,7 @@ lhr-171-ike.whiskergalaxy.com
 lhr-171-ike.windscribe.com
 lhr-171-wg.whiskergalaxy.com
 lhr-171.staticnetcontent.com
+lhr-171.totallyacdn.com
 lhr-171.whiskergalaxy.com
 lhr-171.windscribe.com
 lhr-185-ike.staticnetcontent.com
@@ -11728,7 +11715,6 @@ lllm.cuisine.run
 lllm.except.digital
 lllm.figure.run
 lllm.hanging.cc
-lllm.obvious-dozen.cc
 lllm.openings.fun
 lllm.paxil.fun
 lllm.pointed.cc
@@ -12053,7 +12039,6 @@ media-uk.tlsext.com
 media.staticstream.org
 meerbeke.my-safe-net.com
 meet-api.proton.me
-meet-backup.int.windscribe.com
 meet-mls.proton.me
 meet.int.windscribe.com
 meet.proton.me
@@ -12180,7 +12165,6 @@ mjgu.except.digital
 mjgu.figure.run
 mjgu.hanging.cc
 mjgu.obvious-dozen.cc
-mjgu.openings.fun
 mjgu.paxil.fun
 mjgu.pointed.cc
 mjgu.scanners.fun
@@ -12649,6 +12633,7 @@ nl-ams-v105.prod.surfshark.com
 nl-ams-v113.prod.surfshark.com
 nl-ams-v121.prod.surfshark.com
 nl-ams-v122.prod.surfshark.com
+nl-ams-v126.prod.surfshark.com
 nl-ams-v169.prod.surfshark.com
 nl-ams-v170.prod.surfshark.com
 nl-ams-v185.prod.surfshark.com
@@ -12865,7 +12850,6 @@ nl45.frmdom.com
 nl45.trafcfy.com
 nl46.frmdom.com
 nl47.frmdom.com
-nl48.frmdom.com
 nl49.frmdom.com
 nl5.edgeaccelerator.xyz
 nl5.frmdom.com
@@ -12987,6 +12971,7 @@ nl854.nordvpn.com
 nl86.trafcfy.com
 nl87.trafcfy.com
 nl88.trafcfy.com
+nl89.trafcfy.com
 nl9.frmdom.com
 nl9.rapidcdn.xyz
 nl90.frmdom.com
@@ -13150,6 +13135,7 @@ node-az-03.protonvpn.net
 node-ba-01.protonvpn.net
 node-be-02.protonvpn.net
 node-be-04.protonvpn.net
+node-be-05.protonvpn.net
 node-be-06.protonvpn.net
 node-bg-02.protonvpn.net
 node-bg-03.protonvpn.net
@@ -13412,7 +13398,6 @@ node-jp-45.protonvpn.net
 node-jp-46.protonvpn.net
 node-jp-47.protonvpn.net
 node-jp-50.protonvpn.net
-node-jp-51.protonvpn.net
 node-jp-52.protonvpn.net
 node-jp-53.protonvpn.net
 node-jp-54.protonvpn.net
@@ -13574,6 +13559,7 @@ node-nl-237.protonvpn.net
 node-nl-238.protonvpn.net
 node-nl-239.protonvpn.net
 node-nl-240.protonvpn.net
+node-nl-241.protonvpn.net
 node-nl-242.protonvpn.net
 node-nl-243.protonvpn.net
 node-nl-244.protonvpn.net
@@ -13668,6 +13654,7 @@ node-no-17.protonvpn.net
 node-nz-03.protonvpn.net
 node-nz-04.protonvpn.net
 node-nz-05.protonvpn.net
+node-nz-06.protonvpn.net
 node-nz-07.protonvpn.net
 node-nz-08.protonvpn.net
 node-pa-01.protonvpn.net
@@ -14188,6 +14175,7 @@ np-01.protonvpn.net
 np-02.protonvpn.net
 np-ktm.prod.surfshark.com
 np-nepal-pf.privacy.network
+nphey.openips.cc
 nplmidwest.frmdom.com
 npm.int.windscribe.com
 npnkw.severity.uk
@@ -14222,7 +14210,6 @@ nu8ds.severity.uk
 nueyq.severity.uk
 nufji.severity.uk
 nuqge.openips.cc
-nurel.severity.uk
 nvne.cashiers.fun
 nvne.chester.run
 nvne.dated.cc
@@ -14245,6 +14232,8 @@ nwi4.codes-peeing.fun
 nwi4.cuisine.run
 nwi4.except.digital
 nwi4.hanging.cc
+nwi4.obvious-dozen.cc
+nwi4.openings.fun
 nwi4.paxil.fun
 nwi4.serve-zshops.cc
 nwknl.severity.uk
@@ -14485,7 +14474,6 @@ osl-169-ike.whiskergalaxy.com
 osl-169-ike.windscribe.com
 osl-169-wg.whiskergalaxy.com
 osl-169.staticnetcontent.com
-osl-169.totallyacdn.com
 osl-169.whiskergalaxy.com
 osl-169.windscribe.com
 osl-433-ike.block-only-if-you-have-a-small-pee-pee.io
@@ -14507,6 +14495,7 @@ otdvpn.onthedot.co.za
 otp-105-ike.block-only-if-you-have-a-small-pee-pee.io
 otp-105-ike.deepstateplatypus.com
 otp-105-ike.staticnetcontent.com
+otp-105-ike.totallyacdn.com
 otp-105-ike.whiskergalaxy.com
 otp-105-ike.windscribe.com
 otp-105-wg.whiskergalaxy.com
@@ -14688,7 +14677,6 @@ p-hu3.urban-vpn.com
 p-id1.urban-vpn.com
 p-id2.urban-vpn.com
 p-id3.urban-vpn.com
-p-ie1.urban-vpn.com
 p-ie2.urban-vpn.com
 p-il1.urban-vpn.com
 p-il2.urban-vpn.com
@@ -14696,7 +14684,6 @@ p-il3.urban-vpn.com
 p-in1.urban-vpn.com
 p-in2.urban-vpn.com
 p-in3.urban-vpn.com
-p-in4.urban-vpn.com
 p-in5.urban-vpn.com
 p-ir1.urban-vpn.com
 p-is1.urban-vpn.com
@@ -14994,7 +14981,6 @@ perr.holavpn.net
 perr.holax.io
 perr.kbz0pwvxmv.com
 perr.su89-cdn.net
-perr.x-cdn-static.com
 perr.yg5sjx5kzy.com
 perr.zspeed-cdn.com
 pf56q.openips.cc
@@ -15102,7 +15088,6 @@ pl-002.staticnetcontent.com
 pl-004.staticnetcontent.com
 pl-005.staticnetcontent.com
 pl-007.block-only-if-you-have-a-small-pee-pee.io
-pl-007.deepstateplatypus.com
 pl-007.totallyacdn.com
 pl-007.whiskergalaxy.com
 pl-007.windscribe.com
@@ -15666,6 +15651,7 @@ response-gb.tlsext.com
 revhuntervpn.com
 rfes4.severity.uk
 rffhw.severity.uk
+rflws.severity.uk
 rgse1.openips.cc
 rh0tu.severity.uk
 rh1ravpn.verifone.com
@@ -15715,7 +15701,6 @@ ro-017.deepstateplatypus.com
 ro-017.totallyacdn.com
 ro-017.windscribe.com
 ro-018.block-only-if-you-have-a-small-pee-pee.io
-ro-018.deepstateplatypus.com
 ro-018.totallyacdn.com
 ro-018.windscribe.com
 ro-019.block-only-if-you-have-a-small-pee-pee.io
@@ -15875,6 +15860,7 @@ ru101.uvpn.me
 ru6.edgecache.xyz
 rubl0.severity.uk
 rudnsv2remote.clovervpn.net
+ruevi.severity.uk
 rus-staging.windscribe.com
 rus.windscribe.com
 rust-registry.proton.me
@@ -16001,6 +15987,7 @@ sd-03.protonvpn.net
 sd5qx.severity.uk
 sdk.frmdom.com
 sdleg.openips.cc
+se-001.staticnetcontent.com
 se-002.staticnetcontent.com
 se-003.staticnetcontent.com
 se-004.staticnetcontent.com
@@ -16190,6 +16177,7 @@ se16.quickcache.website
 se21.speedycdn.space
 se393.nordvpn.com
 se394.nordvpn.com
+se395.nordvpn.com
 se396.nordvpn.com
 se397.nordvpn.com
 se398.nordvpn.com
@@ -16197,7 +16185,6 @@ se399.nordvpn.com
 se400.nordvpn.com
 se401.nordvpn.com
 se402.nordvpn.com
-se424.nordvpn.com
 se425.nordvpn.com
 se426.nordvpn.com
 se426.proxy.nordvpn.com
@@ -16291,7 +16278,6 @@ se608.nordvpn.com
 se609.nordvpn.com
 sea-182-ike.block-only-if-you-have-a-small-pee-pee.io
 sea-182-ike.deepstateplatypus.com
-sea-182-ike.staticnetcontent.com
 sea-182-ike.totallyacdn.com
 sea-182-ike.whiskergalaxy.com
 sea-182-ike.windscribe.com
@@ -16313,6 +16299,7 @@ sea-221.totallyacdn.com
 sea-221.whiskergalaxy.com
 sea-221.windscribe.com
 sea-290-ike.block-only-if-you-have-a-small-pee-pee.io
+sea-290-ike.deepstateplatypus.com
 sea-290-ike.staticnetcontent.com
 sea-290-ike.totallyacdn.com
 sea-290-ike.whiskergalaxy.com
@@ -16582,7 +16569,6 @@ sjc-337-ike.totallyacdn.com
 sjc-337-ike.whiskergalaxy.com
 sjc-337-ike.windscribe.com
 sjc-337-wg.whiskergalaxy.com
-sjc-337.staticnetcontent.com
 sjc-337.totallyacdn.com
 sjc-337.whiskergalaxy.com
 sjc-337.windscribe.com
@@ -16723,6 +16709,7 @@ socks-se20.nordvpn.com
 socks-se21.nordvpn.com
 socks-se24.nordvpn.com
 socks-se8.nordvpn.com
+socks-se9.nordvpn.com
 socks-us.windscribe.com
 socks-us34.nordvpn.com
 socks-us35.nordvpn.com
@@ -16759,7 +16746,6 @@ sof-100.totallyacdn.com
 sof-100.whiskergalaxy.com
 sof-100.windscribe.com
 sof-437-ike.block-only-if-you-have-a-small-pee-pee.io
-sof-437-ike.deepstateplatypus.com
 sof-437-ike.totallyacdn.com
 sof-437-ike.windscribe.com
 sof-437-wg.whiskergalaxy.com
@@ -17022,6 +17008,7 @@ syd-243-ike.whiskergalaxy.com
 syd-243-ike.windscribe.com
 syd-243-wg.whiskergalaxy.com
 syd-243.staticnetcontent.com
+syd-243.totallyacdn.com
 syd-243.whiskergalaxy.com
 syd-243.windscribe.com
 syd-vpn.vicpos.com.au
@@ -17464,7 +17451,6 @@ uaarr.openips.cc
 uabh.amounts.cc
 uabh.batch.today
 uabh.boolean.run
-uabh.celebs-fetish.xyz
 uabh.codes-peeing.fun
 uabh.cuisine.run
 uabh.except.digital
@@ -17486,8 +17472,6 @@ uaia.cuisine.run
 uaia.except.digital
 uaia.figure.run
 uaia.hanging.cc
-uaia.obvious-dozen.cc
-uaia.openings.fun
 uaia.paxil.fun
 uaia.pointed.cc
 uaia.scanners.fun
@@ -17601,6 +17585,7 @@ uk-036.deepstateplatypus.com
 uk-036.totallyacdn.com
 uk-036.whiskergalaxy.com
 uk-036.windscribe.com
+uk-039.block-only-if-you-have-a-small-pee-pee.io
 uk-039.deepstateplatypus.com
 uk-039.totallyacdn.com
 uk-039.whiskergalaxy.com
@@ -18091,7 +18076,6 @@ uk2304.nordvpn.com
 uk2304.proxy.nordvpn.com
 uk2305.nordvpn.com
 uk2306.nordvpn.com
-uk2307.nordvpn.com
 uk2310.nordvpn.com
 uk2311.nordvpn.com
 uk2312.nordvpn.com
@@ -18350,6 +18334,7 @@ uk2794.nordvpn.com
 uk2794.proxy.nordvpn.com
 uk2797.nordvpn.com
 uk28.frmdom.com
+uk28.rapidcdn.xyz
 uk28.trafcfy.com
 uk2803.nordvpn.com
 uk2805.nordvpn.com
@@ -18513,7 +18498,6 @@ us-ca114.nordvpn.com
 us-ca115.nordvpn.com
 us-ca116.nordvpn.com
 us-ca117.nordvpn.com
-us-ca118.nordvpn.com
 us-ca119.nordvpn.com
 us-ca120.nordvpn.com
 us-ca74.nordvpn.com
@@ -18885,7 +18869,6 @@ us-east-133.windscribe.com
 us-east-134.block-only-if-you-have-a-small-pee-pee.io
 us-east-134.deepstateplatypus.com
 us-east-134.totallyacdn.com
-us-east-134.whiskergalaxy.com
 us-east-134.windscribe.com
 us-east-135.block-only-if-you-have-a-small-pee-pee.io
 us-east-135.deepstateplatypus.com
@@ -18995,7 +18978,6 @@ us-new-hampshire-pf.privacy.network
 us-new-mexico-pf.privacy.network
 us-newjersey.privacy.network
 us-newyorkcity.privacy.network
-us-north-carolina-pf.privacy.network
 us-north-dakota-pf.privacy.network
 us-ny.vpnunlimitedapp.com
 us-ny103.npvu.me
@@ -19249,7 +19231,6 @@ us10180.nordvpn.com
 us10181.nordvpn.com
 us10182.nordvpn.com
 us10183.nordvpn.com
-us10184.nordvpn.com
 us10185.nordvpn.com
 us10186.nordvpn.com
 us10187.nordvpn.com
@@ -19456,7 +19437,6 @@ us10530.nordvpn.com
 us10530.proxy.nordvpn.com
 us10531.nordvpn.com
 us10532.nordvpn.com
-us10532.proxy.nordvpn.com
 us10533.nordvpn.com
 us10534.nordvpn.com
 us10535.nordvpn.com
@@ -19876,6 +19856,7 @@ us6944.nordvpn.com
 us6944.proxy.nordvpn.com
 us6946.nordvpn.com
 us6947.nordvpn.com
+us6948.nordvpn.com
 us6949.nordvpn.com
 us6950.nordvpn.com
 us6951.nordvpn.com
@@ -20638,7 +20619,6 @@ vmc02.supr.ca3.int.windscribe.com
 vmlm1.openips.cc
 vmyng.openips.cc
 vn-002.staticnetcontent.com
-vn-003.staticnetcontent.com
 vn-005.totallyacdn.com
 vn-005.whiskergalaxy.com
 vn-hcm.prod.surfshark.com
@@ -21826,6 +21806,7 @@ www.uk25.frmdom.com
 www.uk26.frmdom.com
 www.uk27.frmdom.com
 www.uk28.frmdom.com
+www.uk29.frmdom.com
 www.uk30.frmdom.com
 www.uk31.frmdom.com
 www.uk33.trafcfy.com
@@ -21990,6 +21971,7 @@ xylcz.openips.cc
 xytyn.openips.cc
 xzalp.severity.uk
 xzapy.severity.uk
+y03kd.openips.cc
 y1hrk.severity.uk
 y1jb5.severity.uk
 y1wxc.openips.cc
@@ -22321,7 +22303,6 @@ zagent1014.holax.io
 zagent1014.kbz0pwvxmv.com
 zagent1014.su89-cdn.net
 zagent1014.vpn.hola.org
-zagent1015.hola.org
 zagent1015.holavpn.net
 zagent1015.holax.io
 zagent1015.vpn.hola.org
@@ -22347,7 +22328,6 @@ zagent1022.hola.org
 zagent1022.vpn.hola.org
 zagent1023.hola.org
 zagent1023.vpn.hola.org
-zagent1024.hola.org
 zagent1024.vpn.hola.org
 zagent1025.hola.org
 zagent1025.vpn.hola.org
@@ -22508,7 +22488,6 @@ zagent1093.holavpn.net
 zagent1093.holax.io
 zagent1093.vpn.hola.org
 zagent1094.hola.org
-zagent1094.holavpn.net
 zagent1094.holax.io
 zagent1094.vpn.hola.org
 zagent1095.hola.org
@@ -22796,7 +22775,6 @@ zagent1527.vpn.hola.org
 zagent1528.hola.org
 zagent1528.holavpn.net
 zagent1528.holax.io
-zagent1528.vpn.hola.org
 zagent1529.hola.org
 zagent1529.holavpn.net
 zagent1529.holax.io
@@ -23190,7 +23168,6 @@ zagent1623.kbz0pwvxmv.com
 zagent1623.su89-cdn.net
 zagent1623.vpn.hola.org
 zagent1623.x-cdn-static.com
-zagent1623.yg5sjx5kzy.com
 zagent1624.c6gj-static.net
 zagent1624.hola.org
 zagent1624.holavpn.net
@@ -23199,7 +23176,6 @@ zagent1624.kbz0pwvxmv.com
 zagent1624.su89-cdn.net
 zagent1624.vpn.hola.org
 zagent1624.x-cdn-static.com
-zagent1624.yg5sjx5kzy.com
 zagent1625.c6gj-static.net
 zagent1625.hola.org
 zagent1625.holavpn.net
@@ -23310,6 +23286,7 @@ zagent1732.holax.io
 zagent1732.vpn.hola.org
 zagent1733.hola.org
 zagent1733.holavpn.net
+zagent1733.holax.io
 zagent1733.vpn.hola.org
 zagent1734.hola.org
 zagent1734.holavpn.net
@@ -23789,6 +23766,7 @@ zagent247.vpn.hola.org
 zagent248.hola.org
 zagent248.holavpn.net
 zagent248.holax.io
+zagent248.vpn.hola.org
 zagent249.hola.org
 zagent249.holavpn.net
 zagent249.holax.io
@@ -23850,7 +23828,6 @@ zagent2614.holax.io
 zagent2614.vpn.hola.org
 zagent2615.hola.org
 zagent2615.holavpn.net
-zagent2615.holax.io
 zagent2615.vpn.hola.org
 zagent2616.hola.org
 zagent2616.holavpn.net
@@ -23943,6 +23920,7 @@ zagent2659.kbz0pwvxmv.com
 zagent2659.su89-cdn.net
 zagent2659.vpn.hola.org
 zagent2659.x-cdn-static.com
+zagent2659.yg5sjx5kzy.com
 zagent2660.c6gj-static.net
 zagent2660.hola.org
 zagent2660.holavpn.net
@@ -24692,6 +24670,7 @@ zagent2838.holavpn.net
 zagent2838.holax.io
 zagent2838.vpn.hola.org
 zagent2839.hola.org
+zagent2839.holavpn.net
 zagent2839.holax.io
 zagent2840.hola.org
 zagent2840.holavpn.net
@@ -24794,7 +24773,6 @@ zagent2866.hola.org
 zagent2866.holax.io
 zagent2866.vpn.hola.org
 zagent2867.hola.org
-zagent2867.holavpn.net
 zagent2867.holax.io
 zagent2867.vpn.hola.org
 zagent2868.hola.org
@@ -24865,6 +24843,7 @@ zagent2885.hola.org
 zagent2885.holax.io
 zagent2885.vpn.hola.org
 zagent2886.hola.org
+zagent2886.holavpn.net
 zagent2886.holax.io
 zagent2886.vpn.hola.org
 zagent2887.hola.org
@@ -25427,7 +25406,6 @@ zagent578.holax.io
 zagent578.vpn.hola.org
 zagent579.hola.org
 zagent579.holavpn.net
-zagent579.holax.io
 zagent58.hola.org
 zagent58.holavpn.net
 zagent58.holax.io
@@ -25501,7 +25479,6 @@ zagent711.hola.org
 zagent711.holavpn.net
 zagent711.holax.io
 zagent711.vpn.hola.org
-zagent717.hola.org
 zagent717.holavpn.net
 zagent717.holax.io
 zagent717.vpn.hola.org
