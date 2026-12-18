@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-17 08:16:51 UTC
+; Generated: 2026-12-18 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302927
+; Original domains (before deduplication): 302931
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797495478 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797558674 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -26738,7 +26738,6 @@ brightparcel.eu CNAME .
 brightpcguru.com CNAME .
 brightphoenixway.digital CNAME .
 brightquarry.eu CNAME .
-brightsidesavings.com CNAME .
 brightsle.live CNAME .
 brightsport.com CNAME .
 brightstonecircle.live CNAME .
@@ -30442,7 +30441,6 @@ casualsex-nextdoor.com CNAME .
 casualstreet.de CNAME .
 casualtry.de CNAME .
 casualxmail.com CNAME .
-casupermk.best CNAME .
 casupport.org CNAME .
 casusholdings.com CNAME .
 casverify.net CNAME .
@@ -60527,6 +60525,7 @@ fidelityserve.com CNAME .
 fidelitysupportservices.com CNAME .
 fidelitytechs.com CNAME .
 fidelmaxi.stream CNAME .
+fideltylife.com CNAME .
 fidelux-fintrivar.live CNAME .
 fideluxfintrivar.live CNAME .
 fidemaxes.stream CNAME .
@@ -70008,6 +70007,7 @@ gutereplicauhren.de CNAME .
 guterkauf.com CNAME .
 guterkauf.com.de CNAME .
 gutes-angebot.net CNAME .
+gutes-holz.com CNAME .
 gutgarten.com CNAME .
 gutgolf.com CNAME .
 guthrieluxestays.com CNAME .
@@ -71526,7 +71526,6 @@ heizoel-tankstelle.de CNAME .
 heizoel24-preise.com CNAME .
 heizoel24.shop CNAME .
 heizoel24h.de CNAME .
-heizoelblitz.de CNAME .
 heizoelbp.de CNAME .
 heizoeldeal.de CNAME .
 heizoelhanse.com CNAME .
@@ -83696,6 +83695,7 @@ jokery-casino-online.de CNAME .
 jokerycasino-online.de CNAME .
 jokester.us CNAME .
 jokesuppremiumcannabis.com CNAME .
+joketland.com CNAME .
 jokettlannd.com CNAME .
 jokidng.us CNAME .
 jokiness.us CNAME .
@@ -85235,6 +85235,9 @@ keenwatchdaily.pro CNAME .
 keeona.top CNAME .
 keep-critical-illness.life CNAME .
 keep-going.tk CNAME .
+keepass.com.au CNAME .
+keepassdb.com CNAME .
+keepasssync.com CNAME .
 keepermoment.ru CNAME .
 keepin-supp.tk CNAME .
 keeping-his-now.tk CNAME .
@@ -92080,7 +92083,6 @@ loop.haqo.net CNAME .
 loopasderfwug.tk CNAME .
 loopaura.shop CNAME .
 loopearplugpolska.com CNAME .
-loopearplugs.at CNAME .
 loopedoveraher.tk CNAME .
 loophole.pw CNAME .
 loopiest.pw CNAME .
@@ -94009,6 +94011,7 @@ magikpoland.eb-sites.com CNAME .
 magiluxe-store.com CNAME .
 magischepfoten.de CNAME .
 magischesparfum.de CNAME .
+magiskapk.net CNAME .
 magiskzip.com CNAME .
 magistr.ru CNAME .
 magliecalcioapocoprezzo.com CNAME .
@@ -96163,7 +96166,6 @@ md-healthclinicalsupport.com CNAME .
 md-healthclinicalsupport.info CNAME .
 md-healthclinicalsupport.net CNAME .
 mdbdmbdrjaklht.bid CNAME .
-mdcequipamentos.com CNAME .
 mddermatics.com CNAME .
 mddviuqbkwyir.bid CNAME .
 mdfile.info CNAME .
@@ -102084,6 +102086,7 @@ mtline369.com CNAME .
 mtline7.com CNAME .
 mtmfreight.com CNAME .
 mtnysmosgmp.bid CNAME .
+mto-service.com CNAME .
 mtp.capitalrtv.com CNAME .
 mtp.dnsarchitecture.com CNAME .
 mtp.ellephantparade.com CNAME .
@@ -111796,6 +111799,7 @@ orbitio.pro CNAME .
 orbitra.top CNAME .
 orbtmint.info CNAME .
 orbydeck.site CNAME .
+orca-slicerr.com CNAME .
 orca.in.net CNAME .
 orcaslicer.in.net CNAME .
 orcasproperties.com CNAME .
@@ -113700,7 +113704,6 @@ partaker.host CNAME .
 partbelong.com CNAME .
 partepross.cyou CNAME .
 parterretwo.stream CNAME .
-partfuchs.com CNAME .
 partial-complete.stream CNAME .
 partial.stream CNAME .
 partials.host CNAME .
@@ -130361,6 +130364,7 @@ rufopyo.pro CNAME .
 ruforex.org CNAME .
 rufreepdf.site CNAME .
 rufus.tools CNAME .
+rufuse.com CNAME .
 rugellahome.com CNAME .
 rugerarmory.com CNAME .
 rugerarmshopusa.com CNAME .
@@ -131884,7 +131888,6 @@ savingsaccount-zone.live CNAME .
 savingsinfo.info CNAME .
 savingsoption.com CNAME .
 savingspot.help CNAME .
-savingstsunami.com CNAME .
 savonagraffiti.it CNAME .
 savoyard-gourmand.fr CNAME .
 savsspover.cyou CNAME .
@@ -142137,6 +142140,7 @@ sunridgehome.eu CNAME .
 sunrise-techno.com CNAME .
 sunrisecresthub.top CNAME .
 sunrisefloridavillas.com CNAME .
+sunrisefundlimited.com CNAME .
 sunrisepcsupport.com CNAME .
 sunrisepcsupport.in CNAME .
 sunrisepcsupportonline.blogspot.com CNAME .
@@ -146537,6 +146541,7 @@ swiss-watches.top CNAME .
 swiss123.com CNAME .
 swissalpha.io CNAME .
 swissbasel.cn CNAME .
+swissborg.com-prime.app CNAME .
 swisscartier.cn CNAME .
 swisscorummanagement.com CNAME .
 swisscred.info.185-101-158-246.139.hosttech.eu CNAME .
@@ -153973,7 +153978,6 @@ theessayhelp.co.uk CNAME .
 theessexwindowstore.com CNAME .
 theexoticweed.com CNAME .
 theexperthelp.com CNAME .
-theexplorerco.com CNAME .
 theexpressnewstoday.com CNAME .
 theeyelethole.shop CNAME .
 thefacebook-com.com CNAME .

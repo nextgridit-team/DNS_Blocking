@@ -1,13 +1,13 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-17 08:16:51 UTC
+; Generated: 2026-12-18 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
-; Original domains (before deduplication): 387045
+; Original domains (before deduplication): 387043
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797495465 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797558661 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -50301,7 +50301,6 @@ alliancemovingsystems.com CNAME .
 alliancerenew.com CNAME .
 allianceretaill.com CNAME .
 allianceroofinggroup.com CNAME .
-alliances-portes-fenetres.fr CNAME .
 alliancesforafrica.tk CNAME .
 alliancesssg.net CNAME .
 alliancevideousa.com CNAME .
@@ -64215,6 +64214,7 @@ app-exclusivo1.dynv6.net CNAME .
 app-existing698ownear.kvoiffugw9-yk26ed5vg379.p.temp-site.link CNAME .
 app-exodus-wallet-auths.teachable.com CNAME .
 app-exodus-web.github.io CNAME .
+app-exodus.at CNAME .
 app-exodus.com.co CNAME .
 app-exodus.site CNAME .
 app-exoduswallet-web3.github.io CNAME .
@@ -107221,7 +107221,6 @@ beatcredit.net CNAME .
 beater-center-help-home.com CNAME .
 beatihuymqrqpyxwksrgeulahv-dot-gleowayel400503.uc.r.appspot.com CNAME .
 beatingheartboudoir.com CNAME .
-beatment.de CNAME .
 beatnbase.com CNAME .
 beatnyama.com CNAME .
 beatoppick.info CNAME .
@@ -112654,8 +112653,6 @@ biol.pages.dev CNAME .
 biolabinsights.com CNAME .
 biolife.co.in CNAME .
 biolink.co.de CNAME .
-biolink.info CNAME .
-biolink.website CNAME .
 biolinky.co CNAME .
 biolinky.com CNAME .
 biologet-al.com CNAME .
@@ -124673,7 +124670,6 @@ bunsioas.com CNAME .
 bunsoqwxg.com CNAME .
 bunspoasjf.com CNAME .
 bunssinesboameri.webcindario.com CNAME .
-bunstar.harej.si CNAME .
 bunster.com.br CNAME .
 bunted-reason.000webhostapp.com CNAME .
 buntrianio.sejoranshuiteminbailia.link CNAME .
@@ -176346,6 +176342,7 @@ ex-cn-us-fed3d-aprove.builderallwppro.com CNAME .
 ex-line.net CNAME .
 ex-odua-we-b-3-wallet-eng.wstd.io CNAME .
 ex-trst-us.gitbook.io CNAME .
+ex-trustwallet.com CNAME .
 ex.odous.org CNAME .
 ex.odus.to CNAME .
 ex.serpgold.com CNAME .
@@ -176908,6 +176905,8 @@ exodus.webp.co.com CNAME .
 exodus.world CNAME .
 exodus.yathra-travels-promotions.com CNAME .
 exodusadventure.com CNAME .
+exodusapp.org CNAME .
+exodusapp.us.com CNAME .
 exodusappworld-cdn.teachable.com CNAME .
 exodusdlohen.webflow.io CNAME .
 exodusdocs-m-wallet.teachable.com CNAME .
@@ -214537,7 +214536,6 @@ hardysigns.com.au CNAME .
 hareem.pikanobi.com CNAME .
 hareem123javed.github.io CNAME .
 hareheadfarms.co.uk CNAME .
-harej.si CNAME .
 harem.reguestid.biz.id CNAME .
 haresngratifies.com CNAME .
 haresoku.com CNAME .
@@ -264384,7 +264382,6 @@ lnk-rd.com CNAME .
 lnk-vrlvidio2022.duckdns.org CNAME .
 lnk.ie CNAME .
 lnk.ink CNAME .
-lnk.ua CNAME .
 lnkaqvwowakoflei-dot-millinium.ey.r.appspot.com CNAME .
 lnkdeka.standard.us-east-1.oortech.com CNAME .
 lnke.me CNAME .
@@ -330675,6 +330672,7 @@ phantom-wailet7.godaddysites.com CNAME .
 phantom-wallatt.weebly.com CNAME .
 phantom-wallet-extension.com CNAME .
 phantom-wallet.at CNAME .
+phantom-wallet.co CNAME .
 phantom-wallet.digital CNAME .
 phantom-wallet.net CNAME .
 phantom-wallet.us.com CNAME .

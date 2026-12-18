@@ -1,5 +1,5 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-17 08:16:51 UTC
+# Generated: 2026-12-18 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Original domains (before deduplication): 9338
 
@@ -5103,6 +5103,7 @@
 0.0.0.0 nav.cx
 0.0.0.0 naver.me
 0.0.0.0 nawala.my
+0.0.0.0 nawalaku.com
 0.0.0.0 nbanner.link
 0.0.0.0 nbc4dc.com
 0.0.0.0 nbcbay.com
@@ -6394,7 +6395,6 @@
 0.0.0.0 sc.link
 0.0.0.0 sc.mp
 0.0.0.0 sc.org
-0.0.0.0 sc.ts460.com
 0.0.0.0 sc1o.com
 0.0.0.0 scalboostclub.com
 0.0.0.0 scalelink.fr

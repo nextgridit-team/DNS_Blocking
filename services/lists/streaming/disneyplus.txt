@@ -1,11 +1,12 @@
 # Disney+
 # Category: streaming
-# Generated: 2026-12-17 08:16:51 UTC
+# Generated: 2026-12-18 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://adguardteam.github.io/HostlistsRegistry/assets/services.json
-# Original domains (before deduplication): 8
+# Original domains (before deduplication): 9
 
 0.0.0.0 bamgrid.com
+0.0.0.0 bn5x.net
 0.0.0.0 disney-plus.net
 0.0.0.0 disneynow.com
 0.0.0.0 disneyplus.com

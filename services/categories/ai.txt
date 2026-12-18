@@ -1,9 +1,10 @@
 # Ai Blocklist
-# Generated: 2026-12-17 08:16:51 UTC
+# Generated: 2026-12-18 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 32
+# Original domains (before deduplication): 36
 
 0.0.0.0 anthropic.com
+0.0.0.0 antigravity.google
 0.0.0.0 chatgpt.com
 0.0.0.0 cici.com
 0.0.0.0 ciciai.com

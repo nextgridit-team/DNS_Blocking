@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-17 08:16:51 UTC
+; Generated: 2026-12-18 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9622
+; Original domains (before deduplication): 9626
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797495473 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797558669 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -1341,7 +1341,6 @@ brg-investissement.com CNAME .
 bricksb.com CNAME .
 bricoandpool.com CNAME .
 brightfinance.co CNAME .
-brightsidesavings.com CNAME .
 brightwayv.com CNAME .
 brillianci.co CNAME .
 brinkmann-mode.de CNAME .
@@ -1541,7 +1540,6 @@ castanerschuhesale.de CNAME .
 castolonios.de CNAME .
 casualstreet.de CNAME .
 casualtry.de CNAME .
-casupermk.best CNAME .
 cat2fip.co CNAME .
 caterpillar-finland.com CNAME .
 caterpillar-nederland.com CNAME .
@@ -2924,6 +2922,7 @@ fewo-fiedler.de CNAME .
 ffcchh.com CNAME .
 ffinasshop.com CNAME .
 fiammshop.eu CNAME .
+fideltylife.com CNAME .
 fidsonline.org CNAME .
 fiduciacarepartners.com CNAME .
 fiduciaops.com CNAME .
@@ -3678,6 +3677,7 @@ gutenshop.com CNAME .
 guterkauf.com CNAME .
 guterkauf.com.de CNAME .
 gutes-angebot.net CNAME .
+gutes-holz.com CNAME .
 gutgarten.com CNAME .
 gutgolf.com CNAME .
 gutkauf.shop CNAME .
@@ -3895,7 +3895,6 @@ heizoel-tankstelle.de CNAME .
 heizoel24-preise.com CNAME .
 heizoel24.shop CNAME .
 heizoel24h.de CNAME .
-heizoelblitz.de CNAME .
 heizoelbp.de CNAME .
 heizoeldeal.de CNAME .
 heizoelhanse.com CNAME .
@@ -4512,6 +4511,7 @@ jojodiscount56.com CNAME .
 jojofish.com CNAME .
 jokery-casino-online.de CNAME .
 jokerycasino-online.de CNAME .
+joketland.com CNAME .
 jokettlannd.com CNAME .
 joko-musik.com CNAME .
 jolamsneaker.com CNAME .
@@ -4742,6 +4742,9 @@ kbs-management.cc CNAME .
 kedros-zeklant.de CNAME .
 kedssuomi.com CNAME .
 keen--shoes.com CNAME .
+keepass.com.au CNAME .
+keepassdb.com CNAME .
+keepasssync.com CNAME .
 keilwerth-shop.com CNAME .
 keinerlei-holz.de CNAME .
 keksa.de CNAME .
@@ -5268,7 +5271,6 @@ longchampsale.de CNAME .
 longrunfood.com CNAME .
 loomzo.com CNAME .
 loop-earplugsschweiz.com CNAME .
-loopearplugs.at CNAME .
 loporty.shop CNAME .
 loraartweare.shop CNAME .
 lorenz-kurreisen.de CNAME .
@@ -5383,6 +5385,7 @@ magicwandshop.de CNAME .
 magiluxe-store.com CNAME .
 magischepfoten.de CNAME .
 magischesparfum.de CNAME .
+magiskapk.net CNAME .
 magiskzip.com CNAME .
 magtechnik.de CNAME .
 mahershop24.com CNAME .
@@ -5530,7 +5533,6 @@ mcbrennholzgifhorn.com CNAME .
 mccoyn.com CNAME .
 mcdart-store.de CNAME .
 mcmoutlet.de CNAME .
-mdcequipamentos.com CNAME .
 mdmetalsdiamonds.shop CNAME .
 meamarkt.de CNAME .
 measuremaster.de CNAME .
@@ -5954,6 +5956,7 @@ mstf.de CNAME .
 msw-handel.de CNAME .
 mt4invest.com CNAME .
 mtbandroad.com CNAME .
+mto-service.com CNAME .
 muckbootdanmark.com CNAME .
 muckbootsosterreich.at CNAME .
 muckbootsoutletstore.de CNAME .
@@ -6476,6 +6479,7 @@ oranza.de CNAME .
 orbi-mount.com CNAME .
 orbisolyx.com CNAME .
 orbitdealsflowtoday.online CNAME .
+orca-slicerr.com CNAME .
 orca.in.net CNAME .
 orcaslicer.in.net CNAME .
 orchidblazebeauty.com CNAME .
@@ -6618,7 +6622,6 @@ parfumly.com CNAME .
 parfumundkosmetik.com CNAME .
 paris-majeste.com CNAME .
 paroma.at CNAME .
-partfuchs.com CNAME .
 patrickvetter.de CNAME .
 patrimoine-partenaires.com CNAME .
 patrimoinefacile.com CNAME .
@@ -7370,6 +7373,7 @@ rudergerat.myshopify.com CNAME .
 rudolf-emilia.de CNAME .
 rudolphmaschine.de CNAME .
 rufus.tools CNAME .
+rufuse.com CNAME .
 ruhrgenuss.de CNAME .
 rundfunkbeitrag-portal-online.de CNAME .
 rundfunkbeitragsserviceonline.de CNAME .
@@ -7494,7 +7498,6 @@ saunawelten.org CNAME .
 saunazelt-shop.com CNAME .
 sauvequipeut-online.com CNAME .
 savetheduckde.com CNAME .
-savingstsunami.com CNAME .
 saynebeauty.com CNAME .
 sbhbrennholzhandelug.de CNAME .
 sbk-hoffmeyer.de CNAME .
@@ -8225,6 +8228,7 @@ sunkosmetikschule.de CNAME .
 sunny-kids.de CNAME .
 sunpaym1.world CNAME .
 sunpowerprofi.de CNAME .
+sunrisefundlimited.com CNAME .
 sunshinedecorllc.com CNAME .
 sunsoilshop.myshopify.com CNAME .
 sunsolaraz.shop CNAME .
@@ -8266,6 +8270,7 @@ swatchs-outlet.de CNAME .
 swedishwild.shop CNAME .
 sweet-dealz.com CNAME .
 swissalpha.io CNAME .
+swissborg.com-prime.app CNAME .
 swisscorummanagement.com CNAME .
 swisslosonline.com CNAME .
 swissmain.com CNAME .
@@ -8442,7 +8447,6 @@ thedailyritualscompany.shop CNAME .
 thedailytelegraphnewstoday.com CNAME .
 thedealscloset.com CNAME .
 thedroppickleballshop.com CNAME .
-theexplorerco.com CNAME .
 theexpressnewstoday.com CNAME .
 thefxleads.com CNAME .
 thegentlemenstore.de CNAME .

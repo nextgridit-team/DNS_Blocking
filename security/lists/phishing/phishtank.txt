@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-17 08:16:51 UTC
+# Generated: 2026-12-18 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Source: https://data.phishtank.com/data/online-valid.json
-# Original domains (before deduplication): 15267
+# Source: https://data.phishtank.com/data/online-valid.json.gz
+# Original domains (before deduplication): 15246
 
 0.0.0.0 0-lix-a8sbqnxt.d1cdej.top
 0.0.0.0 0.gravatar.com
@@ -62,7 +62,6 @@
 0.0.0.0 138-124-182-120.cprapid.com
 0.0.0.0 13d1fewbm0vsl-pages-dev.translate.goog
 0.0.0.0 140bae.senes.at
-0.0.0.0 146a3.clatex.at
 0.0.0.0 156.108.205.92.host.secureserver.net
 0.0.0.0 172-233-219-52.ip.linodeusercontent.com
 0.0.0.0 1a43b6c2dbf3fcc8.tortade.net
@@ -108,7 +107,6 @@
 0.0.0.0 2017mspvip.weebly.com
 0.0.0.0 20187aac.vn-bia66.net
 0.0.0.0 202007141141366425038.onamaeweb.jp
-0.0.0.0 2020ensam.weebly.com
 0.0.0.0 2023-charter-communications-all-rights-reserved-106131.square.site
 0.0.0.0 2025-zimbra.weebly.com
 0.0.0.0 216.197.252.46.host.secureserver.net
@@ -148,6 +146,7 @@
 0.0.0.0 25inifilie.web.app
 0.0.0.0 26xmtr6c.r.us-east-1.awstrack.me
 0.0.0.0 27846128421-krupkpdsenklecwoy.start.page
+0.0.0.0 28fm8cz3umsd.s3.eu-west-2.amazonaws.com
 0.0.0.0 2a6e354e.0ee9711ad2ec6d4cff432a62.workers.dev
 0.0.0.0 2d-scan.com
 0.0.0.0 2e344trgdfxczz.weebly.com
@@ -404,6 +403,7 @@
 0.0.0.0 67.27.109.208.host.secureserver.net
 0.0.0.0 6768wa654.firebaseapp.com
 0.0.0.0 6768wa654.web.app
+0.0.0.0 677767736363webmaillsuppoooortcontrol7474747883823922.s3.eu-central-3.ionoscloud.com
 0.0.0.0 6788765.vercel.app
 0.0.0.0 679black.wixsite.com
 0.0.0.0 67ifs.app.link
@@ -480,7 +480,6 @@
 0.0.0.0 987654567teammmmm.weebly.com
 0.0.0.0 98oiukjq.idxauthusrdjry7832365971j2ycloud283.com
 0.0.0.0 99088.weebly.com
-0.0.0.0 998565522.weebly.com
 0.0.0.0 99b5fbd3.287de41afac50c1751d99e59.workers.dev
 0.0.0.0 99i5xfhbb.cc.rs6.net
 0.0.0.0 9c279243.sibforms.com
@@ -497,7 +496,6 @@
 0.0.0.0 9xpvt58p.r.us-east-1.awstrack.me
 0.0.0.0 a-beautifulwoman.net
 0.0.0.0 a-gossamer.cfd
-0.0.0.0 a-luminary.cfd
 0.0.0.0 a-penumbra.cfd
 0.0.0.0 a-sonorous.cfd
 0.0.0.0 a-teamallbills.vev.site
@@ -512,7 +510,6 @@
 0.0.0.0 a3jni5jw8037-pages-dev.translate.goog
 0.0.0.0 a46i3iitisydtukyha384s6d57opf8yotsria46s57od68.teemill.com
 0.0.0.0 a546sd57f6879g8ouaet464sdfiytusra463wtzdf0d1.teemill.com
-0.0.0.0 a5zapy.info
 0.0.0.0 a6u4s5d76f87g9gyirfqzjm6ilo8ei57tfy57tdh46yu5fs.teemill.com
 0.0.0.0 a8x2v6p.pics
 0.0.0.0 aa59d223.da1q.hk
@@ -571,7 +568,6 @@
 0.0.0.0 academi-arena.firebaseapp.com
 0.0.0.0 academi-arena.web.app
 0.0.0.0 academicsheets.weebly.com
-0.0.0.0 acc-dkb.com
 0.0.0.0 acce.evaluatucredimultired.click
 0.0.0.0 acceleratebg.systeme.io
 0.0.0.0 accepaccound.start.page
@@ -681,7 +677,6 @@
 0.0.0.0 act111112.weebly.com
 0.0.0.0 activa3-dinamica.w3spaces.com
 0.0.0.0 activacion-final.iceiy.com
-0.0.0.0 activacion-suscripcion.com
 0.0.0.0 activar-cuenta-bhd-inicio.unaux.com
 0.0.0.0 activarcuentabhd-acceso.zya.me
 0.0.0.0 activarcuentabhd-avisousuarios.iceiy.com
@@ -710,6 +705,7 @@
 0.0.0.0 actualizationbhd.webcindario.com
 0.0.0.0 actubnpffrteois.firebaseapp.com
 0.0.0.0 actubnpffrteois.web.app
+0.0.0.0 actuinfosog.com
 0.0.0.0 actvebnpapp.firebaseapp.com
 0.0.0.0 actvebnpapp.web.app
 0.0.0.0 acustikaauditiva.com.br
@@ -761,6 +757,8 @@
 0.0.0.0 adorable-sopapillas-f60618.netlify.app
 0.0.0.0 adpunemploymentclaims.sharefile.com
 0.0.0.0 adrobertson59.wixsite.com
+0.0.0.0 ads24.business-partner-center.com
+0.0.0.0 ads30.business-partner-center.com
 0.0.0.0 adsecofilstrabe.firebaseapp.com
 0.0.0.0 adsecofilstrabe.web.app
 0.0.0.0 adsensecustomsearchads.com
@@ -914,7 +912,6 @@
 0.0.0.0 allegro-lokalnie.939238g2387.sbs
 0.0.0.0 allegro-lokalnie.atlasteal.cfd
 0.0.0.0 allegro-lokalnie.aukcj78995-f09.lat
-0.0.0.0 allegro-lokalnie.az06.top
 0.0.0.0 allegro-lokalnie.bm521.cc
 0.0.0.0 allegro-lokalnie.cyanblizzard.cfd
 0.0.0.0 allegro-lokalnie.districtshine.cfd
@@ -936,6 +933,7 @@
 0.0.0.0 allegro-lokalnie.neverrod.cfd
 0.0.0.0 allegro-lokalnie.ofert83481.shop
 0.0.0.0 allegro-lokalnie.optimaleasy282.cfd
+0.0.0.0 allegro-lokalnie.oreon.sbs
 0.0.0.0 allegro-lokalnie.pawcreek.sbs
 0.0.0.0 allegro-lokalnie.pl-4271598.sbs
 0.0.0.0 allegro-lokalnie.pl-ogioszenie59339231545.shop
@@ -968,6 +966,7 @@
 0.0.0.0 allegro.12312940.pl
 0.0.0.0 allegro.12391239g045.skin
 0.0.0.0 allegro.1241092000.casa
+0.0.0.0 allegro.12k3o1209d.cfd
 0.0.0.0 allegro.1xslots-y9h.top
 0.0.0.0 allegro.201298f30.study
 0.0.0.0 allegro.20h98fg4uf3.mom
@@ -995,7 +994,6 @@
 0.0.0.0 allegro.73ox9w26ve8be6.click
 0.0.0.0 allegro.757634.lol
 0.0.0.0 allegro.7846325.lat
-0.0.0.0 allegro.7890453.lat
 0.0.0.0 allegro.812378167348362.rest
 0.0.0.0 allegro.8203953.xyz
 0.0.0.0 allegro.8245x129n9.top
@@ -1004,12 +1002,10 @@
 0.0.0.0 allegro.8576843.lol
 0.0.0.0 allegro.8597432.top
 0.0.0.0 allegro.86235812123.com
-0.0.0.0 allegro.874521.top
 0.0.0.0 allegro.912301hg45of23.homes
 0.0.0.0 allegro.92819120si.courses
 0.0.0.0 allegro.931831317221828222.sbs
 0.0.0.0 allegro.93418283717218181.sbs
-0.0.0.0 allegro.9392130120.casa
 0.0.0.0 allegro.9458323ffo.beauty
 0.0.0.0 allegro.94832432vv.pl
 0.0.0.0 allegro.9605ng538rezerwacja.top
@@ -1025,6 +1021,7 @@
 0.0.0.0 allegro.aukcja122.shop
 0.0.0.0 allegro.aukcja536.cfd
 0.0.0.0 allegro.auth-1028602958171292612832.sbs
+0.0.0.0 allegro.auth-zakup48364.shop
 0.0.0.0 allegro.autumnservice.sbs
 0.0.0.0 allegro.bbdbw.shop
 0.0.0.0 allegro.bdddbw.sbs
@@ -1073,6 +1070,7 @@
 0.0.0.0 allegro.huntbrand.cfd
 0.0.0.0 allegro.id-hf5fgi38tj.rest
 0.0.0.0 allegro.id-mkfghj3gf8.rest
+0.0.0.0 allegro.id-njf7gj4gza.rest
 0.0.0.0 allegro.id-rbjh6ghf3j.rest
 0.0.0.0 allegro.id-vjfh8fh2f.rest
 0.0.0.0 allegro.id-wzyk21fx.cfd
@@ -1100,10 +1098,12 @@
 0.0.0.0 allegro.marsh-3.sbs
 0.0.0.0 allegro.matrixpull.sbs
 0.0.0.0 allegro.micro-47.cfd
-0.0.0.0 allegro.mnmnn.sbs
 0.0.0.0 allegro.modernforce.cfd
 0.0.0.0 allegro.msar8239h45203.forum
 0.0.0.0 allegro.napeager.sbs
+0.0.0.0 allegro.nbbnbb.sbs
+0.0.0.0 allegro.nbnbnb.sbs
+0.0.0.0 allegro.nnbbnb.sbs
 0.0.0.0 allegro.o09322.sbs
 0.0.0.0 allegro.o10303082.sbs
 0.0.0.0 allegro.o107894802.shop
@@ -1115,6 +1115,7 @@
 0.0.0.0 allegro.o90321.sbs
 0.0.0.0 allegro.o90439.sbs
 0.0.0.0 allegro.o98041.sbs
+0.0.0.0 allegro.obbobo.sbs
 0.0.0.0 allegro.ofaie43546.cfd
 0.0.0.0 allegro.ofartaa-944312.top
 0.0.0.0 allegro.ofe.lol
@@ -1141,6 +1142,8 @@
 0.0.0.0 allegro.oferta812738127312873.cfd
 0.0.0.0 allegro.oferta9313.cfd
 0.0.0.0 allegro.oferta932193.lol
+0.0.0.0 allegro.ofeta-5945234.sbs
+0.0.0.0 allegro.ofeta-905435345.sbs
 0.0.0.0 allegro.ofeta-ogloszenie563462134.sbs
 0.0.0.0 allegro.ofeta3484762-kat78239845.shop
 0.0.0.0 allegro.ofeta35543fs.cfd
@@ -1178,6 +1181,7 @@
 0.0.0.0 allegro.pk-dostawa649307inpost.cyou
 0.0.0.0 allegro.pk-oferta83729.cyou
 0.0.0.0 allegro.pl-23845977a23.sbs
+0.0.0.0 allegro.pl-25159215982193.shop
 0.0.0.0 allegro.pl-34543.cfd
 0.0.0.0 allegro.pl-376252l72652726262oferta927263438h662.sbs
 0.0.0.0 allegro.pl-412542.cfd
@@ -1188,13 +1192,13 @@
 0.0.0.0 allegro.pl-879523879.sbs
 0.0.0.0 allegro.pl-943293.sbs
 0.0.0.0 allegro.pl-947367h8263927k2637388.sbs
+0.0.0.0 allegro.pl-buyingsautth784683.sbs
 0.0.0.0 allegro.pl-buysafeink99378262.sbs
 0.0.0.0 allegro.pl-h11ps74915742.shop
 0.0.0.0 allegro.pl-httpdirectbuy79562883.sbs
 0.0.0.0 allegro.pl-httpsdigital738296.sbs
 0.0.0.0 allegro.pl-jesienne-oferty-84814.sbs
 0.0.0.0 allegro.pl-jesienne-oferty-8912.sbs
-0.0.0.0 allegro.pl-numerbiletu123939129391.sbs
 0.0.0.0 allegro.pl-numerbiletu213919310.sbs
 0.0.0.0 allegro.pl-numerbiletu283189319.shop
 0.0.0.0 allegro.pl-oferta-7461-3819-3842.sbs
@@ -1207,6 +1211,7 @@
 0.0.0.0 allegro.pl-oferta05422.sbs
 0.0.0.0 allegro.pl-oferta1835915.click
 0.0.0.0 allegro.pl-oferta19027150.sbs
+0.0.0.0 allegro.pl-oferta19374.bond
 0.0.0.0 allegro.pl-oferta201859.sbs
 0.0.0.0 allegro.pl-oferta2179118.click
 0.0.0.0 allegro.pl-oferta218219.click
@@ -1224,6 +1229,7 @@
 0.0.0.0 allegro.pl-oferta90230982390.cfd
 0.0.0.0 allegro.pl-oferta9845654.shop
 0.0.0.0 allegro.pl-ogloszenie-23958362844345055473945049384.sbs
+0.0.0.0 allegro.pl-ogloszenie-pol-23469674496037485935693403847.cfd
 0.0.0.0 allegro.pl-ogloszenie219678516.sbs
 0.0.0.0 allegro.pl-ogloszenie318702982.sbs
 0.0.0.0 allegro.pl-ogloszenie3640514098.top
@@ -1247,6 +1253,7 @@
 0.0.0.0 allegro.pl-xbox-series-x-oferta2224.sbs
 0.0.0.0 allegro.pl-xbox-series-x-pad-1t.sbs
 0.0.0.0 allegro.pl-zakupy9999812141.top
+0.0.0.0 allegro.pl-zimowe-oferty-49814.sbs
 0.0.0.0 allegro.pl111226.shop
 0.0.0.0 allegro.pl46954.top
 0.0.0.0 allegro.pl471135.top
@@ -1273,10 +1280,10 @@
 0.0.0.0 allegro.prywatne483291.baby
 0.0.0.0 allegro.pryweanm65j9233.forum
 0.0.0.0 allegro.ps-transport603.top
-0.0.0.0 allegro.psi912.sbs
 0.0.0.0 allegro.pspsp.sbs
 0.0.0.0 allegro.push308.sbs
 0.0.0.0 allegro.questextend.sbs
+0.0.0.0 allegro.rapidmarket.sbs
 0.0.0.0 allegro.reservationpoland-pl.cfd
 0.0.0.0 allegro.rezerwacja175798.click
 0.0.0.0 allegro.rezerwacja75121.click
@@ -1316,6 +1323,7 @@
 0.0.0.0 allegro.towngriffin.sbs
 0.0.0.0 allegro.transakcja-eu-901329.sbs
 0.0.0.0 allegro.tree17.cfd
+0.0.0.0 allegro.uawdd.sbs
 0.0.0.0 allegro.ultrapast99.sbs
 0.0.0.0 allegro.un3.sbs
 0.0.0.0 allegro.uswis.sbs
@@ -1362,17 +1370,19 @@
 0.0.0.0 allegrolokalnie.0ferta73618.top
 0.0.0.0 allegrolokalnie.0oferta3649ztsn80.forum
 0.0.0.0 allegrolokalnie.1259812.top
+0.0.0.0 allegrolokalnie.12k3o1209d.cfd
 0.0.0.0 allegrolokalnie.167v922n4212.lol
+0.0.0.0 allegrolokalnie.255541gf.top
 0.0.0.0 allegrolokalnie.266541zr.top
 0.0.0.0 allegrolokalnie.27593759030.cfd
 0.0.0.0 allegrolokalnie.30402010.sbs
 0.0.0.0 allegrolokalnie.348239h.lol
 0.0.0.0 allegrolokalnie.366554th.top
+0.0.0.0 allegrolokalnie.38wvx92uwocv3qs3j7l3h6.cfd
 0.0.0.0 allegrolokalnie.3jv8qe037bc27kwu284bns93kw.cfd
 0.0.0.0 allegrolokalnie.4769375930296.cfd
 0.0.0.0 allegrolokalnie.52gao3828f.cc
 0.0.0.0 allegrolokalnie.5537127.rest
-0.0.0.0 allegrolokalnie.56748438793.cfd
 0.0.0.0 allegrolokalnie.5781852.lat
 0.0.0.0 allegrolokalnie.58733.sbs
 0.0.0.0 allegrolokalnie.5909f2s8rezerwacja.top
@@ -1393,7 +1403,6 @@
 0.0.0.0 allegrolokalnie.78745.lat
 0.0.0.0 allegrolokalnie.7986545.lat
 0.0.0.0 allegrolokalnie.7xv19qhf7304bdk27j042bs.cfd
-0.0.0.0 allegrolokalnie.80931.top
 0.0.0.0 allegrolokalnie.8245x129n9.top
 0.0.0.0 allegrolokalnie.83287273428732.sbs
 0.0.0.0 allegrolokalnie.836282.lol
@@ -1407,7 +1416,6 @@
 0.0.0.0 allegrolokalnie.867534.lol
 0.0.0.0 allegrolokalnie.875623.sbs
 0.0.0.0 allegrolokalnie.8905435.lol
-0.0.0.0 allegrolokalnie.89124902.top
 0.0.0.0 allegrolokalnie.93418283717218181.sbs
 0.0.0.0 allegrolokalnie.9605ng538rezerwacja.top
 0.0.0.0 allegrolokalnie.9825x212v1.top
@@ -1422,6 +1430,7 @@
 0.0.0.0 allegrolokalnie.auctionoffer.sbs
 0.0.0.0 allegrolokalnie.aukcja-1548752.cfd
 0.0.0.0 allegrolokalnie.aukcja-73114667.cfd
+0.0.0.0 allegrolokalnie.aukcja-74526142.cfd
 0.0.0.0 allegrolokalnie.aukcja-74852153.cfd
 0.0.0.0 allegrolokalnie.aukcja-76431861.cfd
 0.0.0.0 allegrolokalnie.aukcja-78451274.cfd
@@ -1438,10 +1447,10 @@
 0.0.0.0 allegrolokalnie.buylog.cfd
 0.0.0.0 allegrolokalnie.ckupteraz.shop
 0.0.0.0 allegrolokalnie.ckupteraz.top
-0.0.0.0 allegrolokalnie.com-numerbiletu3821831923.sbs
 0.0.0.0 allegrolokalnie.com-numerbiletu83219313.sbs
 0.0.0.0 allegrolokalnie.dbbdw.shop
 0.0.0.0 allegrolokalnie.deliverhub1.cfd
+0.0.0.0 allegrolokalnie.digitalyield.sbs
 0.0.0.0 allegrolokalnie.districtshine.cfd
 0.0.0.0 allegrolokalnie.dk-31431941.sbs
 0.0.0.0 allegrolokalnie.dk-9431941.sbs
@@ -1490,9 +1499,10 @@
 0.0.0.0 allegrolokalnie.id-237932sbns3.sbs
 0.0.0.0 allegrolokalnie.id-289snm302s.click
 0.0.0.0 allegrolokalnie.id-38247ns4.click
+0.0.0.0 allegrolokalnie.id-hnfj8gzj3f.buzz
 0.0.0.0 allegrolokalnie.id-mbhfg7fh2f.buzz
+0.0.0.0 allegrolokalnie.id-njf7gj4gza.rest
 0.0.0.0 allegrolokalnie.id-rnfgj8ght6.rest
-0.0.0.0 allegrolokalnie.id-sn73m4s234.click
 0.0.0.0 allegrolokalnie.id-tbdh4kf9.rest
 0.0.0.0 allegrolokalnie.id-vjfh8fh2f.rest
 0.0.0.0 allegrolokalnie.ij0943ji9rjom32.shop
@@ -1501,7 +1511,6 @@
 0.0.0.0 allegrolokalnie.jesienne-oferty-93749.cfd
 0.0.0.0 allegrolokalnie.jesienne-okazj3752867.shop
 0.0.0.0 allegrolokalnie.jesienne-okazj385389.cfd
-0.0.0.0 allegrolokalnie.jesienne-okazje7295.shop
 0.0.0.0 allegrolokalnie.justfur.cfd
 0.0.0.0 allegrolokalnie.juzone.cfd
 0.0.0.0 allegrolokalnie.k389-391.lat
@@ -1535,7 +1544,9 @@
 0.0.0.0 allegrolokalnie.megaget.cfd
 0.0.0.0 allegrolokalnie.moonurgent.sbs
 0.0.0.0 allegrolokalnie.n282nkbs3s.sbs
+0.0.0.0 allegrolokalnie.nbnbnb.sbs
 0.0.0.0 allegrolokalnie.nebulaoffers.sbs
+0.0.0.0 allegrolokalnie.nnbbnb.sbs
 0.0.0.0 allegrolokalnie.nr-204-293-sn42sd.sbs
 0.0.0.0 allegrolokalnie.nr-237827s3.lat
 0.0.0.0 allegrolokalnie.nr-239820890u9832.cfd
@@ -1550,10 +1561,7 @@
 0.0.0.0 allegrolokalnie.nr-52386950.sbs
 0.0.0.0 allegrolokalnie.nr9238husa13.lat
 0.0.0.0 allegrolokalnie.o09322.sbs
-0.0.0.0 allegrolokalnie.o102020282.sbs
 0.0.0.0 allegrolokalnie.o10202030.sbs
-0.0.0.0 allegrolokalnie.o10303010.sbs
-0.0.0.0 allegrolokalnie.o10303082.sbs
 0.0.0.0 allegrolokalnie.o108940.shop
 0.0.0.0 allegrolokalnie.o19872.sbs
 0.0.0.0 allegrolokalnie.o21o2o.sbs
@@ -1567,12 +1575,14 @@
 0.0.0.0 allegrolokalnie.o903221.sbs
 0.0.0.0 allegrolokalnie.o90439.sbs
 0.0.0.0 allegrolokalnie.o98041.sbs
+0.0.0.0 allegrolokalnie.obbobo.sbs
 0.0.0.0 allegrolokalnie.ochronakupujacych.sbs
 0.0.0.0 allegrolokalnie.ofaie43546.cfd
 0.0.0.0 allegrolokalnie.ofartaa-944312.top
 0.0.0.0 allegrolokalnie.ofe.lol
 0.0.0.0 allegrolokalnie.ofe24.sbs
 0.0.0.0 allegrolokalnie.ofe83204.sbs
+0.0.0.0 allegrolokalnie.ofefa853485.sbs
 0.0.0.0 allegrolokalnie.ofera-lokala912.top
 0.0.0.0 allegrolokalnie.ofert43203.sbs
 0.0.0.0 allegrolokalnie.ofert89001.sbs
@@ -1597,6 +1607,7 @@
 0.0.0.0 allegrolokalnie.oferta28472zve388.forum
 0.0.0.0 allegrolokalnie.oferta334451262313123184525421.sbs
 0.0.0.0 allegrolokalnie.oferta36131.sbs
+0.0.0.0 allegrolokalnie.oferta37291.click
 0.0.0.0 allegrolokalnie.oferta37eh2qdh3j8dr4.cfd
 0.0.0.0 allegrolokalnie.oferta39237.click
 0.0.0.0 allegrolokalnie.oferta423442.lat
@@ -1609,9 +1620,12 @@
 0.0.0.0 allegrolokalnie.oferta92938938402.cfd
 0.0.0.0 allegrolokalnie.oferta93402.shop
 0.0.0.0 allegrolokalnie.oferta9493844720.cfd
+0.0.0.0 allegrolokalnie.ofeta-5945234.sbs
+0.0.0.0 allegrolokalnie.ofeta-905435345.sbs
 0.0.0.0 allegrolokalnie.ofetr324633.cfd
 0.0.0.0 allegrolokalnie.offer7939.shop
 0.0.0.0 allegrolokalnie.offerta.cfd
+0.0.0.0 allegrolokalnie.offerta.sbs
 0.0.0.0 allegrolokalnie.oglosz.click
 0.0.0.0 allegrolokalnie.ogloszeni8734928.sbs
 0.0.0.0 allegrolokalnie.ogloszenia24.sbs
@@ -1623,7 +1637,9 @@
 0.0.0.0 allegrolokalnie.olx-of3rta532432.sbs
 0.0.0.0 allegrolokalnie.olx-of3rta5534253.sbs
 0.0.0.0 allegrolokalnie.olx-of3rta985723.sbs
+0.0.0.0 allegrolokalnie.omnimilo.sbs
 0.0.0.0 allegrolokalnie.oplata9120378523.sbs
+0.0.0.0 allegrolokalnie.oreon.sbs
 0.0.0.0 allegrolokalnie.oswspw.sbs
 0.0.0.0 allegrolokalnie.owsows.sbs
 0.0.0.0 allegrolokalnie.p09oferta9374zvs93.rest
@@ -1639,8 +1655,8 @@
 0.0.0.0 allegrolokalnie.pi-75721.click
 0.0.0.0 allegrolokalnie.pi-83794874532.click
 0.0.0.0 allegrolokalnie.pi-8758721.lat
+0.0.0.0 allegrolokalnie.pi-877521.lat
 0.0.0.0 allegrolokalnie.pi-97214921.cfd
-0.0.0.0 allegrolokalnie.pi-oferta2378967856.sbs
 0.0.0.0 allegrolokalnie.pi-oferta8704329826.sbs
 0.0.0.0 allegrolokalnie.pi-off8585152.lat
 0.0.0.0 allegrolokalnie.pi-udostepniona83745.lol
@@ -1653,11 +1669,10 @@
 0.0.0.0 allegrolokalnie.pl-123458.lol
 0.0.0.0 allegrolokalnie.pl-124387a76.sbs
 0.0.0.0 allegrolokalnie.pl-2138943.sbs
-0.0.0.0 allegrolokalnie.pl-2160154497.sbs
 0.0.0.0 allegrolokalnie.pl-2345897asd789.sbs
+0.0.0.0 allegrolokalnie.pl-237894623678567asdasfgh.sbs
 0.0.0.0 allegrolokalnie.pl-23847a7.sbs
 0.0.0.0 allegrolokalnie.pl-2478935.sbs
-0.0.0.0 allegrolokalnie.pl-376252l72652726262oferta927263438h662.sbs
 0.0.0.0 allegrolokalnie.pl-3942.lat
 0.0.0.0 allegrolokalnie.pl-412kk42.cfd
 0.0.0.0 allegrolokalnie.pl-4542376.sbs
@@ -1674,17 +1689,16 @@
 0.0.0.0 allegrolokalnie.pl-6435523432.shop
 0.0.0.0 allegrolokalnie.pl-643639l4.cfd
 0.0.0.0 allegrolokalnie.pl-80387.click
-0.0.0.0 allegrolokalnie.pl-866287719367819363517439.top
 0.0.0.0 allegrolokalnie.pl-8714122.cfd
 0.0.0.0 allegrolokalnie.pl-8752123.cfd
 0.0.0.0 allegrolokalnie.pl-89756111.sbs
 0.0.0.0 allegrolokalnie.pl-943293.sbs
 0.0.0.0 allegrolokalnie.pl-97312.top
 0.0.0.0 allegrolokalnie.pl-984523.sbs
-0.0.0.0 allegrolokalnie.pl-987837259638235.lol
 0.0.0.0 allegrolokalnie.pl-aibt8.sbs
 0.0.0.0 allegrolokalnie.pl-auctionhelpdigital795682.sbs
 0.0.0.0 allegrolokalnie.pl-buyingdealing7946823.sbs
+0.0.0.0 allegrolokalnie.pl-buyingsautth784683.sbs
 0.0.0.0 allegrolokalnie.pl-buysafeink99378262.sbs
 0.0.0.0 allegrolokalnie.pl-d-ogloszenie-id-542385.shop
 0.0.0.0 allegrolokalnie.pl-gvjc6.sbs
@@ -1706,11 +1720,9 @@
 0.0.0.0 allegrolokalnie.pl-oferta-zakupteraz56125.shop
 0.0.0.0 allegrolokalnie.pl-oferta05422.sbs
 0.0.0.0 allegrolokalnie.pl-oferta091783992073001.shop
-0.0.0.0 allegrolokalnie.pl-oferta170296.icu
 0.0.0.0 allegrolokalnie.pl-oferta194842.shop
 0.0.0.0 allegrolokalnie.pl-oferta1962365.cfd
 0.0.0.0 allegrolokalnie.pl-oferta217429.sbs
-0.0.0.0 allegrolokalnie.pl-oferta2691457.shop
 0.0.0.0 allegrolokalnie.pl-oferta43534.sbs
 0.0.0.0 allegrolokalnie.pl-oferta572838.sbs
 0.0.0.0 allegrolokalnie.pl-oferta573938.lol
@@ -1724,7 +1736,6 @@
 0.0.0.0 allegrolokalnie.pl-oferta7362897343.shop
 0.0.0.0 allegrolokalnie.pl-oferta746932876.cfd
 0.0.0.0 allegrolokalnie.pl-oferta748294820.shop
-0.0.0.0 allegrolokalnie.pl-oferta74858484.sbs
 0.0.0.0 allegrolokalnie.pl-oferta768457.lol
 0.0.0.0 allegrolokalnie.pl-oferta7685948.lol
 0.0.0.0 allegrolokalnie.pl-oferta78224.click
@@ -1733,15 +1744,17 @@
 0.0.0.0 allegrolokalnie.pl-oferta842165.cfd
 0.0.0.0 allegrolokalnie.pl-oferta847583.sbs
 0.0.0.0 allegrolokalnie.pl-oferta84df858hf4d.click
-0.0.0.0 allegrolokalnie.pl-oferta870478230.sbs
 0.0.0.0 allegrolokalnie.pl-oferta890432782.cfd
 0.0.0.0 allegrolokalnie.pl-oferta892190.sbs
 0.0.0.0 allegrolokalnie.pl-oferta90196601.icu
+0.0.0.0 allegrolokalnie.pl-oferta91063360.icu
 0.0.0.0 allegrolokalnie.pl-oferta918962.icu
 0.0.0.0 allegrolokalnie.pl-oferta961287365.cfd
 0.0.0.0 allegrolokalnie.pl-oferta9845654.shop
 0.0.0.0 allegrolokalnie.pl-ofertadk7160kdkj.cfd
 0.0.0.0 allegrolokalnie.pl-ofertah8715hasx332.cfd
+0.0.0.0 allegrolokalnie.pl-ogloszenie-pol-23469674496037485935693403847.cfd
+0.0.0.0 allegrolokalnie.pl-ogloszenie4289399127.cyou
 0.0.0.0 allegrolokalnie.pl-ogloszenie7326475176.shop
 0.0.0.0 allegrolokalnie.pl-ogloszenie769087529.sbs
 0.0.0.0 allegrolokalnie.pl-ogloszezenie0148127.shop
@@ -1772,12 +1785,13 @@
 0.0.0.0 allegrolokalnie.pl-zakupy9999812141.top
 0.0.0.0 allegrolokalnie.pl-zamow-id984127481.cfd
 0.0.0.0 allegrolokalnie.pl-zamowienie.shop
+0.0.0.0 allegrolokalnie.pl-zimowe-oferty-49814.sbs
 0.0.0.0 allegrolokalnie.pl0194.sbs
 0.0.0.0 allegrolokalnie.pl0612.shop
 0.0.0.0 allegrolokalnie.pl111226.shop
+0.0.0.0 allegrolokalnie.pl124872356asdagvh234.cfd
 0.0.0.0 allegrolokalnie.pl145.sbs
 0.0.0.0 allegrolokalnie.pl2059.sbs
-0.0.0.0 allegrolokalnie.pl22252.top
 0.0.0.0 allegrolokalnie.pl2vk6ntmq.icu
 0.0.0.0 allegrolokalnie.pl3342sdd.cyou
 0.0.0.0 allegrolokalnie.pl45of231123s.sbs
@@ -1816,7 +1830,6 @@
 0.0.0.0 allegrolokalnie.ps-transport603.top
 0.0.0.0 allegrolokalnie.psi912.sbs
 0.0.0.0 allegrolokalnie.psl49.sbs
-0.0.0.0 allegrolokalnie.pspsp.sbs
 0.0.0.0 allegrolokalnie.publishoffer.cfd
 0.0.0.0 allegrolokalnie.pwpspwssws.sbs
 0.0.0.0 allegrolokalnie.rezerwacja242798.click
@@ -1834,11 +1847,9 @@
 0.0.0.0 allegrolokalnie.silverstack.cfd
 0.0.0.0 allegrolokalnie.sklsklpss.top
 0.0.0.0 allegrolokalnie.sleekday19.cfd
-0.0.0.0 allegrolokalnie.smart-94682.cfd
 0.0.0.0 allegrolokalnie.smart-96382.cfd
 0.0.0.0 allegrolokalnie.smart-97482.cfd
 0.0.0.0 allegrolokalnie.smart-98432.cfd
-0.0.0.0 allegrolokalnie.spnspmspn.top
 0.0.0.0 allegrolokalnie.spsassss.top
 0.0.0.0 allegrolokalnie.spspsps.shop
 0.0.0.0 allegrolokalnie.swbssd.skin
@@ -1853,6 +1864,7 @@
 0.0.0.0 allegrolokalnie.transakcja9191.sbs
 0.0.0.0 allegrolokalnie.transakcja9481821492231412.sbs
 0.0.0.0 allegrolokalnie.true-56.cfd
+0.0.0.0 allegrolokalnie.uawdd.sbs
 0.0.0.0 allegrolokalnie.un3.sbs
 0.0.0.0 allegrolokalnie.uswis.sbs
 0.0.0.0 allegrolokalnie.uwsuw.sbs
@@ -1864,7 +1876,6 @@
 0.0.0.0 allegrolokalnie.x9-v0a-3111.lat
 0.0.0.0 allegrolokalnie.xcab.sbs
 0.0.0.0 allegrolokalnie.xve38js8s03k.surf
-0.0.0.0 allegrolokalnie.ywsyws.cfd
 0.0.0.0 allegrolokalnie.z273oferta374zu378.click
 0.0.0.0 allegrolokalnie.zakupy-ioo24hc.top
 0.0.0.0 allegrolokalnie.zima-6830434-2026.sbs
@@ -1886,6 +1897,7 @@
 0.0.0.0 almoldservicefr.web.app
 0.0.0.0 alo792153fa77793f157de6ce7c33.pages.dev
 0.0.0.0 alpiano.ro
+0.0.0.0 alpition.sbs
 0.0.0.0 alrawafedit.com
 0.0.0.0 altawon-water-leakage-discovery.com
 0.0.0.0 altecmetalltechnik-energiasolar.blogspot.com
@@ -1906,6 +1918,7 @@
 0.0.0.0 amazingly-cuddly-eagle.edgecompute.app
 0.0.0.0 amazingtileworks.com
 0.0.0.0 amazon-s3-file-uploads.webflow.io
+0.0.0.0 amazon.162574-ledger.com
 0.0.0.0 amazon.signin-myspace.com
 0.0.0.0 amazonwebservices.security-unauthorised-request.com
 0.0.0.0 ambernamesweb.com
@@ -2053,7 +2066,6 @@
 0.0.0.0 app.chatclientepresente.info
 0.0.0.0 app.chatpresente.click
 0.0.0.0 app.chatpresente.pro
-0.0.0.0 app.chatpresente.site
 0.0.0.0 app.chatpresentedigital.pro
 0.0.0.0 app.chatpresentes.digital
 0.0.0.0 app.chatpresentes.life
@@ -2206,6 +2218,7 @@
 0.0.0.0 artisteer.com
 0.0.0.0 artp-7dae4.firebaseapp.com
 0.0.0.0 artp-7dae4.web.app
+0.0.0.0 aruba-12f5498.ingress-erytho.ewp.live
 0.0.0.0 aruba-hosting.8d-securiscore.com
 0.0.0.0 aruba-secure.connessione-sicura.online
 0.0.0.0 arubaspidspa.buzz
@@ -2229,7 +2242,6 @@
 0.0.0.0 asignaciondeproductosyservicios.lovable.app
 0.0.0.0 asisa.com.co
 0.0.0.0 asist.start.page
-0.0.0.0 asistencia-sura.duckdns.org
 0.0.0.0 asistenciabancaria.click
 0.0.0.0 asistenciabncr-cr.com
 0.0.0.0 ask-leggerlogin-usa.weebly.com
@@ -2268,8 +2280,10 @@
 0.0.0.0 atendimentocpf.st
 0.0.0.0 atendimentodechat.online
 0.0.0.0 atendimentoempresarial.lat
+0.0.0.0 atendimentopj-netempresas.online
 0.0.0.0 atendimentopj.cfd
 0.0.0.0 atendimentopj.vercel.app
+0.0.0.0 atendimentopjnet.online
 0.0.0.0 atendimentopjnetempresas.site
 0.0.0.0 atentiononlyne.thsite.top
 0.0.0.0 athlet.ge
@@ -2340,6 +2354,7 @@
 0.0.0.0 attic-eban.web.app
 0.0.0.0 attinc7362829.pory.app
 0.0.0.0 attjvdfjvdfvjsdfs.boxmode.io
+0.0.0.0 attloginsnfo.weebly.com
 0.0.0.0 attmaildjjfkf.w3spaces.com
 0.0.0.0 attmailerl2344.onepage.me
 0.0.0.0 attmailservice.w3spaces.com
@@ -2376,6 +2391,8 @@
 0.0.0.0 atualizarclientepj.digital
 0.0.0.0 atualizartarifas.online
 0.0.0.0 atualizebradescopj.net
+0.0.0.0 atualizepj.app
+0.0.0.0 atualizesuaempresacaixa.com
 0.0.0.0 atuokwxfm.firebaseapp.com
 0.0.0.0 atuokwxfm.web.app
 0.0.0.0 atvcn987xds.ruizyasociados.com.co
@@ -2458,7 +2475,6 @@
 0.0.0.0 avatar-miasma.com
 0.0.0.0 avciemlak.net
 0.0.0.0 avedb.com
-0.0.0.0 aviatrorsgame.com
 0.0.0.0 avocent.netlify.app
 0.0.0.0 avsasan.com
 0.0.0.0 away.vk.com
@@ -2485,6 +2501,7 @@
 0.0.0.0 azeioaz.blogspot.com
 0.0.0.0 azenhas.com
 0.0.0.0 azevilianmys.firebaseapp.com
+0.0.0.0 azizia.site
 0.0.0.0 azrsyd1092653.start.page
 0.0.0.0 azuki-110716005.vercel.app
 0.0.0.0 azulform-sc7j399b.manus.space
@@ -2672,6 +2689,7 @@
 0.0.0.0 beact.net
 0.0.0.0 bearmobiles.com
 0.0.0.0 beastiemania.com
+0.0.0.0 beautiful-operators-961476.framer.app
 0.0.0.0 beautytoimpress.com
 0.0.0.0 becon-21768.firebaseapp.com
 0.0.0.0 becon-21768.web.app
@@ -2790,7 +2808,6 @@
 0.0.0.0 bigpond.durablesites.com
 0.0.0.0 bik1nc.webwave.dev
 0.0.0.0 bilightonline.com
-0.0.0.0 billing-status-check.firebaseapp.com
 0.0.0.0 billing-status-check.web.app
 0.0.0.0 bills-doc-nv02726.netlify.app
 0.0.0.0 billtobox-b4acc.firebaseapp.com
@@ -2846,6 +2863,7 @@
 0.0.0.0 bluckffillogii.godaddysites.com
 0.0.0.0 bluckfillogin.gitbook.io
 0.0.0.0 bluebadge-status-update.vercel.app
+0.0.0.0 blueeyegroup.com
 0.0.0.0 bluegatecapitalfr.firebaseapp.com
 0.0.0.0 bluegatecapitalfr.web.app
 0.0.0.0 blusolicitudece.z20.web.core.windows.net
@@ -2874,6 +2892,7 @@
 0.0.0.0 bncrdigital-vr.bolt.host
 0.0.0.0 bncrdigitalconsulta.syscrv2.com
 0.0.0.0 bncrin.cc
+0.0.0.0 bncrmonitoreo-fi.bolt.host
 0.0.0.0 bnctetlin.thsite.top
 0.0.0.0 bnditonabs.firebaseapp.com
 0.0.0.0 bnditonabs.web.app
@@ -2993,6 +3012,7 @@
 0.0.0.0 bradatualizaopj.com
 0.0.0.0 bradenstoke.com
 0.0.0.0 bradesco-app-redesign.vercel.app
+0.0.0.0 bradesco-veloe.com
 0.0.0.0 bradesco.acessonetempresas.click
 0.0.0.0 bradesco.acessoportalnetpj.info
 0.0.0.0 bradesco.appempresarial.com
@@ -3036,7 +3056,6 @@
 0.0.0.0 bradesco.facilidadescliente.info
 0.0.0.0 bradesco.facilidadescliente.pro
 0.0.0.0 bradesco.gerenciadornetempresa.click
-0.0.0.0 bradesco.gerenciadorpj.digital
 0.0.0.0 bradesco.gerencianetsuporte.com
 0.0.0.0 bradesco.gerenciarsuportenet.com
 0.0.0.0 bradesco.habilitachat.click
@@ -3089,7 +3108,6 @@
 0.0.0.0 bradesco.validandoapp.digital
 0.0.0.0 bradesco.verificacaonetpj.click
 0.0.0.0 bradescobia.acesso-seguro.app
-0.0.0.0 bradescoexpresso.disponiveljuridico.chat
 0.0.0.0 bradesconetempresaspj.online
 0.0.0.0 bradescopjcontato.com
 0.0.0.0 bradescoportalempresas.app
@@ -3176,7 +3194,6 @@
 0.0.0.0 brt-asn.eu.cc
 0.0.0.0 brt-asv.eu.cc
 0.0.0.0 brt-asx.eu.cc
-0.0.0.0 brt-ave.eu.cc
 0.0.0.0 brt-avi.eu.cc
 0.0.0.0 brt-avs.eu.cc
 0.0.0.0 brt-avz.eu.cc
@@ -3225,14 +3242,11 @@
 0.0.0.0 brt-ecs.eu.cc
 0.0.0.0 brt-ect.eu.cc
 0.0.0.0 brt-ecu.eu.cc
-0.0.0.0 brt-ecz.eu.cc
 0.0.0.0 brt-eio.eu.cc
-0.0.0.0 brt-eir.eu.cc
 0.0.0.0 brt-eit.eu.cc
 0.0.0.0 brt-eiu.eu.cc
 0.0.0.0 brt-eiv.eu.cc
 0.0.0.0 brt-eix.eu.cc
-0.0.0.0 brt-eo.eu.cc
 0.0.0.0 brt-ep.eu.cc
 0.0.0.0 brt-esa.eu.cc
 0.0.0.0 brt-esc.eu.cc
@@ -3240,7 +3254,6 @@
 0.0.0.0 brt-esr.eu.cc
 0.0.0.0 brt-est.eu.cc
 0.0.0.0 brt-esu.eu.cc
-0.0.0.0 brt-esz.eu.cc
 0.0.0.0 brt-eta.eu.cc
 0.0.0.0 brt-etc.eu.cc
 0.0.0.0 brt-eti.eu.cc
@@ -3252,7 +3265,6 @@
 0.0.0.0 brt-etu.eu.cc
 0.0.0.0 brt-etv.eu.cc
 0.0.0.0 brt-etz.eu.cc
-0.0.0.0 brt-eve.eu.cc
 0.0.0.0 brt-evi.eu.cc
 0.0.0.0 brt-evm.eu.cc
 0.0.0.0 brt-evn.eu.cc
@@ -3273,12 +3285,10 @@
 0.0.0.0 brt-gk.eu.cc
 0.0.0.0 brt-gs.eu.cc
 0.0.0.0 brt-gv.eu.cc
-0.0.0.0 brt-gx.eu.cc
 0.0.0.0 brt-gz.eu.cc
 0.0.0.0 brt-ha.eu.cc
 0.0.0.0 brt-hi.eu.cc
 0.0.0.0 brt-hm.eu.cc
-0.0.0.0 brt-hs.eu.cc
 0.0.0.0 brt-ht.eu.cc
 0.0.0.0 brt-hv.eu.cc
 0.0.0.0 brt-hw.eu.cc
@@ -3289,7 +3299,6 @@
 0.0.0.0 brt-ix.eu.cc
 0.0.0.0 brt-km.eu.cc
 0.0.0.0 brt-lo.cc
-0.0.0.0 brt-lz.eu.cc
 0.0.0.0 brt-mc.eu.cc
 0.0.0.0 brt-mu.eu.cc
 0.0.0.0 brt-nac.eu.cc
@@ -3344,7 +3353,6 @@
 0.0.0.0 brt-pz.eu.cc
 0.0.0.0 brt-ra.eu.cc
 0.0.0.0 brt-rca.eu.cc
-0.0.0.0 brt-rce.eu.cc
 0.0.0.0 brt-rcn.eu.cc
 0.0.0.0 brt-rcr.eu.cc
 0.0.0.0 brt-rcs.eu.cc
@@ -3352,8 +3360,18 @@
 0.0.0.0 brt-rcv.eu.cc
 0.0.0.0 brt-rcx.eu.cc
 0.0.0.0 brt-rcz.eu.cc
+0.0.0.0 brt-rua.eu.cc
+0.0.0.0 brt-ruc.eu.cc
+0.0.0.0 brt-rue.eu.cc
+0.0.0.0 brt-rui.eu.cc
+0.0.0.0 brt-rum.eu.cc
+0.0.0.0 brt-rur.eu.cc
+0.0.0.0 brt-rus.eu.cc
+0.0.0.0 brt-rut.eu.cc
+0.0.0.0 brt-ruv.eu.cc
+0.0.0.0 brt-rux.eu.cc
+0.0.0.0 brt-ruz.eu.cc
 0.0.0.0 brt-rva.eu.cc
-0.0.0.0 brt-rve.eu.cc
 0.0.0.0 brt-rvi.eu.cc
 0.0.0.0 brt-rvm.eu.cc
 0.0.0.0 brt-rvn.eu.cc
@@ -3368,17 +3386,14 @@
 0.0.0.0 brt-san.eu.cc
 0.0.0.0 brt-sar.eu.cc
 0.0.0.0 brt-sas.eu.cc
-0.0.0.0 brt-sat.eu.cc
 0.0.0.0 brt-sav.eu.cc
 0.0.0.0 brt-saw.eu.cc
 0.0.0.0 brt-saz.eu.cc
 0.0.0.0 brt-sei.eu.cc
 0.0.0.0 brt-sen.eu.cc
-0.0.0.0 brt-seu.eu.cc
 0.0.0.0 brt-sev.eu.cc
 0.0.0.0 brt-sex.eu.cc
 0.0.0.0 brt-sis.eu.cc
-0.0.0.0 brt-six.eu.cc
 0.0.0.0 brt-src.eu.cc
 0.0.0.0 brt-sri.eu.cc
 0.0.0.0 brt-sru.eu.cc
@@ -3386,7 +3401,6 @@
 0.0.0.0 brt-sxc.eu.cc
 0.0.0.0 brt-sxe.eu.cc
 0.0.0.0 brt-sxr.eu.cc
-0.0.0.0 brt-sxs.eu.cc
 0.0.0.0 brt-sxt.eu.cc
 0.0.0.0 brt-sxz.eu.cc
 0.0.0.0 brt-szs.eu.cc
@@ -3394,7 +3408,6 @@
 0.0.0.0 brt-ua.eu.cc
 0.0.0.0 brt-uc.eu.cc
 0.0.0.0 brt-ut.eu.cc
-0.0.0.0 brt-vc.eu.cc
 0.0.0.0 brt-wi.eu.cc
 0.0.0.0 brt-ws.eu.cc
 0.0.0.0 brt-wv.eu.cc
@@ -3403,7 +3416,6 @@
 0.0.0.0 brt-xic.eu.cc
 0.0.0.0 brt-xie.eu.cc
 0.0.0.0 brt-xin.eu.cc
-0.0.0.0 brt-xis.eu.cc
 0.0.0.0 brt-xiv.eu.cc
 0.0.0.0 brt-xiw.eu.cc
 0.0.0.0 brt-yt.eu.cc
@@ -3651,7 +3663,6 @@
 0.0.0.0 calmnest-ba4.mvt.so
 0.0.0.0 cam.letslink.org
 0.0.0.0 cam4.com
-0.0.0.0 cambeywest.com
 0.0.0.0 cambridgefolk.org.uk
 0.0.0.0 camonc.cfd
 0.0.0.0 campsite.bio
@@ -3975,6 +3986,7 @@
 0.0.0.0 chaseverifieragent.firebaseapp.com
 0.0.0.0 chaseverifieragent.web.app
 0.0.0.0 chat.z.ai
+0.0.0.0 chatacordoacesso.vercel.app
 0.0.0.0 chatbot.page
 0.0.0.0 chatdigitalapp.com
 0.0.0.0 chatgerente.click
@@ -4122,10 +4134,10 @@
 0.0.0.0 click.swiftpage.marketing
 0.0.0.0 clickbank-pro.firebaseapp.com
 0.0.0.0 clickbank-pro.web.app
+0.0.0.0 clientdkb.site
 0.0.0.0 clientepjnetempresa.digital
 0.0.0.0 clientes-banamex.webcindario.com
 0.0.0.0 clientesbnc.onrender.com
-0.0.0.0 clientespactual.com
 0.0.0.0 clients-cdiscount.espaces-client.com
 0.0.0.0 clients.devtux.com
 0.0.0.0 clientwigthamanwebsitepages.weebly.com
@@ -4157,7 +4169,6 @@
 0.0.0.0 cloudy-absolute-236990.framer.app
 0.0.0.0 clovegallery.live
 0.0.0.0 clozer.io
-0.0.0.0 clslpp.pagatafactturahostlmattwjpspajytrtj.club
 0.0.0.0 clt1710760.bmeurl.co
 0.0.0.0 clubeamigosdopedrosegundo.com.br
 0.0.0.0 cm280896.tw1.ru
@@ -4208,6 +4219,7 @@
 0.0.0.0 coinbase-referral-code.vercel.app
 0.0.0.0 coinbase-rewards.weebly.com
 0.0.0.0 coinbasechat.vercel.app
+0.0.0.0 coinedsquareloganm.gitbook.io
 0.0.0.0 coinsfifa18.weebly.com
 0.0.0.0 coinstarbizz.gitbook.io
 0.0.0.0 cold-sun-20d0.siceerruhrltakt3622.workers.dev
@@ -4274,7 +4286,6 @@
 0.0.0.0 conectarcliente.digital
 0.0.0.0 conemaxil.firebaseapp.com
 0.0.0.0 conemaxil.web.app
-0.0.0.0 conexao-arc-distribuicaogeral.netlify.app
 0.0.0.0 conexion-digital-2026-web.thsite.top
 0.0.0.0 confidentialdirectfr.firebaseapp.com
 0.0.0.0 confidentialdirectfr.web.app
@@ -4314,8 +4325,6 @@
 0.0.0.0 connect-captcha.pages.dev
 0.0.0.0 connect-helpen.framer.media
 0.0.0.0 connect-lejdgercom--ask.framer.media
-0.0.0.0 connect-pages-centrient.pages.dev
-0.0.0.0 connect-xfnityaccountsummary.help
 0.0.0.0 connect3rivers-fcu.firebaseapp.com
 0.0.0.0 connect3rivers-fcu.web.app
 0.0.0.0 connectchase23.firebaseapp.com
@@ -4354,15 +4363,14 @@
 0.0.0.0 consultaloaquinb.site
 0.0.0.0 consultaparaempresas.com.br
 0.0.0.0 consultas.viabcpweb.com
+0.0.0.0 consultasvip.vercel.app
 0.0.0.0 consultazionedigitale1pec.tempurl.host
 0.0.0.0 consultoronline-credto.hstn.me
 0.0.0.0 conta-pj.app
 0.0.0.0 conta.cc
 0.0.0.0 contaazulcortex.empauta.com
-0.0.0.0 contact-myapp.com
 0.0.0.0 contactiibk2026pe.one
 0.0.0.0 containersforsale.com.pk
-0.0.0.0 contatosuportenetempresas.com
 0.0.0.0 contenewsts.start.page
 0.0.0.0 contigoasistenteenline.online
 0.0.0.0 continousa.firebaseapp.com
@@ -4600,6 +4608,7 @@
 0.0.0.0 cwbwka.web.app
 0.0.0.0 cwlmkkbiw.firebaseapp.com
 0.0.0.0 cwlmkkbiw.web.app
+0.0.0.0 cx-acesso.lat
 0.0.0.0 cx61897.tw1.ru
 0.0.0.0 cxautocontrolefinanbr.blogspot.com
 0.0.0.0 cxempresas.site
@@ -4752,7 +4761,6 @@
 0.0.0.0 de9138023.firebaseapp.com
 0.0.0.0 de9138023.web.app
 0.0.0.0 dealmakerexchange.com
-0.0.0.0 dealssde.storage.googleapis.com
 0.0.0.0 debak.ciamlogin.com
 0.0.0.0 debbyspuredutch5.wixsite.com
 0.0.0.0 deboutgang.firebaseapp.com
@@ -4844,6 +4852,7 @@
 0.0.0.0 desktop-clienthelp.wixstudio.com
 0.0.0.0 desktp-livelegg.wixstudio.com
 0.0.0.0 desmondcooper6.wixsite.com
+0.0.0.0 desptitod.com
 0.0.0.0 detan2go.firebaseapp.com
 0.0.0.0 detan2go.web.app
 0.0.0.0 detectioncenter-case100051351.firebaseapp.com
@@ -4862,6 +4871,7 @@
 0.0.0.0 detinol.web.app
 0.0.0.0 deutschekredit10.sviluppo.host
 0.0.0.0 deutschekreditbank05.sviluppo.host
+0.0.0.0 deutschland-2026.com
 0.0.0.0 deutschnews24.click
 0.0.0.0 deutsh-us68448654gb-logistics.firebaseapp.com
 0.0.0.0 deutsh-us68448654gb-logistics.web.app
@@ -5014,6 +5024,7 @@
 0.0.0.0 docportailwe.weebly.com
 0.0.0.0 docs-center.github.io
 0.0.0.0 docs-exou--ds.teachable.com
+0.0.0.0 docs-ledgrr-eng.square.site
 0.0.0.0 docs.google.com
 0.0.0.0 docs.gravatar.com
 0.0.0.0 docs.revv.so
@@ -5023,6 +5034,7 @@
 0.0.0.0 doctmoude.firebaseapp.com
 0.0.0.0 doctmoude.web.app
 0.0.0.0 doctolib-care.bolt.host
+0.0.0.0 doctolib-consultation.bolt.host
 0.0.0.0 document-download-902123.firebaseapp.com
 0.0.0.0 document-download-902123.web.app
 0.0.0.0 document-filereview.myportfolio.com
@@ -5072,7 +5084,6 @@
 0.0.0.0 domappcheckomeg28.web.app
 0.0.0.0 domappcheckomeg31.web.app
 0.0.0.0 domappcheckomeg34.web.app
-0.0.0.0 domappcheckomeg4.web.app
 0.0.0.0 domappcheckomeg7.firebaseapp.com
 0.0.0.0 domarina-s-school3.teachable.com
 0.0.0.0 dombaqirokbouegsdyehcjhpvupieiyalabcd.blogspot.com
@@ -5475,6 +5486,7 @@
 0.0.0.0 en-cryto-com.wixstudio.com
 0.0.0.0 en-suite-pages.wixstudio.com
 0.0.0.0 en-uphlod-auths.wixstudio.com
+0.0.0.0 en.muslmh.com
 0.0.0.0 en.schlosshotel-zdikov.de
 0.0.0.0 enacip.edu.pe
 0.0.0.0 enattentedeconnexiondeserveur.mydurable.com
@@ -5561,7 +5573,6 @@
 0.0.0.0 ersenwe-43257.web.app
 0.0.0.0 ersfilter-my.sharepoint.com
 0.0.0.0 ershoujian.com
-0.0.0.0 ertygt.r2r3fe.pics
 0.0.0.0 es-netflix-dashboard.com
 0.0.0.0 es-seguridad.webflow.io
 0.0.0.0 es.uevangelica.edu.ar
@@ -5580,7 +5591,6 @@
 0.0.0.0 espace-fr03.com
 0.0.0.0 espace-fr05.com
 0.0.0.0 espace-fr06.com
-0.0.0.0 espace-remboursement-sante.com
 0.0.0.0 espace-renouvellement-cle-acces.bolt.host
 0.0.0.0 espacegestion01.com
 0.0.0.0 espacegestion03.com
@@ -5641,6 +5651,7 @@
 0.0.0.0 euuomdrtk.firebaseapp.com
 0.0.0.0 euuomdrtk.web.app
 0.0.0.0 evaluacionvehicularjuntosvamospormas.online
+0.0.0.0 evaluatesitehc.site
 0.0.0.0 evalucionvehicular-solicitudes.click
 0.0.0.0 evenementlesinfos.firebaseapp.com
 0.0.0.0 evenementlesinfos.web.app
@@ -5718,7 +5729,6 @@
 0.0.0.0 exteriorenlinea.z9.web.core.windows.net
 0.0.0.0 extern.portal.paymentrails.com
 0.0.0.0 extmsions-rubby.wixstudio.com
-0.0.0.0 extn-attomyc-eng.wixstudio.com
 0.0.0.0 exudos-eng.wixstudio.com
 0.0.0.0 exurhwsjte3ukq47zuts4rorwxvcgosk6nx5slzx5wchrcj4hpdq.arweave.net
 0.0.0.0 exvlhbjik.firebaseapp.com
@@ -5733,6 +5743,7 @@
 0.0.0.0 f003.backblazeb2.com
 0.0.0.0 f005.backblazeb2.com
 0.0.0.0 f08cfgds.r.us-east-1.awstrack.me
+0.0.0.0 f113c2ef747243501dab7448f56b8daa.ap-northeast-1.resend-links.com
 0.0.0.0 f1q5m9x.pics
 0.0.0.0 f2ee2cda.yinfa99.net
 0.0.0.0 f3c670e0.guangtui.net
@@ -5838,7 +5849,6 @@
 0.0.0.0 fbusinessfix.web.app
 0.0.0.0 fc0nlinebank.weebly.com
 0.0.0.0 fc2617cf.4346164a315335d9f00d2c36.workers.dev
-0.0.0.0 fclyzyc.com
 0.0.0.0 fcn8kqhq.r.eu-north-1.awstrack.me
 0.0.0.0 fcrplsexww.firebaseapp.com
 0.0.0.0 fcrplsexww.web.app
@@ -5847,7 +5857,6 @@
 0.0.0.0 fdvfdbfgddfvf.weebly.com
 0.0.0.0 fegip63748.wixsite.com
 0.0.0.0 felfecirdom.co
-0.0.0.0 felixdelgado220618.wixsite.com
 0.0.0.0 fenixgeneral.systeme.io
 0.0.0.0 fenohebnpapp.firebaseapp.com
 0.0.0.0 fenohebnpapp.web.app
@@ -6024,7 +6033,6 @@
 0.0.0.0 forceful-forms-528662.framer.app
 0.0.0.0 forecobatservicefr.firebaseapp.com
 0.0.0.0 forecobatservicefr.web.app
-0.0.0.0 form-ap1-565807.public.500apps.org
 0.0.0.0 form-builder-en.pifyapp.com
 0.0.0.0 form-filing.com
 0.0.0.0 form.123formbuilder.com
@@ -6053,7 +6061,6 @@
 0.0.0.0 formtools.com
 0.0.0.0 formulario-cita-digital-agrf-2026.cr-web.workers.dev
 0.0.0.0 formulario-cita-digital-atrga-2026.cr-web.workers.dev
-0.0.0.0 formulario-cita-digital-kjrn-2026.cr-web.workers.dev
 0.0.0.0 formulario-digital-abfm-2026.cr-web.workers.dev
 0.0.0.0 formulario-digital-aokm-2026.cr-web.workers.dev
 0.0.0.0 formulario-tenda-casadio.vercel.app
@@ -6334,6 +6341,7 @@
 0.0.0.0 gehrgrh4egrj.square.site
 0.0.0.0 gem.godaddy.com
 0.0.0.0 gemeoscontabilidade.com
+0.0.0.0 gemiminngolig.gitbook.io
 0.0.0.0 gemimni-logen.gitbook.io
 0.0.0.0 gemincxologin.gitbook.io
 0.0.0.0 gemini-alarmes.com
@@ -6408,6 +6416,7 @@
 0.0.0.0 ghjkl-17a52.web.app
 0.0.0.0 ghuhfgdhfgkdhfg4345234.start.page
 0.0.0.0 ghytyk7ugyh6ygy6yg.weebly.com
+0.0.0.0 gi1240.craftum.io
 0.0.0.0 gi739f.webwave.dev
 0.0.0.0 gicarealestate.com
 0.0.0.0 gicinmxxaoling.godaddysites.com
@@ -6444,6 +6453,7 @@
 0.0.0.0 globalrepresentaciones.com
 0.0.0.0 glowing-square-620488.framer.app
 0.0.0.0 glowixfundrail.shop
+0.0.0.0 gls-group.cusnt.icu
 0.0.0.0 gls-groupptp.cyou
 0.0.0.0 glucopril.storage.googleapis.com
 0.0.0.0 glvnkdz.cfd
@@ -6536,7 +6546,6 @@
 0.0.0.0 gospolum.firebaseapp.com
 0.0.0.0 gospolum.web.app
 0.0.0.0 gossamerduchesse.xyz
-0.0.0.0 gotodaddymarketplace.weebly.com
 0.0.0.0 gotosgen.firebaseapp.com
 0.0.0.0 gotosgen.web.app
 0.0.0.0 gourin.dire5783562.pro
@@ -6544,7 +6553,6 @@
 0.0.0.0 gouv.media
 0.0.0.0 gov-gr-auth.firebaseapp.com
 0.0.0.0 gov-gr-auth.web.app
-0.0.0.0 gov-lkt.cc
 0.0.0.0 gov-mcm.help
 0.0.0.0 gov-mxv.help
 0.0.0.0 gov-nfqy.help
@@ -6856,6 +6864,7 @@
 0.0.0.0 hnbc-act.zya.me
 0.0.0.0 hngvercldoc.vercel.app
 0.0.0.0 hnrnbz.com
+0.0.0.0 hochpotenzielle-aktien.com
 0.0.0.0 hoehn594.github.io
 0.0.0.0 hojing.southwestmensclinic.com
 0.0.0.0 holdenpeter01.wixstudio.com
@@ -6872,7 +6881,6 @@
 0.0.0.0 home-direta-pt.com
 0.0.0.0 home-ledgare-apps.wixstudio.com
 0.0.0.0 home-pljsns.weebly.com
-0.0.0.0 homepage-ldgercdn.wixstudio.com
 0.0.0.0 homestarts-ledgrcdn.wixstudio.com
 0.0.0.0 honestanne300.myportfolio.com
 0.0.0.0 hongbozq.com
@@ -6930,8 +6938,6 @@
 0.0.0.0 hu-6x2l-netbank-granitbank.szolgaltatasok-elektronikus.com
 0.0.0.0 hu-8f5j-netbank-granitbank.szolgaltatasok-elektronikus.com
 0.0.0.0 hu-9q3k-netbank-granitbank.szolgaltatasok-elektronikus.com
-0.0.0.0 hu-9w1w-netbank-granitbank.szolgaltatasok-elektronikus.com
-0.0.0.0 huadong-cofco.com
 0.0.0.0 huahinall.com
 0.0.0.0 huanti.xo.je
 0.0.0.0 hub-leddger-live.framer.website
@@ -6958,7 +6964,6 @@
 0.0.0.0 hvcu-sec.firebaseapp.com
 0.0.0.0 hvcu-sec.web.app
 0.0.0.0 hvcu.web.app
-0.0.0.0 hvhvhvhvgdt1458uyftdt.cfolks.pl
 0.0.0.0 hvz4gc04moft8p-pages-dev.translate.goog
 0.0.0.0 hw7393.craftum.io
 0.0.0.0 hwbgtnqegfp.firebaseapp.com
@@ -7064,7 +7069,6 @@
 0.0.0.0 ifmeandmailme.blogspot.com
 0.0.0.0 ifood.monkey.exchange
 0.0.0.0 iforward.eu
-0.0.0.0 ifps62-458rn4tdu-arcadawebapps2.vercel.app
 0.0.0.0 ifswgtofuxi.firebaseapp.com
 0.0.0.0 ifswgtofuxi.web.app
 0.0.0.0 ifub74.webwave.dev
@@ -7220,6 +7224,7 @@
 0.0.0.0 inpost.web-portal.sbs
 0.0.0.0 inrestripost.start.page
 0.0.0.0 inria2.weebly.com
+0.0.0.0 insider-clone-two.vercel.app
 0.0.0.0 insigniaeventimefr.firebaseapp.com
 0.0.0.0 instablogs.github.io
 0.0.0.0 instagram-reset-password.vercel.app
@@ -7319,7 +7324,6 @@
 0.0.0.0 irediff-update.weebly.com
 0.0.0.0 ireflou32.firebaseapp.com
 0.0.0.0 ireflou32.web.app
-0.0.0.0 iridiumsolarium.live
 0.0.0.0 irit.rastamojim.ru
 0.0.0.0 irs-gov.com
 0.0.0.0 irs-tracking.mfs.gg
@@ -7362,6 +7366,7 @@
 0.0.0.0 itau-snowy.vercel.app
 0.0.0.0 itau.com.py
 0.0.0.0 itau.granometrics.io
+0.0.0.0 itauuruguay.netlify.app
 0.0.0.0 itdkbgit8.firebaseapp.com
 0.0.0.0 itdkbgit8.web.app
 0.0.0.0 itdskbz3.firebaseapp.com
@@ -7381,9 +7386,9 @@
 0.0.0.0 iuvskjhrpkmhl.firebaseapp.com
 0.0.0.0 iuvskjhrpkmhl.web.app
 0.0.0.0 iuxj5.app.link
+0.0.0.0 ivarendoxis.sbs
 0.0.0.0 ivfqydsqr.web.app
 0.0.0.0 ivs.c34.mytemp.website
-0.0.0.0 iw5cty.top
 0.0.0.0 iw8qfv.top
 0.0.0.0 iydheybdse.w3spaces.com
 0.0.0.0 iyfdtusryxcuviuklfyidtu-dtusrzydtkuyufdytsukdyj.teemill.com
@@ -7487,7 +7492,6 @@
 0.0.0.0 jklhj-3f968.web.app
 0.0.0.0 jlbr68e7.pages.dev
 0.0.0.0 jmklllmol.weebly.com
-0.0.0.0 jn3cdjkapruvabqpfrvjslecoh.john-miller1only.workers.dev
 0.0.0.0 jndsbuik2linkthn-2184y129471.start.page
 0.0.0.0 jnhuggvjhbn.plutio.com
 0.0.0.0 jnintllc.com
@@ -7603,6 +7607,7 @@
 0.0.0.0 kathrinknoepfle.de
 0.0.0.0 katzr.net
 0.0.0.0 kaywa.me
+0.0.0.0 kazanc-firsati.sbs
 0.0.0.0 kbrofilmsservicefr.firebaseapp.com
 0.0.0.0 kbrofilmsservicefr.web.app
 0.0.0.0 kcercv05o9um1sww.pages.dev
@@ -7611,6 +7616,7 @@
 0.0.0.0 kckjzjnrkb.web.app
 0.0.0.0 kcmgbaja15.firebaseapp.com
 0.0.0.0 kcmgbaja15.web.app
+0.0.0.0 kcucoin-login.gitbook.io
 0.0.0.0 kdcmarketing.wixstudio.com
 0.0.0.0 kdkdesign.biz
 0.0.0.0 kdostjva.e-kei.pl
@@ -7655,7 +7661,6 @@
 0.0.0.0 kilkanrisina100288124.firebaseapp.com
 0.0.0.0 kilkanrisina100288124.web.app
 0.0.0.0 kincena.com
-0.0.0.0 kindbea48.activehosted.com
 0.0.0.0 kindlymail-3bb52.firebaseapp.com
 0.0.0.0 kindlymail-3bb52.web.app
 0.0.0.0 kinoglaz.fr
@@ -7687,7 +7692,6 @@
 0.0.0.0 klelnanzeigen-deutch.bellaslechon.com
 0.0.0.0 klelnanzeigen-deutch.cytx1118.com
 0.0.0.0 klelnanzeigen-deutch.eingang-status.info
-0.0.0.0 klelnanzeigen-deutch.gain399.live
 0.0.0.0 klelnanzeigen-deutch.huntsvillepowerwashing.com
 0.0.0.0 klelnanzeigen-deutch.lyqiheng.com
 0.0.0.0 klelnanzeigen-deutch.service-de249264.info
@@ -7757,6 +7761,7 @@
 0.0.0.0 kuc0inlgin2.gitbook.io
 0.0.0.0 kuccoinl0giin.godaddysites.com
 0.0.0.0 kucixonlogen.gitbook.io
+0.0.0.0 kucnnlogxn.gitbook.io
 0.0.0.0 kucoidilogin.gitbook.io
 0.0.0.0 kucoine-learn-doce.typedream.app
 0.0.0.0 kucoinieylosginie.godaddysites.com
@@ -7769,8 +7774,10 @@
 0.0.0.0 kuconlegen.gitbook.io
 0.0.0.0 kuconlogen.gitbook.io
 0.0.0.0 kucoxen-login-1.gitbook.io
+0.0.0.0 kufcoin-help.gitbook.io
 0.0.0.0 kuicomlogxn.gitbook.io
 0.0.0.0 kuitrdfyjbnkzv.weebly.com
+0.0.0.0 kuiycoin-org.gitbook.io
 0.0.0.0 kujnbvrrywkeh.weebly.com
 0.0.0.0 kukinlogzn.gitbook.io
 0.0.0.0 kukooinlogio.gitbook.io
@@ -7905,6 +7912,7 @@
 0.0.0.0 leddgrlive.framer.media
 0.0.0.0 leder-live.framer.media
 0.0.0.0 ledfgrcst.gitbook.io
+0.0.0.0 ledger-live-desktop.square.site
 0.0.0.0 ledger-pwa-chi.vercel.app
 0.0.0.0 ledger-security-checker.com
 0.0.0.0 ledger-wallet.vercel.app
@@ -7912,7 +7920,6 @@
 0.0.0.0 ledgercomstaart.gitbook.io
 0.0.0.0 ledgeroriel.site
 0.0.0.0 ledgerrr.pages.dev
-0.0.0.0 ledgersttret.zapier.app
 0.0.0.0 ledgerwalletdeviceupdateweb3.com
 0.0.0.0 ledgerwellat.com
 0.0.0.0 ledgoernlivewallet.gitbook.io
@@ -7927,7 +7934,6 @@
 0.0.0.0 left-places-540753.framer.app
 0.0.0.0 legal-humana.com
 0.0.0.0 legal-service-agreem-r1z2.bolt.host
-0.0.0.0 legercomstartt.wixstudio.com
 0.0.0.0 legoohiring.vercel.app
 0.0.0.0 legrcmstart.wixstudio.com
 0.0.0.0 leia-santander.vercel.app
@@ -8075,6 +8081,7 @@
 0.0.0.0 lite.evernote.com
 0.0.0.0 litespeedtech.com
 0.0.0.0 lithosmal.com
+0.0.0.0 liugreliv-app-org.gitbook.io
 0.0.0.0 liv45795275.pro
 0.0.0.0 live-3rivers-fcu-101.firebaseapp.com
 0.0.0.0 live-3rivers-fcu-101.web.app
@@ -8164,6 +8171,7 @@
 0.0.0.0 loggiasdasdw9uu.start.page
 0.0.0.0 logical-stegosaurus-061760.framer.app
 0.0.0.0 logical-yak-243008.framer.app
+0.0.0.0 logicryptocom.webflow.io
 0.0.0.0 login-147b02bc-konsoleh-com.ordinationfestenburg.at
 0.0.0.0 login-147d02bf-konsoleh-com.ordinationfestenburg.at
 0.0.0.0 login-app-web.bubbleapps.io
@@ -8269,7 +8277,6 @@
 0.0.0.0 lrtoepo.web.app
 0.0.0.0 lsma.org.za
 0.0.0.0 ltaudesbloquear.info
-0.0.0.0 ltvgj.top
 0.0.0.0 lucaextensionlimited.co.uk
 0.0.0.0 lucel-patriance.org
 0.0.0.0 luciferundefinedira.blogspot.com
@@ -8518,6 +8525,8 @@
 0.0.0.0 maty-5860b.firebaseapp.com
 0.0.0.0 maty-5860b.web.app
 0.0.0.0 maurocamacho12.myportfolio.com
+0.0.0.0 maverif01.com
+0.0.0.0 maverif02.com
 0.0.0.0 maverif03.com
 0.0.0.0 maverif04.com
 0.0.0.0 maxchill1738.surveysparrow.com
@@ -8527,7 +8536,6 @@
 0.0.0.0 maxis-a.web.id
 0.0.0.0 maxis-ai.biz.id
 0.0.0.0 maxis-ai.my.id
-0.0.0.0 maxis-ai.one
 0.0.0.0 maxis-ai.shop
 0.0.0.0 maxis-al.biz.id
 0.0.0.0 maxis-al.shop
@@ -8549,7 +8557,6 @@
 0.0.0.0 maxis-hot.shop
 0.0.0.0 maxis-i.one
 0.0.0.0 maxis-id.my.id
-0.0.0.0 maxis-ki.biz.id
 0.0.0.0 maxis-li.my.id
 0.0.0.0 maxis-li.web.id
 0.0.0.0 maxis-ly.biz.id
@@ -8574,7 +8581,6 @@
 0.0.0.0 maxis-the.biz.id
 0.0.0.0 maxis-the.my.id
 0.0.0.0 maxis-the.shop
-0.0.0.0 maxis-ty.biz.id
 0.0.0.0 maxis-u.my.id
 0.0.0.0 maxis-u.shop
 0.0.0.0 maxis-u.web.id
@@ -8587,7 +8593,6 @@
 0.0.0.0 maxis-xs.shop
 0.0.0.0 maxis-xx.eu.cc
 0.0.0.0 maxis-xx.shop
-0.0.0.0 maxis-y.biz.id
 0.0.0.0 maxis-y.my.id
 0.0.0.0 maxis-y.web.id
 0.0.0.0 maxis-yes.biz.id
@@ -8615,13 +8620,11 @@
 0.0.0.0 mcdesigner.com.br
 0.0.0.0 mcdonalds-a39a2.firebaseapp.com
 0.0.0.0 mcdonalds-a39a2.web.app
-0.0.0.0 mcmlxiv.ch
 0.0.0.0 mcmserv.ro
 0.0.0.0 mcnedraca-cpsessere.weebly.com
 0.0.0.0 mcrane.jp
 0.0.0.0 mcwjomx.com
 0.0.0.0 mcxvxcczz.wixsite.com
-0.0.0.0 mdrelay-localiser.com
 0.0.0.0 mdskredik.firebaseapp.com
 0.0.0.0 mdskredik.web.app
 0.0.0.0 meartoklnbhgta.firebaseapp.com
@@ -8657,7 +8660,6 @@
 0.0.0.0 meetyoursoulmatenow.webflow.io
 0.0.0.0 mega-finans.weebly.com
 0.0.0.0 megalink.io
-0.0.0.0 megasorteoconlatarjetaverde.com
 0.0.0.0 megaway.start.page
 0.0.0.0 megyar-post.firebaseapp.com
 0.0.0.0 megyar-post.web.app
@@ -8709,7 +8711,6 @@
 0.0.0.0 mesenegrvido8929.firebaseapp.com
 0.0.0.0 mesenegrvido8929.web.app
 0.0.0.0 mesfilmstreamings.com
-0.0.0.0 message-hotels-cloudbeds-chat.bolt.host
 0.0.0.0 messageriepro3orange.cloudns.be
 0.0.0.0 messagerle3900-888.ukit.me
 0.0.0.0 messagerlev0cal8883900.fo.team
@@ -8944,6 +8945,7 @@
 0.0.0.0 millenniumbcp.pt
 0.0.0.0 millenniumbcppt.lovable.app
 0.0.0.0 millerpoolandspaservicellc.godaddysites.com
+0.0.0.0 mimagyarok.hu
 0.0.0.0 mimooiuuo.weebly.com
 0.0.0.0 mimosawedding.vn
 0.0.0.0 mindful-presentations-270723.framer.app
@@ -9014,7 +9016,6 @@
 0.0.0.0 mmtsjj.com
 0.0.0.0 mmtttb33-opnn5.firebaseapp.com
 0.0.0.0 mmtttb33-opnn5.web.app
-0.0.0.0 mmurjtryu.weebly.com
 0.0.0.0 mmw-hmmwr.cfd
 0.0.0.0 mmw-inmffm.cfd
 0.0.0.0 mmw-mphmm.cfd
@@ -9080,6 +9081,7 @@
 0.0.0.0 mondial-transports.com
 0.0.0.0 mondial.hub5783549.pro
 0.0.0.0 mondialrelais-livraison.com
+0.0.0.0 mondialtransporteur.com
 0.0.0.0 monespace01.com
 0.0.0.0 monespace02.com
 0.0.0.0 monespace03.com
@@ -9098,7 +9100,6 @@
 0.0.0.0 moonshot-listing-dug.netlify.app
 0.0.0.0 moonshot-listing-efw.netlify.app
 0.0.0.0 moonshot-listing-ivb.netlify.app
-0.0.0.0 moonshot-listing-rbl.netlify.app
 0.0.0.0 moonshot-voting-7ok.netlify.app
 0.0.0.0 moosendlistofpage.wixsite.com
 0.0.0.0 moprf-3331cyura.firebaseapp.com
@@ -9138,6 +9139,7 @@
 0.0.0.0 mrelay-modifications.com
 0.0.0.0 mrelay-tracking-colis.com
 0.0.0.0 mrelay-tracking.com
+0.0.0.0 mrelay-tracks-colis48.com
 0.0.0.0 mrelectrlc.weebly.com
 0.0.0.0 mrikesant.wixsite.com
 0.0.0.0 mrrelivraison-moncolis.com
@@ -9211,7 +9213,6 @@
 0.0.0.0 mutcoup.firebaseapp.com
 0.0.0.0 mutcoup.web.app
 0.0.0.0 mvm-energetikai.vusisizwefunerals.co.za
-0.0.0.0 mvm-next.ellectrical.com
 0.0.0.0 mwebonliine.weebly.com
 0.0.0.0 mwekutscnwgmw.firebaseapp.com
 0.0.0.0 mwekutscnwgmw.web.app
@@ -9342,11 +9343,11 @@
 0.0.0.0 mynewtonmfg.web.app
 0.0.0.0 myofficboxx.myportfolio.com
 0.0.0.0 myoneflorida-acc-sec.weebly.com
-0.0.0.0 myp-lecture-am.com
 0.0.0.0 myp-sharedocu-statements-projects-e1565c5e.vercel.app
 0.0.0.0 mypageofficemailcheck.myportfolio.com
 0.0.0.0 mypecwebmail.ew.r.appspot.com
 0.0.0.0 mypmgrca-dpq4xiqwj2ki.edgeone.dev
+0.0.0.0 myportal-user.com
 0.0.0.0 myportal.qmagnaindia.com
 0.0.0.0 myppl-ppl-id.com
 0.0.0.0 myprivatezoomcall.weebly.com
@@ -9404,6 +9405,7 @@
 0.0.0.0 najdhkialsm.onepage.me
 0.0.0.0 najw22sw2.blogspot.com
 0.0.0.0 nal7xo.lat
+0.0.0.0 nalozudo.com
 0.0.0.0 namiemaindklcretaan.weebly.com
 0.0.0.0 namitjain.com
 0.0.0.0 nanjingouxia.com
@@ -9434,7 +9436,6 @@
 0.0.0.0 ndscarrefdspv.firebaseapp.com
 0.0.0.0 ndscarrefdspv.web.app
 0.0.0.0 ne12.bradescoexclusivo.app
-0.0.0.0 ne12empresas-atualizacao.com
 0.0.0.0 ne12empresas-atualizar.digital
 0.0.0.0 ne12netempresas.com
 0.0.0.0 ne12pjempresa.com
@@ -9468,6 +9469,7 @@
 0.0.0.0 netempresagerenciapj.app
 0.0.0.0 netempresapjonline.online
 0.0.0.0 netempresarialpj.com
+0.0.0.0 netempresas-atualizar.info
 0.0.0.0 netempresas-internosuporte.online
 0.0.0.0 netempresas-portal.info
 0.0.0.0 netempresas.suporteinternopj.digital
@@ -9518,9 +9520,9 @@
 0.0.0.0 newacademicweb.weebly.com
 0.0.0.0 newberryfencingun.firebaseapp.com
 0.0.0.0 newberryfencingun.web.app
+0.0.0.0 newcompanyintrrbnakacceso.sbs
 0.0.0.0 newhambooks.co.uk
 0.0.0.0 newindstreamweb.weebly.com
-0.0.0.0 newinters.pages.dev
 0.0.0.0 newlinkposbgg.firebaseapp.com
 0.0.0.0 newlinkposbgg.web.app
 0.0.0.0 newlogss.github.io
@@ -9715,7 +9717,6 @@
 0.0.0.0 of2706.craftum.io
 0.0.0.0 ofdocsonliineaws.firebaseapp.com
 0.0.0.0 ofdocsonliineaws.web.app
-0.0.0.0 ofertasmagalu.netlify.app
 0.0.0.0 office-ce1ca.firebaseapp.com
 0.0.0.0 office-ce1ca.web.app
 0.0.0.0 office2rdr2026.firebaseapp.com
@@ -9814,11 +9815,11 @@
 0.0.0.0 olx.o99012.sbs
 0.0.0.0 olx.oe63rtaa.cfd
 0.0.0.0 olx.ofaie43546.cfd
-0.0.0.0 olx.ofe.lol
-0.0.0.0 olx.ofert934001.sbs
 0.0.0.0 olx.ofert94201.sbs
 0.0.0.0 olx.oferta39237.click
 0.0.0.0 olx.oferta89311.click
+0.0.0.0 olx.ofeta-5945234.sbs
+0.0.0.0 olx.ofeta-905435345.sbs
 0.0.0.0 olx.offer7939.shop
 0.0.0.0 olx.oficjalnie.sbs
 0.0.0.0 olx.oswspw.sbs
@@ -9840,7 +9841,6 @@
 0.0.0.0 olx.postofferz.top
 0.0.0.0 olx.postop.top
 0.0.0.0 olx.prslk.live
-0.0.0.0 olx.pwpwwp.sbs
 0.0.0.0 olx.sassadss.top
 0.0.0.0 olx.senior24.shop
 0.0.0.0 olx.smart-ofert464723.sbs
@@ -9849,6 +9849,7 @@
 0.0.0.0 olx.uppdw.sbs
 0.0.0.0 olx.uwsuss.top
 0.0.0.0 olx.zimowa98201.sbs
+0.0.0.0 olxcomprasegura.vercel.app
 0.0.0.0 olxpag.wixsite.com
 0.0.0.0 olxpagamento.vercel.app
 0.0.0.0 omanjaljanna.blogspot.com
@@ -9954,7 +9955,6 @@
 0.0.0.0 orangeswebsite-d411.uscreen.io
 0.0.0.0 orango-lado.firebaseapp.com
 0.0.0.0 orbs-network.github.io
-0.0.0.0 orcarmentosaeroferroeacobr.netlify.app
 0.0.0.0 orcube-bf0cf.web.app
 0.0.0.0 order-bridge.wixstudio.com
 0.0.0.0 oreganogranary.live
@@ -10153,7 +10153,6 @@
 0.0.0.0 payee-security-online.web.app
 0.0.0.0 payfasttrust.firebaseapp.com
 0.0.0.0 payfasttrust.web.app
-0.0.0.0 paym-cbm-fr.tiiny.site
 0.0.0.0 payme-paypal.com
 0.0.0.0 payment-92423.bubbleapps.io
 0.0.0.0 paymentsecurelink.vercel.app
@@ -10249,7 +10248,6 @@
 0.0.0.0 photo-bubble.web.app
 0.0.0.0 php-web-server--unitmexi.replit.app
 0.0.0.0 php-web-server--usauarmeduc.replit.app
-0.0.0.0 php5s.webcindario.com
 0.0.0.0 physical-action-375149.framer.app
 0.0.0.0 pianochn.cfd
 0.0.0.0 pich9nseguridad.webcindario.com
@@ -10274,6 +10272,7 @@
 0.0.0.0 pietry.rjvs5783067.pro
 0.0.0.0 pink-actor-731980.framer.app
 0.0.0.0 pinkoi.com
+0.0.0.0 pis-pasep.vercel.app
 0.0.0.0 pistbanlo.firebaseapp.com
 0.0.0.0 pistbanlo.web.app
 0.0.0.0 pittur.pitimbu.pb.gov.br
@@ -10422,7 +10421,6 @@
 0.0.0.0 portal.sesioncreditosperubcp.click
 0.0.0.0 portal.sso.us-east-1.armazon.me
 0.0.0.0 portal.stp-mex.com
-0.0.0.0 portal.stpmex.br.com
 0.0.0.0 portal.suporte-online.click
 0.0.0.0 portal.u24netempresa.com
 0.0.0.0 portal.u25netempresa.com
@@ -10442,9 +10440,9 @@
 0.0.0.0 portalempresario.digital
 0.0.0.0 portalevaluacionvehicular.click
 0.0.0.0 portalevaluacionvehicular.online
+0.0.0.0 portalgerentepj.click
 0.0.0.0 portall-stpmex.com
 0.0.0.0 portalmailupdate.weebly.com
-0.0.0.0 portalnetempresapj.com
 0.0.0.0 portalnutrimania.com.br
 0.0.0.0 portalpichinchaoport.lovable.app
 0.0.0.0 portalportalportalportalportal.edgeone.dev
@@ -10545,6 +10543,7 @@
 0.0.0.0 prijava-logare.web.app
 0.0.0.0 prijaviteseportalsrbija.weebly.com
 0.0.0.0 prim-clients.com
+0.0.0.0 prim.best
 0.0.0.0 primariasaravale.weebly.com
 0.0.0.0 prime-assistance-info.com
 0.0.0.0 prime-assistance.com
@@ -10563,12 +10562,10 @@
 0.0.0.0 prime-facture-index.com
 0.0.0.0 prime-facture-traitement.com
 0.0.0.0 prime-gerer-adhesion.kimi.page
-0.0.0.0 prime-red.com
 0.0.0.0 prime-restitution.com
 0.0.0.0 prime-video-adhesion.kimi.page
 0.0.0.0 prime-zone-info.kimi.page
 0.0.0.0 primeamzabo030.pro
-0.0.0.0 primefilmservice.com
 0.0.0.0 primeone.org
 0.0.0.0 primeproduct.club
 0.0.0.0 primes-retractations.com
@@ -10579,6 +10576,7 @@
 0.0.0.0 primevideoclient.com
 0.0.0.0 primevideomusique.com
 0.0.0.0 primmo-dumas.com
+0.0.0.0 prims-facturations.com
 0.0.0.0 primus-mailer-107162-104398.square.site
 0.0.0.0 primvideo-facturation.com
 0.0.0.0 printcopy.info
@@ -10599,6 +10597,7 @@
 0.0.0.0 produbanco.sng.link
 0.0.0.0 produbenficios.pages.dev
 0.0.0.0 production-primclub.best
+0.0.0.0 production-primpro.best
 0.0.0.0 produto-escova.vercel.app
 0.0.0.0 proezas.diazpabon.info
 0.0.0.0 professional-polygon-973382.framer.app
@@ -10628,6 +10627,7 @@
 0.0.0.0 promfinanzadesembolsos.click
 0.0.0.0 promo-do-dia-black-friday-da-magalu.vercel.app
 0.0.0.0 promo-fritadeira.vercel.app
+0.0.0.0 promociones-gnb.vercel.app
 0.0.0.0 promogiftwinter.com
 0.0.0.0 promotion-1etter-and-salary-adjustment.webflow.io
 0.0.0.0 promotion-letter-and-salary-update-2026.webflow.io
@@ -10717,7 +10717,6 @@
 0.0.0.0 pub-0a244b22861d456681dab3d4e696448b.r2.dev
 0.0.0.0 pub-0a4e09c2766b4eb9a8ab43b41ee28202.r2.dev
 0.0.0.0 pub-0a634125d0bc49c4b256782bbc553fae.r2.dev
-0.0.0.0 pub-0b1b4754e32d4359b9a318e8133d30bc.r2.dev
 0.0.0.0 pub-0b61ca0aa6fe47a79b59a703950f9770.r2.dev
 0.0.0.0 pub-0bc9dc84a6184f87a5533bfe3553573e.r2.dev
 0.0.0.0 pub-0be0fe5db44b446eb48aa0d246284f10.r2.dev
@@ -10873,7 +10872,6 @@
 0.0.0.0 pub-339ed1e572c44e38b332b62b38f3360c.r2.dev
 0.0.0.0 pub-33bffc01b8af423d8ee5acb2a32a9c79.r2.dev
 0.0.0.0 pub-356ad1f1b7004ab18b5eebfcb05c5332.r2.dev
-0.0.0.0 pub-35915f0c2d794b0fa27c3242c95e45ae.r2.dev
 0.0.0.0 pub-35dd5a750e074a7096f76c5c6ca98f16.r2.dev
 0.0.0.0 pub-36f075228b5e4c7e8dc7b16a89adccce.r2.dev
 0.0.0.0 pub-372b16c5d0c44f42875a26ea514c0d71.r2.dev
@@ -11306,7 +11304,6 @@
 0.0.0.0 pub-abef6282aba84896b639f3c4bf3512a5.r2.dev
 0.0.0.0 pub-ac2492e7d4454a408a96a3152f656607.r2.dev
 0.0.0.0 pub-ac5df07ae088404c91475727fad7a254.r2.dev
-0.0.0.0 pub-ac8ed1f991e349ef9f07a0b2a3124ceb.r2.dev
 0.0.0.0 pub-aca16ae72fc348dcb238e9ee73969003.r2.dev
 0.0.0.0 pub-aceef968eeba4e0f9a6e731330faa857.r2.dev
 0.0.0.0 pub-ad117639a74646f2b7fc5ef66950ff83.r2.dev
@@ -11371,7 +11368,6 @@
 0.0.0.0 pub-c39e7206571b493dbc14bab160b077f4.r2.dev
 0.0.0.0 pub-c3a9c0ebbd3b455398718e7692e72821.r2.dev
 0.0.0.0 pub-c3b44fb92aaf4288a185ba2c42afdd04.r2.dev
-0.0.0.0 pub-c3bdba78595d42148cc65cdd274890ed.r2.dev
 0.0.0.0 pub-c41139fec02049f0ab88eefac2729bea.r2.dev
 0.0.0.0 pub-c4e3e67a647a4a2db302d5e06b152e21.r2.dev
 0.0.0.0 pub-c4f35f585bdc4fd59e62f5618d7b93cc.r2.dev
@@ -11595,7 +11591,6 @@
 0.0.0.0 pub-fd6c0ef7433f4684983b2fc8d72bc9c2.r2.dev
 0.0.0.0 pub-fda7cc197b78492cbe08fc7b59c1d51a.r2.dev
 0.0.0.0 pub-fdf53664293842c6a1efb30f32ffd43d.r2.dev
-0.0.0.0 pub-fe2732f0fa494bff9409ec9a9eea207e.r2.dev
 0.0.0.0 pub-fe2c2ecf757e4655b6bb7a6e32c587ec.r2.dev
 0.0.0.0 pub-fec01fba4cbe4809b354117e127f8f96.r2.dev
 0.0.0.0 pub-ff3e5846e4294ff19c438759f138f1ab.r2.dev
@@ -12040,7 +12035,6 @@
 0.0.0.0 reschiastudios.com
 0.0.0.0 rescoeup.firebaseapp.com
 0.0.0.0 rescoeup.web.app
-0.0.0.0 reserved-transform-828207.framer.app
 0.0.0.0 resgate-de-pontos.lovable.app
 0.0.0.0 residenzaroma-tropea.it
 0.0.0.0 resig.weebly.com
@@ -12150,6 +12144,7 @@
 0.0.0.0 rinnovare.arubagestione.com
 0.0.0.0 rioapzxoxoz.firebaseapp.com
 0.0.0.0 rioapzxoxoz.web.app
+0.0.0.0 ripplify.shop
 0.0.0.0 ristek.link
 0.0.0.0 ritae1e1.myportfolio.com
 0.0.0.0 rivapp-log.firebaseapp.com
@@ -12174,7 +12169,6 @@
 0.0.0.0 robinhood.com
 0.0.0.0 robinhoodlogin.start.page
 0.0.0.0 robiox.com.gr
-0.0.0.0 robiox.com.ps
 0.0.0.0 roblox.com.am
 0.0.0.0 roblox.com.ge
 0.0.0.0 roblox.com.ml
@@ -12334,7 +12328,6 @@
 0.0.0.0 sandrapaynecoach.com
 0.0.0.0 sanpix.com.br
 0.0.0.0 santanderweb.dothome.co.kr
-0.0.0.0 santhividyalayaicse.com
 0.0.0.0 santos-99117.firebaseapp.com
 0.0.0.0 santos-99117.web.app
 0.0.0.0 sapitplokogoto.vercel.app
@@ -12410,7 +12403,6 @@
 0.0.0.0 scientific-calculator-canicomp.web.app
 0.0.0.0 scion-capitalllc.myportfolio.com
 0.0.0.0 scissoron.com
-0.0.0.0 scjiaoxiaobai.com
 0.0.0.0 scoutuftmipauthentification.weebly.com
 0.0.0.0 scpostbg.firebaseapp.com
 0.0.0.0 scpostbg.web.app
@@ -12463,7 +12455,6 @@
 0.0.0.0 secure-page-2023.start.page
 0.0.0.0 secure-site-editor--ceo303.replit.app
 0.0.0.0 secure-site-editor--osinachifresh55.replit.app
-0.0.0.0 secure-tan-rq4ghtdc.edgeone.dev
 0.0.0.0 secure-verifynfonline.com
 0.0.0.0 secure.na2.adobesign.com
 0.0.0.0 secure.sanisidrodepaine.cl
@@ -12541,7 +12532,6 @@
 0.0.0.0 serasapremium.cmail19.com
 0.0.0.0 serasapremium.cmail20.com
 0.0.0.0 serasapremium.createsend1.com
-0.0.0.0 serene-sorbet-174c7e.netlify.app
 0.0.0.0 sergiomarshall.com
 0.0.0.0 serifoto.it
 0.0.0.0 serp.us-lax-1.linodeobjects.com
@@ -12586,7 +12576,6 @@
 0.0.0.0 service.my-cloud-mail.com
 0.0.0.0 serviceadhelpmeta.firebaseapp.com
 0.0.0.0 serviceadhelpmeta.web.app
-0.0.0.0 serviceclient-primes.com
 0.0.0.0 servicecomptarhs-dot-yamm-track.appspot.com
 0.0.0.0 servicecreditagricolemiseajour.hosted.phplist.com
 0.0.0.0 servicedassistance.weebly.com
@@ -12796,7 +12785,7 @@
 0.0.0.0 site-3ancsxizu.godaddysites.com
 0.0.0.0 site-6aa3879fh.godaddysites.com
 0.0.0.0 site-d9l8vtb68.godaddysites.com
-0.0.0.0 site-enldger.wixstudio.com
+0.0.0.0 site-dy7ac0kv9.godaddysites.com
 0.0.0.0 site-ftsnykwe8.godaddysites.com
 0.0.0.0 site-isakejlow.godaddysites.com
 0.0.0.0 site-keui76ldh.godaddysites.com
@@ -12813,6 +12802,7 @@
 0.0.0.0 site-vjg3de6vm.godaddysites.com
 0.0.0.0 site-wio9d341m.godaddysites.com
 0.0.0.0 site-xcum5emw8.godaddysites.com
+0.0.0.0 site-xh5jdta5r.godaddysites.com
 0.0.0.0 site235744746.fo.team
 0.0.0.0 sitebildzdemoldd.firebaseapp.com
 0.0.0.0 sitebildzdemood.firebaseapp.com
@@ -12835,7 +12825,6 @@
 0.0.0.0 sk-39498.firebaseapp.com
 0.0.0.0 sk-39498.web.app
 0.0.0.0 sk-slovensko-dph.firebaseapp.com
-0.0.0.0 sk-slovensko-dph.web.app
 0.0.0.0 sk-slovensko.firebaseapp.com
 0.0.0.0 skateboard-t36h-er0u.9e192b65d0ce26.workers.dev
 0.0.0.0 skatt2.wpenginepowered.com
@@ -12921,6 +12910,7 @@
 0.0.0.0 sneekzpjcwzos.blogspot.com
 0.0.0.0 snifferip.com
 0.0.0.0 snip.ly
+0.0.0.0 snip.studioliveagency.workers.dev
 0.0.0.0 sobakemozhno.ru
 0.0.0.0 soccr1-112d3.firebaseapp.com
 0.0.0.0 soccr1-112d3.web.app
@@ -13015,7 +13005,6 @@
 0.0.0.0 sp0ct-nelvax-biz-qornem-welrix.pages.dev
 0.0.0.0 sp0ct-vorqix-biz-xelrem-delvak.pages.dev
 0.0.0.0 sp1-d.jp
-0.0.0.0 sp10ct-lorev-biz8-kurek-zamin.pages.dev
 0.0.0.0 sp10ct-rurek-biz8-folim-maven.pages.dev
 0.0.0.0 sp11ct-hesdok-biz8-pravor-lamvik.pages.dev
 0.0.0.0 sp11ct-hormek-biz8-velnix-drasor.pages.dev
@@ -13106,6 +13095,7 @@
 0.0.0.0 sportybet-bookingoffer.weebly.com
 0.0.0.0 sportybonuscredit.weebly.com
 0.0.0.0 spotify-login.vercel.app
+0.0.0.0 spotify.162574-ledger.com
 0.0.0.0 spotify.servernotification.events
 0.0.0.0 spotless-advantage-222521.framer.app
 0.0.0.0 sppacvxxrirenelsi.flazio.com
@@ -13174,7 +13164,6 @@
 0.0.0.0 started-trezrs.zapier.app
 0.0.0.0 startedcdn.wixstudio.com
 0.0.0.0 startedio-trezencdn.wixstudio.com
-0.0.0.0 starteds-bridgecdn.wixstudio.com
 0.0.0.0 starteled.iceiy.com
 0.0.0.0 startetrzer.wixstudio.com
 0.0.0.0 startin-appsettoro.wixstudio.com
@@ -13200,7 +13189,6 @@
 0.0.0.0 stella-f22dc1.webflow.io
 0.0.0.0 stella-pink-nine.vercel.app
 0.0.0.0 stellar-message-200886.framer.app
-0.0.0.0 step2-9f5d0.firebaseapp.com
 0.0.0.0 step5-62e6a.firebaseapp.com
 0.0.0.0 stephaniepetit774.wixsite.com
 0.0.0.0 stepp17-d761f.firebaseapp.com
@@ -13235,7 +13223,6 @@
 0.0.0.0 streamable.com
 0.0.0.0 streaming-accountlogin.com
 0.0.0.0 streamingprimes.com
-0.0.0.0 streamingsprimes.com
 0.0.0.0 streamlink.to
 0.0.0.0 strong-beige-owl.31-22-4-101.cpanel.site
 0.0.0.0 stroygeotrans.ru
@@ -13280,7 +13267,6 @@
 0.0.0.0 sunnysoldesign.ae
 0.0.0.0 sunpasstollsbill.com
 0.0.0.0 super-sim3.vercel.app
-0.0.0.0 super-simm.vercel.app
 0.0.0.0 superdack.se
 0.0.0.0 superimposereliefsindos.firebaseapp.com
 0.0.0.0 superimposereliefsindos.web.app
@@ -13460,6 +13446,7 @@
 0.0.0.0 tahb-36ef2.web.app
 0.0.0.0 taiyoil.web.app
 0.0.0.0 takipcigir.com
+0.0.0.0 taldurevo.sbs
 0.0.0.0 taldurevoplatform.click
 0.0.0.0 talimulquranacademy.com
 0.0.0.0 talismanpolkadotwallet.webflow.io
@@ -13571,7 +13558,6 @@
 0.0.0.0 tfgyhuyujik.w3spaces.com
 0.0.0.0 tga.dev
 0.0.0.0 tggpipe.com
-0.0.0.0 tghbvdfs.eu.cc
 0.0.0.0 th.bing.com
 0.0.0.0 th1405.craftum.io
 0.0.0.0 thackery22088.wixsite.com
@@ -13673,6 +13659,7 @@
 0.0.0.0 tnlfinacialvoicesms-online.web.app
 0.0.0.0 to.lk
 0.0.0.0 toaconsulting.com
+0.0.0.0 today.11g11.com
 0.0.0.0 toddb007.myportfolio.com
 0.0.0.0 toddwithrow.com
 0.0.0.0 toeicreviewserfr.firebaseapp.com
@@ -13764,7 +13751,6 @@
 0.0.0.0 tracking.sendrentnow.com
 0.0.0.0 trackingservice.monday.com
 0.0.0.0 trackmyway.pl
-0.0.0.0 tracybuckner.com
 0.0.0.0 tracyvette.com
 0.0.0.0 trade.dydx.exchange
 0.0.0.0 tradehq.com
@@ -13929,7 +13915,6 @@
 0.0.0.0 u.to
 0.0.0.0 u106818385.ct.eu.sendgrid.net
 0.0.0.0 u106830428.ct.sendgrid.net
-0.0.0.0 u1c7p4k.pics
 0.0.0.0 u21oeo.webwave.dev
 0.0.0.0 u2405942.ct.sendgrid.net
 0.0.0.0 u24148341.ct.sendgrid.net
@@ -14048,7 +14033,6 @@
 0.0.0.0 up2client.com
 0.0.0.0 update-monremaxremax-quebec.weebly.com
 0.0.0.0 update-start-hub.lovable.app
-0.0.0.0 update.dip.vn
 0.0.0.0 update6t63534redirec.w3spaces.com
 0.0.0.0 updatearubaspidopt2.beer
 0.0.0.0 updatedmailingonanotherlevel.weebly.com
@@ -14085,7 +14069,6 @@
 0.0.0.0 url.emailprotection.link
 0.0.0.0 url.in.th
 0.0.0.0 url338.concontown.com
-0.0.0.0 url4369.plusportals.com
 0.0.0.0 urlc-oypn.bolt.host
 0.0.0.0 urle.me
 0.0.0.0 urlscan.io
@@ -14223,6 +14206,7 @@
 0.0.0.0 valerameladzekkq.shop
 0.0.0.0 vali0darl1nea.webcindario.com
 0.0.0.0 validar-acceso.freepage.cc
+0.0.0.0 validar-iti-digital.pages.dev
 0.0.0.0 validar3e.webcindario.com
 0.0.0.0 validaroperadornet.com
 0.0.0.0 valleymushrooms.co.nz
@@ -14281,6 +14265,7 @@
 0.0.0.0 verfddonecnbm.firebaseapp.com
 0.0.0.0 verfddonecnbm.web.app
 0.0.0.0 verfyacounthelp.start.page
+0.0.0.0 verfynewupdte.square.site
 0.0.0.0 verif-identite-vinted-compte.bolt.host
 0.0.0.0 verif-log.com
 0.0.0.0 verif-now0923.start.page
@@ -14307,7 +14292,6 @@
 0.0.0.0 verify-account-system2023.start.page
 0.0.0.0 verify-account.me
 0.0.0.0 verify-att.app
-0.0.0.0 verify-blue-checkmatk.netlify.app
 0.0.0.0 verify-directnew2023.start.page
 0.0.0.0 verify-google-app.netlify.app
 0.0.0.0 verify-instagram-account.vercel.app
@@ -14316,7 +14300,6 @@
 0.0.0.0 verify-st66483.web.app
 0.0.0.0 verify-that-you-are-human.firebaseapp.com
 0.0.0.0 verify-that-you-are-human.web.app
-0.0.0.0 verify.029sex.com
 0.0.0.0 verify.999kaopu.com
 0.0.0.0 verify.atmospheric-plasma.com
 0.0.0.0 verify.bruthendler.com
@@ -14333,7 +14316,6 @@
 0.0.0.0 verify.jxshinaide.com
 0.0.0.0 verify.mengxinbag.com
 0.0.0.0 verify.o2op2p.com
-0.0.0.0 verify.product-discontinuation.com
 0.0.0.0 verify.pudding-lane.com
 0.0.0.0 verify.scelw.com
 0.0.0.0 verify.sdjianrong.com
@@ -14388,7 +14370,6 @@
 0.0.0.0 via.solicitudprestamobcpenlineadesdecasa.lat
 0.0.0.0 viabcp.minegociobcp.com
 0.0.0.0 viabcuscatlansv26.iceiy.com
-0.0.0.0 viacreditosaprobados.lol
 0.0.0.0 viacreditosaprobados.sbs
 0.0.0.0 viadeo.journaldunet.com
 0.0.0.0 viaelcanaldecelaya.tv
@@ -14426,6 +14407,7 @@
 0.0.0.0 vin9144.wixsite.com
 0.0.0.0 viniciusfrancoadvocacia.com.br
 0.0.0.0 vinted.8245x129n9.top
+0.0.0.0 vinted.oferta37291.click
 0.0.0.0 vinted.oferta39237.click
 0.0.0.0 vinted.pl-412542.cfd
 0.0.0.0 vinted.pl-643639l4.cfd
@@ -14575,7 +14557,9 @@
 0.0.0.0 walken-nft.web.app
 0.0.0.0 walker-reiss.de
 0.0.0.0 wallet-magiceden-io.webflow.io
+0.0.0.0 wallet.ledger.vu
 0.0.0.0 walletconnect-tdkh.onrender.com
+0.0.0.0 walletconnect.cxkoda.xyz
 0.0.0.0 walletssync.firebaseapp.com
 0.0.0.0 walletssync.web.app
 0.0.0.0 walletthetatoken.org
@@ -14588,7 +14572,6 @@
 0.0.0.0 wap.88834v.com
 0.0.0.0 wap.ax-binance.com
 0.0.0.0 wap.pb3.duckdns.org
-0.0.0.0 wap.x8-binance.vip
 0.0.0.0 waps-c7entertainment.com
 0.0.0.0 wapsir.com
 0.0.0.0 warning-account-page-11.start.page
@@ -14601,7 +14584,6 @@
 0.0.0.0 wbvyurzvvv.firebaseapp.com
 0.0.0.0 wbvyurzvvv.web.app
 0.0.0.0 wbxnscorroen1.weebly.com
-0.0.0.0 wc198jd0.pages.dev
 0.0.0.0 wcsakrjpm.firebaseapp.com
 0.0.0.0 wcsakrjpm.web.app
 0.0.0.0 wctei.weebly.com
@@ -14625,7 +14607,6 @@
 0.0.0.0 web.creditodigitalbcp2026.online
 0.0.0.0 web.pancake.run
 0.0.0.0 web.solicitud-plataformamultired.click
-0.0.0.0 web.solucionesdigitalesbcp.online
 0.0.0.0 web.tegqrr.top
 0.0.0.0 web.tegzni.top
 0.0.0.0 web.tv2east.dk
@@ -14724,7 +14705,6 @@
 0.0.0.0 welcomed-cougar-322059.framer.app
 0.0.0.0 wells-8407f.firebaseapp.com
 0.0.0.0 wells-8407f.web.app
-0.0.0.0 welshmore.co.za
 0.0.0.0 wemsast.weebly.com
 0.0.0.0 weplpoctza.weebly.com
 0.0.0.0 weps.org
@@ -14964,7 +14944,6 @@
 0.0.0.0 xn--inscrio-2wa9a.hellotars.com
 0.0.0.0 xn--jean-nol-z1a.trsn7809792.pro
 0.0.0.0 xn--le-registre-des-societes-franaises-37c.fr
-0.0.0.0 xn--le-registre-societes-franaises-7vc.fr
 0.0.0.0 xn--megasoftcomputaci-wyb.shop
 0.0.0.0 xn--quipedemessagerie-9sb.weebly.com
 0.0.0.0 xn--quipedesoutienmunca-9yb.weebly.com
@@ -15068,6 +15047,7 @@
 0.0.0.0 yituryzjtkcuyvkwysctuz-tsr4iryktujywsfd68outjgasd.teemill.com
 0.0.0.0 yiucui.fuheqitijianceyi.com
 0.0.0.0 yj728x7pu3o4-pages-dev.translate.goog
+0.0.0.0 yk4869.craftum.io
 0.0.0.0 ykm.de
 0.0.0.0 ykvx9v.webwave.dev
 0.0.0.0 ynsua.com
@@ -15141,7 +15121,6 @@
 0.0.0.0 zakuidowsnze.firebaseapp.com
 0.0.0.0 zambelemeanzambelemen.firebaseapp.com
 0.0.0.0 zambelemeanzambelemen.web.app
-0.0.0.0 zamorscy.pl
 0.0.0.0 zanvps.com
 0.0.0.0 zaouhed.com
 0.0.0.0 zapmetamstsc.firebaseapp.com

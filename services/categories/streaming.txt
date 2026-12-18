@@ -1,7 +1,7 @@
 # Streaming Blocklist
-# Generated: 2026-12-17 08:16:51 UTC
+# Generated: 2026-12-18 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 483
+# Original domains (before deduplication): 484
 
 0.0.0.0 937theriver.com
 0.0.0.0 a2z.com
@@ -66,6 +66,7 @@
 0.0.0.0 bilivideo.cn
 0.0.0.0 bilivideo.com
 0.0.0.0 bilivideo.net
+0.0.0.0 bn5x.net
 0.0.0.0 byspotify.com
 0.0.0.0 cdn-go.cn
 0.0.0.0 claro.com

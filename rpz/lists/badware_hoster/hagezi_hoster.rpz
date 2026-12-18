@@ -1,12 +1,12 @@
 ; HaGeZi Badware Hoster
 ; Category: badware_hoster
-; Generated: 2026-12-17 08:16:51 UTC
+; Generated: 2026-12-18 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-; Original domains (before deduplication): 1326
+; Original domains (before deduplication): 1325
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797495472 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797558668 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -1310,7 +1310,6 @@ xxl.lc CNAME .
 y.gp CNAME .
 y0.pl CNAME .
 y55.eu CNAME .
-ygrrvlvvgf.top CNAME .
 yip.su CNAME .
 yj.ae CNAME .
 ykm.de CNAME .

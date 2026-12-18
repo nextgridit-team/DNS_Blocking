@@ -1,9 +1,9 @@
 # HaGeZi Badware Hoster
 # Category: badware_hoster
-# Generated: 2026-12-17 08:16:51 UTC
+# Generated: 2026-12-18 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-# Original domains (before deduplication): 1326
+# Original domains (before deduplication): 1325
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -1306,7 +1306,6 @@
 0.0.0.0 y.gp
 0.0.0.0 y0.pl
 0.0.0.0 y55.eu
-0.0.0.0 ygrrvlvvgf.top
 0.0.0.0 yip.su
 0.0.0.0 yj.ae
 0.0.0.0 ykm.de
