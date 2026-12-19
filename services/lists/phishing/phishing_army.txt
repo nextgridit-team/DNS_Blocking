@@ -1,9 +1,9 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-18 07:58:13 UTC
+# Generated: 2026-12-19 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
-# Original domains (before deduplication): 387164
+# Original domains (before deduplication): 387163
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -266647,7 +266647,6 @@
 0.0.0.0 squareservicesupport.com
 0.0.0.0 squarespace.com
 0.0.0.0 squareup-fc.com
-0.0.0.0 squareupmessaging.com
 0.0.0.0 squareweb.app
 0.0.0.0 squib-meta-tron-biz.pages.dev
 0.0.0.0 squirerentals.com

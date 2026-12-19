@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-18 07:58:13 UTC
+; Generated: 2026-12-19 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1325
+; Original domains (before deduplication): 1327
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797580749 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797645108 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -379,6 +379,7 @@ clan.mn CNAME .
 clandomain.de CNAME .
 clandomain.org CNAME .
 cli.re CNAME .
+cloudnaery.net CNAME .
 cloudwaysapps.com CNAME .
 club-area.de CNAME .
 club.lc CNAME .
@@ -713,6 +714,7 @@ instantfreesite.com CNAME .
 int.ps CNAME .
 internetsite.eu CNAME .
 intoupload.net CNAME .
+inube.com CNAME .
 invoicenotices.com CNAME .
 inx.lv CNAME .
 ipfs.best-practice.se CNAME .
@@ -1107,6 +1109,7 @@ supload.com CNAME .
 surl.lt CNAME .
 sv.gp CNAME .
 sviluppo.host CNAME .
+sweb.cz CNAME .
 swtest.ru CNAME .
 sxx.in CNAME .
 sylu.net CNAME .
@@ -1131,7 +1134,6 @@ testingnow.me CNAME .
 th.gp CNAME .
 thamboli.co.za CNAME .
 thd.cc CNAME .
-the-finance-world.com CNAME .
 thoughtlanes.net CNAME .
 tiiny.host CNAME .
 tiiny.io CNAME .

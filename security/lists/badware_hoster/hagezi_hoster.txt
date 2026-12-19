@@ -1,9 +1,9 @@
 # HaGeZi Badware Hoster
 # Category: badware_hoster
-# Generated: 2026-12-18 07:58:13 UTC
+# Generated: 2026-12-19 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-# Original domains (before deduplication): 1325
+# Original domains (before deduplication): 1327
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -377,6 +377,7 @@
 0.0.0.0 clandomain.de
 0.0.0.0 clandomain.org
 0.0.0.0 cli.re
+0.0.0.0 cloudnaery.net
 0.0.0.0 cloudwaysapps.com
 0.0.0.0 club-area.de
 0.0.0.0 club.lc
@@ -711,6 +712,7 @@
 0.0.0.0 int.ps
 0.0.0.0 internetsite.eu
 0.0.0.0 intoupload.net
+0.0.0.0 inube.com
 0.0.0.0 invoicenotices.com
 0.0.0.0 inx.lv
 0.0.0.0 ipfs.best-practice.se
@@ -1105,6 +1107,7 @@
 0.0.0.0 surl.lt
 0.0.0.0 sv.gp
 0.0.0.0 sviluppo.host
+0.0.0.0 sweb.cz
 0.0.0.0 swtest.ru
 0.0.0.0 sxx.in
 0.0.0.0 sylu.net
@@ -1129,7 +1132,6 @@
 0.0.0.0 th.gp
 0.0.0.0 thamboli.co.za
 0.0.0.0 thd.cc
-0.0.0.0 the-finance-world.com
 0.0.0.0 thoughtlanes.net
 0.0.0.0 tiiny.host
 0.0.0.0 tiiny.io

@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-18 07:58:13 UTC
+; Generated: 2026-12-19 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9626
+; Original domains (before deduplication): 9630
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797580748 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797645107 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -507,7 +507,6 @@ arabues.de CNAME .
 aradia.com.br CNAME .
 arbeit-zuhause.com CNAME .
 arbeitjetzt.com CNAME .
-arbeitsanzuge24.com CNAME .
 arbeitskleidung-shop.net CNAME .
 arbitics.com CNAME .
 arbitrage-solar.de CNAME .
@@ -846,7 +845,6 @@ bcm-shop.de CNAME .
 bcns-shop.com CNAME .
 bcom-solar.de CNAME .
 bd222-online.com CNAME .
-bdgetsju.shop CNAME .
 bdlcic.com CNAME .
 bdxkepem.shop CNAME .
 be-aetlcnshop.com CNAME .
@@ -940,6 +938,7 @@ best-camping-deals.com CNAME .
 best-elekt.com CNAME .
 best-good-winery.com CNAME .
 best-lightingfixtures.com CNAME .
+best-onlinedeal.club CNAME .
 best-pdf.com CNAME .
 best-pharmacy.to CNAME .
 best-sauna.org CNAME .
@@ -1210,6 +1209,7 @@ boatworkssupply.com CNAME .
 bobostore.de CNAME .
 bocapital.com CNAME .
 bodenverlegung-wien.at CNAME .
+boekerrabatt.com CNAME .
 boerenwebshop.com CNAME .
 bog-apotheke.com CNAME .
 boggbags.de CNAME .
@@ -1374,7 +1374,6 @@ bs2site.at CNAME .
 bse-capital.com CNAME .
 bsgate.eu CNAME .
 bskmarkt.de CNAME .
-bsonlineshophk.com CNAME .
 btcswing.com CNAME .
 btpcfa-centre.fr CNAME .
 btrgservices.com CNAME .
@@ -3166,7 +3165,6 @@ gahas24.de CNAME .
 gaiabeautyproducts.com CNAME .
 gain-deals.de CNAME .
 gainexo.com CNAME .
-gainful-markets.com CNAME .
 gaingeneratorpro.de CNAME .
 galabau-brennholz.com CNAME .
 galaxygroup.io CNAME .
@@ -3967,7 +3965,6 @@ heneka-garten.de CNAME .
 hengjian.eu CNAME .
 hengtaistore.com CNAME .
 hensel-markt.com CNAME .
-hepldhvp82znjgv.shop CNAME .
 heritagerailbikes.com CNAME .
 herlange.com CNAME .
 hermes-project.net CNAME .
@@ -4390,6 +4387,7 @@ iprimmo.com CNAME .
 iptv-kaufen-germany.shop CNAME .
 iptvanbieter.at CNAME .
 iptvkaufen24.shop CNAME .
+ipuroangebote.com CNAME .
 iq-measure.com CNAME .
 iqcheckup.com CNAME .
 ique-robot.de CNAME .
@@ -4477,7 +4475,6 @@ jewelrymejuri.com CNAME .
 jewelrynovashop.com CNAME .
 jfajhkpq.shop CNAME .
 jhagriconseil.com CNAME .
-jiajo.com CNAME .
 jimboo.de CNAME .
 jinbeideutschland.shop CNAME .
 jivligcm.shop CNAME .
@@ -4657,6 +4654,7 @@ kamagrapreis.de CNAME .
 kamagraprodej.com CNAME .
 kamagrashop.online CNAME .
 kamagrashop.sk CNAME .
+kamagrastore.cz CNAME .
 kamagratablets.com CNAME .
 kamagratrade.cc CNAME .
 kamagratrade.com CNAME .
@@ -4745,6 +4743,7 @@ keen--shoes.com CNAME .
 keepass.com.au CNAME .
 keepassdb.com CNAME .
 keepasssync.com CNAME .
+keepassxc.cn CNAME .
 keilwerth-shop.com CNAME .
 keinerlei-holz.de CNAME .
 keksa.de CNAME .
@@ -4762,6 +4761,7 @@ keyom.de CNAME .
 kfz-ersatzteile-schuster.de CNAME .
 kfzonlineabmelden.de CNAME .
 kfzteileverkaufen.com CNAME .
+kg-finances.com CNAME .
 kgfghij.com CNAME .
 khandokerrestaurantonline.com CNAME .
 khujo.shop CNAME .
@@ -4815,6 +4815,7 @@ klassischesfahrradneu.com CNAME .
 klauenpflegeschmid.de CNAME .
 klaurboutik.shop CNAME .
 klaus-meat-grill.ch CNAME .
+kleidungangebote.com CNAME .
 kleidungfrilufts.com CNAME .
 klein-shop.de CNAME .
 kleinanzeiqen-verkauf.de CNAME .
@@ -5611,7 +5612,6 @@ meinfahrradstore.com CNAME .
 meingartenwelt.com CNAME .
 meinindustriebedarf24.com CNAME .
 meinkofferde.com CNAME .
-meinperfekterlebenslauf.de CNAME .
 meinradladen.com CNAME .
 meinrechneronline.de CNAME .
 meintechnik.de CNAME .
@@ -6145,6 +6145,7 @@ neweuropetoday.com CNAME .
 newmodstrom.com CNAME .
 newshopmarket.com CNAME .
 newyorknewsnet.com CNAME .
+nex-um.com CNAME .
 nexaoutlethub24.shop CNAME .
 nexavor.shop CNAME .
 nexo-ki.com CNAME .
@@ -6482,6 +6483,7 @@ orbitdealsflowtoday.online CNAME .
 orca-slicerr.com CNAME .
 orca.in.net CNAME .
 orcaslicer.in.net CNAME .
+orcaslicers.co CNAME .
 orchidblazebeauty.com CNAME .
 orchidnailpooler.com CNAME .
 ordercarecenter.shop CNAME .
@@ -6987,7 +6989,6 @@ purisakiofficial.com CNAME .
 pursure.com CNAME .
 pusheen.de-imex.de CNAME .
 pvenergie24.de CNAME .
-pw-express.com CNAME .
 pyro-effects.com CNAME .
 pyro-expression.com CNAME .
 pzierxic.shop CNAME .
@@ -7016,6 +7017,7 @@ quantwise.ai CNAME .
 quantx-group.com CNAME .
 quartier97.shop CNAME .
 quatclub.com CNAME .
+quatrepellets.com CNAME .
 quayocchiali.it CNAME .
 quaysideliverpool.com CNAME .
 quaysouthafrica.net CNAME .
@@ -7618,7 +7620,6 @@ senkkopfschraube.com CNAME .
 sensecap.io CNAME .
 senvix.de CNAME .
 sepgoal.com CNAME .
-sepkicks.com CNAME .
 serenitybookshop.com CNAME .
 seriesplus.org CNAME .
 serndalle.com CNAME .
@@ -8759,6 +8760,7 @@ true-bb.com CNAME .
 true-ph.com CNAME .
 true-pp.com CNAME .
 true-weightlose.com CNAME .
+truecrypt71a.com CNAME .
 truenorthoptions.com CNAME .
 trueph24.com CNAME .
 truevaluepro.com CNAME .
@@ -9475,6 +9477,7 @@ xn--pooldcher-z2a.de CNAME .
 xn--rnoholzpelletsgmbh-d3b.de CNAME .
 xn--vejazrich-u9a.com CNAME .
 xnjxhhys.shop CNAME .
+xnvest.com CNAME .
 xo-trier.de CNAME .
 xpertmarket.com CNAME .
 xpmarkets.com CNAME .
@@ -9524,6 +9527,7 @@ yournaturalathlettrading.shop CNAME .
 yourshoppingkart.com CNAME .
 yoursolarfuture.com CNAME .
 youtradefx.com CNAME .
+youyeshop.com CNAME .
 youzuu.de CNAME .
 ypeaiyad.shop CNAME .
 ypohkgvp.shop CNAME .
