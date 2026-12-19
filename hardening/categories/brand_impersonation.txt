@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-17 10:52:06 UTC
+# Generated: 2026-12-19 09:56:02 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -340,6 +340,7 @@
 0.0.0.0 atalssian.com
 0.0.0.0 ath0.com
 0.0.0.0 atiassiam.com
+0.0.0.0 atiassian.com
 0.0.0.0 atl.assian.com
 0.0.0.0 atla.ssian.com
 0.0.0.0 atlaassian.com
@@ -1071,13 +1072,11 @@
 0.0.0.0 docler.com
 0.0.0.0 docmer.com
 0.0.0.0 docoer.com
-0.0.0.0 docosign.com
 0.0.0.0 docsign.com
 0.0.0.0 docsuign.com
 0.0.0.0 docsusign.com
 0.0.0.0 docu-sign.com
 0.0.0.0 docuaign.com
-0.0.0.0 docucign.com
 0.0.0.0 docudign.com
 0.0.0.0 docuign.com
 0.0.0.0 docuisgn.com
@@ -1747,7 +1746,6 @@
 0.0.0.0 gitla.com
 0.0.0.0 gitlab6.com
 0.0.0.0 gitlab8.com
-0.0.0.0 gitlabb.com
 0.0.0.0 gitlabs.com
 0.0.0.0 gitlabz.com
 0.0.0.0 gitlad.com
@@ -2075,6 +2073,7 @@
 0.0.0.0 gyoogle.com
 0.0.0.0 gythub.com
 0.0.0.0 gytlab.com
+0.0.0.0 gzoogle.com
 0.0.0.0 gzoom.us
 0.0.0.0 hallosign.com
 0.0.0.0 hcloud.com
@@ -2305,7 +2304,6 @@
 0.0.0.0 intuitcom.com
 0.0.0.0 intuite.com
 0.0.0.0 intuitf.com
-0.0.0.0 intuitg.com
 0.0.0.0 intuith.com
 0.0.0.0 intuitj.com
 0.0.0.0 intuitk.com
@@ -2789,7 +2787,6 @@
 0.0.0.0 microsoftonlime.com
 0.0.0.0 microsoftonlin.com
 0.0.0.0 microsoftonlina.com
-0.0.0.0 microsoftonlinc.com
 0.0.0.0 microsoftonlind.com
 0.0.0.0 microsoftonline1.com
 0.0.0.0 microsoftonline3.com
@@ -3053,7 +3050,6 @@
 0.0.0.0 officef.com
 0.0.0.0 officeg.com
 0.0.0.0 officeh.com
-0.0.0.0 officei.com
 0.0.0.0 officej.com
 0.0.0.0 officek.com
 0.0.0.0 officel.com
@@ -3298,7 +3294,6 @@
 0.0.0.0 outlomk.com
 0.0.0.0 outloo.com
 0.0.0.0 outloo0k.com
-0.0.0.0 outloo9k.com
 0.0.0.0 outlooc.com
 0.0.0.0 outlooi.com
 0.0.0.0 outlooik.com
@@ -3307,6 +3302,7 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
+0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3795,6 +3791,7 @@
 0.0.0.0 salesforece.com
 0.0.0.0 salesforfe.com
 0.0.0.0 salesforge.com
+0.0.0.0 salesforrce.com
 0.0.0.0 salesforse.com
 0.0.0.0 salesforve.com
 0.0.0.0 salesforxe.com
@@ -4020,6 +4017,7 @@
 0.0.0.0 ssalesforce.com
 0.0.0.0 sshopify.com
 0.0.0.0 sslack.com
+0.0.0.0 sslesforce.com
 0.0.0.0 st4ipe.com
 0.0.0.0 st5ipe.com
 0.0.0.0 steipe.com
@@ -4695,6 +4693,7 @@
 0.0.0.0 xn--coinbse-30c.com
 0.0.0.0 xn--coinbse-9wa.com
 0.0.0.0 xn--coinbse-d4a.com
+0.0.0.0 xn--coinbse-dwa.com
 0.0.0.0 xn--coinbse-ixa.com
 0.0.0.0 xn--coinbse-lwa.com
 0.0.0.0 xn--coinbse-rgc.com
@@ -5229,9 +5228,9 @@
 0.0.0.0 zemdesk.com
 0.0.0.0 zen-desk.com
 0.0.0.0 zenbesk.com
-0.0.0.0 zendask.com
 0.0.0.0 zendcsk.com
 0.0.0.0 zenddesk.com
+0.0.0.0 zendeak.com
 0.0.0.0 zendeck.com
 0.0.0.0 zendeesk.com
 0.0.0.0 zendek.com
@@ -5242,12 +5241,14 @@
 0.0.0.0 zendeske.com
 0.0.0.0 zendesks.com
 0.0.0.0 zendeskz.com
+0.0.0.0 zendesl.com
 0.0.0.0 zendessk.com
 0.0.0.0 zendexk.com
 0.0.0.0 zendezk.com
 0.0.0.0 zendisk.com
 0.0.0.0 zendsk.com
 0.0.0.0 zendusk.com
+0.0.0.0 zendwsk.com
 0.0.0.0 zenedsk.com
 0.0.0.0 zenesk.com
 0.0.0.0 zenfesk.com

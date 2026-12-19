@@ -1,6 +1,6 @@
 # DocuSign Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-17 10:52:06 UTC
+# Generated: 2026-12-19 09:56:02 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: docusign.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -26,13 +26,11 @@
 0.0.0.0 doccusign.com
 0.0.0.0 docesign.com
 0.0.0.0 docisign.com
-0.0.0.0 docosign.com
 0.0.0.0 docsign.com
 0.0.0.0 docsuign.com
 0.0.0.0 docsusign.com
 0.0.0.0 docu-sign.com
 0.0.0.0 docuaign.com
-0.0.0.0 docucign.com
 0.0.0.0 docudign.com
 0.0.0.0 docuign.com
 0.0.0.0 docuisgn.com

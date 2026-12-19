@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5316,
+      "count": 5317,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5316,
-      "union_count": 5578
+      "served_count": 5317,
+      "union_count": 5579
     }
   ],
-  "generated_at": "2026-12-17T11:00:24.890634+00:00",
+  "generated_at": "2026-12-19T10:06:50.492261+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -359,7 +359,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 87,
+      "count": 85,
       "had_skipped_seed": false,
       "name": "DocuSign",
       "path": "hardening/lists/brand_impersonation/docusign.txt",
@@ -370,12 +370,12 @@
       ],
       "seed_results": [
         {
-          "count": 87,
+          "count": 85,
           "seed_domain": "docusign.com",
           "skipped": false
         }
       ],
-      "served_count": 87,
+      "served_count": 85,
       "service_id": "docusign"
     },
     {
@@ -407,7 +407,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 508,
+      "count": 509,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -419,7 +419,7 @@
       ],
       "seed_results": [
         {
-          "count": 278,
+          "count": 279,
           "seed_domain": "google.com",
           "skipped": false
         },
@@ -429,7 +429,7 @@
           "skipped": false
         }
       ],
-      "served_count": 508,
+      "served_count": 509,
       "service_id": "google"
     },
     {
@@ -455,7 +455,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 40,
+      "count": 41,
       "had_skipped_seed": false,
       "name": "Atlassian",
       "path": "hardening/lists/brand_impersonation/atlassian.txt",
@@ -466,12 +466,12 @@
       ],
       "seed_results": [
         {
-          "count": 40,
+          "count": 41,
           "seed_domain": "atlassian.com",
           "skipped": false
         }
       ],
-      "served_count": 40,
+      "served_count": 41,
       "service_id": "atlassian"
     },
     {
@@ -581,7 +581,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 884,
+      "count": 882,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -601,12 +601,12 @@
           "skipped": false
         },
         {
-          "count": 175,
+          "count": 174,
           "seed_domain": "microsoftonline.com",
           "skipped": false
         },
         {
-          "count": 150,
+          "count": 149,
           "seed_domain": "office.com",
           "skipped": false
         },
@@ -621,7 +621,7 @@
           "skipped": false
         }
       ],
-      "served_count": 884,
+      "served_count": 882,
       "service_id": "microsoft"
     },
     {
@@ -668,7 +668,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 101,
+      "count": 103,
       "had_skipped_seed": false,
       "name": "Salesforce",
       "path": "hardening/lists/brand_impersonation/salesforce.txt",
@@ -679,12 +679,12 @@
       ],
       "seed_results": [
         {
-          "count": 101,
+          "count": 103,
           "seed_domain": "salesforce.com",
           "skipped": false
         }
       ],
-      "served_count": 101,
+      "served_count": 103,
       "service_id": "salesforce"
     },
     {
@@ -752,7 +752,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 236,
+      "count": 237,
       "had_skipped_seed": false,
       "name": "Coinbase",
       "path": "hardening/lists/brand_impersonation/coinbase.txt",
@@ -763,17 +763,17 @@
       ],
       "seed_results": [
         {
-          "count": 236,
+          "count": 237,
           "seed_domain": "coinbase.com",
           "skipped": false
         }
       ],
-      "served_count": 236,
+      "served_count": 237,
       "service_id": "coinbase"
     },
     {
       "category": "brand_impersonation",
-      "count": 129,
+      "count": 128,
       "had_skipped_seed": false,
       "name": "Intuit",
       "path": "hardening/lists/brand_impersonation/intuit.txt",
@@ -784,12 +784,12 @@
       ],
       "seed_results": [
         {
-          "count": 129,
+          "count": 128,
           "seed_domain": "intuit.com",
           "skipped": false
         }
       ],
-      "served_count": 129,
+      "served_count": 128,
       "service_id": "intuit"
     },
     {
@@ -899,7 +899,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 66,
+      "count": 65,
       "had_skipped_seed": false,
       "name": "GitLab",
       "path": "hardening/lists/brand_impersonation/gitlab.txt",
@@ -910,12 +910,12 @@
       ],
       "seed_results": [
         {
-          "count": 66,
+          "count": 65,
           "seed_domain": "gitlab.com",
           "skipped": false
         }
       ],
-      "served_count": 66,
+      "served_count": 65,
       "service_id": "gitlab"
     },
     {
@@ -1004,7 +1004,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 52,
+      "count": 54,
       "had_skipped_seed": false,
       "name": "Zendesk",
       "path": "hardening/lists/brand_impersonation/zendesk.txt",
@@ -1015,12 +1015,12 @@
       ],
       "seed_results": [
         {
-          "count": 52,
+          "count": 54,
           "seed_domain": "zendesk.com",
           "skipped": false
         }
       ],
-      "served_count": 52,
+      "served_count": 54,
       "service_id": "zendesk"
     },
     {

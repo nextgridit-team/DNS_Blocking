@@ -1,6 +1,6 @@
 # Intuit Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-17 10:52:06 UTC
+# Generated: 2026-12-19 09:56:02 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: intuit.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -75,7 +75,6 @@
 0.0.0.0 intuitcom.com
 0.0.0.0 intuite.com
 0.0.0.0 intuitf.com
-0.0.0.0 intuitg.com
 0.0.0.0 intuith.com
 0.0.0.0 intuitj.com
 0.0.0.0 intuitk.com

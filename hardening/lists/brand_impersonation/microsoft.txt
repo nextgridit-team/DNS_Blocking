@@ -1,6 +1,6 @@
 # Microsoft Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-17 10:52:06 UTC
+# Generated: 2026-12-19 09:56:02 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: microsoft.com, microsoftonline.com, office.com, outlook.com, live.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -338,7 +338,6 @@
 0.0.0.0 microsoftonlime.com
 0.0.0.0 microsoftonlin.com
 0.0.0.0 microsoftonlina.com
-0.0.0.0 microsoftonlinc.com
 0.0.0.0 microsoftonlind.com
 0.0.0.0 microsoftonline1.com
 0.0.0.0 microsoftonline3.com
@@ -574,7 +573,6 @@
 0.0.0.0 officef.com
 0.0.0.0 officeg.com
 0.0.0.0 officeh.com
-0.0.0.0 officei.com
 0.0.0.0 officej.com
 0.0.0.0 officek.com
 0.0.0.0 officel.com
@@ -713,7 +711,6 @@
 0.0.0.0 outlomk.com
 0.0.0.0 outloo.com
 0.0.0.0 outloo0k.com
-0.0.0.0 outloo9k.com
 0.0.0.0 outlooc.com
 0.0.0.0 outlooi.com
 0.0.0.0 outlooik.com
@@ -722,6 +719,7 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
+0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
