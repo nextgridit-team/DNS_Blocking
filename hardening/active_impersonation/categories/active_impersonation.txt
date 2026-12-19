@@ -1,8 +1,10 @@
 # Active Impersonation Blocklist
-# Generated: 2026-12-18T11:45:19.553002+00:00
+# Generated: 2026-12-19T11:09:15.307763+00:00
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Entries: 30
+# Entries: 31
 
+0.0.0.0 coinhase.com
+0.0.0.0 cuinbase.com
 0.0.0.0 iicrosoft.com
 0.0.0.0 jicrosoft.com
 0.0.0.0 micr0soft0nline.com
@@ -17,7 +19,6 @@
 0.0.0.0 microsoftfonline.com
 0.0.0.0 microsofti.com
 0.0.0.0 microsofton1ine.com
-0.0.0.0 microsoftonlinc.com
 0.0.0.0 microsoftonlinme.com
 0.0.0.0 microsoftonljne.com
 0.0.0.0 microsoftonllne.com

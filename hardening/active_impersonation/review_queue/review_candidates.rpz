@@ -1,9 +1,10 @@
 ; Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-; Generated: 2026-12-18T11:45:19.553002+00:00
+; Generated: 2026-12-19T11:09:15.307763+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 61
+; Entries: 63
 
 acrodat.com CNAME .
+atiassian.com CNAME .
 koutlook.com CNAME .
 kutlook.com CNAME .
 live4.com CNAME .
@@ -21,8 +22,8 @@ ouflook.com CNAME .
 out1ook.com CNAME .
 outhook.com CNAME .
 outl0ok.com CNAME .
-outloo9k.com CNAME .
 outlook3.com CNAME .
+outlook5.com CNAME .
 outlookj.com CNAME .
 outlookm.com CNAME .
 outlookn.com CNAME .
@@ -32,6 +33,7 @@ outolok.com CNAME .
 outpook.com CNAME .
 pyypal.com CNAME .
 xn--0ffce-vsa.com CNAME .
+xn--gogl-epa1d.com CNAME .
 xn--gogl-jpa1d.com CNAME .
 xn--gogle-1ta.com CNAME .
 xn--gogle-g91b.com CNAME .
