@@ -22,6 +22,7 @@ brd-ns2-a.hola.org
 ca.vpn.hola.org
 cdn4.hola.org
 cdn6.hola.org
+ch.vpn.hola.org
 cl.vpn.hola.org
 client-cdn4.hola.org
 client.hola.org
@@ -113,7 +114,6 @@ zagent1005.hola.org
 zagent1005.vpn.hola.org
 zagent1006.hola.org
 zagent1006.vpn.hola.org
-zagent1007.hola.org
 zagent1007.vpn.hola.org
 zagent1008.hola.org
 zagent1008.vpn.hola.org
@@ -241,7 +241,6 @@ zagent108.hola.org
 zagent108.vpn.hola.org
 zagent1080.hola.org
 zagent1080.vpn.hola.org
-zagent1081.hola.org
 zagent1081.vpn.hola.org
 zagent1082.hola.org
 zagent1082.vpn.hola.org
@@ -1158,6 +1157,7 @@ zagent2899.hola.org
 zagent2899.vpn.hola.org
 zagent2900.hola.org
 zagent2900.vpn.hola.org
+zagent2901.hola.org
 zagent2901.vpn.hola.org
 zagent2902.hola.org
 zagent2902.vpn.hola.org
@@ -1520,7 +1520,6 @@ zagent80.vpn.hola.org
 zagent845.hola.org
 zagent845.vpn.hola.org
 zagent85.hola.org
-zagent85.vpn.hola.org
 zagent878.hola.org
 zagent878.vpn.hola.org
 zagent879.hola.org

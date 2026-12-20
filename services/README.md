@@ -1,6 +1,6 @@
 # Threat Intelligence & Content Blocklists
 
-**Generated:** 2026-12-20 01:50:12 UTC
+**Generated:** 2026-12-20 07:51:27 UTC
 
 **Audience:** Home-safe / standard
 
@@ -26,9 +26,9 @@ Use these starter bundles if you want a fast, opinionated default instead of pic
 
 | Bundle | Best For | Root Domains | Includes | File | Raw URL |
 |--------|----------|---------|----------|------|---------|
-| **Home Safe** | Most home users | 916,913 | Abuse & Malvertising, Badware Hosters, Dynamic DNS, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics | [home_safe.txt](recommended/home_safe.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt) |
-| **Family** | Shared devices and kid-safe networks | 1,017,171 | Abuse & Malvertising, Adult Content, Badware Hosters, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics, Vaping | [family.txt](recommended/family.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/family.txt) |
-| **Aggressive** | Lock-it-down blocking | 1,020,578 | Abuse & Malvertising, Adult Content, Badware Hosters, Crypto & Cryptojacking, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Piracy, Redirectors, Scam & Fraud, Torrent, Tracking & Analytics, Vaping | [aggressive.txt](recommended/aggressive.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/aggressive.txt) |
+| **Home Safe** | Most home users | 916,880 | Abuse & Malvertising, Badware Hosters, Dynamic DNS, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics | [home_safe.txt](recommended/home_safe.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt) |
+| **Family** | Shared devices and kid-safe networks | 1,017,143 | Abuse & Malvertising, Adult Content, Badware Hosters, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Redirectors, Scam & Fraud, Tracking & Analytics, Vaping | [family.txt](recommended/family.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/family.txt) |
+| **Aggressive** | Lock-it-down blocking | 1,020,550 | Abuse & Malvertising, Adult Content, Badware Hosters, Crypto & Cryptojacking, Dating Services, Drugs, Dynamic DNS, Gambling & Betting, Malware & Threats, Phishing & Scam Sites, Piracy, Redirectors, Scam & Fraud, Torrent, Tracking & Analytics, Vaping | [aggressive.txt](recommended/aggressive.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/aggressive.txt) |
 
 ## Why Trust This Layer
 
@@ -44,7 +44,7 @@ One-click blocklists combining multiple sources for everyday blocking.
 | Category | Root Domains | Sources | File | Raw URL |
 |----------|---------|---------|------|---------|
 | [🚨 Abuse & Malvertising](#abuse--malvertising) | 240,646 | 1 | [abuse.txt](categories/abuse.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/abuse.txt) |
-| [🔞 Adult Content](#adult-content) | 80,786 | 2 | [adult.txt](categories/adult.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/adult.txt) |
+| [🔞 Adult Content](#adult-content) | 80,791 | 2 | [adult.txt](categories/adult.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/adult.txt) |
 | [🤖 AI Assistants](#ai-assistants) | 31 | 12 | [ai.txt](categories/ai.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/ai.txt) |
 | [🗄️ Badware Hosters](#badware-hosters) | 1,323 | 1 | [badware_hoster.txt](categories/badware_hoster.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/badware_hoster.txt) |
 | [☁️ CDNs & Edge](#cdns--edge) | 24 | 1 | [cdn.txt](categories/cdn.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/cdn.txt) |
@@ -59,7 +59,7 @@ One-click blocklists combining multiple sources for everyday blocking.
 | [🗃️ Hosting & File Platforms](#hosting--file-platforms) | 33 | 4 | [hosting.txt](categories/hosting.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/hosting.txt) |
 | [🦠 Malware & Threats](#malware--threats) | 1,669 | 1 | [malware.txt](categories/malware.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/malware.txt) |
 | [💬 Messaging Apps](#messaging-apps) | 56 | 12 | [messenger.txt](categories/messenger.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/messenger.txt) |
-| [🎣 Phishing & Scam Sites](#phishing--scam-sites) | 297,448 | 3 | [phishing.txt](categories/phishing.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/phishing.txt) |
+| [🎣 Phishing & Scam Sites](#phishing--scam-sites) | 297,414 | 3 | [phishing.txt](categories/phishing.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/phishing.txt) |
 | [🏴‍☠️ Piracy](#piracy) | 1,066 | 1 | [piracy.txt](categories/piracy.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/piracy.txt) |
 | [🕶️ Privacy Tools](#privacy-tools) | 6 | 2 | [privacy.txt](categories/privacy.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/privacy.txt) |
 | [↪️ Redirectors](#redirectors) | 99,202 | 1 | [redirect.txt](categories/redirect.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/categories/redirect.txt) |
@@ -89,7 +89,7 @@ For granular control, each source is available separately if you want source-lev
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
 | Chad Mayfield Porn | 5,504 | [chadmayfield_porn.txt](lists/adult/chadmayfield_porn.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/lists/adult/chadmayfield_porn.txt) |
-| StevenBlack Porn | 78,253 | [stevenblack_porn.txt](lists/adult/stevenblack_porn.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/lists/adult/stevenblack_porn.txt) |
+| StevenBlack Porn | 78,258 | [stevenblack_porn.txt](lists/adult/stevenblack_porn.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/lists/adult/stevenblack_porn.txt) |
 
 ### AI Assistants
 
@@ -1447,7 +1447,7 @@ For granular control, each source is available separately if you want source-lev
 | Source | Root Domains | File | Raw URL |
 |--------|---------|------|---------|
 | OpenPhish | 236 | [openphish.txt](lists/phishing/openphish.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/lists/phishing/openphish.txt) |
-| PhishTank | 12,104 | [phishtank.txt](lists/phishing/phishtank.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/lists/phishing/phishtank.txt) |
+| PhishTank | 12,070 | [phishtank.txt](lists/phishing/phishtank.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/lists/phishing/phishtank.txt) |
 | Phishing Army | 286,083 | [phishing_army.txt](lists/phishing/phishing_army.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/lists/phishing/phishing_army.txt) |
 
 ### Piracy

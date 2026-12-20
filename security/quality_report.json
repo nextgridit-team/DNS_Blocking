@@ -6,14 +6,14 @@
         "badware_hoster": 1327,
         "dynamic_dns": 1403,
         "malware": 1904,
-        "phishing": 401619,
+        "phishing": 401585,
         "scam": 302954
       },
-      "domain_count": 708971,
+      "domain_count": 708939,
       "matches_union": true,
       "path": "security/recommended/security.txt",
       "profile": "security",
-      "union_count": 708971
+      "union_count": 708939
     }
   ],
   "files": [
@@ -68,8 +68,8 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 282,
-      "delta_pct": 3.55,
+      "baseline_count": 272,
+      "delta_pct": 0.0,
       "domain_count": 272,
       "group": "phishing",
       "kind": "service",
@@ -78,7 +78,7 @@
       "service": "openphish"
     },
     {
-      "baseline_count": 387163,
+      "baseline_count": 387164,
       "delta_pct": 0.0,
       "domain_count": 387164,
       "group": "phishing",
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15094,
-      "delta_pct": 0.07,
-      "domain_count": 15104,
+      "baseline_count": 15104,
+      "delta_pct": 0.23,
+      "domain_count": 15070,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -118,8 +118,8 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 9630,
-      "delta_pct": 0.2,
+      "baseline_count": 9649,
+      "delta_pct": 0.0,
       "domain_count": 9649,
       "group": "scam",
       "kind": "service",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 401641,
+      "baseline_count": 401619,
       "delta_pct": 0.01,
-      "domain_count": 401619,
+      "domain_count": 401585,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -168,8 +168,8 @@
       "service": null
     },
     {
-      "baseline_count": 302935,
-      "delta_pct": 0.01,
+      "baseline_count": 302954,
+      "delta_pct": 0.0,
       "domain_count": 302954,
       "group": "scam",
       "kind": "category",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-20T01:51:28.173060+00:00",
+  "generated_at": "2026-12-20T07:52:42.705998+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1421306
+    "total_domains": 1421238
   },
   "unavailable_sources": [
     {

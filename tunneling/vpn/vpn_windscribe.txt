@@ -30,6 +30,7 @@ alt1.pms1.mgmt.ca1.int.windscribe.com
 alt2.pms1.mgmt.ca1.int.windscribe.com
 am01-ca1.int.windscribe.com
 am01-ca3.int.windscribe.com
+am01-hq.int.windscribe.com
 am01-stg.int.windscribe.com
 am01.mgmt.ca1.int.windscribe.com
 am01.mgmt.hq.int.windscribe.com
@@ -345,7 +346,6 @@ grafana-ca1.int.windscribe.com
 grafana-ca3.int.windscribe.com
 grafana-hq.int.windscribe.com
 grafana-lab-ca3.int.windscribe.com
-grafana-stg.int.windscribe.com
 grafana.int.windscribe.com
 gru-165-ike.windscribe.com
 gru-165.windscribe.com
@@ -462,6 +462,7 @@ jpn-staging.windscribe.com
 jpn.windscribe.com
 kbp-383-ike.windscribe.com
 kbp-383.windscribe.com
+ke.windscribe.com
 kef-121-ike.windscribe.com
 kef-121-wg.windscribe.com
 kef-121.windscribe.com
@@ -654,6 +655,7 @@ ord-63-ike.windscribe.com
 ord-63.windscribe.com
 osl-169-ike.windscribe.com
 osl-169.windscribe.com
+osl-433-ike.windscribe.com
 osl-433.windscribe.com
 otp-105-ike.windscribe.com
 otp-105.windscribe.com

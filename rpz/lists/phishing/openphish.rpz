@@ -1,12 +1,12 @@
 ; OpenPhish
 ; Category: phishing
-; Generated: 2026-12-20 01:50:12 UTC
+; Generated: 2026-12-20 07:51:27 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://openphish.com/feed.txt
 ; Original domains (before deduplication): 272
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797731460 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797753135 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 2022eyye.netlify.app CNAME .

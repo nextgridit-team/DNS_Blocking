@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-20 01:50:12 UTC
+# Generated: 2026-12-20 07:51:27 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 401619
+# Original domains (before deduplication): 401585
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -1808,7 +1808,6 @@
 0.0.0.0 1096.cf
 0.0.0.0 1096.pp.ua
 0.0.0.0 109623337176572.my.id
-0.0.0.0 109644coinbase.com
 0.0.0.0 10996755546565654.my.id
 0.0.0.0 109yes.com
 0.0.0.0 109zy.com
@@ -13817,7 +13816,6 @@
 0.0.0.0 7115195.com
 0.0.0.0 7115293.com
 0.0.0.0 711b8fa77f7d944749c5f1c5be66637f-dot-solidstar-improts.uk.r.appspot.com
-0.0.0.0 711php-ph.net
 0.0.0.0 711store.workers.dev
 0.0.0.0 712742.xyz
 0.0.0.0 712900-412984y.shop
@@ -14037,7 +14035,6 @@
 0.0.0.0 7450e502-0768-428e-94c1-1fa61b347a99-00-il49l26x35h6.worf.replit.dev
 0.0.0.0 745234570923834.duckdns.org
 0.0.0.0 745329-coinbase.com
-0.0.0.0 7455436741.cfd
 0.0.0.0 74563221115841333.duckdns.org
 0.0.0.0 745638876353-marketplace.shop
 0.0.0.0 745738789887080009.wiki
@@ -23915,7 +23912,6 @@
 0.0.0.0 aderogatis-pdf.pages.dev
 0.0.0.0 aderogatis.pages.dev
 0.0.0.0 adesamira5688.workers.dev
-0.0.0.0 adesaoclienteprincipal.com
 0.0.0.0 adescottinlaw.com
 0.0.0.0 adesgshgd.repl.co
 0.0.0.0 adeshgroup.in
@@ -25906,6 +25902,7 @@
 0.0.0.0 adwb.org
 0.0.0.0 adwbeetlero.co.uk
 0.0.0.0 adwdadd.sbs
+0.0.0.0 adwddaw.top
 0.0.0.0 adwed.website
 0.0.0.0 adwelgroup.com
 0.0.0.0 adwepi.com
@@ -36996,7 +36993,6 @@
 0.0.0.0 analisandosmpconsumindo.com
 0.0.0.0 analise.cf
 0.0.0.0 analisehojefacil.site
-0.0.0.0 analiseja.site
 0.0.0.0 analisemercadopago.ml
 0.0.0.0 analisenu.com
 0.0.0.0 analiseshojefacil.site
@@ -49466,7 +49462,6 @@
 0.0.0.0 atssamxli.com
 0.0.0.0 atsshoponline.shop
 0.0.0.0 atsshoptess.com
-0.0.0.0 atsspb.ru
 0.0.0.0 atst-site.webflow.io
 0.0.0.0 atsuko-barouh.com
 0.0.0.0 atsumari.info
@@ -51675,7 +51670,6 @@
 0.0.0.0 atualizacaonetempresaspj.online
 0.0.0.0 atualizacaonetpj.online
 0.0.0.0 atualizacaonovataxa.online
-0.0.0.0 atualizacaoonline.digital
 0.0.0.0 atualizacaopendente2021.org
 0.0.0.0 atualizacaopersonalite.com
 0.0.0.0 atualizacaopjcliente.pro
@@ -52151,7 +52145,6 @@
 0.0.0.0 auhtu-sso---metsmklogi.webflow.io
 0.0.0.0 auhtu-trexor-suite.webflow.io
 0.0.0.0 aui493849934324zim.web.app
-0.0.0.0 aui74391230857j54.shop
 0.0.0.0 auic.top
 0.0.0.0 auid-japan.com
 0.0.0.0 auid-wallet.com
@@ -52179,7 +52172,6 @@
 0.0.0.0 aukcj78995-f09.lat
 0.0.0.0 aukcja-1548752.cfd
 0.0.0.0 aukcja-156754934.shop
-0.0.0.0 aukcja-73114667.cfd
 0.0.0.0 aukcja-74526142.cfd
 0.0.0.0 aukcja-74852153.cfd
 0.0.0.0 aukcja-76431861.cfd
@@ -54391,6 +54383,7 @@
 0.0.0.0 auth0id-amercafirst.serveirc.com
 0.0.0.0 auth0rizesharedo.workers.dev
 0.0.0.0 auth0web.netlify.app
+0.0.0.0 auth0xfinityyy-salamander-c96ea0.netlify.app
 0.0.0.0 auth1-easy-web.com
 0.0.0.0 auth1-online.com
 0.0.0.0 auth1-verify.ddns.net
@@ -58952,7 +58945,6 @@
 0.0.0.0 bafkreibtkif5xtkl5gayzdymypy5nf7srmy34dbyyrrvhistj37opr4wxq.ipfs.dweb.link
 0.0.0.0 bafkreibukhtoi2tz3um5f4aycxjjorb6zmi4rum3pq3u66jb6ygrh4hs6e.ipfs.dweb.link
 0.0.0.0 bafkreibupiq2fnvqdhui556opdnhkidbtrdapw46ytd5eis7vqfotuc72y.ipfs.dweb.link
-0.0.0.0 bafkreibv36fzacm5fiwswmcqflobyz72cwfauk4vt6h62ykofkj2yowtkm.ipfs.dweb.link
 0.0.0.0 bafkreibvfluuvvxoqtcdsc6ae7oejxbmvtg3qif2f7sehti3vfyv6p3slq.ipfs.dweb.link
 0.0.0.0 bafkreibvzmfjmdh2xqop5tcogkcuhvxkpo6fmp6uvfectvmgkjb75atode.ipfs.dweb.link
 0.0.0.0 bafkreibxfs5yfs5wmflwcqljehisqxnwq4dp6pzg7avuui7xyrjri66yyu.ipfs.dweb.link
@@ -78674,7 +78666,6 @@
 0.0.0.0 brt-esm.eu.cc
 0.0.0.0 brt-esr.eu.cc
 0.0.0.0 brt-est.eu.cc
-0.0.0.0 brt-esu.eu.cc
 0.0.0.0 brt-eta.eu.cc
 0.0.0.0 brt-eti.eu.cc
 0.0.0.0 brt-etn.eu.cc
@@ -78748,7 +78739,6 @@
 0.0.0.0 brt-oeu.eu.cc
 0.0.0.0 brt-oev.eu.cc
 0.0.0.0 brt-oex.eu.cc
-0.0.0.0 brt-oh.eu.cc
 0.0.0.0 brt-ol.eu.cc
 0.0.0.0 brt-om.eu.cc
 0.0.0.0 brt-ops.eu.cc
@@ -78763,7 +78753,6 @@
 0.0.0.0 brt-payw.eu.cc
 0.0.0.0 brt-payx.eu.cc
 0.0.0.0 brt-payz.eu.cc
-0.0.0.0 brt-ra.eu.cc
 0.0.0.0 brt-rca.eu.cc
 0.0.0.0 brt-rcr.eu.cc
 0.0.0.0 brt-rcs.eu.cc
@@ -78802,7 +78791,6 @@
 0.0.0.0 brt-rzz.eu.cc
 0.0.0.0 brt-sae.eu.cc
 0.0.0.0 brt-sai.eu.cc
-0.0.0.0 brt-san.eu.cc
 0.0.0.0 brt-sar.eu.cc
 0.0.0.0 brt-sas.eu.cc
 0.0.0.0 brt-sav.eu.cc
@@ -78843,7 +78831,6 @@
 0.0.0.0 brt-zsn.eu.cc
 0.0.0.0 brt-zsr.eu.cc
 0.0.0.0 brt-zsu.eu.cc
-0.0.0.0 brt-zsv.eu.cc
 0.0.0.0 brt-zsx.eu.cc
 0.0.0.0 brt-zxa.eu.cc
 0.0.0.0 brtct9.shop
@@ -106440,7 +106427,6 @@
 0.0.0.0 desktop--web-ledger.webflow.io
 0.0.0.0 desktop-blockfi-l-auth.webflow.io
 0.0.0.0 desktop-cdn-ledgerlive.webflow.io
-0.0.0.0 desktop-clienthelp.wixstudio.com
 0.0.0.0 desktop-coinbase.webflow.io
 0.0.0.0 desktop-help---ledger.webflow.io
 0.0.0.0 desktop-help--ledgr.webflow.io
@@ -108372,7 +108358,6 @@
 0.0.0.0 dgkhj.ru
 0.0.0.0 dgkpkvlgivrozncd-dot-millinium.ey.r.appspot.com
 0.0.0.0 dglgzspnebovpfyrnvqtzbbgol-dot-gleowayel400503.uc.r.appspot.com
-0.0.0.0 dglingxiu.com
 0.0.0.0 dglpnh.com
 0.0.0.0 dglsolutions.co
 0.0.0.0 dgmtomxtxjkmkveb-dot-millinium.ey.r.appspot.com
@@ -139346,7 +139331,6 @@
 0.0.0.0 geraldinen.top
 0.0.0.0 geraldineortega.com
 0.0.0.0 geralgeneralbga.com
-0.0.0.0 geralisensao.digital
 0.0.0.0 geralpt.com
 0.0.0.0 geramntikaholicrewatyuipoge.link
 0.0.0.0 gerana.io.vn
@@ -139595,7 +139579,6 @@
 0.0.0.0 get-ledger-livdonlod.webflow.io
 0.0.0.0 get-ledger-live.com
 0.0.0.0 get-ledgr--support.webflow.io
-0.0.0.0 get-ledgrstart.wixstudio.com
 0.0.0.0 get-ledgurlive-auth.square.site
 0.0.0.0 get-line24.tk
 0.0.0.0 get-line6.gq
@@ -147809,7 +147792,6 @@
 0.0.0.0 gtop.my.id
 0.0.0.0 gtoswapportal.pages.dev
 0.0.0.0 gtpc6.com
-0.0.0.0 gtpd7.com
 0.0.0.0 gtpd8.com
 0.0.0.0 gtpl.co.in
 0.0.0.0 gtpl.pro
@@ -159181,7 +159163,6 @@
 0.0.0.0 id-263718.com
 0.0.0.0 id-2703.com
 0.0.0.0 id-287651-listing.cfd
-0.0.0.0 id-289snm302s.click
 0.0.0.0 id-293.com
 0.0.0.0 id-32.xyz
 0.0.0.0 id-38247ns4.click
@@ -159299,7 +159280,6 @@
 0.0.0.0 id-map-ec.com
 0.0.0.0 id-maps-help.support
 0.0.0.0 id-maxis.web.id
-0.0.0.0 id-mbhfg7fh2f.buzz
 0.0.0.0 id-mihail-alexandru.com
 0.0.0.0 id-mkfghj3gf8.rest
 0.0.0.0 id-mobile.online
@@ -165361,7 +165341,6 @@
 0.0.0.0 interactivesoftwareru.blogspot.com
 0.0.0.0 interactivetechnology.in
 0.0.0.0 interactivnbrokers.com
-0.0.0.0 interactlvebrokers.com
 0.0.0.0 interactrefund.com
 0.0.0.0 interacty.me
 0.0.0.0 interacupdate-id923.servehttp.com
@@ -192013,7 +191992,6 @@
 0.0.0.0 louwall12.wixsite.com
 0.0.0.0 louyet.be
 0.0.0.0 lov.pages.dev
-0.0.0.0 lovable-absolute-907966.framer.app
 0.0.0.0 lovackekamere.com
 0.0.0.0 lovaeurnta.org
 0.0.0.0 lovcis.com
@@ -198395,7 +198373,6 @@
 0.0.0.0 maxis-li.web.id
 0.0.0.0 maxis-ly.biz.id
 0.0.0.0 maxis-ly.my.id
-0.0.0.0 maxis-ms.biz.id
 0.0.0.0 maxis-ms.eu.cc
 0.0.0.0 maxis-ms.my.id
 0.0.0.0 maxis-ms.shop
@@ -211053,7 +211030,6 @@
 0.0.0.0 mondial-relay.me
 0.0.0.0 mondial-transports.com
 0.0.0.0 mondialrelais-livraison.com
-0.0.0.0 mondialtransporteur.com
 0.0.0.0 mondieuestleverita.wixsite.com
 0.0.0.0 mondinistudio.it
 0.0.0.0 mondmeer.ru.com
@@ -212220,7 +212196,6 @@
 0.0.0.0 mrpljhzftrdcpaat-dot-millinium.ey.r.appspot.com
 0.0.0.0 mrprhvmfqmgnvibr-dot-millinium.ey.r.appspot.com
 0.0.0.0 mrqaxououopxfcjtpfeqcbmzrf-dot-gleowayel400503.uc.r.appspot.com
-0.0.0.0 mrrelivraison-moncolis.com
 0.0.0.0 mrro8ot0.xyz
 0.0.0.0 mrrobat01contact.workers.dev
 0.0.0.0 mrrtamasklovidn.webflow.io
@@ -219118,7 +219093,6 @@
 0.0.0.0 nejaruli4460.github.io
 0.0.0.0 neje.club
 0.0.0.0 nejeipputupre-3351.vercel.app
-0.0.0.0 nejudehu.duckdns.org
 0.0.0.0 nekenearsten.firebaseapp.com
 0.0.0.0 nekenearsten.web.app
 0.0.0.0 nekhat.xyz
@@ -235606,7 +235580,6 @@
 0.0.0.0 patientchoicecoalition.com
 0.0.0.0 patienthook.com
 0.0.0.0 patientplum.wixsite.com
-0.0.0.0 patientswelcomea.com
 0.0.0.0 patientwelcomei.com
 0.0.0.0 patilkartik1.github.io
 0.0.0.0 patilla134.github.io
@@ -239235,7 +239208,6 @@
 0.0.0.0 phytomills.kz
 0.0.0.0 phyy-67fb.vercel.app
 0.0.0.0 pi-4661516.lat
-0.0.0.0 pi-48915.lat
 0.0.0.0 pi-5126715.lat
 0.0.0.0 pi-63434845.cfd
 0.0.0.0 pi-7571125.lat
@@ -240007,6 +239979,7 @@
 0.0.0.0 pl-183731.buzz
 0.0.0.0 pl-19.ru
 0.0.0.0 pl-2138943.sbs
+0.0.0.0 pl-234786892348asdbhj.cfd
 0.0.0.0 pl-234786892348asdbhj.sbs
 0.0.0.0 pl-23536453.shop
 0.0.0.0 pl-237894623678567asdasfgh.sbs
@@ -240382,7 +240355,6 @@
 0.0.0.0 pl145.sbs
 0.0.0.0 pl2059.sbs
 0.0.0.0 pl2138145012.shop
-0.0.0.0 pl23457861378adsghjb.sbs
 0.0.0.0 pl29345oferta-iphone.cfd
 0.0.0.0 pl2vk6ntmq.icu
 0.0.0.0 pl32184053.shop
@@ -257031,7 +257003,6 @@
 0.0.0.0 qywst.com
 0.0.0.0 qywueuey6364.firebaseapp.com
 0.0.0.0 qyxjiqzkhplwkmghyqghvloxnd-dot-gleow23456788988878.ts.r.appspot.com
-0.0.0.0 qyxzsds.com
 0.0.0.0 qyzmixzwjzagipgh-dot-millinium.ey.r.appspot.com
 0.0.0.0 qz-x.xyz
 0.0.0.0 qz59c8sl3-j41qe5xvsvyx-bn4362f8863qfawv3zi29o1kcxov6fpbmb3.pages.dev
@@ -260069,7 +260040,6 @@
 0.0.0.0 redeformar.com.br
 0.0.0.0 redegigafibra.kinghost.net
 0.0.0.0 redehost.net
-0.0.0.0 redehv-consulta.vercel.app
 0.0.0.0 redeliv0upszipcodey.myvnc.com
 0.0.0.0 redeliver-book.com
 0.0.0.0 redeliver-mail-search.com
@@ -263767,7 +263737,6 @@
 0.0.0.0 rezepteausschlesien.com
 0.0.0.0 rezer.com
 0.0.0.0 rezerwacja175798.click
-0.0.0.0 rezerwacja242798.click
 0.0.0.0 rezerwacja468173.click
 0.0.0.0 rezerwacja75121.click
 0.0.0.0 rezerwacja8888.icu
@@ -272224,6 +272193,7 @@
 0.0.0.0 secure-payee-details.com
 0.0.0.0 secure-payee-uk.com
 0.0.0.0 secure-payeecheck.com
+0.0.0.0 secure-paypal.netlify.app
 0.0.0.0 secure-paypalservice.webredirect.org
 0.0.0.0 secure-personal-device-login.com
 0.0.0.0 secure-personal-devices-login.com
@@ -279448,7 +279418,6 @@
 0.0.0.0 surlechemin3-de49d.web.app
 0.0.0.0 surli.cc
 0.0.0.0 surprising-local-manage-business-id.vercel.app
-0.0.0.0 surproductionlift.firebaseapp.com
 0.0.0.0 surrounded-fine-advise-tiger.trycloudflare.com
 0.0.0.0 surtoutcroissance.top
 0.0.0.0 survalyzer.swiss
@@ -283824,7 +283793,6 @@
 0.0.0.0 track-pay.org
 0.0.0.0 track-qf.com
 0.0.0.0 track-qo.com
-0.0.0.0 track-qp.com
 0.0.0.0 track-qu.com
 0.0.0.0 track-qw.com
 0.0.0.0 trackarmory.shop
@@ -284172,7 +284140,6 @@
 0.0.0.0 transparency-meta-policies-no1021-h.vercel.app
 0.0.0.0 transparency-meta-policies-no1022-e.vercel.app
 0.0.0.0 transparency-meta-policies-no1022-m.vercel.app
-0.0.0.0 transpordeurfacturationa25.info
 0.0.0.0 transportation345.today
 0.0.0.0 transportesglobaltur.com
 0.0.0.0 transportesurbina.com
@@ -290741,7 +290708,6 @@
 0.0.0.0 wajw.top
 0.0.0.0 wakaba-1.com
 0.0.0.0 wakaba.cf
-0.0.0.0 wakacje-2026-49304.click
 0.0.0.0 wakarkapaboo.hopto.org
 0.0.0.0 wakeln.github.io
 0.0.0.0 wakeupbroadband.com
@@ -291347,6 +291313,7 @@
 0.0.0.0 web-ledger-app.webflow.io
 0.0.0.0 web-ledger-auther.webflow.io
 0.0.0.0 web-ledger-com-str-learn.pages.dev
+0.0.0.0 web-ledger-live-desktop-cdn.typedream.app
 0.0.0.0 web-ledger-live-log-in.pages.dev
 0.0.0.0 web-ledger-live-login-cdn.typedream.app
 0.0.0.0 web-ledger-log-in-learn.pages.dev
@@ -295110,7 +295077,6 @@
 0.0.0.0 xpengrobot.net
 0.0.0.0 xperimen.duckdns.org
 0.0.0.0 xpert.com.br
-0.0.0.0 xpertase1.firebaseapp.com
 0.0.0.0 xperttimekeeper.com
 0.0.0.0 xpertzgroup.com
 0.0.0.0 xpj5205.vip
