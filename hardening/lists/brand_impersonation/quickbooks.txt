@@ -1,6 +1,6 @@
 # QuickBooks Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-19 09:56:02 UTC
+# Generated: 2026-12-20 09:59:23 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: quickbooks.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -51,6 +51,7 @@
 0.0.0.0 quickbgoks.com
 0.0.0.0 quickbgooks.com
 0.0.0.0 quickbhooks.com
+0.0.0.0 quickbioks.com
 0.0.0.0 quickbiooks.com
 0.0.0.0 quickbkoks.com
 0.0.0.0 quickblooks.com

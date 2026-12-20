@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-19 09:56:02 UTC
+# Generated: 2026-12-20 09:59:23 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -1046,6 +1046,7 @@
 0.0.0.0 dockeer.com
 0.0.0.0 dockep.com
 0.0.0.0 docker1.com
+0.0.0.0 docker8.com
 0.0.0.0 dockera.com
 0.0.0.0 dockerb.com
 0.0.0.0 dockerd.com
@@ -2262,6 +2263,7 @@
 0.0.0.0 inpuit.com
 0.0.0.0 inrtuit.com
 0.0.0.0 inruit.com
+0.0.0.0 int.uit.com
 0.0.0.0 int5it.com
 0.0.0.0 int5uit.com
 0.0.0.0 int6uit.com
@@ -2408,7 +2410,6 @@
 0.0.0.0 jiram.com
 0.0.0.0 jiran.com
 0.0.0.0 jirao.com
-0.0.0.0 jirap.com
 0.0.0.0 jiraq.com
 0.0.0.0 jirar.com
 0.0.0.0 jiras.com
@@ -3579,6 +3580,7 @@
 0.0.0.0 quickbgoks.com
 0.0.0.0 quickbgooks.com
 0.0.0.0 quickbhooks.com
+0.0.0.0 quickbioks.com
 0.0.0.0 quickbiooks.com
 0.0.0.0 quickbkoks.com
 0.0.0.0 quickblooks.com
@@ -4394,7 +4396,6 @@
 0.0.0.0 urs.com
 0.0.0.0 us-ps.com
 0.0.0.0 us.com
-0.0.0.0 us0s.com
 0.0.0.0 usaps.com
 0.0.0.0 usdps.com
 0.0.0.0 useps.com

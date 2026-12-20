@@ -1,6 +1,6 @@
 # USPS Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-19 09:56:02 UTC
+# Generated: 2026-12-20 09:59:23 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: usps.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -32,7 +32,6 @@
 0.0.0.0 uqps.com
 0.0.0.0 urps.com
 0.0.0.0 us-ps.com
-0.0.0.0 us0s.com
 0.0.0.0 usaps.com
 0.0.0.0 usdps.com
 0.0.0.0 useps.com

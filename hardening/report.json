@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5317,
+      "count": 5318,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5317,
-      "union_count": 5579
+      "served_count": 5318,
+      "union_count": 5580
     }
   ],
-  "generated_at": "2026-12-19T10:06:50.492261+00:00",
+  "generated_at": "2026-12-20T10:08:04.265845+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -476,7 +476,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 90,
+      "count": 89,
       "had_skipped_seed": false,
       "name": "Jira",
       "path": "hardening/lists/brand_impersonation/jira.txt",
@@ -487,12 +487,12 @@
       ],
       "seed_results": [
         {
-          "count": 90,
+          "count": 89,
           "seed_domain": "jira.com",
           "skipped": false
         }
       ],
-      "served_count": 90,
+      "served_count": 89,
       "service_id": "jira"
     },
     {
@@ -773,7 +773,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 128,
+      "count": 129,
       "had_skipped_seed": false,
       "name": "Intuit",
       "path": "hardening/lists/brand_impersonation/intuit.txt",
@@ -784,17 +784,17 @@
       ],
       "seed_results": [
         {
-          "count": 128,
+          "count": 129,
           "seed_domain": "intuit.com",
           "skipped": false
         }
       ],
-      "served_count": 128,
+      "served_count": 129,
       "service_id": "intuit"
     },
     {
       "category": "brand_impersonation",
-      "count": 164,
+      "count": 165,
       "had_skipped_seed": false,
       "name": "QuickBooks",
       "path": "hardening/lists/brand_impersonation/quickbooks.txt",
@@ -805,12 +805,12 @@
       ],
       "seed_results": [
         {
-          "count": 164,
+          "count": 165,
           "seed_domain": "quickbooks.com",
           "skipped": false
         }
       ],
-      "served_count": 164,
+      "served_count": 165,
       "service_id": "quickbooks"
     },
     {
@@ -920,7 +920,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 78,
+      "count": 79,
       "had_skipped_seed": false,
       "name": "Docker",
       "path": "hardening/lists/brand_impersonation/docker.txt",
@@ -931,12 +931,12 @@
       ],
       "seed_results": [
         {
-          "count": 78,
+          "count": 79,
           "seed_domain": "docker.com",
           "skipped": false
         }
       ],
-      "served_count": 78,
+      "served_count": 79,
       "service_id": "docker"
     },
     {
@@ -1046,7 +1046,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 92,
+      "count": 91,
       "had_skipped_seed": false,
       "name": "USPS",
       "path": "hardening/lists/brand_impersonation/usps.txt",
@@ -1057,12 +1057,12 @@
       ],
       "seed_results": [
         {
-          "count": 92,
+          "count": 91,
           "seed_domain": "usps.com",
           "skipped": false
         }
       ],
-      "served_count": 92,
+      "served_count": 91,
       "service_id": "usps"
     },
     {
