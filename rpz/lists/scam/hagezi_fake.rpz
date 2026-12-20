@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-19 07:41:19 UTC
+; Generated: 2026-12-20 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9630
+; Original domains (before deduplication): 9649
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797666168 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797731467 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -736,7 +736,10 @@ babywarepromo.com CNAME .
 bachmann-handel.de CNAME .
 bacigalupo-autoteile.de CNAME .
 back-dani.shop CNAME .
+backen-shop.com CNAME .
 backenundsuben.com CNAME .
+backformen-onsale.com CNAME .
+backformen-shop.com CNAME .
 badartikelsupply.com CNAME .
 badeanzugtreff.de CNAME .
 bademodeneu.com CNAME .
@@ -751,6 +754,7 @@ bahnemanninvest.net CNAME .
 bahnhof-apotheke-hersbruck.de CNAME .
 bahntechnik-garten.de CNAME .
 baillin-serge.com CNAME .
+bake-store.com CNAME .
 bakerrabatt.de CNAME .
 bakta8.myshopify.com CNAME .
 bakuronel-ai.net CNAME .
@@ -837,6 +841,7 @@ bazaarskedeals.shop CNAME .
 bbanc.com CNAME .
 bbbtc.cloud CNAME .
 bbgadget.de CNAME .
+bbqaccessoriessale.com CNAME .
 bbqingshop.com CNAME .
 bccnerty.com CNAME .
 bch-oberursel.de CNAME .
@@ -1012,6 +1017,7 @@ bettbezugrabatt.com CNAME .
 bettwarenundtextilien.com CNAME .
 bewerberzentrale.com CNAME .
 bewerte-den-shop.de CNAME .
+beze.co CNAME .
 beziehungspersoenlichkeit.de CNAME .
 bfmmarkets.com CNAME .
 bfmvip.com CNAME .
@@ -1125,6 +1131,7 @@ bioamsee.de CNAME .
 bioapoteka.store CNAME .
 bioen-tech.de CNAME .
 bioenergielogistik.de CNAME .
+bioherby.de CNAME .
 bioholzpellets.de CNAME .
 biologischeshop.com CNAME .
 biologischestation.de CNAME .
@@ -1647,6 +1654,7 @@ cjforstservicekg.at CNAME .
 cjuuri.shop CNAME .
 ckbeautylife.de CNAME .
 cklacrho.shop CNAME .
+claimshub.xyz CNAME .
 clair-montfils.com CNAME .
 clarissaaquino.com CNAME .
 clarks-germany.com CNAME .
@@ -2064,6 +2072,7 @@ deko-traum.shop CNAME .
 dekoartikelrabatt.de CNAME .
 dekogoods.de CNAME .
 dekorabatt.com CNAME .
+dekoration-store.com CNAME .
 dekorations-o-grod.de CNAME .
 dekorationsmeister.com CNAME .
 delecato.de CNAME .
@@ -2918,6 +2927,7 @@ feuerholzkiste.de CNAME .
 feuerholzliebe.de CNAME .
 feuerundgrill.myshopify.com CNAME .
 fewo-fiedler.de CNAME .
+fewolio.de CNAME .
 ffcchh.com CNAME .
 ffinasshop.com CNAME .
 fiammshop.eu CNAME .
@@ -2974,6 +2984,7 @@ firmeneintrag.net CNAME .
 first-matching.com CNAME .
 firstgoldgmbh.com CNAME .
 firstgoldshop.com CNAME .
+fischenladen.com CNAME .
 fischenmarken.com CNAME .
 fischerfashion.com CNAME .
 fit-perfect.de CNAME .
@@ -3028,6 +3039,7 @@ fnlovesk.best CNAME .
 focusetenergie.com CNAME .
 foerdertechniks.com CNAME .
 fokusfinanz.com CNAME .
+foldingboxesstore.com CNAME .
 fomozo.de CNAME .
 fonckmichel-industrie.com CNAME .
 fondesia.com CNAME .
@@ -3111,6 +3123,7 @@ fridayrollcasino-online.de CNAME .
 friedrich-betz.de CNAME .
 friluftsbillig.com CNAME .
 friluftsshopde.com CNAME .
+friluftsverkauf.com CNAME .
 friluftswear.com CNAME .
 frisch-versand.de CNAME .
 fritz-container-gmbh.de CNAME .
@@ -3223,6 +3236,7 @@ garten-sommer.de CNAME .
 garten-unser.de CNAME .
 garten-werkzeugshop.com CNAME .
 garten66.ch CNAME .
+gartenaccessoiresshop.com CNAME .
 gartenbarriere.com CNAME .
 gartenbau-service.de CNAME .
 gartenbaurheinruhr.de CNAME .
@@ -3365,6 +3379,7 @@ german-audio-equipment.com CNAME .
 german-pet-shop.com CNAME .
 german-soundbox.com CNAME .
 germandepartmentstore.com CNAME .
+germaniatool.com CNAME .
 germanlightartistry.com CNAME .
 germanmanufaktur.de CNAME .
 germanproduktshop.de CNAME .
@@ -3731,6 +3746,7 @@ handlemylife.info CNAME .
 handmadeshops.net CNAME .
 handpanora.com CNAME .
 handschellen.deveri.de CNAME .
+handsoapstore.com CNAME .
 handtholzhandelgmbh.de CNAME .
 handwerker-katalog.net CNAME .
 handwerker-wachstum.de CNAME .
@@ -4283,7 +4299,6 @@ immediategranimator.com CNAME .
 immediategranimator.io CNAME .
 immediateproair.com CNAME .
 immersiveaudiotheaters.com CNAME .
-immobilien-verwaltung-walter.de CNAME .
 immortaltop.de CNAME .
 immotecta.de CNAME .
 imo-energie.com CNAME .
@@ -5031,6 +5046,7 @@ laserschiesskino.at CNAME .
 lasertagarena-oftersheim.de CNAME .
 lasportivaoutdoor.com CNAME .
 lasportivaoutlet.de CNAME .
+lasportivas.at CNAME .
 lasportivaschuhe.at CNAME .
 lasportivaworld.com CNAME .
 lassola.it CNAME .
@@ -6028,7 +6044,6 @@ myfaktory.com CNAME .
 myfitnessdealz.de CNAME .
 mygamesstore.com CNAME .
 mygreensolaris.ch CNAME .
-myhanna.de CNAME .
 mykitworkshops.de CNAME .
 mymedicalshop365.top CNAME .
 mymedshoplive.com CNAME .
@@ -6482,6 +6497,7 @@ orbisolyx.com CNAME .
 orbitdealsflowtoday.online CNAME .
 orca-slicerr.com CNAME .
 orca.in.net CNAME .
+orcaslicer.ai CNAME .
 orcaslicer.in.net CNAME .
 orcaslicers.co CNAME .
 orchidblazebeauty.com CNAME .
@@ -6822,6 +6838,7 @@ pokepoint.shop CNAME .
 pokerstars-online.com CNAME .
 pokestores.com CNAME .
 polenboeller-deutschland.com CNAME .
+polencapital-aml.mzgw.cc CNAME .
 polenegermany.de CNAME .
 poleneoutlet.de CNAME .
 poleneparis.at CNAME .
@@ -6838,7 +6855,6 @@ poolchlorrabatt.com CNAME .
 poolcleaningfortmyersfl.com CNAME .
 pooldayshop.shop CNAME .
 pooldealsus.com CNAME .
-poolgearclearance.com CNAME .
 poolheaterpump.com CNAME .
 poollogin.com CNAME .
 poolsaunasupply.com CNAME .
@@ -7789,6 +7805,7 @@ sixbaby.xyz CNAME .
 sjpool.de CNAME .
 skechersaustria.at CNAME .
 skechersdeutschland.de CNAME .
+skechersschuhe.at CNAME .
 skecherstoresbest.de CNAME .
 skelvurizont.at CNAME .
 skgartenbau.de CNAME .
@@ -7867,7 +7884,6 @@ softwarebilliger1.de CNAME .
 sogoinvest.com CNAME .
 sohigmbh.com CNAME .
 sohlenlos.com CNAME .
-soideverteilung.com CNAME .
 sojakerzen.com CNAME .
 solacebeauty.shop CNAME .
 solagoshop.de CNAME .
@@ -8195,6 +8211,7 @@ studioelani.com CNAME .
 studioherr.com CNAME .
 studiosflora.de CNAME .
 studivia.de CNAME .
+stuhleangebote.com CNAME .
 stuhleshop.com CNAME .
 stuhlgaeng.de CNAME .
 stussy-berlin.de CNAME .
@@ -8750,6 +8767,7 @@ triptistore.de CNAME .
 triton-online.com CNAME .
 tritoncapitalmarkets.com CNAME .
 tritonmarkets.com CNAME .
+trivio-handel.de CNAME .
 trockenes-brennholz.com CNAME .
 trockenesholz.de CNAME .
 trockenholz.com CNAME .
@@ -9298,6 +9316,7 @@ werkzeuge-maschinen.com CNAME .
 werkzeugebillig.com CNAME .
 werkzeugefurprofis.com CNAME .
 werkzeugeholz.de CNAME .
+werkzeugerasenmaher.de CNAME .
 werkzeugheld24.de CNAME .
 werkzeugkammer.com CNAME .
 werkzeugland.com CNAME .

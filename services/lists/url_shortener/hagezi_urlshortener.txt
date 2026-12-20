@@ -1,9 +1,9 @@
 # HaGeZi URL Shortener
 # Category: url_shortener
-# Generated: 2026-12-19 07:41:19 UTC
+# Generated: 2026-12-20 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/urlshortener-onlydomains.txt
-# Original domains (before deduplication): 9339
+# Original domains (before deduplication): 9341
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -1621,7 +1621,6 @@
 0.0.0.0 cloudnary.net
 0.0.0.0 cloudnery.net
 0.0.0.0 cloudradar.net
-0.0.0.0 cloudshrinker.com
 0.0.0.0 clourls.com
 0.0.0.0 clpr.tn
 0.0.0.0 clps.app
@@ -8348,6 +8347,7 @@
 0.0.0.0 urlifypoint.com
 0.0.0.0 urlifys.com
 0.0.0.0 urlin.bio
+0.0.0.0 urlin.it
 0.0.0.0 urlink-short.vercel.app
 0.0.0.0 urlintel.com
 0.0.0.0 urlio.co
@@ -8893,6 +8893,7 @@
 0.0.0.0 work.ink
 0.0.0.0 worldpay.live
 0.0.0.0 worrysolve.com
+0.0.0.0 wounofoarausooy.net
 0.0.0.0 wow.doctor
 0.0.0.0 wow.link
 0.0.0.0 wowly.co.in
@@ -9154,6 +9155,7 @@
 0.0.0.0 yourls.newstargeted.com
 0.0.0.0 yourls.org
 0.0.0.0 yourls.ph-freiburg.de
+0.0.0.0 yourls.pro
 0.0.0.0 yourls.website
 0.0.0.0 yourwish.es
 0.0.0.0 yous.ee

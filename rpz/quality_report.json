@@ -6,8 +6,8 @@
         "badware_hoster": 1327,
         "dynamic_dns": 1403,
         "malware": 1904,
-        "phishing": 401639,
-        "scam": 302935
+        "phishing": 401617,
+        "scam": 302954
       },
       "domain_count": 708969,
       "matches_union": true,
@@ -69,8 +69,8 @@
     },
     {
       "baseline_count": 282,
-      "delta_pct": 0.0,
-      "domain_count": 282,
+      "delta_pct": 3.55,
+      "domain_count": 272,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/openphish.rpz",
@@ -80,7 +80,7 @@
     {
       "baseline_count": 387161,
       "delta_pct": 0.0,
-      "domain_count": 387161,
+      "domain_count": 387162,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/phishing_army.rpz",
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15162,
-      "delta_pct": 0.45,
-      "domain_count": 15094,
+      "baseline_count": 15094,
+      "delta_pct": 0.07,
+      "domain_count": 15104,
       "group": "phishing",
       "kind": "service",
       "path": "rpz/lists/phishing/phishtank.rpz",
@@ -119,8 +119,8 @@
     },
     {
       "baseline_count": 9630,
-      "delta_pct": 0.0,
-      "domain_count": 9630,
+      "delta_pct": 0.2,
+      "domain_count": 9649,
       "group": "scam",
       "kind": "service",
       "path": "rpz/lists/scam/hagezi_fake.rpz",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 401707,
-      "delta_pct": 0.02,
-      "domain_count": 401639,
+      "baseline_count": 401639,
+      "delta_pct": 0.01,
+      "domain_count": 401617,
       "group": "phishing",
       "kind": "category",
       "path": "rpz/categories/phishing.rpz",
@@ -169,8 +169,8 @@
     },
     {
       "baseline_count": 302935,
-      "delta_pct": 0.0,
-      "domain_count": 302935,
+      "delta_pct": 0.01,
+      "domain_count": 302954,
       "group": "scam",
       "kind": "category",
       "path": "rpz/categories/scam.rpz",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-19T07:43:20.379316+00:00",
+  "generated_at": "2026-12-20T01:51:35.441756+00:00",
   "issues": [],
   "profile": "rpz",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1421285
+    "total_domains": 1421302
   },
   "unavailable_sources": [
     {

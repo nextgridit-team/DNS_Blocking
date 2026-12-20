@@ -1,9 +1,9 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-19 07:41:19 UTC
+# Generated: 2026-12-20 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
-# Original domains (before deduplication): 387163
+# Original domains (before deduplication): 387164
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -372683,6 +372683,7 @@
 0.0.0.0 sportfiskeprylar-sale.shop
 0.0.0.0 sportfiskeprylar.finestore-ro.com
 0.0.0.0 sportfiskeprylar.shop
+0.0.0.0 sportiisimo.shop
 0.0.0.0 sportisiimo.shop
 0.0.0.0 sportisimo-store.shop
 0.0.0.0 sportisimo.annacorinet.sbs

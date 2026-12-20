@@ -6,8 +6,8 @@
         "badware_hoster": 1327,
         "dynamic_dns": 1403,
         "malware": 1904,
-        "phishing": 401641,
-        "scam": 302935
+        "phishing": 401619,
+        "scam": 302954
       },
       "domain_count": 708971,
       "matches_union": true,
@@ -69,8 +69,8 @@
     },
     {
       "baseline_count": 282,
-      "delta_pct": 0.0,
-      "domain_count": 282,
+      "delta_pct": 3.55,
+      "domain_count": 272,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/openphish.txt",
@@ -80,7 +80,7 @@
     {
       "baseline_count": 387163,
       "delta_pct": 0.0,
-      "domain_count": 387163,
+      "domain_count": 387164,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishing_army.txt",
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 15162,
-      "delta_pct": 0.45,
-      "domain_count": 15094,
+      "baseline_count": 15094,
+      "delta_pct": 0.07,
+      "domain_count": 15104,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -119,8 +119,8 @@
     },
     {
       "baseline_count": 9630,
-      "delta_pct": 0.0,
-      "domain_count": 9630,
+      "delta_pct": 0.2,
+      "domain_count": 9649,
       "group": "scam",
       "kind": "service",
       "path": "security/lists/scam/hagezi_fake.txt",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 401709,
-      "delta_pct": 0.02,
-      "domain_count": 401641,
+      "baseline_count": 401641,
+      "delta_pct": 0.01,
+      "domain_count": 401619,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -169,8 +169,8 @@
     },
     {
       "baseline_count": 302935,
-      "delta_pct": 0.0,
-      "domain_count": 302935,
+      "delta_pct": 0.01,
+      "domain_count": 302954,
       "group": "scam",
       "kind": "category",
       "path": "security/categories/scam.txt",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-19T07:43:12.265981+00:00",
+  "generated_at": "2026-12-20T01:51:28.173060+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1421289
+    "total_domains": 1421306
   },
   "unavailable_sources": [
     {

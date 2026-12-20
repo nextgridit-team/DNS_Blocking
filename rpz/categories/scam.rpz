@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-19 07:41:19 UTC
+; Generated: 2026-12-20 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302935
+; Original domains (before deduplication): 302954
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797666173 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797731472 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -21110,12 +21110,15 @@ backbonehero.cyou CNAME .
 backcopond.com CNAME .
 backdoorsystemvirus-detected-callsupport.ml CNAME .
 backdraftparts.com CNAME .
+backen-shop.com CNAME .
 backend-gw.com CNAME .
 backends.bid CNAME .
 backenundsuben.com CNAME .
 backers.stream CNAME .
 backfit-conquer.stream CNAME .
 backfit.stream CNAME .
+backformen-onsale.com CNAME .
+backformen-shop.com CNAME .
 backgroundchecks.com CNAME .
 backguard.pl CNAME .
 backing-coryzas.stream CNAME .
@@ -21358,6 +21361,7 @@ bajkowewnetrzakids.pl CNAME .
 bajofdblygev.com CNAME .
 bakapaperskft.com CNAME .
 bakbudaburada.com CNAME .
+bake-store.com CNAME .
 bakerrabatt.de CNAME .
 bakerspantry.co.uk CNAME .
 bakerysaribasak.com CNAME .
@@ -21977,6 +21981,7 @@ bbot1.easybinary.biz CNAME .
 bboutfitters.com CNAME .
 bbpkt.com CNAME .
 bbq.crabdance.com CNAME .
+bbqaccessoriessale.com CNAME .
 bbqingshop.com CNAME .
 bbqipbsg.bid CNAME .
 bbqmasters.nl CNAME .
@@ -23420,6 +23425,7 @@ beyzaajans.com CNAME .
 beyzakaya.com CNAME .
 beyzayagiz.online CNAME .
 bezbab.zzz.com.ua CNAME .
+beze.co CNAME .
 beziehungspersoenlichkeit.de CNAME .
 bezoglasa.online CNAME .
 bezpiecznyprogramonline.site CNAME .
@@ -24028,6 +24034,7 @@ biographically.site CNAME .
 biographyk.com CNAME .
 biogtzgx.shop CNAME .
 biohealthpharma.net.au CNAME .
+bioherby.de CNAME .
 bioherm-crankle.stream CNAME .
 bioholzpellets.de CNAME .
 biohuepharma.com CNAME .
@@ -32806,6 +32813,7 @@ claimfreespotify.com CNAME .
 claimi8.com CNAME .
 claimordernow.store CNAME .
 claimprizes1.com CNAME .
+claimshub.xyz CNAME .
 claimspotifypremium.com CNAME .
 claimsupport.click CNAME .
 claimsverify.com CNAME .
@@ -45192,6 +45200,7 @@ dekoartikelrabatt.de CNAME .
 dekoder.ws CNAME .
 dekogoods.de CNAME .
 dekorabatt.com CNAME .
+dekoration-store.com CNAME .
 dekorations-o-grod.de CNAME .
 dekorationsmeister.com CNAME .
 dekronkel.info CNAME .
@@ -60364,6 +60373,7 @@ fewcdsxws.com CNAME .
 fewermatin.stream CNAME .
 fewmatie.stream CNAME .
 fewo-fiedler.de CNAME .
+fewolio.de CNAME .
 fewuzeverify.com CNAME .
 fexfund.net CNAME .
 fexokirantera.live CNAME .
@@ -61598,6 +61608,7 @@ firugsivsqot.com CNAME .
 fisasinren.club CNAME .
 fiscally.us CNAME .
 fiscalnature.icu CNAME .
+fischenladen.com CNAME .
 fischenmarken.com CNAME .
 fischerfashion.com CNAME .
 fischsopra.cyou CNAME .
@@ -62571,6 +62582,7 @@ folclsaleg.cyou CNAME .
 foldednewspaper.tk CNAME .
 folders.stream CNAME .
 foldertaker.ru CNAME .
+foldingboxesstore.com CNAME .
 foldorganic.com CNAME .
 folgezeit.com CNAME .
 foliasbadi.cyou CNAME .
@@ -63974,6 +63986,7 @@ frillers.us CNAME .
 frillier.us CNAME .
 friluftsbillig.com CNAME .
 friluftsshopde.com CNAME .
+friluftsverkauf.com CNAME .
 friluftswear.com CNAME .
 fringier.us CNAME .
 fringing.us CNAME .
@@ -65166,6 +65179,7 @@ garten-sommer.de CNAME .
 garten-unser.de CNAME .
 garten-werkzeugshop.com CNAME .
 garten66.ch CNAME .
+gartenaccessoiresshop.com CNAME .
 gartenbarriere.com CNAME .
 gartenbau-service.de CNAME .
 gartenbaurheinruhr.de CNAME .
@@ -65949,6 +65963,7 @@ german-pet-shop.com CNAME .
 german-soundbox.com CNAME .
 germandepartmentstore.com CNAME .
 germanhelplinenumber.blogspot.com CNAME .
+germaniatool.com CNAME .
 germanium.pw CNAME .
 germanlightartistry.com CNAME .
 germanmanufaktur.de CNAME .
@@ -70549,6 +70564,7 @@ handpiece.pw CNAME .
 hands-with.tk CNAME .
 handschellen.deveri.de CNAME .
 handsetsubsoil.host CNAME .
+handsoapstore.com CNAME .
 handsomebelts.com CNAME .
 handstee.com CNAME .
 handtholzhandelgmbh.de CNAME .
@@ -77406,7 +77422,6 @@ immidiatesupport-webapp.com CNAME .
 immiscibility.website CNAME .
 immiscible.website CNAME .
 immobiliarerecupero.it CNAME .
-immobilien-verwaltung-walter.de CNAME .
 immobilised.website CNAME .
 immordisco.cyou CNAME .
 immortalitypills.com CNAME .
@@ -87391,6 +87406,7 @@ lasolstore.com CNAME .
 laspare.com CNAME .
 lasportivaoutdoor.com CNAME .
 lasportivaoutlet.de CNAME .
+lasportivas.at CNAME .
 lasportivaschuhe.at CNAME .
 lasportivaworld.com CNAME .
 lassaconge.cyou CNAME .
@@ -103020,7 +103036,6 @@ myguruaid.com CNAME .
 myhandbag.store CNAME .
 myhandshops.myshopify.com CNAME .
 myhank.pl CNAME .
-myhanna.de CNAME .
 myhbmsupport.com CNAME .
 myhdpwmjabpc.bid CNAME .
 myhealthabout.com CNAME .
@@ -111802,6 +111817,7 @@ orbtmint.info CNAME .
 orbydeck.site CNAME .
 orca-slicerr.com CNAME .
 orca.in.net CNAME .
+orcaslicer.ai CNAME .
 orcaslicer.in.net CNAME .
 orcaslicers.co CNAME .
 orcasproperties.com CNAME .
@@ -120762,6 +120778,7 @@ polderrendsloot.live CNAME .
 poldsfertaswer.tk CNAME .
 polede.today CNAME .
 polenboeller-deutschland.com CNAME .
+polencapital-aml.mzgw.cc CNAME .
 polenegermany.de CNAME .
 poleneoutlet.de CNAME .
 poleneparis.at CNAME .
@@ -121227,7 +121244,6 @@ poolerino.com CNAME .
 poolflare.com CNAME .
 poolforce.io CNAME .
 poolforcoin.com CNAME .
-poolgearclearance.com CNAME .
 poolgpu.com CNAME .
 poolharvest.io CNAME .
 poolhash.org CNAME .
@@ -136528,6 +136544,7 @@ skechersbuty.com CNAME .
 skechersdeutschland.de CNAME .
 skechersklep.com CNAME .
 skecherss.shop CNAME .
+skechersschuhe.at CNAME .
 skecherssklep.com CNAME .
 skecherssklep.org CNAME .
 skecherssklep.pl CNAME .
@@ -138274,7 +138291,6 @@ sohotech.support CNAME .
 sohowa.com CNAME .
 sohu999.com CNAME .
 soibuuqqhuyo.com CNAME .
-soideverteilung.com CNAME .
 soiegibhwvti.com CNAME .
 soika.zoka.cc CNAME .
 soireespawn.icu CNAME .
@@ -141641,6 +141657,7 @@ stuelspect.cyou CNAME .
 stuffex.us CNAME .
 stuffiestoy.com CNAME .
 stuffmotion.com CNAME .
+stuhleangebote.com CNAME .
 stuhleshop.com CNAME .
 stuhlgaeng.de CNAME .
 stungone.tk CNAME .
@@ -157940,6 +157957,7 @@ trivex-es.live CNAME .
 trivex-it.live CNAME .
 trivex-tr.live CNAME .
 trivialside.tk CNAME .
+trivio-handel.de CNAME .
 trivisocie.cyou CNAME .
 trixalvent.com CNAME .
 trixalvon.com CNAME .
@@ -170680,6 +170698,7 @@ werkzeuge-maschinen.com CNAME .
 werkzeugebillig.com CNAME .
 werkzeugefurprofis.com CNAME .
 werkzeugeholz.de CNAME .
+werkzeugerasenmaher.de CNAME .
 werkzeugheld24.de CNAME .
 werkzeugkammer.com CNAME .
 werkzeugland.com CNAME .

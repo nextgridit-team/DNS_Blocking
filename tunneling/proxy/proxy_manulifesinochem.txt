@@ -1,4 +1,5 @@
 0-proxy.manulife-sinochem.com
+0-webproxy.authwebproxy.auth.manulife-sinochem.com
 0-webproxy.manulife-sinochem.com
 0.0-webproxy.manulife-sinochem.com
 0.webproxy-0.manulife-sinochem.com
@@ -20,6 +21,7 @@ auth.00.webproxy.manulife-sinochem.com
 authwebproxy.auth.0.webproxy.manulife-sinochem.com
 authwebproxy.auth.auth.manulife-sinochem.com
 authwebproxy.auth.manulife-sinochem.com
+b.0-proxy.manulife-sinochem.com
 bo.webproxy.idc.manulife-sinochem.com
 cloud.bo.webproxy.idc.manulife-sinochem.com
 demo.bo.webproxy.idc.manulife-sinochem.com
@@ -323,6 +325,7 @@ int.bo.webproxy.idc.manulife-sinochem.com
 jira-z.webproxy.idc.techhigh.1.manulife-sinochem.com
 jobs-bdjobs-com-webproxy.manulife-sinochem.com
 jobs-bdjobs-comwebproxy.manulife-sinochem.com
+jobs-webproxy-com.manulife-sinochem.com
 k8s.bo.webproxy.idc.manulife-sinochem.com
 logs.webproxy.idc-lorien.bh-arppofind.comssets.glategoryfronicsadnswildcardproducts.cnramaratory.wire.2.manulife-sinochem.com
 m.bo.webproxy.idc.manulife-sinochem.com
@@ -331,11 +334,13 @@ p0iop9u4.webproxy.idcjoy.jobs-jobs-kubernetes-compage-abfl6lt6ea-com.team.2.manu
 partner.antivirus.bo.webproxy.idc.manulife-sinochem.com
 paypaymini.webproxy.idcjoy-gist.jobs-bdjobs-com.manulife-sinochem.com
 preview.bo.webproxy.idc.manulife-sinochem.com
+proxy.manulife-sinochem.com
 secure.antivirus.bo.webproxy.idc.manulife-sinochem.com
 shop.bo.webproxy.idc.manulife-sinochem.com
 signed-panel.webproxy.idcjoy-manage.univeryountselegorysistmall.jobs-bdjobs-com.team.2.manulife-sinochem.com
 ssh.webserver.partner.antivirus.bo.webproxy.idc.manulife-sinochem.com
 team.auth-webproxy.manulife-sinochem.com
+team.idcjoy.idcjoywebproxywebproxy.manulife-sinochem.com
 team.webproxy-auth.manulife-sinochem.com
 team.webproxyauth.manulife-sinochem.com
 teamwebproxy.00.webproxy.manulife-sinochem.com
@@ -346,6 +351,8 @@ webproxy-0.webproxy.manulife-sinochem.com
 webproxy-auth.manulife-sinochem.com
 webproxy-team.manulife-sinochem.com
 webproxy-webproxy.manulife-sinochem.com
+webproxy.000.webproxy.manulife-sinochem.com
+webproxy.auth.0-0.manulife-sinochem.com
 webproxy.idc-lorien.bh-arppofind.comssets.glategoryfronicsadnswildcardproducts.cnramaratory.wire.2.manulife-sinochem.com
 webproxy.idc.idc.idcbvrvuifgk4mcamq2vh11my.idcint.idcjoy.jobs-aws-jobs-bdjobs-comk8s-netoppofindlegacy-com.svc.teamnginx.0.manulife-sinochem.com.manulife-sinochem.com
 webproxy.idc.idc.idcint.idcprod.idcacmestgbvis5meknzr.idcloginapi.idcprod.idcjoy.jobs-aws-jobs-bdjobs-comk8s-netoppofindlegacy-com.svc.teamnginx.0.manulife-sinochem.com.manulife-sinochem.com
@@ -947,6 +954,7 @@ webproxy.idcjira.idcwebproxy.idcloginapi.idcjira.idcvpnfreedp.idcjoy.jobs-aws-jo
 webproxy.idcjoy-gcarentont.jobs-bdjobs-com.team.manulife-sinochem.com
 webproxy.idcjoy-gist.0-com.manulife-sinochem.com
 webproxy.idcjoy-gist.0.auth.manulife-sinochem.com
+webproxy.idcjoy-gist.auth-bdjobs.auth.manulife-sinochem.com
 webproxy.idcjoy-gist.auth-com.manulife-sinochem.com
 webproxy.idcjoy-gist.auth.auth.manulife-sinochem.com
 webproxy.idcjoy-gist.auth.manulife-sinochem.com
@@ -966,6 +974,7 @@ webproxy.idcjoy-gist.jobs-bdjobs.auth.manulife-sinochem.com
 webproxy.idcjoy-gist.jobs-bdjobs.manulife-sinochem.com
 webproxy.idcjoy-gist.jobs-bdjobs.team.auth.manulife-sinochem.com
 webproxy.idcjoy-gist.jobs-bdjobs.team.manulife-sinochem.com
+webproxy.idcjoy-gist.jobs-com-com.0.auth.manulife-sinochem.com
 webproxy.idcjoy-gist.jobs-com-com.auth.manulife-sinochem.com
 webproxy.idcjoy-gist.jobs-com-com.manulife-sinochem.com
 webproxy.idcjoy-gist.jobs-com-com.team.auth.manulife-sinochem.com
@@ -990,6 +999,7 @@ webproxy.idcjoy-gist.team.team.manulife-sinochem.com
 webproxy.idcjoy-manage.oracle.jobs-bdjobs-com.team.2.manulife-sinochem.com
 webproxy.idcjoy-manage.univeryountselegorysistmall.jobs-bdjobs-com.team.2.manulife-sinochem.com
 webproxy.idcjoy.auth.auth.manulife-sinochem.com
+webproxy.idcjoy.auth.manulife-sinochem.com
 webproxy.idcjoy.idc.idcbvrvuifgk4mcamq2vh11my.idcint.idcjoy.jobs-aws-jobs-bdjobs-comk8s-netoppofindlegacy-com.svc.teamnginx.0.manulife-sinochem.com.manulife-sinochem.com
 webproxy.idcjoy.idcacmestgbvis.idcint.idcmall.idcforums.idcint.idcjoy.jobs-aws-jobs-bdjobs-comk8s-netoppofindlegacy-com.svc.teamnginx.0.manulife-sinochem.com.manulife-sinochem.com
 webproxy.idcjoy.idcacmestgbvis.idcprod.idcprod.idcjoy.jobs-aws-jobs-bdjobs-comk8s-netoppofindlegacy-com.svc.teamnginx.0.manulife-sinochem.com.manulife-sinochem.com
@@ -1030,6 +1040,7 @@ webproxy.idcjoy.idcwebproxy.idc.idcint.idcmall.idcforums.idcint.idcjoy.jobs-aws-
 webproxy.idcjoy.idcwebproxy.idcmail.idcama.idcint.idcprod.idcjoy.jobs-aws-jobs-bdjobs-comk8s-netoppofindlegacy-com.svc.teamnginx.0.manulife-sinochem.com.manulife-sinochem.com
 webproxy.idcjoy.jobs-aws-jobs-bdjobs-comk8s-netoppofindlegacy-com.svc.teamnginx.0.manulife-sinochem.com.manulife-sinochem.com
 webproxy.idcjoy.jobs-bdjobs-com.0.auth.manulife-sinochem.com
+webproxy.idcjoy.jobs-bdjobs-com.auth.auth.manulife-sinochem.com
 webproxy.idcjoy.jobs-bdjobs-com.auth.manulife-sinochem.com
 webproxy.idcjoy.jobs-bdjobs-com.manulife-sinochem.com
 webproxy.idcjoy.jobs-bdjobs-com.team.auth.manulife-sinochem.com
@@ -1038,6 +1049,8 @@ webproxy.idcjoy.jobs-bdjobs.0.auth.manulife-sinochem.com
 webproxy.idcjoy.jobs-bdjobs.auth.auth.manulife-sinochem.com
 webproxy.idcjoy.jobs-bdjobs.manulife-sinochem.com
 webproxy.idcjoy.jobs-bdjobs.team.manulife-sinochem.com
+webproxy.idcjoy.jobs-com-com.team.manulife-sinochem.com
+webproxy.idcjoy.jobs-com.auth.manulife-sinochem.com
 webproxy.idcjoy.jobs-jobs-kubernetes-compage-abfl6lt6ea-com.team.2.manulife-sinochem.com
 webproxy.idcjoy.jobs.auth.auth.manulife-sinochem.com
 webproxy.idcjoy.jobs.manulife-sinochem.com

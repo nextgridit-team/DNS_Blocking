@@ -1,9 +1,9 @@
 # HaGeZi Fake
 # Category: scam
-# Generated: 2026-12-19 07:41:19 UTC
+# Generated: 2026-12-20 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-# Original domains (before deduplication): 9630
+# Original domains (before deduplication): 9649
 
 0.0.0.0 01crypto.com
 0.0.0.0 0el-preiswert-kaufen.de
@@ -714,7 +714,10 @@
 0.0.0.0 bachmann-handel.de
 0.0.0.0 bacigalupo-autoteile.de
 0.0.0.0 back-dani.shop
+0.0.0.0 backen-shop.com
 0.0.0.0 backenundsuben.com
+0.0.0.0 backformen-onsale.com
+0.0.0.0 backformen-shop.com
 0.0.0.0 badartikelsupply.com
 0.0.0.0 badeanzugtreff.de
 0.0.0.0 bademodeneu.com
@@ -730,6 +733,7 @@
 0.0.0.0 bahnhof-apotheke-hersbruck.de
 0.0.0.0 bahntechnik-garten.de
 0.0.0.0 baillin-serge.com
+0.0.0.0 bake-store.com
 0.0.0.0 bakerrabatt.de
 0.0.0.0 bakta8.myshopify.com
 0.0.0.0 bakuronel-ai.net
@@ -815,6 +819,7 @@
 0.0.0.0 bbanc.com
 0.0.0.0 bbbtc.cloud
 0.0.0.0 bbgadget.de
+0.0.0.0 bbqaccessoriessale.com
 0.0.0.0 bbqingshop.com
 0.0.0.0 bccnerty.com
 0.0.0.0 bch-oberursel.de
@@ -991,6 +996,7 @@
 0.0.0.0 bettwarenundtextilien.com
 0.0.0.0 bewerberzentrale.com
 0.0.0.0 bewerte-den-shop.de
+0.0.0.0 beze.co
 0.0.0.0 beziehungspersoenlichkeit.de
 0.0.0.0 bfmmarkets.com
 0.0.0.0 bfmvip.com
@@ -1104,6 +1110,7 @@
 0.0.0.0 bioapoteka.store
 0.0.0.0 bioen-tech.de
 0.0.0.0 bioenergielogistik.de
+0.0.0.0 bioherby.de
 0.0.0.0 bioholzpellets.de
 0.0.0.0 biologischeshop.com
 0.0.0.0 biologischestation.de
@@ -1629,6 +1636,7 @@
 0.0.0.0 cjuuri.shop
 0.0.0.0 ckbeautylife.de
 0.0.0.0 cklacrho.shop
+0.0.0.0 claimshub.xyz
 0.0.0.0 clair-montfils.com
 0.0.0.0 clarissaaquino.com
 0.0.0.0 clarissanails-schweiz.ch
@@ -2044,6 +2052,7 @@
 0.0.0.0 dekoartikelrabatt.de
 0.0.0.0 dekogoods.de
 0.0.0.0 dekorabatt.com
+0.0.0.0 dekoration-store.com
 0.0.0.0 dekorations-o-grod.de
 0.0.0.0 dekorationsmeister.com
 0.0.0.0 delecato.de
@@ -2896,6 +2905,7 @@
 0.0.0.0 feuerholzliebe.de
 0.0.0.0 feuerundgrill.myshopify.com
 0.0.0.0 fewo-fiedler.de
+0.0.0.0 fewolio.de
 0.0.0.0 ffcchh.com
 0.0.0.0 ffinasshop.com
 0.0.0.0 fiammshop.eu
@@ -2955,6 +2965,7 @@
 0.0.0.0 first-matching.com
 0.0.0.0 firstgoldgmbh.com
 0.0.0.0 firstgoldshop.com
+0.0.0.0 fischenladen.com
 0.0.0.0 fischenmarken.com
 0.0.0.0 fischerfashion.com
 0.0.0.0 fit-perfect.de
@@ -3008,6 +3019,7 @@
 0.0.0.0 focusetenergie.com
 0.0.0.0 foerdertechniks.com
 0.0.0.0 fokusfinanz.com
+0.0.0.0 foldingboxesstore.com
 0.0.0.0 fomozo.de
 0.0.0.0 fonckmichel-industrie.com
 0.0.0.0 fondesia.com
@@ -3083,6 +3095,7 @@
 0.0.0.0 friedrich-betz.de
 0.0.0.0 friluftsbillig.com
 0.0.0.0 friluftsshopde.com
+0.0.0.0 friluftsverkauf.com
 0.0.0.0 friluftswear.com
 0.0.0.0 frisch-versand.de
 0.0.0.0 fritz-container-gmbh.de
@@ -3198,6 +3211,7 @@
 0.0.0.0 garten-unser.de
 0.0.0.0 garten-werkzeugshop.com
 0.0.0.0 garten66.ch
+0.0.0.0 gartenaccessoiresshop.com
 0.0.0.0 gartenbarriere.com
 0.0.0.0 gartenbau-service.de
 0.0.0.0 gartenbaurheinruhr.de
@@ -3339,6 +3353,7 @@
 0.0.0.0 german-pet-shop.com
 0.0.0.0 german-soundbox.com
 0.0.0.0 germandepartmentstore.com
+0.0.0.0 germaniatool.com
 0.0.0.0 germanlightartistry.com
 0.0.0.0 germanmanufaktur.de
 0.0.0.0 germanproduktshop.de
@@ -3707,6 +3722,7 @@
 0.0.0.0 handlemylife.info
 0.0.0.0 handmadeshops.net
 0.0.0.0 handpanora.com
+0.0.0.0 handsoapstore.com
 0.0.0.0 handtholzhandelgmbh.de
 0.0.0.0 handwerker-katalog.net
 0.0.0.0 handwerker-wachstum.de
@@ -4258,7 +4274,6 @@
 0.0.0.0 immediategranimator.io
 0.0.0.0 immediateproair.com
 0.0.0.0 immersiveaudiotheaters.com
-0.0.0.0 immobilien-verwaltung-walter.de
 0.0.0.0 immortaltop.de
 0.0.0.0 immotecta.de
 0.0.0.0 imo-energie.com
@@ -5004,6 +5019,7 @@
 0.0.0.0 lasertagarena-oftersheim.de
 0.0.0.0 lasportivaoutdoor.com
 0.0.0.0 lasportivaoutlet.de
+0.0.0.0 lasportivas.at
 0.0.0.0 lasportivaschuhe.at
 0.0.0.0 lasportivaworld.com
 0.0.0.0 lassola.it
@@ -5993,7 +6009,6 @@
 0.0.0.0 myfitnessdealz.de
 0.0.0.0 mygamesstore.com
 0.0.0.0 mygreensolaris.ch
-0.0.0.0 myhanna.de
 0.0.0.0 myinvestment.cfd
 0.0.0.0 mykitworkshops.de
 0.0.0.0 mymedicalshop365.top
@@ -6019,6 +6034,7 @@
 0.0.0.0 mytoysde.com
 0.0.0.0 mytuckshop.com
 0.0.0.0 myzenistitch.com
+0.0.0.0 mzgw.cc
 0.0.0.0 nabenprada.com
 0.0.0.0 nachhaltigewohndeko.com
 0.0.0.0 nackel-handel.de
@@ -6448,6 +6464,7 @@
 0.0.0.0 orbitdealsflowtoday.online
 0.0.0.0 orca-slicerr.com
 0.0.0.0 orca.in.net
+0.0.0.0 orcaslicer.ai
 0.0.0.0 orcaslicer.in.net
 0.0.0.0 orcaslicers.co
 0.0.0.0 orchidblazebeauty.com
@@ -6803,7 +6820,6 @@
 0.0.0.0 poolcleaningfortmyersfl.com
 0.0.0.0 pooldayshop.shop
 0.0.0.0 pooldealsus.com
-0.0.0.0 poolgearclearance.com
 0.0.0.0 poolheaterpump.com
 0.0.0.0 poollogin.com
 0.0.0.0 poolsaunasupply.com
@@ -7751,6 +7767,7 @@
 0.0.0.0 sjpool.de
 0.0.0.0 skechersaustria.at
 0.0.0.0 skechersdeutschland.de
+0.0.0.0 skechersschuhe.at
 0.0.0.0 skecherstoresbest.de
 0.0.0.0 skelvurizont.at
 0.0.0.0 skgartenbau.de
@@ -7830,7 +7847,6 @@
 0.0.0.0 sogoinvest.com
 0.0.0.0 sohigmbh.com
 0.0.0.0 sohlenlos.com
-0.0.0.0 soideverteilung.com
 0.0.0.0 sojakerzen.com
 0.0.0.0 solacebeauty.shop
 0.0.0.0 solagoshop.de
@@ -8152,6 +8168,7 @@
 0.0.0.0 studioherr.com
 0.0.0.0 studiosflora.de
 0.0.0.0 studivia.de
+0.0.0.0 stuhleangebote.com
 0.0.0.0 stuhleshop.com
 0.0.0.0 stuhlgaeng.de
 0.0.0.0 stussy-berlin.de
@@ -8709,6 +8726,7 @@
 0.0.0.0 triton-online.com
 0.0.0.0 tritoncapitalmarkets.com
 0.0.0.0 tritonmarkets.com
+0.0.0.0 trivio-handel.de
 0.0.0.0 trockenes-brennholz.com
 0.0.0.0 trockenesholz.de
 0.0.0.0 trockenholz.com
@@ -9256,6 +9274,7 @@
 0.0.0.0 werkzeugebillig.com
 0.0.0.0 werkzeugefurprofis.com
 0.0.0.0 werkzeugeholz.de
+0.0.0.0 werkzeugerasenmaher.de
 0.0.0.0 werkzeugheld24.de
 0.0.0.0 werkzeugkammer.com
 0.0.0.0 werkzeugland.com
