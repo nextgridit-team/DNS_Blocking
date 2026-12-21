@@ -65,6 +65,10 @@ jobs:
         run: chmod +x ./update.sh
       
       - name: Run update script
+        env:
+          # Free key from https://auth.abuse.ch/, stored as a repository secret.
+          # ThreatFox and URLhaus refuse anonymous downloads (410) without it.
+          ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
         run: ./update.sh
 
       - name: Run tests

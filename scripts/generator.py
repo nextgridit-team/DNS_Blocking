@@ -62,6 +62,54 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+#: Secret values known to this run. Anything that writes a URL or an error text
+#: to a log, a report or a published header passes it through `redact_secrets`
+#: first: abuse.ch embeds its Auth-Key in the export URL path, and request
+#: exceptions quote the full URL.
+_SECRET_VALUES: Set[str] = set()
+REDACTED = "REDACTED"
+
+
+def register_secret(value: Optional[str]) -> None:
+    """Remember a secret so every later log line and report redacts it."""
+    if value and len(value) >= 8:
+        _SECRET_VALUES.add(value)
+
+
+def redact_secrets(text):
+    """Return ``text`` with every registered secret replaced by ``REDACTED``."""
+    if not isinstance(text, str) or not _SECRET_VALUES:
+        return text
+    for secret in _SECRET_VALUES:
+        text = text.replace(secret, REDACTED)
+    return text
+
+
+class _RedactSecretsFilter(logging.Filter):
+    """Redact registered secrets from every record a handler emits."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if _SECRET_VALUES:
+            message = record.getMessage()
+            redacted = redact_secrets(message)
+            if redacted != message:
+                record.msg = redacted
+                record.args = ()
+        return True
+
+
+for _handler in logging.getLogger().handlers:
+    _handler.addFilter(_RedactSecretsFilter())
+
+
+def get_abusech_auth_key() -> Optional[str]:
+    """Return the abuse.ch Auth-Key from the environment, registered for redaction."""
+    key = os.environ.get(ABUSECH_AUTH_KEY_ENV, "").strip()
+    if not key:
+        return None
+    register_secret(key)
+    return key
+
 SECURITY_OUTPUT_GROUPS = {
     "badware_hoster",
     "dynamic_dns",
@@ -360,8 +408,20 @@ README_PATH = OUTPUT_PROFILES["services"]["readme_path"]
 # -----------------------------
 ADGUARD_URL = "https://adguardteam.github.io/HostlistsRegistry/assets/services.json"
 PHISHING_ARMY_URL = "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock"
-THREATFOX_URL = "https://threatfox.abuse.ch/export/json/domains/recent/"
-URLHAUS_URL = "https://urlhaus.abuse.ch/downloads/csv_recent/"
+# abuse.ch has required a free Auth-Key since 2026-10-21; the legacy anonymous
+# exports answer 410. The key comes from this environment variable and never
+# from the repository. Without it both feeds are recorded as unavailable and keep
+# their last published output (both are `required: false`).
+ABUSECH_AUTH_KEY_ENV = "ABUSECH_AUTH_KEY"
+# ThreatFox: the documented query API, which takes the key as an `Auth-Key`
+# header rather than in the URL. `days` is capped at 7 by the API; the legacy
+# "recent" export it replaces covered less than that.
+THREATFOX_API_URL = "https://threatfox-api.abuse.ch/api/v1/"
+THREATFOX_API_DAYS = 7
+THREATFOX_MIN_CONFIDENCE = 50
+# URLhaus: the authenticated bulk export. abuse.ch puts the key in the URL path,
+# so this URL is a secret until `redact_secrets` has run over it.
+URLHAUS_EXPORT_URL_TEMPLATE = "https://urlhaus-api.abuse.ch/v2/files/exports/{auth_key}/recent.csv"
 OPENPHISH_URL = "https://openphish.com/feed.txt"
 SSLBL_URL = "https://sslbl.abuse.ch/blacklist/sslblacklist.csv"
 PHISHTANK_URL = "https://data.phishtank.com/data/online-valid.json"
@@ -672,6 +732,48 @@ def extract_domains_from_urlhaus(csv_text: str) -> Set[str]:
     return domains
 
 
+def extract_domains_from_threatfox(payload) -> Set[str]:
+    """Extract domain IOCs from a ThreatFox ``get_iocs`` API response.
+
+    The API answers ``{"query_status": "ok", "data": [...]}`` with the indicator
+    in ``ioc``; the retired file export used ``ioc_value`` under per-id keys.
+    Both shapes are read so a fixture of either still parses. Anything other
+    than ``ok`` (``no_result``, ``unknown_auth_key``) yields nothing, and the
+    ``min_entries`` floor keeps the previous output.
+    """
+    domains: Set[str] = set()
+    if not isinstance(payload, dict):
+        return domains
+
+    if "query_status" in payload:
+        status = payload.get("query_status")
+        if status != "ok":
+            logger.warning(f"ThreatFox answered query_status={status!r}")
+            return domains
+        entries = payload.get("data")
+        groups = [entries] if isinstance(entries, list) else []
+    else:
+        groups = [value for value in payload.values() if isinstance(value, list)]
+
+    for entries in groups:
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            if entry.get("ioc_type") != "domain":
+                continue
+            try:
+                confidence = int(entry.get("confidence_level") or 0)
+            except (TypeError, ValueError):
+                continue
+            if confidence < THREATFOX_MIN_CONFIDENCE:
+                continue
+            value = entry.get("ioc") or entry.get("ioc_value") or ""
+            domain = str(value).lower().strip().rstrip(".")
+            if is_valid_domain(domain):
+                domains.add(domain)
+    return domains
+
+
 def ingest_urlhaus(csv_text: str, services_by_target: Dict) -> int:
     """Store the URLhaus feed, even when the payload parses to nothing.
 
@@ -821,7 +923,7 @@ def scrub_source_url(url: str) -> str:
     a place for a key. Stripping is deliberate rather than cosmetic: a scrubbed
     URL still identifies the source, so an operator can check it by hand.
     """
-    parts = urlsplit(url)
+    parts = urlsplit(redact_secrets(url))
     netloc = parts.netloc
     if "@" in netloc:
         netloc = netloc.rsplit("@", 1)[1]
@@ -1803,7 +1905,13 @@ MAX_OPTIONAL_SOURCE_FAILURES = 3
 
 
 def record_source_failure(url: str, reason: str, service: Optional[str] = None) -> None:
-    """Record an upstream that could not be read, deduplicated by URL."""
+    """Record an upstream that could not be read, deduplicated by URL.
+
+    Both the URL and the reason are redacted: they reach the committed quality
+    report, and a request exception quotes the URL it failed on.
+    """
+    url = redact_secrets(url)
+    reason = redact_secrets(reason)
     for entry in SOURCE_FAILURES:
         if entry["url"] == url:
             entry["reason"] = reason
@@ -1819,6 +1927,7 @@ class SourceUnavailableError(RuntimeError):
 
 def tag_source_failure(url: str, service: str) -> None:
     """Attach a service id to an already-recorded failure for the same URL."""
+    url = redact_secrets(url)
     for entry in SOURCE_FAILURES:
         if entry["url"] == url:
             entry["service"] = service
@@ -1834,6 +1943,8 @@ def attribute_source_failure(url: str, service: str, reason: str = "unavailable"
     records its own untagged failure therefore reads as required and aborts the
     publish for a feed that is allowed to be missing.
     """
+    url = redact_secrets(url)
+    reason = redact_secrets(reason)
     for entry in SOURCE_FAILURES:
         if entry["url"] == url:
             entry["service"] = service
@@ -1856,6 +1967,7 @@ def record_phishtank_outage() -> None:
 
 def clear_source_failure(url: str) -> None:
     """Forget a recorded failure, for sources with a successful fallback path."""
+    url = redact_secrets(url)
     SOURCE_FAILURES[:] = [entry for entry in SOURCE_FAILURES if entry["url"] != url]
 
 
@@ -2042,7 +2154,13 @@ def permanent_http_status(exc: requests.exceptions.RequestException) -> Optional
     return None
 
 
-def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIMEOUT) -> Optional[any]:
+def fetch_with_retry(
+    url: str,
+    is_json: bool = False,
+    timeout: int = REQUEST_TIMEOUT,
+    headers: Optional[Dict[str, str]] = None,
+    json_body: Optional[Dict] = None,
+) -> Optional[any]:
     """
     Fetch URL with retry logic.
     
@@ -2050,6 +2168,8 @@ def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIM
         url: URL to fetch
         is_json: Whether to parse as JSON
         timeout: Request timeout in seconds
+        headers: Extra request headers (e.g. an Auth-Key); never logged
+        json_body: When given, POST this JSON body instead of a GET
         
     Returns:
         Response text/JSON or None on failure
@@ -2059,7 +2179,12 @@ def fetch_with_retry(url: str, is_json: bool = False, timeout: int = REQUEST_TIM
     for attempt in range(MAX_RETRIES):
         try:
             logger.debug(f"Fetching {url} (attempt {attempt + 1}/{MAX_RETRIES})")
-            resp = requests.get(url, timeout=timeout)
+            if json_body is not None:
+                resp = requests.post(url, json=json_body, headers=headers, timeout=timeout)
+            elif headers:
+                resp = requests.get(url, headers=headers, timeout=timeout)
+            else:
+                resp = requests.get(url, timeout=timeout)
             resp.raise_for_status()
             
             if is_json:
@@ -2853,49 +2978,51 @@ def main():
     # -----------------------------
     logger.info("Fetching malware feeds...")
 
+    abusech_key = get_abusech_auth_key()
+    if not abusech_key:
+        logger.error(
+            f"{ABUSECH_AUTH_KEY_ENV} is not set: ThreatFox and URLhaus keep their "
+            "previous output. Get a free key at https://auth.abuse.ch/"
+        )
+
     # ThreatFox - keep as single aggregated source
-    threatfox_data = fetch_json(THREATFOX_URL)
+    if abusech_key:
+        threatfox_data = fetch_with_retry(
+            THREATFOX_API_URL,
+            is_json=True,
+            headers={"Auth-Key": abusech_key},
+            json_body={"query": "get_iocs", "days": THREATFOX_API_DAYS},
+        )
+    else:
+        threatfox_data = None
+        attribute_source_failure(
+            THREATFOX_API_URL, "threatfox", f"{ABUSECH_AUTH_KEY_ENV} is not set"
+        )
     if threatfox_data:
-        all_threatfox_domains = set()
-        
-        for entries in threatfox_data.values():
-            if not isinstance(entries, list):
-                continue
-                
-            for entry in entries:
-                if not isinstance(entry, dict):
-                    continue
-                    
-                if entry.get("ioc_type") != "domain":
-                    continue
-                
-                if entry.get("confidence_level", 0) < 50:
-                    continue
-                
-                d = entry.get("ioc_value", "").lower().strip()
-                if not is_valid_domain(d):
-                    continue
-                
-                all_threatfox_domains.add(d)
-        
+        all_threatfox_domains = extract_domains_from_threatfox(threatfox_data)
         services_by_target["threatfox"]["group"] = "malware"
         services_by_target["threatfox"]["name"] = "ThreatFox"
         services_by_target["threatfox"]["domains"].update(all_threatfox_domains)
-        record_source_url(services_by_target, "threatfox", THREATFOX_URL)
-        
+        record_source_url(services_by_target, "threatfox", THREATFOX_API_URL)
         logger.info(f"ThreatFox: {len(all_threatfox_domains)} domains")
-    else:
+    elif abusech_key:
         logger.error("Failed to fetch ThreatFox data")
-        tag_source_failure(THREATFOX_URL, "threatfox")
+        tag_source_failure(THREATFOX_API_URL, "threatfox")
 
-    # URLhaus - malware distribution
-    urlhaus_csv = fetch_text(URLHAUS_URL)
+    # URLhaus - malware distribution. The URL carries the key in its path; every
+    # place it is recorded or logged redacts it.
+    urlhaus_url = URLHAUS_EXPORT_URL_TEMPLATE.format(auth_key=abusech_key or REDACTED)
+    if abusech_key:
+        urlhaus_csv = fetch_text(urlhaus_url)
+    else:
+        urlhaus_csv = None
+        attribute_source_failure(urlhaus_url, "urlhaus", f"{ABUSECH_AUTH_KEY_ENV} is not set")
     if urlhaus_csv:
         ingest_urlhaus(urlhaus_csv, services_by_target)
-        record_source_url(services_by_target, "urlhaus", URLHAUS_URL)
-    else:
+        record_source_url(services_by_target, "urlhaus", urlhaus_url)
+    elif abusech_key:
         logger.error("Failed to fetch URLhaus data")
-        tag_source_failure(URLHAUS_URL, "urlhaus")
+        tag_source_failure(urlhaus_url, "urlhaus")
 
     # SSL Blacklist - certificate/IP intelligence rather than hostname domains
     logger.info(

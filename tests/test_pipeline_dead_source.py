@@ -30,6 +30,7 @@ def _dead_get(url, *args, **kwargs):
 
 
 requests.get = _dead_get
+requests.post = _dead_get
 '''
 
 CURL_STUB = """#!/bin/sh
