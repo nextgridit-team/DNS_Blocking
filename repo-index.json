@@ -313,17 +313,17 @@
         },
         "active_impersonation": {
           "path": "hardening/active_impersonation/categories/active_impersonation.txt",
-          "entries": 31,
-          "generated_at": "2026-12-20T11:14:37.853676+00:00"
+          "entries": 32,
+          "generated_at": "2026-12-21T13:39:19.093224+00:00"
         },
         "active_impersonation_rpz": {
           "path": "hardening/active_impersonation/categories/active_impersonation.rpz",
-          "entries": 31,
-          "generated_at": "2026-12-20T11:14:37.853676+00:00"
+          "entries": 32,
+          "generated_at": "2026-12-21T13:39:19.093224+00:00"
         }
       },
       "totals": {
-        "domains": 5349,
+        "domains": 5350,
         "files": 3
       }
     },

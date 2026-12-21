@@ -1,7 +1,7 @@
 # Microsoft Active Impersonation Blocklist
-# Generated: 2026-12-20T11:14:37.853676+00:00
+# Generated: 2026-12-21T13:39:19.093224+00:00
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Entries: 29
+# Entries: 30
 
 0.0.0.0 iicrosoft.com
 0.0.0.0 jicrosoft.com
@@ -13,6 +13,7 @@
 0.0.0.0 microsgft.com
 0.0.0.0 microsof5.com
 0.0.0.0 microsof6.com
+0.0.0.0 microsofct.com
 0.0.0.0 microsoft8.com
 0.0.0.0 microsoftfonline.com
 0.0.0.0 microsofti.com

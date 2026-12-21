@@ -1,7 +1,7 @@
 ; Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-; Generated: 2026-12-20T11:14:37.853676+00:00
+; Generated: 2026-12-21T13:39:19.093224+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 63
+; Entries: 62
 
 acrodat.com CNAME .
 atiassian.com CNAME .
@@ -52,7 +52,6 @@ xn--mcrosft-7ya2d.com CNAME .
 xn--mcrosft-7ya3c.com CNAME .
 xn--mcrosoft-l2a.com CNAME .
 xn--mcrosoft-sud.com CNAME .
-xn--microsft-380d.com CNAME .
 xn--microsft-j4a.com CNAME .
 xn--microsft-r3a.com CNAME .
 xn--microsoftonine-vlb.com CNAME .
