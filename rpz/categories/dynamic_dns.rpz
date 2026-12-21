@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-20 07:51:27 UTC
+; Generated: 2026-12-21 01:50:14 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1403
+; Original domains (before deduplication): 1405
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797753144 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797817878 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -218,6 +218,7 @@ compress.to CNAME .
 compuinter.com CNAME .
 computersforpeace.net CNAME .
 compy.ca CNAME .
+comsui.com CNAME .
 comxa.com CNAME .
 con-ip.com CNAME .
 conditsis.com CNAME .
@@ -414,7 +415,6 @@ dynssl.com CNAME .
 dynu.com CNAME .
 dynu.org CNAME .
 dynu.systems CNAME .
-dynup.net CNAME .
 dynv4.net CNAME .
 dynv6.com CNAME .
 dynvpn.de CNAME .
@@ -654,6 +654,7 @@ imwork.net CNAME .
 imzone.in CNAME .
 inc.gs CNAME .
 independentonline.ro CNAME .
+inet2.org CNAME .
 inflict.us CNAME .
 info.tm CNAME .
 inkcat.net CNAME .
@@ -1023,6 +1024,7 @@ pihpc.com CNAME .
 pihpc.net CNAME .
 pihq.net CNAME .
 pii.at CNAME .
+piii.net CNAME .
 piroge.com CNAME .
 pishell.com CNAME .
 pishell.net CNAME .

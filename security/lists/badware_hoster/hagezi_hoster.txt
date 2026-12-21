@@ -1,9 +1,9 @@
 # HaGeZi Badware Hoster
 # Category: badware_hoster
-# Generated: 2026-12-20 07:51:27 UTC
+# Generated: 2026-12-21 01:50:14 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-# Original domains (before deduplication): 1327
+# Original domains (before deduplication): 1326
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -914,7 +914,6 @@
 0.0.0.0 ns.hn
 0.0.0.0 nsfera.pl
 0.0.0.0 o-f.com
-0.0.0.0 o-link.top
 0.0.0.0 o-r.kr
 0.0.0.0 o.gp
 0.0.0.0 of-love.de

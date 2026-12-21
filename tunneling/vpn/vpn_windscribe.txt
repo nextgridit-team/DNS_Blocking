@@ -255,7 +255,6 @@ deploy.windscribe.com
 deu-staging.windscribe.com
 deu.windscribe.com
 dfw-192-ike.windscribe.com
-dfw-192-wg.windscribe.com
 dfw-192.windscribe.com
 dfw-414-ike.windscribe.com
 dfw-414-wg.windscribe.com
@@ -346,6 +345,7 @@ grafana-ca1.int.windscribe.com
 grafana-ca3.int.windscribe.com
 grafana-hq.int.windscribe.com
 grafana-lab-ca3.int.windscribe.com
+grafana-stg.int.windscribe.com
 grafana.int.windscribe.com
 gru-165-ike.windscribe.com
 gru-165.windscribe.com
@@ -713,7 +713,6 @@ py.windscribe.com
 pypi.int.windscribe.com
 qli-432-ike.windscribe.com
 qli-432.windscribe.com
-qm-staging.int.windscribe.com
 qm.int.windscribe.com
 qm.prd.ca1.int.windscribe.com
 qm.prd.ca3.int.windscribe.com
@@ -1036,7 +1035,6 @@ www-staging.windscribe.com
 www.windscribe.com
 yhz-386-ike.windscribe.com
 yhz-386-wg.windscribe.com
-yhz-386.windscribe.com
 yul-316-ike.windscribe.com
 yul-316.windscribe.com
 yul-359-ike.windscribe.com

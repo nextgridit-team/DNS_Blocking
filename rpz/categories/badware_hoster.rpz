@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-20 07:51:27 UTC
+; Generated: 2026-12-21 01:50:14 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1327
+; Original domains (before deduplication): 1326
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797753143 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797817877 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -916,7 +916,6 @@ npx.de CNAME .
 ns.hn CNAME .
 nsfera.pl CNAME .
 o-f.com CNAME .
-o-link.top CNAME .
 o-r.kr CNAME .
 o.gp CNAME .
 of-love.de CNAME .

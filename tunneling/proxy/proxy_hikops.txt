@@ -250,7 +250,6 @@ sslproxy.gateway.pass-cvs-v-cdn.hikops.com
 sslproxy.gateway.pass-cvs-v.hikops.com
 sslproxy.gateway.prod-login-login.hikops.com
 sslproxy.gateway.prod-login.hikops.com
-sslproxy.gateway.prod-v-login.hikops.com
 sslproxy.gateway.prod-v-mobileclient.hikops.com
 sslproxy.gateway.prod-v.hikops.com
 sslproxy.gateway.prod.hikops.com
@@ -331,12 +330,11 @@ sslproxy.gatewayclient.vpass-cvs-v.hikops.com
 sslproxy.gatewayclient.vpass-cvs.hikops.com
 sslproxy.gatewayclient.vpass-v.hikops.com
 sslproxy.gatewayclient.vpass.hikops.com
-sslproxy.gatewayclient2.cvs.admin.hikops.com
 sslproxy.gatewayclient2.hikops.com
 sslproxy.gatewayclient3.active.hikops.com
 sslproxy.gatewaycms.asanacservices-service.hikops.com
 sslproxy.gatewaycms.customercvs.cvs-vstg.hikops.com
-sslproxy.gatewaycms.edge.hikops.com
+sslproxy.gatewaycms.gatewayscm.kubernetes.hikops.com
 sslproxy.gatewaycvs-v-gist.v.hikops.com
 sslproxy.gatewaydocuments.globalcvs-v.hikops.com
 sslproxy.gatewayelastic.cvs-v.hikops.com

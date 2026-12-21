@@ -1,13 +1,13 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-20 07:51:27 UTC
+; Generated: 2026-12-21 01:50:14 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
-; Original domains (before deduplication): 387164
+; Original domains (before deduplication): 387163
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797753134 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1797817868 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -330053,7 +330053,6 @@ perperctcommuniytfysprotectiob.co.vu CNAME .
 perpetual-erratic-hollyhock.glitch.me CNAME .
 perpetual-laser-box.glitch.me CNAME .
 perpetuaproductions.co.nz CNAME .
-perpika.com CNAME .
 perpindahan-go.my.id CNAME .
 perpindahan-link.my.id CNAME .
 perplecity.ai CNAME .

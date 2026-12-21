@@ -1,7 +1,7 @@
 # Dynamic Dns Blocklist
-# Generated: 2026-12-20 07:51:27 UTC
+# Generated: 2026-12-21 01:50:14 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 1403
+# Original domains (before deduplication): 1405
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -215,6 +215,7 @@
 0.0.0.0 compuinter.com
 0.0.0.0 computersforpeace.net
 0.0.0.0 compy.ca
+0.0.0.0 comsui.com
 0.0.0.0 comxa.com
 0.0.0.0 con-ip.com
 0.0.0.0 conditsis.com
@@ -408,7 +409,6 @@
 0.0.0.0 dynu.com
 0.0.0.0 dynu.org
 0.0.0.0 dynu.systems
-0.0.0.0 dynup.net
 0.0.0.0 dynv4.net
 0.0.0.0 dynv6.com
 0.0.0.0 dynvpn.de
@@ -648,6 +648,7 @@
 0.0.0.0 imzone.in
 0.0.0.0 inc.gs
 0.0.0.0 independentonline.ro
+0.0.0.0 inet2.org
 0.0.0.0 inflict.us
 0.0.0.0 info.tm
 0.0.0.0 inkcat.net
@@ -1019,6 +1020,7 @@
 0.0.0.0 pihpc.net
 0.0.0.0 pihq.net
 0.0.0.0 pii.at
+0.0.0.0 piii.net
 0.0.0.0 piroge.com
 0.0.0.0 pishell.com
 0.0.0.0 pishell.net
