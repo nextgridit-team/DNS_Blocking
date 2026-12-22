@@ -2292,6 +2292,76 @@ def fetch_binary(url: str, timeout: int = 120) -> Optional[bytes]:
 
 
 # -----------------------------
+def read_retained_service_file(profile: Dict, path: Path) -> Optional[Tuple[Set[str], bool]]:
+    """Read the domains one retained (last-known-good) file still serves.
+
+    A category aggregate is a coverage claim about the union of its per-source
+    files. When an optional source failed this run, its published file is kept
+    on disk — but the fetch never populated ``services_by_target``, so a
+    category rebuilt from that table alone silently drops the retained feed's
+    domains (95%+ of the phishing category when phishing_army was out), which
+    both understates coverage and trips the drift gate. Reading the file the
+    subscriber actually gets keeps the aggregate honest.
+
+    The file's own header decides how it is parsed: the ``Format:`` line the
+    generator itself wrote. ``preserve_subdomains`` is returned so the caller
+    can OR it into the category flag — a retained exact-hostname file must not
+    be collapsed into registrable domains by a non-preserving category.
+    """
+    if not path.exists():
+        return None
+    preserve_subdomains = False
+    header_done = False
+    domains: Set[str] = set()
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                if stripped[0] in "#;":
+                    if not header_done:
+                        lowered = stripped.lower()
+                        if "format:" in lowered:
+                            preserve_subdomains = "exact hostnames preserved" in lowered
+                            header_done = True
+                    continue
+                # RPZ records end in "CNAME ."; hosts rules start "0.0.0.0 ".
+                # Zone scaffolding ($TTL, SOA, NS) is neither: for an rpz profile
+                # only "CNAME ." lines are records, never the fallback.
+                if profile["format"] == "rpz":
+                    if stripped.endswith(" CNAME ."):
+                        name = stripped[: -len(" CNAME .")].strip().rstrip(".").lower()
+                        if name.startswith("*."):
+                            name = name[2:]
+                        if name:
+                            domains.add(name)
+                elif stripped.startswith("0.0.0.0 "):
+                    parts = stripped.split()
+                    if len(parts) >= 2:
+                        domains.add(parts[1].rstrip(".").lower())
+                else:
+                    domains.add(stripped.split()[0].rstrip(".").lower())
+    except OSError as e:
+        logger.warning("Could not read retained output %s: %s", path, e)
+        return None
+    if not domains:
+        return None
+    return domains, preserve_subdomains
+
+
+def find_retained_service_file(profile: Dict, service_id: str) -> Optional[Tuple[str, Path]]:
+    """Locate the last-good file one protected service still has on disk."""
+    extension = profile["file_extension"]
+    lists_dir = cast(Path, profile["lists_dir"])
+    if not lists_dir.exists():
+        return None
+    for candidate in sorted(lists_dir.rglob(f"{service_id}{extension}")):
+        if candidate.stem == service_id:
+            return candidate.parent.name, candidate
+    return None
+
+
 def iter_profile_output_files(profile_name: str) -> List[Path]:
     """Return every generated file currently on disk for one output profile."""
     profile = get_output_profile(profile_name)
@@ -2729,6 +2799,41 @@ def generate_profile_outputs(
         category_domains[group].update(domains)
         category_preserve_subdomains[group] = (
             category_preserve_subdomains[group] or preserve_subdomains
+        )
+
+    # An optional source that failed this run kept its last-good file on disk
+    # (protect_retained_outputs), but the failed fetch never populated its
+    # entry above — so an aggregate rebuilt from the fetch table alone would
+    # drop the retained feed's domains from the category, the profile README
+    # and the per-category source counts. The aggregate is a coverage claim
+    # about the files subscribers actually get, so merge the retained bytes
+    # back in and keep the source's row in the README (#171).
+    for service_id in sorted(PRUNE_PROTECTED_SERVICES):
+        found = find_retained_service_file(profile, service_id)
+        if not found:
+            continue
+        retained_group, retained_path = found
+        parsed = read_retained_service_file(profile, retained_path)
+        if not parsed:
+            continue
+        retained_domains, retained_preserve = parsed
+        category_domains[retained_group].update(retained_domains)
+        category_preserve_subdomains[retained_group] = (
+            category_preserve_subdomains[retained_group] or retained_preserve
+        )
+        service_stats.append(
+            {
+                "group": retained_group,
+                "service": service_id,
+                "name": humanize_service_name(service_id),
+                "domains": len(retained_domains),
+                "path": retained_path,
+            }
+        )
+        logger.info(
+            "✓ %s — %d entries (retained, source unavailable this run)",
+            retained_path,
+            len(retained_domains),
         )
 
     logger.info("Writing %s category files...", profile_name)
