@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-20 09:59:23 UTC
+# Generated: 2026-12-22 11:14:27 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -824,7 +824,6 @@
 0.0.0.0 coinbasek.com
 0.0.0.0 coinbasem.com
 0.0.0.0 coinbasen.com
-0.0.0.0 coinbaseo.com
 0.0.0.0 coinbasep.com
 0.0.0.0 coinbaseq.com
 0.0.0.0 coinbaser.com
@@ -1848,7 +1847,6 @@
 0.0.0.0 gmailn.com
 0.0.0.0 gmailo.com
 0.0.0.0 gmailp.com
-0.0.0.0 gmailr.com
 0.0.0.0 gmailt.com
 0.0.0.0 gmailu.com
 0.0.0.0 gmailv.com
@@ -2127,7 +2125,6 @@
 0.0.0.0 icioud.com
 0.0.0.0 ickloud.com
 0.0.0.0 icl0ud.com
-0.0.0.0 icl9ud.com
 0.0.0.0 iclaud.com
 0.0.0.0 icleud.com
 0.0.0.0 iclgud.com
@@ -2469,7 +2466,6 @@
 0.0.0.0 kota.com
 0.0.0.0 koutlook.com
 0.0.0.0 kta.com
-0.0.0.0 kutlook.com
 0.0.0.0 l-ive.com
 0.0.0.0 l.ive.com
 0.0.0.0 l1ue.com
@@ -2600,7 +2596,6 @@
 0.0.0.0 lvie.com
 0.0.0.0 lyve.com
 0.0.0.0 m.icrosoftonline.com
-0.0.0.0 m1cr0soft.com
 0.0.0.0 m1cros0ft.com
 0.0.0.0 m1crosoft.com
 0.0.0.0 m8crosoft.com
@@ -2788,6 +2783,7 @@
 0.0.0.0 microsoftonlime.com
 0.0.0.0 microsoftonlin.com
 0.0.0.0 microsoftonlina.com
+0.0.0.0 microsoftonlinc.com
 0.0.0.0 microsoftonlind.com
 0.0.0.0 microsoftonline1.com
 0.0.0.0 microsoftonline3.com
@@ -3126,7 +3122,6 @@
 0.0.0.0 oive.com
 0.0.0.0 ojkta.com
 0.0.0.0 ojta.com
-0.0.0.0 ojtlook.com
 0.0.0.0 ojutlook.com
 0.0.0.0 ok-ta.com
 0.0.0.0 ok5a.com
@@ -3196,7 +3191,6 @@
 0.0.0.0 olive.com
 0.0.0.0 olkta.com
 0.0.0.0 olta.com
-0.0.0.0 olutlook.com
 0.0.0.0 omail.com
 0.0.0.0 omelogin.com
 0.0.0.0 omta.com
@@ -3218,7 +3212,6 @@
 0.0.0.0 oneogin.com
 0.0.0.0 onfice.com
 0.0.0.0 onlogin.com
-0.0.0.0 onrlogin.com
 0.0.0.0 ontuit.com
 0.0.0.0 oogle.com
 0.0.0.0 ookta.com
@@ -3303,7 +3296,6 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
-0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3572,7 +3564,6 @@
 0.0.0.0 quicibooks.com
 0.0.0.0 quicikbooks.com
 0.0.0.0 quicjbooks.com
-0.0.0.0 quicjkbooks.com
 0.0.0.0 quick-books.com
 0.0.0.0 quickb00ks.com
 0.0.0.0 quickbaoks.com
@@ -3746,6 +3737,7 @@
 0.0.0.0 salcsforce.com
 0.0.0.0 sale-sforce.com
 0.0.0.0 saleaforce.com
+0.0.0.0 saleasforce.com
 0.0.0.0 salecforce.com
 0.0.0.0 saledforce.com
 0.0.0.0 saleesforce.com
@@ -4012,6 +4004,7 @@
 0.0.0.0 sps.com
 0.0.0.0 sqlack.com
 0.0.0.0 squickbooks.com
+0.0.0.0 srevicenow.com
 0.0.0.0 sripe.com
 0.0.0.0 sropbox.com
 0.0.0.0 srtipe.com
@@ -4520,7 +4513,6 @@
 0.0.0.0 veomo.com
 0.0.0.0 vermo.com
 0.0.0.0 vernmo.com
-0.0.0.0 vernno.com
 0.0.0.0 verno.com
 0.0.0.0 verro.com
 0.0.0.0 vgithub.com
@@ -4758,6 +4750,7 @@
 0.0.0.0 xn--githb-nva.com
 0.0.0.0 xn--githu-w90b.com
 0.0.0.0 xn--gma-lua9c.com
+0.0.0.0 xn--gma-lua9d.com
 0.0.0.0 xn--gma-xma49a.com
 0.0.0.0 xn--gmai-31a.com
 0.0.0.0 xn--gmai-80a.com
@@ -4774,7 +4767,6 @@
 0.0.0.0 xn--gmal-7w5a.com
 0.0.0.0 xn--gmal-d9b.com
 0.0.0.0 xn--gmal-dnb.com
-0.0.0.0 xn--gmal-spa.com
 0.0.0.0 xn--gmal-sya.com
 0.0.0.0 xn--gmal-xpa.com
 0.0.0.0 xn--gmi-fla06b.com
@@ -4868,7 +4860,6 @@
 0.0.0.0 xn--gool-yva2d.com
 0.0.0.0 xn--gool-yva84j.com
 0.0.0.0 xn--goole-b2a.com
-0.0.0.0 xn--goole-b3b.com
 0.0.0.0 xn--goole-k0b.com
 0.0.0.0 xn--goole-tmc.com
 0.0.0.0 xn--goole-w0b.com
@@ -4923,7 +4914,6 @@
 0.0.0.0 xn--mail-9wa.com
 0.0.0.0 xn--mail-ksb.com
 0.0.0.0 xn--mail-kxa.com
-0.0.0.0 xn--mail-pwa.com
 0.0.0.0 xn--mcosoft-rfb211a.com
 0.0.0.0 xn--mcrosft-7ya2d.com
 0.0.0.0 xn--mcrosft-7ya3c.com
@@ -5238,6 +5228,7 @@
 0.0.0.0 zendeks.com
 0.0.0.0 zendes.com
 0.0.0.0 zendesj.com
+0.0.0.0 zendesk1.com
 0.0.0.0 zendesk3.com
 0.0.0.0 zendeske.com
 0.0.0.0 zendesks.com

@@ -1,6 +1,6 @@
 # Google Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-20 09:59:23 UTC
+# Generated: 2026-12-22 11:14:27 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: google.com, gmail.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -103,7 +103,6 @@
 0.0.0.0 gmailn.com
 0.0.0.0 gmailo.com
 0.0.0.0 gmailp.com
-0.0.0.0 gmailr.com
 0.0.0.0 gmailt.com
 0.0.0.0 gmailu.com
 0.0.0.0 gmailv.com
@@ -360,6 +359,7 @@
 0.0.0.0 xn--gil-9ka8078a.com
 0.0.0.0 xn--gil-9ka8278a.com
 0.0.0.0 xn--gma-lua9c.com
+0.0.0.0 xn--gma-lua9d.com
 0.0.0.0 xn--gma-xma49a.com
 0.0.0.0 xn--gmai-31a.com
 0.0.0.0 xn--gmai-80a.com
@@ -376,7 +376,6 @@
 0.0.0.0 xn--gmal-7w5a.com
 0.0.0.0 xn--gmal-d9b.com
 0.0.0.0 xn--gmal-dnb.com
-0.0.0.0 xn--gmal-spa.com
 0.0.0.0 xn--gmal-sya.com
 0.0.0.0 xn--gmal-xpa.com
 0.0.0.0 xn--gmi-fla06b.com
@@ -470,7 +469,6 @@
 0.0.0.0 xn--gool-yva2d.com
 0.0.0.0 xn--gool-yva84j.com
 0.0.0.0 xn--goole-b2a.com
-0.0.0.0 xn--goole-b3b.com
 0.0.0.0 xn--goole-k0b.com
 0.0.0.0 xn--goole-tmc.com
 0.0.0.0 xn--goole-w0b.com
@@ -482,7 +480,6 @@
 0.0.0.0 xn--mail-9wa.com
 0.0.0.0 xn--mail-ksb.com
 0.0.0.0 xn--mail-kxa.com
-0.0.0.0 xn--mail-pwa.com
 0.0.0.0 xn--mil-9ka71a.com
 0.0.0.0 xn--mil-9oa2n.com
 0.0.0.0 xn--mil-qla7z.com

@@ -1,6 +1,6 @@
 # Venmo Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-20 09:59:23 UTC
+# Generated: 2026-12-22 11:14:27 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: venmo.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -64,7 +64,6 @@
 0.0.0.0 veomo.com
 0.0.0.0 vermo.com
 0.0.0.0 vernmo.com
-0.0.0.0 vernno.com
 0.0.0.0 verno.com
 0.0.0.0 verro.com
 0.0.0.0 vnemo.com

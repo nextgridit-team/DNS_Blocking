@@ -1,6 +1,6 @@
 # Zendesk Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-20 09:59:23 UTC
+# Generated: 2026-12-22 11:14:27 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: zendesk.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -38,6 +38,7 @@
 0.0.0.0 zendeks.com
 0.0.0.0 zendes.com
 0.0.0.0 zendesj.com
+0.0.0.0 zendesk1.com
 0.0.0.0 zendesk3.com
 0.0.0.0 zendeske.com
 0.0.0.0 zendesks.com
