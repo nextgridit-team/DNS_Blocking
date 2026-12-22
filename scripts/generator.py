@@ -407,7 +407,14 @@ README_PATH = OUTPUT_PROFILES["services"]["readme_path"]
 # Feed URLs
 # -----------------------------
 ADGUARD_URL = "https://adguardteam.github.io/HostlistsRegistry/assets/services.json"
-PHISHING_ARMY_URL = "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock"
+PHISHING_ARMY_BASE = (
+    "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database"
+    "/refs/heads/master/phishing-domains-ACTIVE"
+)
+PHISHING_ARMY_URLS = [
+    f"{PHISHING_ARMY_BASE}/phishing-domains-ACTIVE1.adblock",
+    f"{PHISHING_ARMY_BASE}/phishing-domains-ACTIVE2.adblock",
+]
 # abuse.ch has required a free Auth-Key since 2026-10-21; the legacy anonymous
 # exports answer 410. The key comes from this environment variable and never
 # from the repository. Without it both feeds are recorded as unavailable and keep
@@ -2797,6 +2804,26 @@ def generate_profile_outputs(
 # -----------------------------
 # Main Logic
 # -----------------------------
+def collect_phishing_army(fetch_text_fn, tag_failure_fn):
+    """Fetch and merge every Phishing Army part.
+
+    Returns ``(domains, answered_urls)``; a part that fails to fetch is tagged
+    as a source failure and simply absent from the answered set, so a single
+    dead part degrades the list instead of emptying it.
+    """
+    domains = set()
+    answered = []
+    for part_url in PHISHING_ARMY_URLS:
+        part_text = fetch_text_fn(part_url)
+        if part_text:
+            domains.update(extract_domains_from_adblock(part_text))
+            answered.append(part_url)
+        else:
+            logger.error(f"Failed to fetch Phishing Army part: {part_url}")
+            tag_failure_fn(part_url, "phishing_army")
+    return domains, answered
+
+
 def main():
     """Main execution function."""
     print("=" * 70)
@@ -2924,18 +2951,26 @@ def main():
     # -----------------------------
     logger.info("Fetching phishing feeds...")
     
-    # Phishing Army
-    phishing_army_text = fetch_text(PHISHING_ARMY_URL)
-    if phishing_army_text:
-        pa_domains = extract_domains_from_adblock(phishing_army_text)
+    # Phishing Army — upstream split the ACTIVE set into two parts
+    # (phishing-domains-ACTIVE1.adblock / phishing-domains-ACTIVE2.adblock,
+    # listed in phishing-domains-ACTIVE.manifest.adblock). Both must be merged:
+    # part 2 carries a real share of the set (56,390 of 393,418 rules at the time
+    # of the move), so reading only part 1 would silently drop it.
+    pa_domains, pa_answered = collect_phishing_army(fetch_text, tag_source_failure)
+    if pa_domains:
         services_by_target["phishing_army"]["group"] = "phishing"
         services_by_target["phishing_army"]["name"] = "Phishing Army"
         services_by_target["phishing_army"]["domains"].update(pa_domains)
-        record_source_url(services_by_target, "phishing_army", PHISHING_ARMY_URL)
-        logger.info(f"Phishing Army: {len(pa_domains)} domains")
+        # Record every part that answered, so the published header names each
+        # upstream file the domains actually came from.
+        for part_url in pa_answered:
+            record_source_url(services_by_target, "phishing_army", part_url)
+        logger.info(
+            f"Phishing Army: {len(pa_domains)} domains from "
+            f"{len(pa_answered)}/{len(PHISHING_ARMY_URLS)} part(s)"
+        )
     else:
-        logger.error("Failed to fetch Phishing Army data")
-        tag_source_failure(PHISHING_ARMY_URL, "phishing_army")
+        logger.error("Failed to fetch Phishing Army data from every part")
 
     # OpenPhish
     openphish_text = fetch_text(OPENPHISH_URL)
