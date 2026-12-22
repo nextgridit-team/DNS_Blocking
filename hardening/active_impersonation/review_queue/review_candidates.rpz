@@ -1,12 +1,11 @@
 ; Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-; Generated: 2026-12-21T13:39:19.093224+00:00
+; Generated: 2026-12-22T13:07:30.405888+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 62
+; Entries: 61
 
 acrodat.com CNAME .
 atiassian.com CNAME .
 koutlook.com CNAME .
-kutlook.com CNAME .
 live4.com CNAME .
 live5.com CNAME .
 liveu.com CNAME .
@@ -16,14 +15,12 @@ micvosoft.com CNAME .
 nnicr0soft.com CNAME .
 o7tlook.com CNAME .
 offkce.com CNAME .
-ojtlook.com CNAME .
-olutlook.com CNAME .
+ofrfice.com CNAME .
 ouflook.com CNAME .
 out1ook.com CNAME .
 outhook.com CNAME .
 outl0ok.com CNAME .
 outlook3.com CNAME .
-outlook5.com CNAME .
 outlookj.com CNAME .
 outlookm.com CNAME .
 outlookn.com CNAME .
@@ -34,6 +31,7 @@ outpook.com CNAME .
 pyypal.com CNAME .
 servicemow.com CNAME .
 xn--0ffce-vsa.com CNAME .
+xn--gogl-epa1d.com CNAME .
 xn--gogl-jpa1d.com CNAME .
 xn--gogle-1ta.com CNAME .
 xn--gogle-g91b.com CNAME .
@@ -52,6 +50,7 @@ xn--mcrosft-7ya2d.com CNAME .
 xn--mcrosft-7ya3c.com CNAME .
 xn--mcrosoft-l2a.com CNAME .
 xn--mcrosoft-sud.com CNAME .
+xn--microsft-380d.com CNAME .
 xn--microsft-j4a.com CNAME .
 xn--microsft-r3a.com CNAME .
 xn--microsoftonine-vlb.com CNAME .

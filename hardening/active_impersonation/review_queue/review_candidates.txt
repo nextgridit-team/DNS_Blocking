@@ -1,12 +1,11 @@
 # Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-# Generated: 2026-12-21T13:39:19.093224+00:00
+# Generated: 2026-12-22T13:07:30.405888+00:00
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Entries: 62
+# Entries: 61
 
 0.0.0.0 acrodat.com
 0.0.0.0 atiassian.com
 0.0.0.0 koutlook.com
-0.0.0.0 kutlook.com
 0.0.0.0 live4.com
 0.0.0.0 live5.com
 0.0.0.0 liveu.com
@@ -16,14 +15,12 @@
 0.0.0.0 nnicr0soft.com
 0.0.0.0 o7tlook.com
 0.0.0.0 offkce.com
-0.0.0.0 ojtlook.com
-0.0.0.0 olutlook.com
+0.0.0.0 ofrfice.com
 0.0.0.0 ouflook.com
 0.0.0.0 out1ook.com
 0.0.0.0 outhook.com
 0.0.0.0 outl0ok.com
 0.0.0.0 outlook3.com
-0.0.0.0 outlook5.com
 0.0.0.0 outlookj.com
 0.0.0.0 outlookm.com
 0.0.0.0 outlookn.com
@@ -34,6 +31,7 @@
 0.0.0.0 pyypal.com
 0.0.0.0 servicemow.com
 0.0.0.0 xn--0ffce-vsa.com
+0.0.0.0 xn--gogl-epa1d.com
 0.0.0.0 xn--gogl-jpa1d.com
 0.0.0.0 xn--gogle-1ta.com
 0.0.0.0 xn--gogle-g91b.com
@@ -52,6 +50,7 @@
 0.0.0.0 xn--mcrosft-7ya3c.com
 0.0.0.0 xn--mcrosoft-l2a.com
 0.0.0.0 xn--mcrosoft-sud.com
+0.0.0.0 xn--microsft-380d.com
 0.0.0.0 xn--microsft-j4a.com
 0.0.0.0 xn--microsft-r3a.com
 0.0.0.0 xn--microsoftonine-vlb.com
