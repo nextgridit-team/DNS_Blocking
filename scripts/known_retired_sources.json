@@ -10,7 +10,14 @@
     "with it: a feed that starts failing differently (a timeout, a 503) shares the",
     "URL but is a new event, so it fails the gate and names the mismatch. A source",
     "not listed here fails too. Every entry needs provider, reason and tracked:",
-    "this register is a record of a decision someone made, not a mute button."
+    "this register is a record of a decision someone made, not a mute button.",
+    "",
+    "The two auth-key entries (the threatfox API URL and the redacted urlhaus",
+    "export URL) are temporary: they cover the failure mode while the runner's",
+    "ABUSECH_AUTH_KEY is misconfigured (#167). Remove them once that secret is",
+    "fixed and the feeds publish again; the anonymous-endpoint entries stay as",
+    "the permanent retirement record. A different failure mode on the same URL",
+    "still fails the gate."
   ],
   "sources": [
     {
@@ -26,6 +33,20 @@
       "reason": "410 Client Error: Gone",
       "since": "2026-10-21",
       "tracked": "#55, #6"
+    },
+    {
+      "url": "https://threatfox-api.abuse.ch/api/v1/",
+      "provider": "abuse.ch",
+      "reason": "403 Client Error: Forbidden (ABUSECH_AUTH_KEY missing or invalid)",
+      "since": "2026-12-21",
+      "tracked": "#55, #6, #167"
+    },
+    {
+      "url": "https://urlhaus-api.abuse.ch/v2/files/exports/REDACTED/recent.csv",
+      "provider": "abuse.ch",
+      "reason": "404 Client Error: Not Found (ABUSECH_AUTH_KEY missing or invalid; the Auth-Key segment is redacted from every recorded URL)",
+      "since": "2026-12-21",
+      "tracked": "#55, #6, #167"
     }
   ]
 }
