@@ -89,9 +89,11 @@ def register_secret(value: Optional[str]) -> None:
 
 #: URLhaus embeds the Auth-Key in its export path; whatever redaction misses
 #: (an unregistered key, a re-encoded form), the path segment is structurally
-#: rewritten so the canonical recorded URL never carries it.
+#: rewritten so the canonical recorded URL never carries it. The key segment
+#: may itself contain slashes (an operator can paste a whole command), so the
+#: segment match is non-greedy up to the closing ``/recent.csv``.
 _URLHAUS_EXPORT_PATH_RE = re.compile(
-    r"(urlhaus-api\.abuse\.ch/v2/files/exports/)[^/\s'\"]+(/recent\.csv)"
+    r"(urlhaus-api\.abuse\.ch/v2/files/exports/)(.+?)(/recent\.csv)"
 )
 
 
@@ -99,7 +101,7 @@ def scrub_urlhaus_export_path(text):
     """Return ``text`` with the URLhaus export Auth-Key segment redacted."""
     if not isinstance(text, str):
         return text
-    return _URLHAUS_EXPORT_PATH_RE.sub(r"\1" + REDACTED + r"\2", text)
+    return _URLHAUS_EXPORT_PATH_RE.sub(r"\1" + REDACTED + r"\3", text)
 
 
 def redact_secrets(text):

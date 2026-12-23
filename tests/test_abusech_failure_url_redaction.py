@@ -140,3 +140,36 @@ def test_no_real_env_key_registered_in_tests(monkeypatch):
     # not leak into these synthetic assertions.
     monkeypatch.delenv(ABUSECH_AUTH_KEY_ENV, raising=False)
     assert os.environ.get(ABUSECH_AUTH_KEY_ENV) is None
+
+
+class TestSlashBearingKeySegments:
+    """The 2026-12-23T08:36Z run: the misconfigured key's value contained
+    slashes ('... nextgridit-team/DNS_Blocking'), so a segment pattern that
+    stops at '/' never matched and the reason string kept the key. The segment
+    match must be non-greedy up to the closing /recent.csv."""
+
+    def test_reason_with_slash_bearing_key_is_scrubbed(self):
+        reason = (
+            "404 Client Error: Not Found for url: "
+            "https://urlhaus-api.abuse.ch/v2/files/exports/"
+            "!%20gh%20secret%20set%20ABUSECH_AUTH_KEY%20-R%20"
+            "nextgridit-team/DNS_Blocking/recent.csv"
+        )
+        scrubbed = redact_secrets(reason)
+        assert "gh%20secret" not in scrubbed
+        assert "DNS_Blocking/recent.csv" not in scrubbed
+        assert (
+            "urlhaus-api.abuse.ch/v2/files/exports/REDACTED/recent.csv" in scrubbed
+        )
+
+    def test_recorded_failure_reason_is_canonical_with_slash_bearing_key(self):
+        key = "! gh secret set ABUSECH_AUTH_KEY -R nextgridit-team/DNS_Blocking"
+        register_secret(key)
+        url = URLHAUS_EXPORT_URL_TEMPLATE.format(auth_key=key)
+        live_reason = f"404 Client Error: Not Found for url: {quote(url, safe=':/')}"
+        record_source_failure(url, live_reason, service="urlhaus")
+        entry = generator.SOURCE_FAILURES[0]
+        assert entry["reason"] == (
+            "404 Client Error: Not Found for url: "
+            "https://urlhaus-api.abuse.ch/v2/files/exports/REDACTED/recent.csv"
+        )

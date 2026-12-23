@@ -288,3 +288,63 @@ class TestAuthKeyFailureUrlsAreRegistered:
             entry = loaded[url]
             assert "#167" in entry["tracked"], f"{url} must name the misconfigured-secret issue"
             assert "#55" in entry["tracked"] and "#6" in entry["tracked"]
+
+
+class TestAuthKeyRetainedRowsPassTheShippedRegister:
+    """#175/#176: the exemption itself, not just URL membership. While the
+    runner's ABUSECH_AUTH_KEY is missing or invalid (#167), a live run records
+    threatfox/urlhaus retained at their auth-key failure URLs with HTTP-error
+    reasons; the shipped register must pass the daily retained gate on those
+    rows (the 2026-12-23T08:36Z Update failed exactly here)."""
+
+    def authkey_row(self, path: str, url: str, reason: str) -> dict:
+        return {
+            "path": path,
+            "status": "retained",
+            "retained_since": "2026-10-21 07:24:52 UTC",
+            "retained_reason": reason,
+            "source_urls": [url],
+        }
+
+    def test_shipped_register_passes_the_retained_gate(self, tmp_path):
+        loaded, error = check_freshness.load_known_retired(
+            REPO_ROOT / check_freshness.KNOWN_RETIRED_PATH
+        )
+        assert error is None
+        rows = [
+            self.authkey_row(
+                "services/lists/malware/threatfox.txt",
+                "https://threatfox-api.abuse.ch/api/v1/",
+                "403 Client Error: Forbidden for url: "
+                "https://threatfox-api.abuse.ch/api/v1/",
+            ),
+            self.authkey_row(
+                "services/lists/malware/urlhaus.txt",
+                "https://urlhaus-api.abuse.ch/v2/files/exports/REDACTED/recent.csv",
+                "404 Client Error: Not Found for url: "
+                "https://urlhaus-api.abuse.ch/v2/files/exports/REDACTED/recent.csv",
+            ),
+        ]
+        inv = inventory(tmp_path, rows)
+        ok, messages = check_freshness.retained_rows(
+            inv, 30, NOW, known_retired=loaded
+        )
+        assert ok, f"the shipped register must pass a #167-style retention: {messages}"
+
+    def test_a_changed_failure_mode_still_fails(self, tmp_path):
+        loaded, error = check_freshness.load_known_retired(
+            REPO_ROOT / check_freshness.KNOWN_RETIRED_PATH
+        )
+        assert error is None
+        rows = [
+            self.authkey_row(
+                "services/lists/malware/threatfox.txt",
+                "https://threatfox-api.abuse.ch/api/v1/",
+                "503 Service Unavailable",  # a new event on the same URL
+            )
+        ]
+        inv = inventory(tmp_path, rows)
+        ok, messages = check_freshness.retained_rows(
+            inv, 30, NOW, known_retired=loaded
+        )
+        assert not ok, "a different failure mode on the same URL must not inherit the exemption"
