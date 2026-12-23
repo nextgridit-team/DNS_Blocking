@@ -34,7 +34,7 @@ from pathlib import Path
 from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Set, Dict, Iterable, List, Optional, Tuple, cast
-from urllib.parse import quote, urlparse, urlsplit, urlunsplit
+from urllib.parse import quote, unquote, urlparse, urlsplit, urlunsplit
 
 # -----------------------------
 # Configuration
@@ -71,18 +71,44 @@ REDACTED = "REDACTED"
 
 
 def register_secret(value: Optional[str]) -> None:
-    """Remember a secret so every later log line and report redacts it."""
+    """Remember a secret so every later log line and report redacts it.
+
+    Request exceptions quote the URL they failed on, so a key embedded in a
+    URL path arrives percent-encoded and a plain substring replace misses it.
+    Register the percent-encoded (and decoded) forms too.
+    """
     if value and len(value) >= 8:
         _SECRET_VALUES.add(value)
+        encoded = quote(value)
+        if encoded != value:
+            _SECRET_VALUES.add(encoded)
+        decoded = unquote(value)
+        if decoded != value:
+            _SECRET_VALUES.add(decoded)
+
+
+#: URLhaus embeds the Auth-Key in its export path; whatever redaction misses
+#: (an unregistered key, a re-encoded form), the path segment is structurally
+#: rewritten so the canonical recorded URL never carries it.
+_URLHAUS_EXPORT_PATH_RE = re.compile(
+    r"(urlhaus-api\.abuse\.ch/v2/files/exports/)[^/\s'\"]+(/recent\.csv)"
+)
+
+
+def scrub_urlhaus_export_path(text):
+    """Return ``text`` with the URLhaus export Auth-Key segment redacted."""
+    if not isinstance(text, str):
+        return text
+    return _URLHAUS_EXPORT_PATH_RE.sub(r"\1" + REDACTED + r"\2", text)
 
 
 def redact_secrets(text):
     """Return ``text`` with every registered secret replaced by ``REDACTED``."""
     if not isinstance(text, str) or not _SECRET_VALUES:
-        return text
+        return scrub_urlhaus_export_path(text)
     for secret in _SECRET_VALUES:
         text = text.replace(secret, REDACTED)
-    return text
+    return scrub_urlhaus_export_path(text)
 
 
 class _RedactSecretsFilter(logging.Filter):
