@@ -1,7 +1,7 @@
 # Streaming Blocklist
-# Generated: 2026-12-21 01:50:14 UTC
+# Generated: 2026-12-24 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 484
+# Original domains (before deduplication): 493
 
 0.0.0.0 937theriver.com
 0.0.0.0 a2z.com
@@ -179,6 +179,7 @@
 0.0.0.0 itunes.org
 0.0.0.0 itunes.us
 0.0.0.0 jtvnw.net
+0.0.0.0 kinopoisk.ru
 0.0.0.0 lionsgateplus.com
 0.0.0.0 livestream.com
 0.0.0.0 llnwi.net
@@ -210,6 +211,9 @@
 0.0.0.0 nflxsearch.net
 0.0.0.0 nflxso.net
 0.0.0.0 nflxvideo.net
+0.0.0.0 okko.ru
+0.0.0.0 okko.sport
+0.0.0.0 okko.tv
 0.0.0.0 ottvs.com.br
 0.0.0.0 paramountplus.com
 0.0.0.0 peacock.com
@@ -233,6 +237,10 @@
 0.0.0.0 qiyi.com
 0.0.0.0 qiyipic.com
 0.0.0.0 qy.net
+0.0.0.0 rtbcdn.ru
+0.0.0.0 rutube.ru
+0.0.0.0 rutube.tv
+0.0.0.0 rutubelist.ru
 0.0.0.0 samsungcloud.tv
 0.0.0.0 samsungtvplus.com
 0.0.0.0 scdn.co
@@ -281,6 +289,7 @@
 0.0.0.0 vivoplay.com.br
 0.0.0.0 vivoplay.net
 0.0.0.0 vivotv.com.br
+0.0.0.0 vkvideo.ru
 0.0.0.0 vod-adaptive.akamaized.net
 0.0.0.0 voot.com
 0.0.0.0 warnermediacdn.com

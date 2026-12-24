@@ -4,7 +4,6 @@
 43-sslproxy.visa.cn
 a34-sslproxy.visa.cn
 accounts-ph-sslproxy.vdcs.visa.cn
-acoustic-sslproxy.visa.cn
 adaptivecicd-sslproxy.vdcs.visa.cn
 agloan-sslproxy.visa.cn
 ah-sslproxy.gaaudeventseway.visa.cn
@@ -15,7 +14,6 @@ alumniportal-sslproxy.visa.cn
 alxn-sslproxy.visa.cn
 anglicare-sslproxy.visa.cn
 anm-sslproxy.visa.cn
-anton-sslproxy.visa.cn
 antuit-sslproxy.vdcs.visa.cn
 api-ecs-inner-sslproxy.vdcs.visa.cn
 api-qa2-sslproxy.vdcs.visa.cn
@@ -118,7 +116,6 @@ gaaudeventsewayvdcs.sslproxy.gaaudeventseway.visa.cn
 galeria-sslproxy.gaaudeventseway.visa.cn
 gallery-sslproxy.gaaudeventseway.visa.cn
 games-sslproxy.gaaudeventseway.visa.cn
-games-sslproxy.vdcs.visa.cn
 gate-sslproxy.gaaudeventseway.visa.cn
 gauss-sslproxy.vdcs.visa.cn
 givenchy-sslproxy.visa.cn
@@ -131,9 +128,7 @@ hospitality-sp-dev-sslproxy.vdcs.visa.cn
 huntingtonhealthnetwork-sslproxy.vdcs.visa.cn
 infra-iam-sslproxy.vdcs.visa.cn
 issuertools-gaaudeventseway.sslproxy.gaaudeventseway.visa.cn
-issuertools-sslproxy.sslproxy.gaaudeventseway.visa.cn
 issuertools-vdcs.sslproxy.gaaudeventseway.visa.cn
-issuertools.sslproxy.gaaudeventseway.visa.cn
 jetbrains-toolbox-sslproxy.visa.cn
 k2b-email-sslproxy.visa.cn
 kallesjoholm1-sslproxy.visa.cn
@@ -170,6 +165,7 @@ pru-sslproxy.vdcs.visa.cn
 qa01-sslproxy.vdcs.visa.cn
 raas-sslproxy.visa.cn
 rback12-sslproxy.vdcs.visa.cn
+rbdev-sslproxy.vdcs.visa.cn
 rc1-sslproxy.visa.cn
 redirector-sslproxy.vdcs.visa.cn
 ren2nv-sslproxy.vdcs.visa.cn
@@ -193,7 +189,6 @@ sslproxy-vdcs.vdcs.visa.cn
 sslproxy-vdcs.visa.cn
 sslproxy.ga-test.gaaudeventseway.visa.cn
 sslproxy.ga.gaaudeventseway.visa.cn
-sslproxy.ga2.vdcs.visa.cn
 sslproxy.gaa.gaaudeventseway.visa.cn
 sslproxy.gaaudeventseway-gaaudeventseway.gaaudeventseway.visa.cn
 sslproxy.gaaudeventseway-gaaudeventseway.vdcs.visa.cn
@@ -224,7 +219,6 @@ sslproxy.gac-rds-external-readonly.gaaudeventseway.visa.cn
 sslproxy.gac-rds-external-readonly.vdcs.visa.cn
 sslproxy.gad.gaaudeventseway.visa.cn
 sslproxy.gadget.gaaudeventseway.visa.cn
-sslproxy.gadsden.gaaudeventseway.visa.cn
 sslproxy.gadsden.vdcs.visa.cn
 sslproxy.gadsdentimes.gaaudeventseway.visa.cn
 sslproxy.gadventures.gaaudeventseway.visa.cn
@@ -253,7 +247,6 @@ sslproxy.galeria.gaaudeventseway.visa.cn
 sslproxy.galeria1.gaaudeventseway.visa.cn
 sslproxy.galesburg.gaaudeventseway.visa.cn
 sslproxy.galil.gaaudeventseway.visa.cn
-sslproxy.galilcloud.gaaudeventseway.visa.cn
 sslproxy.galileo-gateway.gaaudeventseway.visa.cn
 sslproxy.galileo-gateway.vdcs.visa.cn
 sslproxy.galileo.gaaudeventseway.visa.cn
@@ -272,7 +265,6 @@ sslproxy.gama.gaaudeventseway.visa.cn
 sslproxy.gambit.gaaudeventseway.visa.cn
 sslproxy.gambrills.gaaudeventseway.visa.cn
 sslproxy.game-api-jp.gaaudeventseway.visa.cn
-sslproxy.game-api-jp.vdcs.visa.cn
 sslproxy.game-assets.gaaudeventseway.visa.cn
 sslproxy.game-dev.gaaudeventseway.visa.cn
 sslproxy.game-redge.gaaudeventseway.visa.cn
@@ -285,7 +277,6 @@ sslproxy.gameandwatch.vdcs.visa.cn
 sslproxy.gamebbs.gaaudeventseway.visa.cn
 sslproxy.gameboyplayer.vdcs.visa.cn
 sslproxy.gamecenter.gaaudeventseway.visa.cn
-sslproxy.gamecenter.vdcs.visa.cn
 sslproxy.gamechanger.gaaudeventseway.visa.cn
 sslproxy.gameday.gaaudeventseway.visa.cn
 sslproxy.gameday.vdcs.visa.cn
@@ -325,7 +316,6 @@ sslproxy.gamestatsworker-secure.vdcs.visa.cn
 sslproxy.gamestatsworker.gaaudeventseway.visa.cn
 sslproxy.gamestop.gaaudeventseway.visa.cn
 sslproxy.gametest1.gaaudeventseway.visa.cn
-sslproxy.gametest1.vdcs.visa.cn
 sslproxy.gametest3.gaaudeventseway.visa.cn
 sslproxy.gametest3.vdcs.visa.cn
 sslproxy.gametest4.gaaudeventseway.visa.cn
@@ -340,19 +330,15 @@ sslproxy.gaminginnovation.gaaudeventseway.visa.cn
 sslproxy.gamingservices.gaaudeventseway.visa.cn
 sslproxy.gamingtechnology.gaaudeventseway.visa.cn
 sslproxy.gamingtechnology.vdcs.visa.cn
-sslproxy.gamma-af-south-1.gaaudeventseway.visa.cn
 sslproxy.gamma-ap-east-1.gaaudeventseway.visa.cn
 sslproxy.gamma-ap-northeast-1.gaaudeventseway.visa.cn
 sslproxy.gamma-ap-northeast-2.gaaudeventseway.visa.cn
-sslproxy.gamma-ap-northeast-2.vdcs.visa.cn
 sslproxy.gamma-ap-southeast-1.gaaudeventseway.visa.cn
 sslproxy.gamma-ap-southeast-2.gaaudeventseway.visa.cn
 sslproxy.gamma-ec2-console-ux.gaaudeventseway.visa.cn
 sslproxy.gamma-eu-central-1.gaaudeventseway.visa.cn
 sslproxy.gamma-eu-north-1.gaaudeventseway.visa.cn
 sslproxy.gamma-eu-west-1.gaaudeventseway.visa.cn
-sslproxy.gamma-eu-west-1.vdcs.visa.cn
-sslproxy.gamma-eu-west-2.gaaudeventseway.visa.cn
 sslproxy.gamma-eu-west-2.vdcs.visa.cn
 sslproxy.gamma-ingest-cell1.gaaudeventseway.visa.cn
 sslproxy.gamma-me-south-1.gaaudeventseway.visa.cn
@@ -368,7 +354,6 @@ sslproxy.gamma-us-west-2.vdcs.visa.cn
 sslproxy.gamma.gaaudeventseway.visa.cn
 sslproxy.gammacloud.gaaudeventseway.visa.cn
 sslproxy.gammeapaisyl.gaaudeventseway.visa.cn
-sslproxy.gamut.gaaudeventseway.visa.cn
 sslproxy.gan.gaaudeventseway.visa.cn
 sslproxy.gana.gaaudeventseway.visa.cn
 sslproxy.gandalf.gaaudeventseway.visa.cn
@@ -441,7 +426,6 @@ sslproxy.gateway-service.gaaudeventseway.visa.cn
 sslproxy.gateway-staging.gaaudeventseway.visa.cn
 sslproxy.gateway-test.gaaudeventseway.visa.cn
 sslproxy.gateway-trt-usw2.gaaudeventseway.visa.cn
-sslproxy.gateway-www.gaaudeventseway.visa.cn
 sslproxy.gateway-www.vdcs.visa.cn
 sslproxy.gateway.gaaudeventseway.visa.cn
 sslproxy.gateway1.gaaudeventseway.visa.cn
@@ -457,7 +441,6 @@ sslproxy.gatewaywww1.gaaudeventseway.visa.cn
 sslproxy.gatewaywww11.gaaudeventseway.visa.cn
 sslproxy.gatewaywww12.gaaudeventseway.visa.cn
 sslproxy.gatewaywww13.gaaudeventseway.visa.cn
-sslproxy.gatewaywww13.vdcs.visa.cn
 sslproxy.gatewaywww14.gaaudeventseway.visa.cn
 sslproxy.gatewaywww2.gaaudeventseway.visa.cn
 sslproxy.gatewaywww3.vdcs.visa.cn
@@ -469,7 +452,6 @@ sslproxy.gatrdw.gaaudeventseway.visa.cn
 sslproxy.gats.gaaudeventseway.visa.cn
 sslproxy.gatwickairport.gaaudeventseway.visa.cn
 sslproxy.gatwickairport.vdcs.visa.cn
-sslproxy.gaufuzz.gaaudeventseway.visa.cn
 sslproxy.gauge.gaaudeventseway.visa.cn
 sslproxy.gauge.vdcs.visa.cn
 sslproxy.gaumaugher.gaaudeventseway.visa.cn
@@ -481,7 +463,6 @@ sslproxy.gazelle.gaaudeventseway.visa.cn
 sslproxy.gazelle.vdcs.visa.cn
 sslproxy.gazette.gaaudeventseway.visa.cn
 sslproxy.gazette.vdcs.visa.cn
-sslproxy.sslproxy.gaaudeventseway.visa.cn
 sslproxy.vdcs.visa.cn
 sslproxy.visa.cn
 stg-single-tooth-sslproxy.vdcs.visa.cn
@@ -503,11 +484,8 @@ vcmm-vdcs.sslproxy.gaaudeventseway.visa.cn
 vcmm.sslproxy.gaaudeventseway.visa.cn
 vdcs-gaaudeventseway.sslproxy.gaaudeventseway.visa.cn
 vdcs-sslproxy.gaaudeventseway.visa.cn
-vdcs-sslproxy.sslproxy.gaaudeventseway.visa.cn
 vdcs-sslproxy.vdcs.visa.cn
 vdcs-sslproxy.visa.cn
-vdcs-vdcs.sslproxy.gaaudeventseway.visa.cn
-vdcs.sslproxy.gaaudeventseway.visa.cn
 vdcssslproxy-gaaudeventseway.gaaudeventseway.visa.cn
 vdcssslproxy-gaaudeventseway.vdcs.visa.cn
 vdcssslproxy-gaaudeventseway.visa.cn
@@ -523,9 +501,7 @@ vdcsvdcs-sslproxy.gaaudeventseway.visa.cn
 vdcsvdcs-sslproxy.vdcs.visa.cn
 vdcsvdcs-sslproxy.visa.cn
 vnv5x-sslproxy.vdcs.visa.cn
-vwc-sslproxy.visa.cn
 web-nav-service-default-sslproxy.vdcs.visa.cn
 wetter-sslproxy.vdcs.visa.cn
-x3dmav2-sslproxy.visa.cn
 yango-sslproxy.vdcs.visa.cn
 zias-sslproxy.visa.cn

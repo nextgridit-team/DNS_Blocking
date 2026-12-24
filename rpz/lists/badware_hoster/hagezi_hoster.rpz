@@ -1,12 +1,12 @@
 ; HaGeZi Badware Hoster
 ; Category: badware_hoster
-; Generated: 2026-12-21 01:50:14 UTC
+; Generated: 2026-12-24 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-; Original domains (before deduplication): 1326
+; Original domains (before deduplication): 1321
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797817875 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798077067 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -234,7 +234,6 @@ blackapplehost.com CNAME .
 blackblogs.org CNAME .
 blink.hirebiz.com CNAME .
 blinkweb.com CNAME .
-blltly.com CNAME .
 blog-online.eu CNAME .
 blog.lc CNAME .
 blogcheese.com CNAME .
@@ -381,7 +380,6 @@ clan.mn CNAME .
 clandomain.de CNAME .
 clandomain.org CNAME .
 cli.re CNAME .
-cloudnaery.net CNAME .
 cloudwaysapps.com CNAME .
 club-area.de CNAME .
 club.lc CNAME .
@@ -451,7 +449,6 @@ dimsolo.com CNAME .
 dinamikajambi.com CNAME .
 diowebhost.com CNAME .
 domain.lc CNAME .
-doodlekit.com CNAME .
 dot.tk CNAME .
 dothome.co.kr CNAME .
 douploads.net CNAME .
@@ -612,7 +609,6 @@ gateway.pinata.cloud CNAME .
 gearhostpreview.com CNAME .
 genblogger.com CNAME .
 getenjoyment.net CNAME .
-getfile.biz CNAME .
 getresponsesite.com CNAME .
 gg123.vip CNAME .
 gilde.in CNAME .
@@ -822,7 +818,6 @@ loveslife.biz CNAME .
 lovestoblog.com CNAME .
 lspmr.org CNAME .
 lu.kg CNAME .
-luzzati.com CNAME .
 lyli.fi CNAME .
 m-pages.com CNAME .
 m.vu CNAME .

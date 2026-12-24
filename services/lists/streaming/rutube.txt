@@ -1,0 +1,11 @@
+# Rutube
+# Category: streaming
+# Generated: 2026-12-24 01:50:12 UTC
+# Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
+# Source: https://adguardteam.github.io/HostlistsRegistry/assets/services.json
+# Original domains (before deduplication): 4
+
+0.0.0.0 rtbcdn.ru
+0.0.0.0 rutube.ru
+0.0.0.0 rutube.tv
+0.0.0.0 rutubelist.ru

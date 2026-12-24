@@ -1,13 +1,14 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-21 01:50:14 UTC
+; Generated: 2026-12-24 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
-; Original domains (before deduplication): 387163
+; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
+; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
+; Original domains (before deduplication): 387214
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797817868 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798077060 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -45564,7 +45565,6 @@ airb-next.vercel.app CNAME .
 airb4303te.temp.swtest.ru CNAME .
 airbalancing.ca CNAME .
 airbeam.gforceengcom.cloud CNAME .
-airbenders.nl CNAME .
 airbit.icu CNAME .
 airbitns-droping.top CNAME .
 airbn-b0762.com CNAME .
@@ -60268,6 +60268,8 @@ anonovoofertas-com.umbler.net CNAME .
 anonpandaverse.pages.dev CNAME .
 anonreg.site CNAME .
 anontom.000webhostapp.com CNAME .
+anonymixer.org CNAME .
+anonymixer.to CNAME .
 anonymsakash.github.io CNAME .
 anonyy1337.duckdns.org CNAME .
 anonzon.tongkuandai.cn CNAME .
@@ -102571,6 +102573,7 @@ balsanjo.com CNAME .
 balscdtkdh.duckdns.org CNAME .
 balsemglga.crabdance.com CNAME .
 balt.oktatheme.com CNAME .
+baltex.cc CNAME .
 balteytjjl.duckdns.org CNAME .
 baltfishplus.ru CNAME .
 baltibur.intexom.com CNAME .
@@ -110071,6 +110074,7 @@ betiashfxhfd.ml CNAME .
 betindianasports.com CNAME .
 betitatl.com CNAME .
 betitonpartners.com CNAME .
+betkarma.org CNAME .
 betmen-id.com CNAME .
 betnxigm.live CNAME .
 betoda5987.temp.swtest.ru CNAME .
@@ -113137,6 +113141,7 @@ bitmaxplatform.pages.dev CNAME .
 bitmedenalurnlriniz.com CNAME .
 bitmex-airdrop.com CNAME .
 bitmicro.com CNAME .
+bitmix.app CNAME .
 bitmix.id CNAME .
 bitmixlist.io CNAME .
 bitmmasetlogi.webflow.io CNAME .
@@ -113307,6 +113312,8 @@ bitvavovu.top CNAME .
 bitverablockverse.pages.dev CNAME .
 bitvibes.us-ord-1.linodeobjects.com CNAME .
 bitwarden-vault.org CNAME .
+bitxer.net CNAME .
+bitxer.org CNAME .
 bityli.com CNAME .
 bityska.test-unifer.eu CNAME .
 bitz.co.za CNAME .
@@ -114384,7 +114391,6 @@ blingshopify.com CNAME .
 blinkexperience.com CNAME .
 blinkoukomme-f39721.ingress-daribow.ewp.live CNAME .
 blinksgroup.com CNAME .
-blinq.me CNAME .
 blintec.com.co CNAME .
 blintwack.vercel.app CNAME .
 blioouu8-108413.square.site CNAME .
@@ -115875,6 +115881,8 @@ bmiler.fun CNAME .
 bmimceills.com CNAME .
 bmindustrial.com.br CNAME .
 bmiugruazsyiquhg-dot-millinium.ey.r.appspot.com CNAME .
+bmix.cc CNAME .
+bmix.to CNAME .
 bmjhb.blogspot.hr CNAME .
 bmjhb.blogspot.sn CNAME .
 bmjqg.blogspot.fi CNAME .
@@ -140306,6 +140314,7 @@ coincidebathtub.com CNAME .
 coincmi.com CNAME .
 coinconnectwallet.com CNAME .
 coincorrect.netlify.app CNAME .
+coincraddle.co CNAME .
 coindappsnode.vercel.app CNAME .
 coindaslugoin.godaddysites.com CNAME .
 coindasporlugainb.godaddysites.com CNAME .
@@ -140404,6 +140413,9 @@ coinnebseignin.webflow.io CNAME .
 coinnnbaseiprologn.godaddysites.com CNAME .
 coinomi.bz CNAME .
 coinomi.co.com CNAME .
+coinomize.com CNAME .
+coinomize.in CNAME .
+coinomize.org CNAME .
 coinomize.sbs CNAME .
 coinpaseprologiin.godaddysites.com CNAME .
 coinpaymentsrefunds.pages.dev CNAME .
@@ -147537,6 +147549,7 @@ cryptologinhelp.webflow.io CNAME .
 cryptoloicn.webflow.io CNAME .
 cryptometamask-wallet-extantion.webflow.io CNAME .
 cryptomixer.at CNAME .
+cryptomixer.eu CNAME .
 cryptomixer.guru CNAME .
 cryptomotion.site CNAME .
 cryptoncmlogeen.webflow.io CNAME .
@@ -149741,6 +149754,7 @@ cyozobryakqsubxf-dot-millinium.ey.r.appspot.com CNAME .
 cypay.club CNAME .
 cypgov.firebaseapp.com CNAME .
 cypgov.web.app CNAME .
+cyphergoat.org CNAME .
 cyphersale.com CNAME .
 cyppxwitrhmjyhnaoku0qsxvmhoterfe.web-wsapp.net CNAME .
 cypress-simple-museum.glitch.me CNAME .
@@ -163390,6 +163404,8 @@ drdoylerood.com CNAME .
 drdragon.xyz CNAME .
 drdronmetamknow.work.gd CNAME .
 dread.infomaps.in CNAME .
+dreadpirate.co CNAME .
+dreadpirate.to CNAME .
 drealfmgrenada.com CNAME .
 dream-domain.top CNAME .
 dream.mytic-station.com CNAME .
@@ -170076,6 +170092,7 @@ electroquimico.com CNAME .
 electroruga.ro CNAME .
 electrotimer.ru CNAME .
 electrubtc.org CNAME .
+electrum-app.com CNAME .
 electrum-bch.net CNAME .
 electrum-data.cc CNAME .
 electrum-update.net CNAME .
@@ -190937,9 +190954,12 @@ flashexspress.com CNAME .
 flashfiletool.com CNAME .
 flashfood.cc CNAME .
 flashgride.vercel.app CNAME .
+flashift.io CNAME .
 flashing-recommenda.000webhostapp.com CNAME .
 flashingcards.com CNAME .
 flashiousenterprise.com CNAME .
+flashmixer.net CNAME .
+flashmixer.org CNAME .
 flashnet.id CNAME .
 flashsalesdom.com CNAME .
 flashserifilmnowcomebacks.monzerrat4.workers.dev CNAME .
@@ -200080,6 +200100,8 @@ genesis7h.com CNAME .
 genesiskeefer.com CNAME .
 genesislogos.dev CNAME .
 genesismedtransport.com CNAME .
+genesismix.io CNAME .
+genesismix.org CNAME .
 genesisrestaurantng.com CNAME .
 genesissecurities.in CNAME .
 genesiswoodworking.co.zw CNAME .
@@ -234796,6 +234818,7 @@ instasram.000webhostapp.com CNAME .
 instastories11k.000webhostapp.com CNAME .
 instasupport.cf CNAME .
 instasupportaccount.ml CNAME .
+instaswap.cc CNAME .
 instatokyo.000webhostapp.com CNAME .
 instatwin.herokuapp.com CNAME .
 instaverrifyss.0fees.us CNAME .
@@ -245635,6 +245658,7 @@ joker-ua.com.ua CNAME .
 joker.ms989freedom.workers.dev CNAME .
 jokercity303.com CNAME .
 jokerlaw.com CNAME .
+jokermix.org CNAME .
 jokerslotvip.net CNAME .
 jokerspin3rd.com CNAME .
 jokerspins18.com CNAME .
@@ -247726,6 +247750,8 @@ justlasar.com CNAME .
 justlighttechnology.justlight.net CNAME .
 justlogintoyourbtmailbox.weebly.com CNAME .
 justlookapp.com CNAME .
+justmix.cc CNAME .
+justmix.to CNAME .
 justmoneykartalmercedes.duckdns.org CNAME .
 justo.aldeat.com CNAME .
 justpinneds.com CNAME .
@@ -293006,7 +293032,13 @@ mixed-uneven-tire.glitch.me CNAME .
 mixed-up-images.000webhostapp.com CNAME .
 mixer-oreoo-51.com CNAME .
 mixeraggregator.com CNAME .
+mixerdream.io CNAME .
+mixerdream.net CNAME .
 mixero.biz CNAME .
+mixero.com CNAME .
+mixero.cx CNAME .
+mixero.money CNAME .
+mixero.org CNAME .
 mixero.top CNAME .
 mixfamfoury.com CNAME .
 mixim.keenetic.name CNAME .
@@ -293022,7 +293054,9 @@ mixoteka.com.ba CNAME .
 mixref21-reschedule.com CNAME .
 mixtapegods.icu CNAME .
 mixtum.at CNAME .
+mixtura.io CNAME .
 mixturedrawing.win CNAME .
+mixtwix.org CNAME .
 mixup-datumou1201.com CNAME .
 mixvmfjtkxutfgbdqgyvftdxaaiyygrkf.fast-page.org CNAME .
 mixwiz.gearhostpreview.com CNAME .
@@ -311315,6 +311349,7 @@ noktamnela5r.blogspot.ch CNAME .
 noktamnela5r.blogspot.cl CNAME .
 noktamnela5r.blogspot.co.ke CNAME .
 noktamnela5r.blogspot.com.ar CNAME .
+nokycscore.io CNAME .
 nolahouse.net CNAME .
 nolanbranch.xyz CNAME .
 nolapinkpalace.com CNAME .
@@ -320881,6 +320916,7 @@ orangeflexpro-business.duckdns.org CNAME .
 orangefr132.yolasite.com CNAME .
 orangefr9.wixsite.com CNAME .
 orangefr91.yolasite.com CNAME .
+orangefren.co CNAME .
 orangefrportail5.yolasite.com CNAME .
 orangefrvousidentifier.godaddysites.com CNAME .
 orangefrvousidentifierg.ukit.me CNAME .
@@ -322820,6 +322856,7 @@ owl745.github.io CNAME .
 owldac.pages.dev CNAME .
 owlie23.000webhostapp.com CNAME .
 owllblgxprywrbob-dot-millinium.ey.r.appspot.com CNAME .
+owlmix.org CNAME .
 owlqwtxdlfgcwkat-dot-millinium.ey.r.appspot.com CNAME .
 owlsmdnrhfjdfg.weebly.com CNAME .
 owltad.pages.dev CNAME .
@@ -328347,6 +328384,7 @@ paysafecard.kesug.com CNAME .
 paysafecard.wuaze.com CNAME .
 paysafest.com CNAME .
 paysal.live CNAME .
+paysale.top CNAME .
 paysaxn.cc CNAME .
 payseca.com CNAME .
 paysecure.pw CNAME .
@@ -359909,7 +359947,6 @@ reweredamx.duckdns.org CNAME .
 rewiev-ads-acc1.github.io CNAME .
 rewiev-ads-acc2.github.io CNAME .
 rewifretaucri-5840.vercel.app CNAME .
-rewindandstart.com CNAME .
 rewindpiquillok.com CNAME .
 rewiredinc.com CNAME .
 rewital.pl CNAME .
@@ -371185,6 +371222,7 @@ shanzaniz.github.io CNAME .
 shaowu.pilot45.com CNAME .
 shapebtc.my CNAME .
 shapen.top CNAME .
+shapeshift.cc CNAME .
 shard-merge-cache.vercel.app CNAME .
 shardmesh-tracklink.pages.dev CNAME .
 share-file-online.eu CNAME .
@@ -375641,6 +375679,7 @@ swapnilakhade824.github.io CNAME .
 swapnilkorde97.github.io CNAME .
 swapsushl.com CNAME .
 swaptrad.net.uniswap-trade.net CNAME .
+swapzone.org CNAME .
 swarnalidas03.github.io CNAME .
 swastik-gupta30.github.io CNAME .
 swastik-purohit-coder.github.io CNAME .
@@ -377381,6 +377420,9 @@ thor-swap.xyz CNAME .
 thor.attollo.com.au CNAME .
 thorchaindapps.com CNAME .
 thorix-grid.pages.dev CNAME .
+thormixer.net CNAME .
+thormixer.org CNAME .
+thorswap.cx CNAME .
 thorvaultdao.pages.dev CNAME .
 thoughtful-cues-099486.framer.app CNAME .
 thoughtworkis.com CNAME .
@@ -379609,6 +379651,7 @@ tukarr-pointsx-danaa4.ldc.my.id CNAME .
 tuksisssitai17oo.tech CNAME .
 tulip-puzzling-target.glitch.me CNAME .
 tulsamanor.dyndns-remote.com CNAME .
+tumbler.cc CNAME .
 tunaveref.vercel.app CNAME .
 tunbridgewellsbusinessawards.uk CNAME .
 tundra-grid.pages.dev CNAME .
@@ -380148,6 +380191,8 @@ uniglobalservicecreation.weebly.com CNAME .
 uniglobalservicelinehomade.weebly.com CNAME .
 unihandbookfol.redirectme.net CNAME .
 unijoin.at CNAME .
+unijoin.cc CNAME .
+unijoin.org CNAME .
 unijoin.top CNAME .
 unijoin22.com CNAME .
 unijoin77.com CNAME .
@@ -383863,6 +383908,7 @@ web-ly.com CNAME .
 web-m--logon--l-edger.webflow.io CNAME .
 web-mellowfinance.com CNAME .
 web-metamsk-io.pages.dev CNAME .
+web-mixer.io CNAME .
 web-my-itrustcapital-sso-cdn.webflow.io CNAME .
 web-my-login--moonpay.webflow.io CNAME .
 web-ndax--auth-page.webflow.io CNAME .
@@ -384305,6 +384351,7 @@ welcomed-guardrails.weebly.com CNAME .
 welcomm-trezer-log-x.pages.dev CNAME .
 welcon.co.nz CNAME .
 welfaroaccess.com CNAME .
+welivecrypto.io CNAME .
 welkusters.com CNAME .
 wellcome-trezor.pages.dev CNAME .
 wellettrzzorer.webflow.io CNAME .
@@ -385175,6 +385222,7 @@ whim-meta-blop-bizz.pages.dev CNAME .
 whimsical-snickerdoodle-5bc68d.netlify.app CNAME .
 whimsical-youtiao-7c5f6e.netlify.app CNAME .
 whiplizard.github.io CNAME .
+whir-mixer.to CNAME .
 whir.guru CNAME .
 whir.live CNAME .
 whirlspire-te7swhirlline.zetoogi.sa.com CNAME .
@@ -385379,6 +385427,7 @@ wlop-meta.pages.dev CNAME .
 wm96ievndmtsbpotrze4qu5h0uabl3sci-th27b.vercel.app CNAME .
 wmcc-casefb384048.vercel.app CNAME .
 wmih.top CNAME .
+wmix.cc CNAME .
 wmjvb.cn CNAME .
 wmkwpnegfguu99.asaptraining.ca CNAME .
 wml.rlj.mybluehost.me CNAME .
@@ -386158,6 +386207,7 @@ xml.lgin.msa.trafficmanager.net CNAME .
 xml.securetrackingnode.com CNAME .
 xmo.pages.dev CNAME .
 xmr-mixer.to CNAME .
+xmr2cex.net CNAME .
 xmwsjd.com CNAME .
 xn--12coi1d2ea5cvf.com CNAME .
 xn--15tp58axzgrvi.com CNAME .
@@ -386608,6 +386658,7 @@ yokohamah.booksvala.in CNAME .
 yolix-grid.pages.dev CNAME .
 yoman168.net CNAME .
 yomidev.github.io CNAME .
+yomix.to CNAME .
 yomix.top CNAME .
 yomp-meta.pages.dev CNAME .
 yonaguniur.com CNAME .
@@ -386921,6 +386972,7 @@ zetalube.co.kr CNAME .
 zetyazilim.com CNAME .
 zeus-user.cc CNAME .
 zeus.028426.com CNAME .
+zeusmix.org CNAME .
 zevar.in CNAME .
 zevro-hold.pages.dev CNAME .
 zfasdsdqwdasdadw.pages.dev CNAME .

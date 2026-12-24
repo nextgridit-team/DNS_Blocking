@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-21 01:50:14 UTC
+; Generated: 2026-12-24 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302965
+; Original domains (before deduplication): 302977
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797817881 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798077073 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -230,6 +230,7 @@ $TTL 300
 1-help.online CNAME .
 1-help.tech CNAME .
 1-nqpcotpdem-fesa5.f9tvsl.casa CNAME .
+1-rx-shop.com CNAME .
 1-tech.brussels CNAME .
 1-tech.vlaanderen CNAME .
 1-vinstaller.com CNAME .
@@ -1637,7 +1638,6 @@ $TTL 300
 2oktnjgetonthehorn.tk CNAME .
 2olyacallfast.tk CNAME .
 2passiveincome.com CNAME .
-2pl2gu6gottr6nd.shop CNAME .
 2poklgetonthehorn.tk CNAME .
 2pool.club CNAME .
 2pools.eu CNAME .
@@ -3133,7 +3133,6 @@ $TTL 300
 7454387g47834.baby CNAME .
 745yuebszaring.tk CNAME .
 746-healthandbeauty.com-oo4.net CNAME .
-746fr229.com CNAME .
 747543.glycyl.pw CNAME .
 748-healthandbeauty.com-oo4.net CNAME .
 74go.biz CNAME .
@@ -5736,7 +5735,6 @@ adidas-nmd.us.org CNAME .
 adidas-online.us CNAME .
 adidas-outlet-store.net CNAME .
 adidas-outlet.us.com CNAME .
-adidas-samba.at CNAME .
 adidas-spezial.at CNAME .
 adidas-superstar.de CNAME .
 adidas-uk.org.uk CNAME .
@@ -5777,7 +5775,6 @@ aditlewat.icu CNAME .
 adiuvopartners.com CNAME .
 adivaslarg.cyou CNAME .
 adiyaman.store CNAME .
-adiypfoh.shop CNAME .
 adjacentk.com CNAME .
 adjoningtem.com CNAME .
 adjourn.stream CNAME .
@@ -14937,7 +14934,6 @@ alpari24.com CNAME .
 alpata.com CNAME .
 alpayprime.net CNAME .
 alpayprime.org CNAME .
-alpbeat.com CNAME .
 alpenapothekebgl.de CNAME .
 alpenmode.com CNAME .
 alpenpellets.pro CNAME .
@@ -18740,6 +18736,7 @@ artdecorhome.store CNAME .
 artdropship.com CNAME .
 artefact.stream CNAME .
 arteferrara.it CNAME .
+artek.com.de CNAME .
 artelia-boutique.com CNAME .
 artemisgpt.live CNAME .
 artemisinin.stream CNAME .
@@ -21098,6 +21095,7 @@ bacchii.stream CNAME .
 bacchintri.cyou CNAME .
 bacchusiiip.review CNAME .
 bacessmces.com CNAME .
+bacharmohamed.com CNAME .
 bachat.pk CNAME .
 baching.stream CNAME .
 bachmann-handel.de CNAME .
@@ -21874,12 +21872,10 @@ bauprofimaschinen.com CNAME .
 baurkapitewe-app.com CNAME .
 baushopping.com CNAME .
 baustellenbedarfrabatt.com CNAME .
-baustoffe-sales.com CNAME .
 baustoffekaufen.com CNAME .
 baustoffestore.com CNAME .
 baustoffstore.com CNAME .
 bauundgarten.com CNAME .
-bauundwerkzeug.com CNAME .
 bauwerkhaus.com CNAME .
 bauzeug.de CNAME .
 bavahsuofsfusofisfsfi.site CNAME .
@@ -21889,7 +21885,6 @@ bawdies.stream CNAME .
 bawierwjrwotwrerow.com CNAME .
 bawlers.stream CNAME .
 bawree.com CNAME .
-bawz.store CNAME .
 baxi-tech.ru CNAME .
 baxterstorey-catering.com CNAME .
 bay-assetholm.live CNAME .
@@ -23506,7 +23501,6 @@ bhriguastroconsultt.blogspot.com CNAME .
 bhs8-pcae528.biz CNAME .
 bhsbrennholzservicegmbh.de CNAME .
 bhsfusfiufsisfosd.site CNAME .
-bhsgmbgb.shop CNAME .
 bhsijeyehd.xyz CNAME .
 bhstore.in CNAME .
 bhuewuodwz.bid CNAME .
@@ -23776,6 +23770,7 @@ bikeersatzteile.com CNAME .
 bikefactoryplus.shop CNAME .
 bikegadgetde.com CNAME .
 bikegearsupply.com CNAME .
+bikeheld24.de CNAME .
 bikehelfer.com CNAME .
 bikehelmlab.com CNAME .
 bikehighway.com CNAME .
@@ -24551,7 +24546,6 @@ bitdexappv3.live CNAME .
 bitdharma.com CNAME .
 bitdoubler.biz CNAME .
 bitdress.org CNAME .
-bitebuns.com CNAME .
 bitecuadorsystem-com.financecryptoworld.com CNAME .
 bitedgeai.live CNAME .
 bitember.com CNAME .
@@ -25018,7 +25012,6 @@ blatted.stream CNAME .
 blaubok-cuprous.stream CNAME .
 blaudonau.de CNAME .
 blaujade.com CNAME .
-blaunexus.inc CNAME .
 blaupause-leipzig.shop CNAME .
 blawing-curable.stream CNAME .
 blawing.stream CNAME .
@@ -25601,7 +25594,6 @@ bogavent-finance.live CNAME .
 bogaventfinance.live CNAME .
 bogazicienterprize.com CNAME .
 bogeyed.stream CNAME .
-boggbags.de CNAME .
 boghole.tk CNAME .
 bogkmogzrvzf.com CNAME .
 bogliumidi.cyou CNAME .
@@ -25709,6 +25701,7 @@ boni-alert.info CNAME .
 bonialert24.info CNAME .
 bonlixa.shop CNAME .
 bonn.support CNAME .
+bonnavenegoce.com CNAME .
 bonnieandbloom.com CNAME .
 bonniechan.com CNAME .
 bonniewilber.com CNAME .
@@ -26286,6 +26279,7 @@ bpstfi-www-frontend-fyceda5z8-bpstfi-tfc.vercel.app CNAME .
 bptopmkbagmall.club CNAME .
 bptoyun.com CNAME .
 bpurecosmetics.com CNAME .
+bpxx-markets.io CNAME .
 bqbagfhhbhyzq.bid CNAME .
 bqdpscae.bid CNAME .
 bqfixsecurityo.win CNAME .
@@ -26384,6 +26378,7 @@ braioncalit.com CNAME .
 braishfieldschool.com CNAME .
 brakier.stream CNAME .
 bralenzio.live CNAME .
+bralettesstore.com CNAME .
 bralvexo.info CNAME .
 brametoxpro-soft.com CNAME .
 bramford.site CNAME .
@@ -26586,6 +26581,7 @@ brenner-berlin.com CNAME .
 brennerwoodboats.com CNAME .
 brennholz-anhaenger.de CNAME .
 brennholz-brennstoff.com CNAME .
+brennholz-emsland.de CNAME .
 brennholz-forstservice-gilbert.de CNAME .
 brennholz-friedrich.com CNAME .
 brennholz-hans.de CNAME .
@@ -26611,6 +26607,7 @@ brennholzhartig.de CNAME .
 brennholzhaus.com CNAME .
 brennholzhaus.de CNAME .
 brennholzhochwald-de.com CNAME .
+brennholzhof-marktzeuln.de CNAME .
 brennholzkamin.de CNAME .
 brennholzkontorscharf.de CNAME .
 brennholzmeister.de CNAME .
@@ -26804,6 +26801,7 @@ britanniaedge.live CNAME .
 britbit.biz CNAME .
 briteinveranza-ai.com CNAME .
 britexiumprimo.live CNAME .
+britexiumprimoai.com CNAME .
 british-people.tk CNAME .
 britishairways.com.freeprizes.com CNAME .
 britishassignmentshelp.co.uk CNAME .
@@ -27899,7 +27897,6 @@ burberryhandbags.cn CNAME .
 burberryinc.com CNAME .
 burberryknockoff.org CNAME .
 burberrymore.com CNAME .
-burberryoutlet.at CNAME .
 burberryoutletonlinet.tumblr.com CNAME .
 burberryoutletsaleuk.blogspot.com CNAME .
 burberrytopshop.com CNAME .
@@ -29058,6 +29055,7 @@ caiso.ru CNAME .
 caitiff.stream CNAME .
 cajainassociates.com CNAME .
 cajongild.stream CNAME .
+cake-wallet-web.at CNAME .
 cakegiles.stream CNAME .
 cakeglobal-offers.com CNAME .
 cakeglobaloffers.com CNAME .
@@ -29468,6 +29466,7 @@ camobluu.com CNAME .
 camogirth.stream CNAME .
 campaign.scratchbookandpen.com CNAME .
 campcreeksideak.com CNAME .
+campenwelt.com CNAME .
 campgism.stream CNAME .
 camphol.stream CNAME .
 campily.stream CNAME .
@@ -29958,6 +29957,7 @@ capitalcourtage.com CNAME .
 capitaldailyiq.top CNAME .
 capitaldesigns.in CNAME .
 capitalecrypto-app.com CNAME .
+capitalexpressmetatrade.net CNAME .
 capitalflow-software.com CNAME .
 capitalfrance.fr CNAME .
 capitalfundingsupport.com CNAME .
@@ -30888,6 +30888,7 @@ cellules.stream CNAME .
 cellumove.pl CNAME .
 celluriadenmark.com CNAME .
 cellusale.com CNAME .
+celmak.de CNAME .
 celomata.stream CNAME .
 celombyron.icu CNAME .
 celorin.com CNAME .
@@ -30904,6 +30905,7 @@ cemented.stream CNAME .
 cementer.stream CNAME .
 cementum.stream CNAME .
 cemiha.com CNAME .
+cemmotoculture.fr CNAME .
 cemorgey.com CNAME .
 cenacles.stream CNAME .
 cenapartners.com CNAME .
@@ -30980,7 +30982,6 @@ centralpharma.de CNAME .
 centralscotlandpropertybuyers.com CNAME .
 centralsdnews.com CNAME .
 centralshenandoahnews.com CNAME .
-centralsport.nl CNAME .
 centralstlnews.com CNAME .
 centralstylemarket.shop CNAME .
 centraltradingshop.com CNAME .
@@ -31935,6 +31936,7 @@ chiefmedia64.com CNAME .
 chiefsupportgroup.info CNAME .
 chieftarg.monitorflight.com CNAME .
 chiefxscale.tristopher.com CNAME .
+chiemgaupellets.com CNAME .
 chignon.stream CNAME .
 chiguido.stream CNAME .
 chihuahuababiesbreeder.com CNAME .
@@ -33013,7 +33015,6 @@ cleanqcranberry.owltrap.com CNAME .
 cleanser.stream CNAME .
 cleanserprada.com CNAME .
 cleanses.stream CNAME .
-cleansolarpanelsfl.com CNAME .
 cleansup.stream CNAME .
 cleansyserror.com CNAME .
 cleantechparts.com CNAME .
@@ -33085,6 +33086,7 @@ clerk-account20180801.net CNAME .
 clermonttimes.com CNAME .
 clevelandreporter.com CNAME .
 clevelandsiding-windowanddoor.com CNAME .
+clever-power.de CNAME .
 clevergadgets.com.au CNAME .
 clevermining.com CNAME .
 clevervc.com CNAME .
@@ -42238,6 +42240,7 @@ crocs-polska.pl CNAME .
 crocs.debijenkorfs.help CNAME .
 crocs.farmacieravennait.sbs CNAME .
 crocs.rohliksalecz.top CNAME .
+crocsoutlet.co.at CNAME .
 croftandco.eu CNAME .
 crofter.stream CNAME .
 crokdalien.com CNAME .
@@ -44693,7 +44696,6 @@ de-session-login-validation-id84925132.online CNAME .
 de-session-login-validation-id84925132.site CNAME .
 de-session-login-validation-id84925132.stream CNAME .
 de-startseite-login.com CNAME .
-de-tonies.com CNAME .
 de-toy.com CNAME .
 de-validierung-anmeldung-login-sid-session2343.ru CNAME .
 de-verifizierung-anmeldung-login-sid-session2343.ru CNAME .
@@ -44987,7 +44989,6 @@ deerfsidoadkadoad.site CNAME .
 deeshemoda.com CNAME .
 deesktops.info CNAME .
 defacto.support CNAME .
-defahrrad.com CNAME .
 defahrradzubehor.com CNAME .
 defateleva.cyou CNAME .
 defcon7.com.br CNAME .
@@ -45189,7 +45190,6 @@ dejantan.shop CNAME .
 dejaveg.shop CNAME .
 dejavuproduction.com CNAME .
 dejectreboant.host CNAME .
-dejia.shop CNAME .
 dejkuiper.com CNAME .
 dekalbganews.com CNAME .
 dekalbtimes.com CNAME .
@@ -45202,6 +45202,7 @@ dekorabatt.com CNAME .
 dekoration-store.com CNAME .
 dekorations-o-grod.de CNAME .
 dekorationsmeister.com CNAME .
+dekorivar.com CNAME .
 dekronkel.info CNAME .
 deksolerm.com CNAME .
 delacypandora.top CNAME .
@@ -46005,6 +46006,7 @@ dewardt.net CNAME .
 dewccf.com CNAME .
 dewclawed.us CNAME .
 dewdrophoax.host CNAME .
+deweinwelthub.com CNAME .
 dewlapped.us CNAME .
 dewymedia.com CNAME .
 dexceldesigns.co.uk CNAME .
@@ -47139,7 +47141,6 @@ dnsayurveda.com CNAME .
 dnsfreak.de CNAME .
 dnsleak.support CNAME .
 dnsleaks.support CNAME .
-dnsloiwm.shop CNAME .
 dnsnsdns.biz CNAME .
 dnspod-free.mydnspod.net CNAME .
 dnsprotectionlog.cf CNAME .
@@ -47389,7 +47390,6 @@ dolcenord.com CNAME .
 dolcevitahotel.dn.ua CNAME .
 dolcitoezu.cyou CNAME .
 dolefuls.stream CNAME .
-doleras.com CNAME .
 dolerepeer.host CNAME .
 dolerescandal.online CNAME .
 dollarstack4u.com CNAME .
@@ -48858,6 +48858,7 @@ drexironflow-it.live CNAME .
 drexironflow.live CNAME .
 drexironflowai-it.live CNAME .
 drexironflowai.live CNAME .
+drexlerbreholz.de CNAME .
 drexul.click CNAME .
 drezia.com CNAME .
 drezinex-soft.com CNAME .
@@ -49386,7 +49387,6 @@ duodenal.us CNAME .
 duoeclat.host CNAME .
 duologue.us CNAME .
 duopsony.us CNAME .
-duosatshop.com.br CNAME .
 duotones.us CNAME .
 duotyk.pl CNAME .
 dupagepolicyjournal.com CNAME .
@@ -50109,6 +50109,7 @@ ebikesbxrasil.com CNAME .
 ebikescooterfix.com CNAME .
 ebiketeilekauf.com CNAME .
 ebiketeileverkaufe.com CNAME .
+ebikezubehoer.com CNAME .
 ebilock.com CNAME .
 eblaletch.stream CNAME .
 ebm-heimwerk.com CNAME .
@@ -50699,7 +50700,6 @@ einfach-ficken.com CNAME .
 einfach-iota.de CNAME .
 einfach-oel.com CNAME .
 einfachknorke.de CNAME .
-einfachlagerverwaltung.de CNAME .
 einfachmobel.com CNAME .
 einfahbacken.de CNAME .
 einhorncoin.com CNAME .
@@ -50716,6 +50716,7 @@ eires.ru CNAME .
 eisangelntackle.com CNAME .
 eiselefahrrad.de CNAME .
 eisen-stengor-shop.shop CNAME .
+eisenwoge.com CNAME .
 eisner-kollegen.de CNAME .
 eithermandarin.mrbeancafe.com CNAME .
 eivikmwwrqtb.bid CNAME .
@@ -50929,6 +50930,7 @@ elektrookazje.pl CNAME .
 elektropfeifer.de CNAME .
 elektropolska.shop CNAME .
 elektrosparkvien.com CNAME .
+elektrovento.de CNAME .
 elektrovia.de CNAME .
 elemanbilgibankasi.com CNAME .
 elememory.com CNAME .
@@ -51791,7 +51793,6 @@ engeliebe.de CNAME .
 engelsiztoplum.com CNAME .
 engelsiztoplum.net CNAME .
 engerer-handel.de CNAME .
-engie.myinvestment.cfd CNAME .
 engine.spingoldclub.info CNAME .
 engineadhere.host CNAME .
 engineerf.com CNAME .
@@ -55267,7 +55268,6 @@ essential-wear.shop CNAME .
 essentialhoodie.us CNAME .
 essentialnewsfeed.pro CNAME .
 essentialnewsupdates.pro CNAME .
-essentials-osterreich.at CNAME .
 essentialsupportservicesllc.info CNAME .
 essentialtruthdaily.pro CNAME .
 essentielimporter.tk CNAME .
@@ -55594,7 +55594,6 @@ euhut.com CNAME .
 euiorksdowrorr.site CNAME .
 eulp.m-engine.net CNAME .
 eumetacom.it.com CNAME .
-eumldnvk.shop CNAME .
 eunicetoday.com CNAME .
 eunits.de CNAME .
 eunysqxppf.bid CNAME .
@@ -60831,6 +60830,7 @@ finalpromjoy.com CNAME .
 finalways.com CNAME .
 financasfacil.online CNAME .
 finance-edition.tech CNAME .
+finance-futur.com CNAME .
 finance-gold.com CNAME .
 finance-performance9.sbs CNAME .
 finance-plus.biz CNAME .
@@ -61699,7 +61699,6 @@ fitnessdates.com CNAME .
 fitnessgymtools.com CNAME .
 fitnessmarktplatz.de CNAME .
 fitnessstilcom.com CNAME .
-fitnesstillskott24.com CNAME .
 fitnesstips.pl CNAME .
 fitnesstogs.com CNAME .
 fitnestar.de CNAME .
@@ -62234,6 +62233,7 @@ flixmov.com CNAME .
 flixstash.com CNAME .
 flixway.de CNAME .
 fljgsht.ru CNAME .
+flmarkt.de CNAME .
 flmtrk.com CNAME .
 flnqmin.org CNAME .
 floatage.us CNAME .
@@ -62340,6 +62340,7 @@ flotsams.us CNAME .
 flotservis.ru CNAME .
 flotter-dreier.tv CNAME .
 flottesparaue.live CNAME .
+flottmobilis.com CNAME .
 flounced.us CNAME .
 flounces.us CNAME .
 flouring.us CNAME .
@@ -62502,7 +62503,6 @@ fnearj.whogarcia.com CNAME .
 fngunsale.com CNAME .
 fnjcriccyuna.com CNAME .
 fnkyyrgraizy.com CNAME .
-fnlovesk.best CNAME .
 fnn9f.tk CNAME .
 fnsjfalwuti.bid CNAME .
 fntryit.events CNAME .
@@ -63260,6 +63260,7 @@ foxmovies.site CNAME .
 foxpool.ru CNAME .
 foxpowertech.com CNAME .
 foxracinggeschaft.com CNAME .
+foxrock.ai CNAME .
 foxrunhome.eu CNAME .
 foxtainurb.cyou CNAME .
 foxtrot.smeinformatics.com CNAME .
@@ -64398,7 +64399,6 @@ fullseriesworld.com CNAME .
 fullsupport.xyz CNAME .
 fullyloaded.shop CNAME .
 fullysoftwareplus.com CNAME .
-fullzcash.vip CNAME .
 fulmars.stream CNAME .
 fulmengood.icu CNAME .
 fulminareproject.com CNAME .
@@ -64863,7 +64863,6 @@ galaxywindowswarranty.com CNAME .
 galbanum.pw CNAME .
 galefincal.cyou CNAME .
 galenical.pw CNAME .
-galera-markt.com CNAME .
 galeriadomu.shop CNAME .
 galeriapn.pl CNAME .
 galerie15.fr CNAME .
@@ -65861,7 +65860,6 @@ genussbiss.com CNAME .
 genussfein.com CNAME .
 genussfrei.com CNAME .
 genusskeller.com CNAME .
-genusstropf.com CNAME .
 genxgame.com CNAME .
 geoflirt.com CNAME .
 geofusionnetworks.com CNAME .
@@ -68029,6 +68027,7 @@ goddatting30.com CNAME .
 goddesskina.icu CNAME .
 godebo.site CNAME .
 godeskonettbutikk.com CNAME .
+godestue.com CNAME .
 godfeacke.shop CNAME .
 godhelpu.com CNAME .
 godlessseiurus.icu CNAME .
@@ -69374,6 +69373,7 @@ grief.cz CNAME .
 grietz.com CNAME .
 grill-welten.com CNAME .
 grillausrustung.com CNAME .
+grillen-shop.com CNAME .
 grillent.com CNAME .
 grillflix.de CNAME .
 grillfuerstshop.com CNAME .
@@ -69479,7 +69479,6 @@ groupeburrus-technologies.org CNAME .
 groupeburrus-technologies.tech CNAME .
 groupeburrus-technologies.xyz CNAME .
 groupefacebook.com CNAME .
-groupenterprisevision.digital CNAME .
 groupetivoli.com CNAME .
 groupguest3230.com CNAME .
 groupguest53520.com CNAME .
@@ -70986,12 +70985,14 @@ haushaltsreich.de CNAME .
 haushaltswarendiscount.shop CNAME .
 haushike.com CNAME .
 hausmarkt24.com CNAME .
+hausmobel-de.com CNAME .
 hausofvedashop.com CNAME .
 hausonline24.com CNAME .
 hauspellets.de CNAME .
 haustechnik-muenchen.de CNAME .
 haustechnik.deals CNAME .
 haustechnikmeine.de CNAME .
+haustieralles.com CNAME .
 haustierbedarfshop.com CNAME .
 haustorium.pw CNAME .
 hausture.com CNAME .
@@ -71201,7 +71202,6 @@ hdmoviejunction.net CNAME .
 hdmovieplex.com CNAME .
 hdmovies.pl CNAME .
 hdmxceunntsy.bid CNAME .
-hdnmjlpy.shop CNAME .
 hdonline.host CNAME .
 hdpool.com CNAME .
 hdporncomics.com CNAME .
@@ -71489,7 +71489,6 @@ heisupport.com CNAME .
 heiz-oel24.com CNAME .
 heiz-partner24.de CNAME .
 heizara.de CNAME .
-heizbedarf24.com CNAME .
 heizco.de CNAME .
 heizdirekt.de CNAME .
 heizela.de CNAME .
@@ -71552,6 +71551,7 @@ heizoelnord.com CNAME .
 heizoelpreise-region.de CNAME .
 heizoelprofi.de CNAME .
 heizoelrabatt.de CNAME .
+heizoelsofort.de CNAME .
 heizoelteam.de CNAME .
 heizoelversand.de CNAME .
 heizoil.com CNAME .
@@ -71572,6 +71572,7 @@ heizungfachhandel.com CNAME .
 heizungonlineshop.com CNAME .
 heizungs-solar-webshop.de CNAME .
 heizungselement.com CNAME .
+heizungsinsel.de CNAME .
 heizungsolar.com CNAME .
 heizungstechnik-online.de CNAME .
 heizungstechworld.com CNAME .
@@ -73234,6 +73235,7 @@ holzundheizungkontor.de CNAME .
 holzundkunststueble.de CNAME .
 holzundpellets.com CNAME .
 holzundwerkzeug-bestequalitat.de CNAME .
+holzverkauf-lfl.shop CNAME .
 holzwaermedirekt.de CNAME .
 holzwerke-unikat.de CNAME .
 holzwerks.de CNAME .
@@ -75990,7 +75992,6 @@ hub.merakicm.info CNAME .
 hubbodenpoolservice.de CNAME .
 hubcustomersupport.com CNAME .
 hubeitrip.com CNAME .
-hubertkotschnig.at CNAME .
 hubfree.click CNAME .
 hublotbigbangwatches.top CNAME .
 hublotpricewatches.top CNAME .
@@ -76018,6 +76019,7 @@ hudvrts.ga CNAME .
 huel.c-and-a-cz.shop CNAME .
 huer00supp.tk CNAME .
 huer9pickup.tk CNAME .
+huewi.xyz CNAME .
 huewmezzodzdv.com CNAME .
 huffingtonposttoday.com CNAME .
 huffydoolie.host CNAME .
@@ -76402,7 +76404,6 @@ hywwsavdydy.bid CNAME .
 hyzncftkveum.com CNAME .
 hzcia.org CNAME .
 hzd8518.com CNAME .
-hzdpltgv.shop CNAME .
 hzj0a.filled.pw CNAME .
 hzpa83qywoo4.www5.pmr.cc CNAME .
 hzpen.com CNAME .
@@ -83140,7 +83141,6 @@ jenniferfaris.postach.io CNAME .
 jenningsplumbingllc.site CNAME .
 jenny.rehaatabey.com CNAME .
 jennyloopnfljerseys.ru CNAME .
-jenrich-holz.de CNAME .
 jensalwholesale.com CNAME .
 jentoravix.pro CNAME .
 jenyrafluxivegpt.live CNAME .
@@ -84390,6 +84390,7 @@ jyszc.com CNAME .
 jytezioiva.autos CNAME .
 jytijotiryoitjyojrtoiyjtoirty.site CNAME .
 jyvipbd.shop CNAME .
+jywym.com CNAME .
 jyxzuas.shop CNAME .
 jz.cpcempower.com CNAME .
 jzbarlrhbicg.com CNAME .
@@ -84450,6 +84451,7 @@ kabbalas.us CNAME .
 kabban.biuro-wazny.sbs CNAME .
 kabeljou.us CNAME .
 kabilon.com CNAME .
+kabinett-sales.com CNAME .
 kabskimammu.cyou CNAME .
 kabuvaxaxowumi.eu CNAME .
 kacayy.com CNAME .
@@ -84616,6 +84618,7 @@ kamagra-webshop.com CNAME .
 kamagra.at CNAME .
 kamagra.guru CNAME .
 kamagra.hr CNAME .
+kamagra.io CNAME .
 kamagra.love CNAME .
 kamagra.net CNAME .
 kamagra.sk CNAME .
@@ -84694,6 +84697,7 @@ kancelaria-online.info CNAME .
 kancelariakufieta.pl CNAME .
 kancelariaonline.uk CNAME .
 kanczuga.neostrada.pl CNAME .
+kandderstadt.com CNAME .
 kandkindustries.com.au CNAME .
 kanecontracts.co.uk CNAME .
 kanecountyreporter.com CNAME .
@@ -84779,6 +84783,7 @@ kara-rodo.info CNAME .
 karabelinsaat.com CNAME .
 karacabeysaglikmedikal.com CNAME .
 karadagtransfersitesi.com CNAME .
+karaffen-de.com CNAME .
 karafirinustam.com CNAME .
 karagoztravel.com CNAME .
 karakayaahsap.com CNAME .
@@ -85897,6 +85902,7 @@ kiwiyequal.cfd CNAME .
 kiwiyplay.perfusionistjobs.com CNAME .
 kiywx.com CNAME .
 kizaro.de CNAME .
+kizndderstadttrend.com CNAME .
 kizunacore-ja.live CNAME .
 kizunacore.live CNAME .
 kizunaquant-ja.live CNAME .
@@ -85946,6 +85952,7 @@ klad4.biz CNAME .
 klakcdiqmgxq.com CNAME .
 klangatem.com CNAME .
 klanghimmel.com CNAME .
+klangleiste.com CNAME .
 klangzinsstein-de.live CNAME .
 klangzinsstein.live CNAME .
 klantenservicenederland.nl CNAME .
@@ -85977,9 +85984,11 @@ klaus-meat-grill.ch CNAME .
 klavern.stream CNAME .
 klaxons.stream CNAME .
 kldf-vvod-12ck.view-shared-document-reviewpending-document.workers.dev CNAME .
+kleiderweltboutique.com CNAME .
 kleidungangebote.com CNAME .
 kleidungfrilufts.com CNAME .
 kleihger.com CNAME .
+klein-brennstoffe.com CNAME .
 klein-shop.de CNAME .
 kleinanzaigen.chekout-online.de CNAME .
 kleinanzaigen.chekout3430.de CNAME .
@@ -87043,7 +87052,6 @@ labelscache.ticketbubble.com CNAME .
 labersa.com CNAME .
 labexholzgmbh.de CNAME .
 labmedica.pl CNAME .
-labnicear.best CNAME .
 laboratoire-pyc.com CNAME .
 laboratories.cpcempower.com CNAME .
 laboratorio.cpcempower.com CNAME .
@@ -87138,6 +87146,7 @@ lafayettetimes.com CNAME .
 laferia.cr CNAME .
 lafermedumineur.fr CNAME .
 lafolie88.myshopify.com CNAME .
+lafoliedudiddl.myshopify.com CNAME .
 lafontaine.finance CNAME .
 lafreepdf.site CNAME .
 lafsev.myshopify.com CNAME .
@@ -87723,6 +87732,7 @@ leckerdirekt.com CNAME .
 leckerwurzede.com CNAME .
 leclairkarate.com CNAME .
 lecoindesinfideles.com CNAME .
+lecoinfraicheur.com CNAME .
 lecoucou.info CNAME .
 lecreusets.de CNAME .
 lecterns.pw CNAME .
@@ -87996,7 +88006,6 @@ lemonsquare.xyz CNAME .
 lemonyfun.com CNAME .
 lempirecrypto.com CNAME .
 lems-deutschland.de CNAME .
-lems.com.de CNAME .
 lenaskunst.de CNAME .
 lenco.marketsply.com CNAME .
 lenderadvncsupport.com CNAME .
@@ -88925,7 +88934,6 @@ linkedinz.com CNAME .
 linkedln.support CNAME .
 linkhemat.site CNAME .
 linkings.stream CNAME .
-linklock.glycdolt.shop CNAME .
 linkmans.stream CNAME .
 linkmens.stream CNAME .
 linknook.com CNAME .
@@ -91374,7 +91382,6 @@ lodischuheonlineshop.de CNAME .
 loerisfopwreowrodlosra.site CNAME .
 loerposdreksdfoerksfo.site CNAME .
 loersidaodperosdawr.site CNAME .
-loewe-osterreich.com CNAME .
 loewe-vom-sauerland.de CNAME .
 loewe.co.at CNAME .
 loewedeutschland.de CNAME .
@@ -93223,6 +93230,7 @@ lungfuls.stream CNAME .
 lunil.pro CNAME .
 lunion.ch CNAME .
 lunivamazury.com CNAME .
+lunmiio.com CNAME .
 lunovavip.com CNAME .
 luntrixora-software.com CNAME .
 lunvia.de CNAME .
@@ -96374,6 +96382,7 @@ mediaspotify.com CNAME .
 mediastreamingservsices.info CNAME .
 mediastreamvora.top CNAME .
 mediataskmaster.com CNAME .
+mediatech-shop.com CNAME .
 mediatrackerfast.pro CNAME .
 mediatvonline.com CNAME .
 mediauploader.info CNAME .
@@ -96414,6 +96423,7 @@ medieu.com CNAME .
 medievaldiffusion.com CNAME .
 medikamente-rezeptfrei.com CNAME .
 medikamenteonlinebestellen.com CNAME .
+medimaxstore.de CNAME .
 medinatoday.com CNAME .
 medinistros.com CNAME .
 mediplus-berlin.de CNAME .
@@ -96436,6 +96446,7 @@ medtech-xperts.com CNAME .
 medunakpelletsgmbh.de CNAME .
 medxwaste.com CNAME .
 medycznapolska.pl CNAME .
+medymarkt.live CNAME .
 medyumatusa.com CNAME .
 meeaowsxneps.com CNAME .
 meedemand.com CNAME .
@@ -96623,6 +96634,7 @@ meinfahrradstore.com CNAME .
 meingartenwelt.com CNAME .
 meinindustriebedarf24.com CNAME .
 meinkofferde.com CNAME .
+meinperfekterlebenslauf.de CNAME .
 meinradladen.com CNAME .
 meinrechneronline.de CNAME .
 meinsextreff.com CNAME .
@@ -96943,7 +96955,6 @@ merrell-deutschland.de CNAME .
 merrell-polska.com CNAME .
 merrelloutletonline.de CNAME .
 merrells.co.at CNAME .
-merrells.de CNAME .
 merricklane.eu CNAME .
 merridegas.cyou CNAME .
 merripithou.tk CNAME .
@@ -100579,6 +100590,7 @@ moe.ma CNAME .
 moea.net CNAME .
 moebel-haushalt.de CNAME .
 moebel-onlineshop.com CNAME .
+moebel-rieder-abverkauf.de CNAME .
 moebel-thiems.com CNAME .
 moebelkick.de CNAME .
 moebellagerhaus.com CNAME .
@@ -101448,7 +101460,6 @@ mos-sc.ru CNAME .
 mosaicdevelopmentonline.com CNAME .
 mosaictwo.stream CNAME .
 mosaik-invest.com CNAME .
-mosalesvs.best CNAME .
 mosappleservice.ru CNAME .
 mosbax.com CNAME .
 mosbyten.stream CNAME .
@@ -104333,7 +104344,6 @@ needlivesupport.com CNAME .
 needtags.com CNAME .
 needtechsupport247.com CNAME .
 needtechsupport247.tech CNAME .
-needtohike.com CNAME .
 needupdate.com CNAME .
 neercout.host CNAME .
 neexapoint.com CNAME .
@@ -105280,7 +105290,6 @@ newmichaelkorspurses.com CNAME .
 newmichaelkorspurses.net CNAME .
 newminer.newminersage.com CNAME .
 newmobileantivirus.com CNAME .
-newmodstrom.com CNAME .
 newmoneyalert.com CNAME .
 newmontblancpens.top CNAME .
 newmovie2018.cf CNAME .
@@ -108097,6 +108106,7 @@ nutrvoeifdcsmd.com CNAME .
 nutshellten.stream CNAME .
 nutucoin.club CNAME .
 nutyruisofisfi.site CNAME .
+nutzholz.com CNAME .
 nuudisjfduajdjshfhfj.site CNAME .
 nuvarendo.shop CNAME .
 nuvessafit.com CNAME .
@@ -109086,7 +109096,6 @@ officialppmeme.com CNAME .
 officialquickbookssupport.com CNAME .
 officialquicken.site CNAME .
 officialraidersjerseys.com CNAME .
-officialrenewritualsupplement.shop CNAME .
 officialsupportnumber.com CNAME .
 officialsupportos.xyz CNAME .
 officialtraders.com CNAME .
@@ -112028,7 +112037,6 @@ ortolannine.stream CNAME .
 ortolans.space CNAME .
 ortovert.com CNAME .
 ortovox-eu.shop CNAME .
-ortovoxs.de CNAME .
 oruguitashop.com CNAME .
 orvaldexin.shop CNAME .
 orvantis-core.com CNAME .
@@ -112181,7 +112189,6 @@ osiamining.com CNAME .
 osiep.ru CNAME .
 osinpay.com CNAME .
 osinpay.net CNAME .
-osiris.com.de CNAME .
 osiriscards.store CNAME .
 osirisfi.com CNAME .
 osirisshoes.de CNAME .
@@ -118314,6 +118321,7 @@ pelletkraft.de CNAME .
 pelletopia.de CNAME .
 pelletor.at CNAME .
 pelletpoint77gmbh.de CNAME .
+pellets-gmbh24.de CNAME .
 pellets-maschinen.de CNAME .
 pellets-skog.com CNAME .
 pelletshoponline.com CNAME .
@@ -118803,6 +118811,7 @@ pf.cpcempower.com CNAME .
 pf.ettki.com CNAME .
 pf.media-bucket.com CNAME .
 pf.media-rocks.com CNAME .
+pfalzpellet24.de CNAME .
 pfeiffervacuum.net CNAME .
 pfeilearmbruste.com CNAME .
 pferdedeckende.com CNAME .
@@ -119136,7 +119145,6 @@ pierone-de.com CNAME .
 pieroneverkauf.com CNAME .
 pierreandreroy.com CNAME .
 pierrecardinpolska.pl CNAME .
-pierreconfiance.de CNAME .
 pierwszaligablog.wordpress.com CNAME .
 pietpiraat.org CNAME .
 pietramotors.com CNAME .
@@ -119366,6 +119374,7 @@ pisspool.com CNAME .
 pististrustltd.com CNAME .
 pistoled.host CNAME .
 pistoles.host CNAME .
+pit-stop-parts.shop CNAME .
 pitahaya.host CNAME .
 pitapats.host CNAME .
 pitbull-pl.club CNAME .
@@ -122352,7 +122361,6 @@ prfreepdf.site CNAME .
 price-alert.online CNAME .
 price-guide.eu CNAME .
 price-roulette.org CNAME .
-priceannihilator.com CNAME .
 pricebut.tk CNAME .
 pricecheckpurchase.info CNAME .
 pricedrop.top CNAME .
@@ -123447,7 +123455,6 @@ promptherplex2u.live CNAME .
 promptkantrexark.live CNAME .
 promptlye.com CNAME .
 promtech-officefurniture.com CNAME .
-promusicgearstore.com CNAME .
 prondik.shop CNAME .
 pronerla.info CNAME .
 pronetivaro.com CNAME .
@@ -124895,6 +124902,7 @@ questionfly.com CNAME .
 questions-usaca.review CNAME .
 questionwonder.tk CNAME .
 questtackle.com CNAME .
+quetschgut.com CNAME .
 queue-code.com CNAME .
 queueoption.com CNAME .
 quext.ru CNAME .
@@ -125944,7 +125952,6 @@ rafaelking.shop CNAME .
 rafalo.com.pl CNAME .
 raffaquest.cyou CNAME .
 rafolheados.com CNAME .
-rafso.tovy.shop CNAME .
 rafters-popeyed.tk CNAME .
 rafvxnikmn.bid CNAME .
 ragamuffinsbarbados.com CNAME .
@@ -126258,6 +126265,7 @@ rassesacch.cyou CNAME .
 rastivex.live CNAME .
 rastrillo.de CNAME .
 rastuxor.at CNAME .
+rasurplus.com CNAME .
 raszvet.com CNAME .
 ratatataffined.online CNAME .
 ratchetcoins.nl CNAME .
@@ -126294,13 +126302,13 @@ rauchen-jetzt.de CNAME .
 raucocamin.cyou CNAME .
 raum-lust.de CNAME .
 raumduftpflegebedarf.com CNAME .
+raumregel.shop CNAME .
 raunebioli.cyou CNAME .
 ravalizio.live CNAME .
 ravansar.tbuy.biz CNAME .
 ravelelia-ai.com CNAME .
 ravelinora.shop CNAME .
 raven.farm CNAME .
-ravenciax.shop CNAME .
 ravencoin-7dminers.com CNAME .
 ravencoin.network CNAME .
 ravencoin.world CNAME .
@@ -127384,6 +127392,7 @@ reiclub.com CNAME .
 reidocoin.com.br CNAME .
 reife-treffen.ch CNAME .
 reifen-dreyer.com CNAME .
+reifenaro.com CNAME .
 reifencheck.net CNAME .
 reifendienst-notdienst.jimdosite.com CNAME .
 reifenritter.com CNAME .
@@ -128552,7 +128561,6 @@ reviewnewcipwellsmsgalert.net CNAME .
 reviewpunt.nl CNAME .
 reviews-account.com CNAME .
 reviews.minibrick.net CNAME .
-reviews.shopelectro.shop CNAME .
 reviews.support CNAME .
 reviewshirts.com CNAME .
 reviewshowcase.com CNAME .
@@ -129006,7 +129014,6 @@ rightrepl.parttimefranchises.com CNAME .
 rightvsatisfied.bejoss.com CNAME .
 rigid-flexible.stream CNAME .
 rigminingpool.com CNAME .
-rigox.de CNAME .
 rigpool.com CNAME .
 rigriorbit.cyou CNAME .
 rihzsedipaqq.com CNAME .
@@ -132118,6 +132125,7 @@ schaugarten-hamilton.at CNAME .
 sche.de CNAME .
 scheanet.com CNAME .
 schedutle.com CNAME .
+scheitholz.store CNAME .
 scheller-lanz-ersatzteile.de CNAME .
 schellkredit.com CNAME .
 schellman-google.com CNAME .
@@ -134037,7 +134045,6 @@ sellerpro.net CNAME .
 sellerssupport.com CNAME .
 sellersupport.online CNAME .
 sellerwatch.ru CNAME .
-sellhqvs.best CNAME .
 sellingsix.us CNAME .
 sellkaspersky.com CNAME .
 selllikecrazybook.com CNAME .
@@ -134232,6 +134239,7 @@ seobionic.info CNAME .
 seocampaignplans.com CNAME .
 seocouk.com CNAME .
 seodigita.win CNAME .
+seoeeo.com CNAME .
 seohiotimes.com CNAME .
 seoklahomanews.com CNAME .
 seoplatoon.com CNAME .
@@ -135229,6 +135237,8 @@ sgavamisob.cyou CNAME .
 sgbulkwhatsapp.com CNAME .
 sgccsauvct.bid CNAME .
 sgdrugtesting.com CNAME .
+sgelectrics.de CNAME .
+sgelectrics24.com CNAME .
 sgerefinawys.site CNAME .
 sgfreepdf.site CNAME .
 sgfx.co CNAME .
@@ -135433,7 +135443,6 @@ shifttechsolutions.com CNAME .
 shiga-kyoto-pc-support.com CNAME .
 shikhmohamad.com CNAME .
 shikwa.servicesrecommendations.com CNAME .
-shil.net CNAME .
 shilled.stream CNAME .
 shillprete.cyou CNAME .
 shimanovich.com CNAME .
@@ -136579,7 +136588,6 @@ skillet-ninja.com CNAME .
 skillfuli.com CNAME .
 skillranc.lol CNAME .
 skillsmastering.com CNAME .
-skims-polska.pl CNAME .
 skims-suomi.com CNAME .
 skimsromania.com CNAME .
 skimss.at CNAME .
@@ -136904,7 +136912,6 @@ slidefinlidex.live CNAME .
 slidelidexfin-ai.com CNAME .
 slidelonoxlab-platform.com CNAME .
 sliderow.com CNAME .
-slidockscorporation.com CNAME .
 slidotava.eu CNAME .
 slieverentspire.live CNAME .
 slieverentspireaibot.live CNAME .
@@ -137885,6 +137892,7 @@ snipedtwo.us CNAME .
 snipefour.us CNAME .
 sniper-of-war.ru CNAME .
 snipersix.us CNAME .
+snipezhunter.de CNAME .
 sniply.com CNAME .
 snippytwo.us CNAME .
 snipsten.us CNAME .
@@ -138406,7 +138414,6 @@ solideluxaris-app.com CNAME .
 solidewaren.com CNAME .
 solidfond.com CNAME .
 solidifyk.com CNAME .
-solidinvest.co CNAME .
 solidlabs.com CNAME .
 solidnarenton.net CNAME .
 solidolucravita-it.com CNAME .
@@ -139361,7 +139368,6 @@ spiffedone.us CNAME .
 spiffingsix.us CNAME .
 spiffnine.us CNAME .
 spiften.us CNAME .
-spigendeutschlandshop.com CNAME .
 spighprofa.cyou CNAME .
 spiglriget.cyou CNAME .
 spignelfour.us CNAME .
@@ -139554,6 +139560,7 @@ sportanwaelte.de CNAME .
 sportapothekeonline.com CNAME .
 sportavantgarde.com CNAME .
 sportaza-online.de CNAME .
+sportbagsshop.com CNAME .
 sportbet.bid CNAME .
 sportblue6sonline.makesit.net CNAME .
 sportcash.one CNAME .
@@ -140815,6 +140822,7 @@ steeplechaseholdings.com CNAME .
 stefaniesdailyshop.de CNAME .
 stefound.life CNAME .
 stehaufe.de CNAME .
+steiger-store.de CNAME .
 steigerungderpotenz.de CNAME .
 steinberg-munchen.com CNAME .
 steinberix-kapital.live CNAME .
@@ -140937,6 +140945,7 @@ stewing.stream CNAME .
 stewpanfictive.online CNAME .
 stex.com CNAME .
 steyrtracteursgmbh.at CNAME .
+steyrwies.at CNAME .
 stfreepdf.site CNAME .
 stgeorge-login.com CNAME .
 sthenic.stream CNAME .
@@ -146300,6 +146309,7 @@ suttrridis.cyou CNAME .
 suudiarabistantasimacilik.com CNAME .
 suuport-boa-help.com CNAME .
 suuspenduverifinfo.support CNAME .
+suveneoutlet.com CNAME .
 suvsee.com CNAME .
 suwadesdshrg.com CNAME .
 suwarisara.com CNAME .
@@ -154411,6 +154421,7 @@ thermitesix.pw CNAME .
 thermitone.pw CNAME .
 thermohands.de CNAME .
 thermomix.world CNAME .
+thermoq.de CNAME .
 thermoscup-shop.com CNAME .
 thermostwo.pw CNAME .
 thermotrix.de CNAME .
@@ -156640,6 +156651,7 @@ torqueebikes.shop CNAME .
 torquer.stream CNAME .
 torques.stream CNAME .
 torrator.eu CNAME .
+torrefaction-dusud.com CNAME .
 torremeini.cyou CNAME .
 torrencesix.pw CNAME .
 torrenssolarx.com CNAME .
@@ -157064,7 +157076,6 @@ trade-skins.net CNAME .
 trade-x.net CNAME .
 trade.costwisegroup.co.uk CNAME .
 trade.republicgestion.cc CNAME .
-trade.republicgestion.com CNAME .
 trade1-9folex-platform.com CNAME .
 trade2gainfx.com CNAME .
 trade2winoptions.com CNAME .
@@ -158243,7 +158254,6 @@ trustner.pro CNAME .
 trustnverifywireless.com CNAME .
 trustonlinepharmacy.com CNAME .
 trustpharm.to CNAME .
-trustpharmsonline.com CNAME .
 trustpool.cc CNAME .
 trustpool.ru CNAME .
 trustra.top CNAME .
@@ -158290,6 +158300,7 @@ tryneuro.xyz CNAME .
 trypurisaki.com CNAME .
 tryrev360.com CNAME .
 tryslimtrim2000.com CNAME .
+trysolara.store CNAME .
 trysorelle.com CNAME .
 tryspanrntac62.club CNAME .
 tryspotify.com CNAME .
@@ -158523,6 +158534,7 @@ turbo-forteohex-engine.com CNAME .
 turbo-like.ru CNAME .
 turbo-shop.deer.io CNAME .
 turbo-taxsupport.com CNAME .
+turbo-trim.shop CNAME .
 turboakpro600system.com CNAME .
 turbodownloading.site50.net CNAME .
 turboessayswriting.com CNAME .
@@ -158746,6 +158758,7 @@ twifollowers.com CNAME .
 twilahomelive.com CNAME .
 twilltcallingt6211.tk CNAME .
 twinbusch.net CNAME .
+twinbuschgmbh.net CNAME .
 twindowsphone.net CNAME .
 twinkleg.com CNAME .
 twinkleon.com CNAME .
@@ -160186,6 +160199,7 @@ underfedsix.pw CNAME .
 undergroundguns.com CNAME .
 underipnot.cyou CNAME .
 underkiwi.vip CNAME .
+underklan.com CNAME .
 underlfile.info CNAME .
 undermirth.com CNAME .
 undermossy.com CNAME .
@@ -162746,6 +162760,7 @@ vaude-de.com CNAME .
 vaudeberlin.de CNAME .
 vaudedshop.com CNAME .
 vaudioz.cfd CNAME .
+vaulltier.com CNAME .
 vault.4serv.net CNAME .
 vault.credit CNAME .
 vaultcapitalgrowth-ai.com CNAME .
@@ -166355,6 +166370,7 @@ walsonsverify.com CNAME .
 walterareo.com CNAME .
 walterhobbs.shop CNAME .
 walterssystem.com CNAME .
+walterunline.com CNAME .
 waltherarmsusa.com CNAME .
 waltherofficial.com CNAME .
 walthershop.com CNAME .
@@ -166444,6 +166460,7 @@ warmcornerpaper.eu CNAME .
 warmcornerstore.eu CNAME .
 warmdailyhome.eu CNAME .
 warmdailyhouse.eu CNAME .
+warmeholz.com CNAME .
 warmeholze.de CNAME .
 warmeholzhaus.com CNAME .
 warmeluxe.com CNAME .
@@ -169427,8 +169444,6 @@ watchbrandco.com CNAME .
 watchbyhand.com CNAME .
 watchcartel.com CNAME .
 watchclock.de CNAME .
-watchcod-ca.shop CNAME .
-watchcod-hr.shop CNAME .
 watchcod-nz.shop CNAME .
 watchcopy.cn CNAME .
 watchdealseu.shop CNAME .
@@ -170016,7 +170031,6 @@ webermode.com CNAME .
 webermuda.com CNAME .
 webernsix.pw CNAME .
 weberone.pw CNAME .
-webers.co.at CNAME .
 webertimes.com CNAME .
 weberty.pw CNAME .
 webethernet974-online.tk CNAME .
@@ -173072,6 +173086,7 @@ wittchensklep-pl.shop CNAME .
 wittchensklep.shop CNAME .
 witte-technologie.com CNAME .
 wittechen.com CNAME .
+witteler-maschinen.com CNAME .
 wittelsheimholz.com CNAME .
 witten-berg.de CNAME .
 wittenbeck-report.com CNAME .
@@ -173656,6 +173671,7 @@ wppremiumsupport.net CNAME .
 wpproductsupport.com CNAME .
 wprzelocieulicy.pro CNAME .
 wps-account.com CNAME .
+wps-register.com CNAME .
 wpsecurityalert.com CNAME .
 wpserve.org CNAME .
 wpservice.support CNAME .
@@ -299940,7 +299956,6 @@ xxxsnapchatporn.com CNAME .
 xxxsnapchats.com CNAME .
 xxxwfoltlusf.bid CNAME .
 xxxxapple-supportxxxx.xyz CNAME .
-xxxxlutz.shop CNAME .
 xxyafiswqcqz.com CNAME .
 xxypskosek.bid CNAME .
 xy-account.com CNAME .
@@ -300185,7 +300200,6 @@ yakupbilgen.com CNAME .
 yalinburada.com CNAME .
 yalinvadelikent.live CNAME .
 yalmira.shop CNAME .
-yalovakameragunespaneli.com CNAME .
 yalovavinc.com CNAME .
 yamaiku.ru CNAME .
 yamamed.jp CNAME .
@@ -300512,7 +300526,6 @@ yerliturist.info CNAME .
 yerliturist.store CNAME .
 yerliturizm.shop CNAME .
 yero4callup.tk CNAME .
-yes-pharm.com CNAME .
 yes-pills.com CNAME .
 yescustomersupport.com CNAME .
 yesdates.com CNAME .
@@ -300715,7 +300728,6 @@ yonderpress.eu CNAME .
 yonex-deutschland.com CNAME .
 yonexdeutschland.com CNAME .
 yonexdeutschland.de CNAME .
-yonexs.at CNAME .
 yonifxesthetics.com CNAME .
 yonook.com CNAME .
 yoo.brickmastersak.com CNAME .

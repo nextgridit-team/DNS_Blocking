@@ -1,7 +1,7 @@
 # Badware Hoster Blocklist
-# Generated: 2026-12-21 01:50:14 UTC
+# Generated: 2026-12-24 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 1326
+# Original domains (before deduplication): 1321
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -229,7 +229,6 @@
 0.0.0.0 blackapplehost.com
 0.0.0.0 blackblogs.org
 0.0.0.0 blinkweb.com
-0.0.0.0 blltly.com
 0.0.0.0 blog-online.eu
 0.0.0.0 blog.lc
 0.0.0.0 blogcheese.com
@@ -375,7 +374,6 @@
 0.0.0.0 clandomain.de
 0.0.0.0 clandomain.org
 0.0.0.0 cli.re
-0.0.0.0 cloudnaery.net
 0.0.0.0 cloudwaysapps.com
 0.0.0.0 club-area.de
 0.0.0.0 club.lc
@@ -446,7 +444,6 @@
 0.0.0.0 dinamikajambi.com
 0.0.0.0 diowebhost.com
 0.0.0.0 domain.lc
-0.0.0.0 doodlekit.com
 0.0.0.0 dot.tk
 0.0.0.0 dothome.co.kr
 0.0.0.0 douploads.net
@@ -604,7 +601,6 @@
 0.0.0.0 gearhostpreview.com
 0.0.0.0 genblogger.com
 0.0.0.0 getenjoyment.net
-0.0.0.0 getfile.biz
 0.0.0.0 getresponsesite.com
 0.0.0.0 gg123.vip
 0.0.0.0 gilde.in
@@ -811,7 +807,6 @@
 0.0.0.0 lovestoblog.com
 0.0.0.0 lspmr.org
 0.0.0.0 lu.kg
-0.0.0.0 luzzati.com
 0.0.0.0 lyli.fi
 0.0.0.0 m-pages.com
 0.0.0.0 m.vu

@@ -5,6 +5,7 @@ appproxy.trafficmanager.net
 bootstrap-1.appproxy.trafficmanager.net
 ctxathp-dsauthweb-fdproxy.trafficmanager.net
 ctxathp-identity4-fdproxy.trafficmanager.net
+ctxathp-samlweb-fdproxy.trafficmanager.net
 ctxwsp-agwproxy-global.trafficmanager.net
 ctxwsp-agwproxy-us.trafficmanager.net
 eur.proxy-1.appproxy.trafficmanager.net
@@ -14,6 +15,7 @@ flightproxy-afrc-teams.trafficmanager.net
 flightproxy-apac-teams.trafficmanager.net
 flightproxy-aust-teams.trafficmanager.net
 flightproxy-emea-teams.trafficmanager.net
+flightproxy-india-teams.trafficmanager.net
 flightproxy-latm-noam-teams.trafficmanager.net
 flightproxy-noam-teams.trafficmanager.net
 flightproxy.teams.trafficmanager.net
@@ -38,6 +40,7 @@ tm.nam.proxy-1.appproxy.trafficmanager.net
 tm.nam.proxy-2.appproxy.trafficmanager.net
 tm.nam.proxy-3.appproxy.trafficmanager.net
 tm.nam.update-1.appproxy.trafficmanager.net
+tunnels-prod-rel-tm.trafficmanager.net
 uet-proxy-edge.trafficmanager.net
 update-1.appproxy.trafficmanager.net
 vastproxy-brand-inmobi-comtm.trafficmanager.net

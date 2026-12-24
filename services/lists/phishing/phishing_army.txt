@@ -1,9 +1,10 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-21 01:50:14 UTC
+# Generated: 2026-12-24 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.adblock
-# Original domains (before deduplication): 387163
+# Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
+# Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
+# Original domains (before deduplication): 387214
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -28379,7 +28380,6 @@
 0.0.0.0 airavine.com
 0.0.0.0 airb-next.vercel.app
 0.0.0.0 airbalancing.ca
-0.0.0.0 airbenders.nl
 0.0.0.0 airbit.icu
 0.0.0.0 airbitns-droping.top
 0.0.0.0 airbn-b0762.com
@@ -37716,6 +37716,8 @@
 0.0.0.0 anonovodeoferta.com
 0.0.0.0 anonpandaverse.pages.dev
 0.0.0.0 anonreg.site
+0.0.0.0 anonymixer.org
+0.0.0.0 anonymixer.to
 0.0.0.0 anonymize.com
 0.0.0.0 anonymousbrowser.org
 0.0.0.0 anonymsakash.github.io
@@ -62840,6 +62842,7 @@
 0.0.0.0 balsanjo.com
 0.0.0.0 balscdtkdh.duckdns.org
 0.0.0.0 baltazar.eti.br
+0.0.0.0 baltex.cc
 0.0.0.0 balteytjjl.duckdns.org
 0.0.0.0 baltfishplus.ru
 0.0.0.0 baltic-dragon.ru
@@ -68240,6 +68243,7 @@
 0.0.0.0 betindianasports.com
 0.0.0.0 betitatl.com
 0.0.0.0 betitonpartners.com
+0.0.0.0 betkarma.org
 0.0.0.0 betmen-id.com
 0.0.0.0 betmoon10.com
 0.0.0.0 betnxigm.live
@@ -70760,6 +70764,7 @@
 0.0.0.0 bitmedenalurnlriniz.com
 0.0.0.0 bitmex-airdrop.com
 0.0.0.0 bitmicro.com
+0.0.0.0 bitmix.app
 0.0.0.0 bitmix.id
 0.0.0.0 bitmixlist.io
 0.0.0.0 bitmmasetlogi.webflow.io
@@ -70860,6 +70865,8 @@
 0.0.0.0 bitverablockverse.pages.dev
 0.0.0.0 bitvibes.us-ord-1.linodeobjects.com
 0.0.0.0 bitwarden-vault.org
+0.0.0.0 bitxer.net
+0.0.0.0 bitxer.org
 0.0.0.0 bitxmi.com
 0.0.0.0 bityli.com
 0.0.0.0 bitz.co.za
@@ -71755,7 +71762,6 @@
 0.0.0.0 blinkly.sa.com
 0.0.0.0 blinkoukomme-f39721.ingress-daribow.ewp.live
 0.0.0.0 blinksgroup.com
-0.0.0.0 blinq.me
 0.0.0.0 blintec.com.co
 0.0.0.0 blintwack.vercel.app
 0.0.0.0 blioouu8-108413.square.site
@@ -72837,6 +72843,8 @@
 0.0.0.0 bmimceills.com
 0.0.0.0 bmindustrial.com.br
 0.0.0.0 bmiugruazsyiquhg-dot-millinium.ey.r.appspot.com
+0.0.0.0 bmix.cc
+0.0.0.0 bmix.to
 0.0.0.0 bmjvmdwwyobokpgpshwdphtmih-dot-gl909989876787.uk.r.appspot.com
 0.0.0.0 bmjyn.com
 0.0.0.0 bmk-steuerberatung.de
@@ -90538,6 +90546,7 @@
 0.0.0.0 coincmi.com
 0.0.0.0 coinconnectwallet.com
 0.0.0.0 coincorrect.netlify.app
+0.0.0.0 coincraddle.co
 0.0.0.0 coindappsnode.vercel.app
 0.0.0.0 coindex.best
 0.0.0.0 coindex.buzz
@@ -90596,6 +90605,9 @@
 0.0.0.0 coinnownow.com
 0.0.0.0 coinomi.bz
 0.0.0.0 coinomi.co.com
+0.0.0.0 coinomize.com
+0.0.0.0 coinomize.in
+0.0.0.0 coinomize.org
 0.0.0.0 coinomize.sbs
 0.0.0.0 coinpaymentsrefunds.pages.dev
 0.0.0.0 coinpor.com
@@ -97191,6 +97203,7 @@
 0.0.0.0 cryptoloicn.webflow.io
 0.0.0.0 cryptometamask-wallet-extantion.webflow.io
 0.0.0.0 cryptomixer.at
+0.0.0.0 cryptomixer.eu
 0.0.0.0 cryptomixer.guru
 0.0.0.0 cryptomotion.site
 0.0.0.0 cryptoncmlogeen.webflow.io
@@ -98545,6 +98558,7 @@
 0.0.0.0 cypay.club
 0.0.0.0 cypgov.firebaseapp.com
 0.0.0.0 cypgov.web.app
+0.0.0.0 cyphergoat.org
 0.0.0.0 cyphersale.com
 0.0.0.0 cypressdrivingschool.com
 0.0.0.0 cyprupost.help
@@ -109941,6 +109955,8 @@
 0.0.0.0 drdragon.xyz
 0.0.0.0 drdsq.com
 0.0.0.0 drdssf.com
+0.0.0.0 dreadpirate.co
+0.0.0.0 dreadpirate.to
 0.0.0.0 drealfmgrenada.com
 0.0.0.0 dream-domain.top
 0.0.0.0 dream.io
@@ -114806,6 +114822,7 @@
 0.0.0.0 electrotimer.ru
 0.0.0.0 electroweb.in
 0.0.0.0 electrubtc.org
+0.0.0.0 electrum-app.com
 0.0.0.0 electrum-bch.net
 0.0.0.0 electrum-bsv.io
 0.0.0.0 electrum-data.cc
@@ -128144,9 +128161,12 @@
 0.0.0.0 flashfiletool.com
 0.0.0.0 flashfood.cc
 0.0.0.0 flashgride.vercel.app
+0.0.0.0 flashift.io
 0.0.0.0 flashingcards.com
 0.0.0.0 flashiousenterprise.com
 0.0.0.0 flashitemdk.tk
+0.0.0.0 flashmixer.net
+0.0.0.0 flashmixer.org
 0.0.0.0 flashnet.id
 0.0.0.0 flashpanel.link
 0.0.0.0 flashsalesdom.com
@@ -135027,6 +135047,8 @@
 0.0.0.0 genesiskeefer.com
 0.0.0.0 genesislogos.dev
 0.0.0.0 genesismedtransport.com
+0.0.0.0 genesismix.io
+0.0.0.0 genesismix.org
 0.0.0.0 genesisrestaurantng.com
 0.0.0.0 genesissecurities.in
 0.0.0.0 genesiswoodworking.co.zw
@@ -160143,6 +160165,7 @@
 0.0.0.0 instaspotlightvoter.blogspot.com
 0.0.0.0 instasupport.cf
 0.0.0.0 instasupportaccount.ml
+0.0.0.0 instaswap.cc
 0.0.0.0 instatify.com
 0.0.0.0 instatwin.herokuapp.com
 0.0.0.0 instavideos.it
@@ -168763,6 +168786,7 @@
 0.0.0.0 joker666ssr.workers.dev
 0.0.0.0 jokercity303.com
 0.0.0.0 jokerlaw.com
+0.0.0.0 jokermix.org
 0.0.0.0 jokerslotvip.net
 0.0.0.0 jokerspin3rd.com
 0.0.0.0 jokerspins18.com
@@ -170438,6 +170462,8 @@
 0.0.0.0 justlight.net
 0.0.0.0 justlookapp.com
 0.0.0.0 justmike9.workers.dev
+0.0.0.0 justmix.cc
+0.0.0.0 justmix.to
 0.0.0.0 justmoneykartalmercedes.duckdns.org
 0.0.0.0 justnile.com
 0.0.0.0 justns.ru
@@ -202580,7 +202606,13 @@
 0.0.0.0 mixed-scanned-cad-location.trycloudflare.com
 0.0.0.0 mixer-oreoo-51.com
 0.0.0.0 mixeraggregator.com
+0.0.0.0 mixerdream.io
+0.0.0.0 mixerdream.net
 0.0.0.0 mixero.biz
+0.0.0.0 mixero.com
+0.0.0.0 mixero.cx
+0.0.0.0 mixero.money
+0.0.0.0 mixero.org
 0.0.0.0 mixero.top
 0.0.0.0 mixfamfoury.com
 0.0.0.0 mixh.jp
@@ -202600,7 +202632,9 @@
 0.0.0.0 mixta-ca.xyz
 0.0.0.0 mixtapegods.icu
 0.0.0.0 mixtum.at
+0.0.0.0 mixtura.io
 0.0.0.0 mixturedrawing.win
+0.0.0.0 mixtwix.org
 0.0.0.0 mixup-datumou1201.com
 0.0.0.0 mixxluvsnet.site
 0.0.0.0 miyakofamily.com
@@ -216954,6 +216988,7 @@
 0.0.0.0 nokloa.duckdns.org
 0.0.0.0 nokmedia.net
 0.0.0.0 nokvve.shop
+0.0.0.0 nokycscore.io
 0.0.0.0 nolahouse.net
 0.0.0.0 nolanbranch.xyz
 0.0.0.0 nolapinkpalace.com
@@ -224068,6 +224103,7 @@
 0.0.0.0 orangefr132.yolasite.com
 0.0.0.0 orangefr9.wixsite.com
 0.0.0.0 orangefr91.yolasite.com
+0.0.0.0 orangefren.co
 0.0.0.0 orangefrportail5.yolasite.com
 0.0.0.0 orangegames.org
 0.0.0.0 orangegroup.online
@@ -225483,6 +225519,7 @@
 0.0.0.0 owl745.github.io
 0.0.0.0 owldac.pages.dev
 0.0.0.0 owllblgxprywrbob-dot-millinium.ey.r.appspot.com
+0.0.0.0 owlmix.org
 0.0.0.0 owln.eu
 0.0.0.0 owlqwtxdlfgcwkat-dot-millinium.ey.r.appspot.com
 0.0.0.0 owlrd.ru
@@ -229545,6 +229582,7 @@
 0.0.0.0 paysafeid.xyz
 0.0.0.0 paysafest.com
 0.0.0.0 paysal.live
+0.0.0.0 paysale.top
 0.0.0.0 paysaxn.cc
 0.0.0.0 payseca.com
 0.0.0.0 paysecure.pw
@@ -254692,7 +254730,6 @@
 0.0.0.0 rewiev-ads-acc1.github.io
 0.0.0.0 rewiev-ads-acc2.github.io
 0.0.0.0 rewifretaucri-5840.vercel.app
-0.0.0.0 rewindandstart.com
 0.0.0.0 rewindpiquillok.com
 0.0.0.0 rewiredinc.com
 0.0.0.0 rewital.pl
@@ -264264,6 +264301,7 @@
 0.0.0.0 shaokang.eu.org
 0.0.0.0 shapebtc.my
 0.0.0.0 shapen.top
+0.0.0.0 shapeshift.cc
 0.0.0.0 shard-merge-cache.vercel.app
 0.0.0.0 shardmesh-tracklink.pages.dev
 0.0.0.0 shardocs.com
@@ -269615,6 +269653,7 @@
 0.0.0.0 swapnilkorde97.github.io
 0.0.0.0 swapsfianance.top
 0.0.0.0 swapsushl.com
+0.0.0.0 swapzone.org
 0.0.0.0 swaraj-stones.com
 0.0.0.0 swaransoft.com
 0.0.0.0 swarmsarm.com
@@ -272317,9 +272356,12 @@
 0.0.0.0 thor-swap.xyz
 0.0.0.0 thorchaindapps.com
 0.0.0.0 thorix-grid.pages.dev
+0.0.0.0 thormixer.net
+0.0.0.0 thormixer.org
 0.0.0.0 thorneprint.com
 0.0.0.0 thorostitch.com
 0.0.0.0 thorrswap.finance
+0.0.0.0 thorswap.cx
 0.0.0.0 thorvaultdao.pages.dev
 0.0.0.0 thoughtful-cues-099486.framer.app
 0.0.0.0 thoughtworkis.com
@@ -275241,6 +275283,7 @@
 0.0.0.0 tulletyme.ca
 0.0.0.0 tulsamanor.dyndns-remote.com
 0.0.0.0 tumandala.online
+0.0.0.0 tumbler.cc
 0.0.0.0 tumblr.com
 0.0.0.0 tumee.com
 0.0.0.0 tunasigortacilik.com
@@ -276375,6 +276418,8 @@
 0.0.0.0 uniformexpress.com.br
 0.0.0.0 unihandbookfol.redirectme.net
 0.0.0.0 unijoin.at
+0.0.0.0 unijoin.cc
+0.0.0.0 unijoin.org
 0.0.0.0 unijoin.top
 0.0.0.0 unijoin22.com
 0.0.0.0 unijoin77.com
@@ -280460,6 +280505,7 @@
 0.0.0.0 web-mbt02-login.duckdns.org
 0.0.0.0 web-mellowfinance.com
 0.0.0.0 web-metamsk-io.pages.dev
+0.0.0.0 web-mixer.io
 0.0.0.0 web-my-itrustcapital-sso-cdn.webflow.io
 0.0.0.0 web-my-login--moonpay.webflow.io
 0.0.0.0 web-ndax--auth-page.webflow.io
@@ -281020,6 +281066,7 @@
 0.0.0.0 welcon.co.nz
 0.0.0.0 weldinsp.com.br
 0.0.0.0 welfaroaccess.com
+0.0.0.0 welivecrypto.io
 0.0.0.0 welkusters.com
 0.0.0.0 wellcast-roi.com
 0.0.0.0 wellcome-trezor.pages.dev
@@ -282170,6 +282217,7 @@
 0.0.0.0 whimsical-snickerdoodle-5bc68d.netlify.app
 0.0.0.0 whimsical-youtiao-7c5f6e.netlify.app
 0.0.0.0 whiplizard.github.io
+0.0.0.0 whir-mixer.to
 0.0.0.0 whir.guru
 0.0.0.0 whir.live
 0.0.0.0 whirl.com.de
@@ -282602,6 +282650,7 @@
 0.0.0.0 wmhyxit.cn
 0.0.0.0 wmih.top
 0.0.0.0 wmintesaeventi.com
+0.0.0.0 wmix.cc
 0.0.0.0 wmjvb.cn
 0.0.0.0 wmkjenb.club
 0.0.0.0 wmoesaz.xyz
@@ -283831,6 +283880,7 @@
 0.0.0.0 xmo.pages.dev
 0.0.0.0 xmobi.app
 0.0.0.0 xmr-mixer.to
+0.0.0.0 xmr2cex.net
 0.0.0.0 xmsjza.link
 0.0.0.0 xmwebdesign.my
 0.0.0.0 xmwsjd.com
@@ -284789,6 +284839,7 @@
 0.0.0.0 yomaja.com
 0.0.0.0 yoman168.net
 0.0.0.0 yomidev.github.io
+0.0.0.0 yomix.to
 0.0.0.0 yomix.top
 0.0.0.0 yomlujirzu.workers.dev
 0.0.0.0 yomoc60599.workers.dev
@@ -285494,6 +285545,7 @@
 0.0.0.0 zeus.exchange
 0.0.0.0 zeusgacor777.com
 0.0.0.0 zeush.workers.dev
+0.0.0.0 zeusmix.org
 0.0.0.0 zevar.in
 0.0.0.0 zevie.cn
 0.0.0.0 zevro-hold.pages.dev

@@ -1,7 +1,7 @@
 # Social Network Blocklist
-# Generated: 2026-12-21 01:50:14 UTC
+# Generated: 2026-12-24 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 954
+# Original domains (before deduplication): 958
 
 0.0.0.0 4cdn.org
 0.0.0.0 4chan.org
@@ -140,6 +140,8 @@
 0.0.0.0 douyinvod.com
 0.0.0.0 draftjs.org
 0.0.0.0 dv.tech
+0.0.0.0 dzen.ru
+0.0.0.0 dzeninfra.ru
 0.0.0.0 easydns.ca
 0.0.0.0 eldritch.cafe
 0.0.0.0 epsiloncdn.net
@@ -935,6 +937,8 @@
 0.0.0.0 x.com
 0.0.0.0 xantronix.social
 0.0.0.0 xoxo.zone
+0.0.0.0 yandex.com
+0.0.0.0 yandex.ru
 0.0.0.0 yogalayout.com
 0.0.0.0 zaitcev.nu
 0.0.0.0 zendesk.com

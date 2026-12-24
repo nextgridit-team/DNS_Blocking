@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-21 01:50:14 UTC
+; Generated: 2026-12-24 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1405
+; Original domains (before deduplication): 1404
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1797817878 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798077070 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -656,10 +656,12 @@ inc.gs CNAME .
 independentonline.ro CNAME .
 inet2.org CNAME .
 inflict.us CNAME .
+info.gf CNAME .
 info.tm CNAME .
 inkcat.net CNAME .
 innograph.com CNAME .
 inovasi.co.id CNAME .
+insidedns.com CNAME .
 instanthq.com CNAME .
 invitee.net CNAME .
 iok.la CNAME .
@@ -936,11 +938,11 @@ notici.as CNAME .
 novgaz-rzn.ru CNAME .
 now-dns.com CNAME .
 nowddns.com CNAME .
-ns01.biz CNAME .
 ns01.info CNAME .
 ns01.us CNAME .
 ns02.biz CNAME .
 ns02.info CNAME .
+ns02.us CNAME .
 ns1.name CNAME .
 ns2.name CNAME .
 ns3.name CNAME .
@@ -1043,7 +1045,6 @@ portmap.host CNAME .
 possessed.us CNAME .
 prettyweak.com CNAME .
 priamaakcia.sk CNAME .
-pride.moe CNAME .
 privatedns.com CNAME .
 privatedns.org CNAME .
 privateimport.jp CNAME .
@@ -1076,7 +1077,6 @@ rayplee.com CNAME .
 reason.org.nz CNAME .
 rebatesrule.net CNAME .
 recruitment7.com CNAME .
-recyclesolutionsllc.com CNAME .
 redundantdns.com CNAME .
 remoteaccess.me CNAME .
 remotecam.nu CNAME .
@@ -1395,7 +1395,6 @@ yourspecialtee.com CNAME .
 yoursupport.biz CNAME .
 yourtrap.com CNAME .
 z0d.eu CNAME .
-z86.ru CNAME .
 zaibar.ro CNAME .
 zanity.net CNAME .
 zapto.live CNAME .
