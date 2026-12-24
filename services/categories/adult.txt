@@ -1,7 +1,7 @@
 # Adult Blocklist
-# Generated: 2026-12-24 01:50:12 UTC
+# Generated: 2026-12-24 08:37:15 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 140176
+# Original domains (before deduplication): 140200
 
 0.0.0.0 00000.uno
 0.0.0.0 00045040492.surf
@@ -40,6 +40,7 @@
 0.0.0.0 0porn.info
 0.0.0.0 0porno.xyz
 0.0.0.0 0pornovideo.net
+0.0.0.0 0r92g-0392.beer
 0.0.0.0 0tub.com
 0.0.0.0 0xxx.ws
 0.0.0.0 1-800-phonesex.com
@@ -32840,6 +32841,7 @@
 0.0.0.0 ipi9.fr
 0.0.0.0 ipjackets.com
 0.0.0.0 ipknk.ru
+0.0.0.0 ipko-biznos.com
 0.0.0.0 ipl2017live.online
 0.0.0.0 iplayboy.com
 0.0.0.0 iplus.im
@@ -45820,6 +45822,7 @@
 0.0.0.0 oferta-6472.sbs
 0.0.0.0 oferta-71583541.cfd
 0.0.0.0 oferta-7162.sbs
+0.0.0.0 oferta-7281.sbs
 0.0.0.0 oferta-7421598.cfd
 0.0.0.0 oferta-7425814.cfd
 0.0.0.0 oferta-74312144.cfd
@@ -45861,6 +45864,7 @@
 0.0.0.0 oferta23974.click
 0.0.0.0 oferta2568902.top
 0.0.0.0 oferta27794691.lat
+0.0.0.0 oferta334451262313123184525421.sbs
 0.0.0.0 oferta37983.click
 0.0.0.0 oferta3892173891273.cfd
 0.0.0.0 oferta4384313341271238.sbs
@@ -49239,6 +49243,7 @@
 0.0.0.0 pl-791267862.cfd
 0.0.0.0 pl-84628477284627432.quest
 0.0.0.0 pl-8642571.cfd
+0.0.0.0 pl-879523879.sbs
 0.0.0.0 pl-897124.cfd
 0.0.0.0 pl-912831737123664272111111.sbs
 0.0.0.0 pl-92625272k73688oferta0387338837282.sbs
@@ -70327,6 +70332,7 @@
 0.0.0.0 u7aysz.casa
 0.0.0.0 u7irruy7.pics
 0.0.0.0 u7k5n3x.pics
+0.0.0.0 u7wey63.pics
 0.0.0.0 u7yr6e.pics
 0.0.0.0 u7z5fgj3k9c0vkah2v8zj1zj7v6gkm2f8zjc9j2vk6o9p2zks3a6sjc2mj6h.me
 0.0.0.0 u8ezoe.top

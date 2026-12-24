@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-24 01:50:12 UTC
+; Generated: 2026-12-24 08:37:15 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9672
+; Original domains (before deduplication): 9667
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798077068 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798101502 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -35,7 +35,6 @@ $TTL 300
 21shoesshop.com CNAME .
 24-fahrradladen.com CNAME .
 24-modellstore.com CNAME .
-24-pharm.com CNAME .
 247blue.de CNAME .
 24bauhandwerkerfabrik.com CNAME .
 24med.net CNAME .
@@ -558,7 +557,6 @@ ashibellebeauty.com CNAME .
 ashvillecustomsaunas.com CNAME .
 asiaingeschaft.com CNAME .
 asiakuecheerlangen.de CNAME .
-asics-sale.de CNAME .
 asicsde.de CNAME .
 asicsdeutschland.de CNAME .
 asicskuwaitsale.com CNAME .
@@ -1291,7 +1289,6 @@ brenn-holzinger.at CNAME .
 brenner-berlin.com CNAME .
 brennholz-anhaenger.de CNAME .
 brennholz-brennstoff.com CNAME .
-brennholz-emsland.de CNAME .
 brennholz-forstservice-gilbert.de CNAME .
 brennholz-friedrich.com CNAME .
 brennholz-hans.de CNAME .
@@ -2004,7 +2001,6 @@ dealwiththefeels.org CNAME .
 deaspierhireworks.works CNAME .
 deat1.matcha-sllim.cc CNAME .
 debot-maschinen.de CNAME .
-decantersale.com CNAME .
 decohousely.com CNAME .
 decokento.com CNAME .
 deconestprolab.com CNAME .
@@ -2743,6 +2739,7 @@ evo-pharmacy.com CNAME .
 evolgrafix.de CNAME .
 evoqueebikeshop.shop CNAME .
 evoragaming.com CNAME .
+ewigerbund.org CNAME .
 ewzmvasz.shop CNAME .
 exakubusinessclub.com CNAME .
 excelia.net CNAME .
@@ -2859,7 +2856,6 @@ fargo-global.com CNAME .
 farma-europe.com CNAME .
 farmaed.com CNAME .
 fashiongirl24.de CNAME .
-fashionlink.store CNAME .
 fashionwork.shop CNAME .
 fasoo.de CNAME .
 fassungakku.com CNAME .
@@ -5487,7 +5483,6 @@ markeat.net CNAME .
 markenboss.de CNAME .
 market.cedarbourne.com CNAME .
 market.darrowmere.com CNAME .
-market.fieldcrofton.com CNAME .
 market.galeririva.com CNAME .
 market.glenleigha.com CNAME .
 market.livaxxen.org CNAME .
@@ -6228,6 +6223,7 @@ nordroestkaffee.shop CNAME .
 nordsee-agrar.com CNAME .
 nordstolz.com CNAME .
 nordza.de CNAME .
+norevia-client.io CNAME .
 norevia.io CNAME .
 norma-media.com CNAME .
 norqitor.com CNAME .
@@ -7677,7 +7673,6 @@ shatech.de CNAME .
 shebaike.com CNAME .
 shellandsproutshop.com CNAME .
 shevode.com CNAME .
-shinehomedecor.com CNAME .
 shinelampenshop.com CNAME .
 shingirl.de CNAME .
 shinyhair.de CNAME .
@@ -8460,7 +8455,6 @@ tfbs-shop.com CNAME .
 tfipost.com CNAME .
 tga-degenfeld.at CNAME .
 tgrdgljt.shop CNAME .
-th0manns0und.shop CNAME .
 thaibizdaily.com CNAME .
 thailaendischekuecheberlin.de CNAME .
 thailives.com CNAME .
@@ -8817,6 +8811,7 @@ trustmeds24.com CNAME .
 trustmedz.com CNAME .
 trustonlinepharmacy.com CNAME .
 trustpharm.to CNAME .
+trustpharmsonline.com CNAME .
 trustss.com CNAME .
 trustydealmarket.com CNAME .
 truuly.de CNAME .

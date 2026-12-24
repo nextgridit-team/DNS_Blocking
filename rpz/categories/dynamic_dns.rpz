@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-24 01:50:12 UTC
+; Generated: 2026-12-24 08:37:15 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1404
+; Original domains (before deduplication): 1402
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798077070 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798101504 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -61,7 +61,6 @@ $TTL 300
 688.org CNAME .
 6bc.us CNAME .
 7766.org CNAME .
-77uam.com CNAME .
 7dns.org CNAME .
 8005566.com CNAME .
 8005566.net CNAME .
@@ -329,7 +328,6 @@ dnsomatic.com CNAME .
 dnsoray.cn CNAME .
 dnsoray.com CNAME .
 dnsoray.net CNAME .
-dnspod.cn CNAME .
 dnsrd.com CNAME .
 dob.jp CNAME .
 donandvicki.com CNAME .

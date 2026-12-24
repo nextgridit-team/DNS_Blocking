@@ -19,7 +19,6 @@ by-02.protonvpn.net
 by-03.protonvpn.net
 cd-01.protonvpn.net
 ch-09-tor.protonvpn.net
-ch-30.protonvpn.net
 ch-301.protonvpn.net
 ch-32.protonvpn.net
 ch-34.protonvpn.net
@@ -310,6 +309,7 @@ is-mx-01a.protonvpn.net
 is-ng-01a.protonvpn.net
 is-nl-01a.protonvpn.net
 is-nl-01b.protonvpn.net
+is-nl-01c.protonvpn.net
 is-nl-01d.protonvpn.net
 is-nz-01a.protonvpn.net
 is-pe-01a.protonvpn.net
@@ -389,6 +389,7 @@ join.protonvpn.com
 jp-43.protonvpn.net
 ke-02.protonvpn.net
 ke-03.protonvpn.net
+km-02.protonvpn.net
 km-03.protonvpn.net
 kw-02.protonvpn.net
 kw-03.protonvpn.net
@@ -502,7 +503,6 @@ node-ca-43.protonvpn.net
 node-ca-44.protonvpn.net
 node-ca-45.protonvpn.net
 node-ca-46.protonvpn.net
-node-ca-47.protonvpn.net
 node-ca-48.protonvpn.net
 node-ca-49.protonvpn.net
 node-ca-50.protonvpn.net
@@ -914,6 +914,7 @@ node-nl-266.protonvpn.net
 node-nl-267.protonvpn.net
 node-nl-268.protonvpn.net
 node-nl-269.protonvpn.net
+node-nl-270.protonvpn.net
 node-nl-271.protonvpn.net
 node-nl-272.protonvpn.net
 node-nl-273.protonvpn.net
@@ -928,6 +929,7 @@ node-nl-280.protonvpn.net
 node-nl-281.protonvpn.net
 node-nl-282.protonvpn.net
 node-nl-283.protonvpn.net
+node-nl-29.protonvpn.net
 node-nl-30.protonvpn.net
 node-nl-304.protonvpn.net
 node-nl-305.protonvpn.net
@@ -1076,7 +1078,6 @@ node-sg-28.protonvpn.net
 node-sg-29.protonvpn.net
 node-sg-30.protonvpn.net
 node-sg-31.protonvpn.net
-node-sg-32.protonvpn.net
 node-sg-33.protonvpn.net
 node-sg-34.protonvpn.net
 node-sg-35.protonvpn.net
@@ -1422,7 +1423,6 @@ node-us-419.protonvpn.net
 node-us-420.protonvpn.net
 node-us-421.protonvpn.net
 node-us-422.protonvpn.net
-node-us-423.protonvpn.net
 node-us-424.protonvpn.net
 node-us-425.protonvpn.net
 node-us-426.protonvpn.net
@@ -1510,6 +1510,7 @@ se-ca-01b.protonvpn.net
 se-ca-01c.protonvpn.net
 se-de-01a.protonvpn.net
 se-de-01b.protonvpn.net
+se-de-01c.protonvpn.net
 se-de-01d.protonvpn.net
 se-ee-01b.protonvpn.net
 se-eg-01a.protonvpn.net
@@ -1559,6 +1560,7 @@ se-uk-01d.protonvpn.net
 se-uk-01e.protonvpn.net
 se-uk-01f.protonvpn.net
 se-us-01a.protonvpn.net
+se-us-01b.protonvpn.net
 se-us-01c.protonvpn.net
 se-us-01d.protonvpn.net
 se-us-01e.protonvpn.net
@@ -1592,7 +1594,6 @@ se-us-02g.protonvpn.net
 se-us-02h.protonvpn.net
 se-us-02i.protonvpn.net
 se-us-02j.protonvpn.net
-se-us-02k.protonvpn.net
 se-us-02l.protonvpn.net
 se-us-02p.protonvpn.net
 se-us-02q.protonvpn.net
@@ -1669,6 +1670,7 @@ ve-06.protonvpn.net
 ve-07.protonvpn.net
 ve-08.protonvpn.net
 ve-09.protonvpn.net
+verify-api.protonvpn.com
 verify.protonvpn.com
 waftest.protonvpn.net
 www.protonvpn.com

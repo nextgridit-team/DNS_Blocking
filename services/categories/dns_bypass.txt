@@ -1,7 +1,7 @@
 # Dns Bypass Blocklist
-# Generated: 2026-12-24 01:50:12 UTC
+# Generated: 2026-12-24 08:37:15 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 15423
+# Original domains (before deduplication): 15422
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -2015,7 +2015,6 @@
 0.0.0.0 aviaticdiving.com
 0.0.0.0 avira-vpn.com
 0.0.0.0 avira-vpn.net
-0.0.0.0 aviravpn.help
 0.0.0.0 avo-vpn.com
 0.0.0.0 avo-vpn.ru
 0.0.0.0 avologin.com
@@ -2581,6 +2580,7 @@
 0.0.0.0 blockdns.com
 0.0.0.0 blockedsiteaccess.com
 0.0.0.0 blocker.thethorsens.org
+0.0.0.0 blockerads.multimediaconcept.fr
 0.0.0.0 blockmesh.xyz
 0.0.0.0 blockziziidesu.f5.si
 0.0.0.0 blog.artweb.website.cdn.cloudflare.net
@@ -5570,7 +5570,6 @@
 0.0.0.0 doh.xfinity.com
 0.0.0.0 doh.xorlet.ru
 0.0.0.0 doh.xyz
-0.0.0.0 doh.yspv.ru
 0.0.0.0 doh.ywhost.com
 0.0.0.0 doh.zhongbr.uk
 0.0.0.0 doh.zknt.org

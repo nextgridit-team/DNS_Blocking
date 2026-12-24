@@ -1,9 +1,9 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-24 01:50:12 UTC
+# Generated: 2026-12-24 08:37:15 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-# Original domains (before deduplication): 1404
+# Original domains (before deduplication): 1402
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -59,7 +59,6 @@
 0.0.0.0 688.org
 0.0.0.0 6bc.us
 0.0.0.0 7766.org
-0.0.0.0 77uam.com
 0.0.0.0 7dns.org
 0.0.0.0 8005566.com
 0.0.0.0 8005566.net
@@ -327,7 +326,6 @@
 0.0.0.0 dnsoray.cn
 0.0.0.0 dnsoray.com
 0.0.0.0 dnsoray.net
-0.0.0.0 dnspod.cn
 0.0.0.0 dnsrd.com
 0.0.0.0 dob.jp
 0.0.0.0 donandvicki.com

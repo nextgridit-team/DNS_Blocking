@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-24 01:50:12 UTC
+; Generated: 2026-12-24 08:37:15 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302977
+; Original domains (before deduplication): 302972
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798077073 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798101507 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -1226,7 +1226,6 @@ $TTL 300
 24-fahrradladen.com CNAME .
 24-instagram.ru CNAME .
 24-modellstore.com CNAME .
-24-pharm.com CNAME .
 24-sklep.pl CNAME .
 2406quann.com CNAME .
 244424.ga CNAME .
@@ -19021,7 +19020,6 @@ asicpool.ru CNAME .
 asicpool.us CNAME .
 asicpools.com CNAME .
 asics--shoes.com CNAME .
-asics-sale.de CNAME .
 asics.us.com CNAME .
 asicsde.de CNAME .
 asicsdeutschland.de CNAME .
@@ -26581,7 +26579,6 @@ brenner-berlin.com CNAME .
 brennerwoodboats.com CNAME .
 brennholz-anhaenger.de CNAME .
 brennholz-brennstoff.com CNAME .
-brennholz-emsland.de CNAME .
 brennholz-forstservice-gilbert.de CNAME .
 brennholz-friedrich.com CNAME .
 brennholz-hans.de CNAME .
@@ -44854,7 +44851,6 @@ debutech.de CNAME .
 debutmixture.host CNAME .
 decalpimfe.cyou CNAME .
 decalscler.cyou CNAME .
-decantersale.com CNAME .
 decapodexodus.online CNAME .
 decapool.net CNAME .
 decarte.ru CNAME .
@@ -55896,6 +55892,7 @@ ewelyna.com CNAME .
 ewgtanybkkch.com CNAME .
 ewhatsappstatus.com CNAME .
 ewhzjev2.com CNAME .
+ewigerbund.org CNAME .
 ewijjirwejiw.club CNAME .
 ewills.access.ly CNAME .
 ewinfirewallthree.com CNAME .
@@ -59596,7 +59593,6 @@ fashioncoatsale.com CNAME .
 fashionconsultancy.com CNAME .
 fashiongirl24.de CNAME .
 fashionistagirl.se CNAME .
-fashionlink.store CNAME .
 fashionmall.info CNAME .
 fashionnewsport.com CNAME .
 fashionnfljersey.com CNAME .
@@ -95338,7 +95334,6 @@ market-hit.info CNAME .
 market-support.club CNAME .
 market.cedarbourne.com CNAME .
 market.darrowmere.com CNAME .
-market.fieldcrofton.com CNAME .
 market.galeririva.com CNAME .
 market.glenleigha.com CNAME .
 market.livaxxen.org CNAME .
@@ -106617,6 +106612,7 @@ noreplysupport.info CNAME .
 noreplysupportaccount.com CNAME .
 norepply-support-yandex.ru CNAME .
 norespar.ru CNAME .
+norevia-client.io CNAME .
 norevia.io CNAME .
 norevique-elyssor.live CNAME .
 noreviqueelyssor.live CNAME .
@@ -135447,7 +135443,6 @@ shilled.stream CNAME .
 shillprete.cyou CNAME .
 shimanovich.com CNAME .
 shimney.info CNAME .
-shinehomedecor.com CNAME .
 shinelampenshop.com CNAME .
 shinemars.com CNAME .
 shinerayprimemotos.com.br CNAME .
@@ -153670,7 +153665,6 @@ tgrxxuwpvinoiy.bid CNAME .
 tgtvbngp.ru CNAME .
 tgvedmttabgfvy.bid CNAME .
 tgw.com.pk CNAME .
-th0manns0und.shop CNAME .
 thaeh.ru CNAME .
 thai-it-support.com CNAME .
 thaibizdaily.com CNAME .
@@ -158254,6 +158248,7 @@ trustner.pro CNAME .
 trustnverifywireless.com CNAME .
 trustonlinepharmacy.com CNAME .
 trustpharm.to CNAME .
+trustpharmsonline.com CNAME .
 trustpool.cc CNAME .
 trustpool.ru CNAME .
 trustra.top CNAME .

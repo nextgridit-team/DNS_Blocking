@@ -1,12 +1,12 @@
 ; HaGeZi Badware Hoster
 ; Category: badware_hoster
-; Generated: 2026-12-24 01:50:12 UTC
+; Generated: 2026-12-24 08:37:15 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
 ; Original domains (before deduplication): 1321
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798077067 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798101501 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
