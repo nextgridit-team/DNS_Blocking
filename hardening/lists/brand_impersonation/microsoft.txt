@@ -1,6 +1,6 @@
 # Microsoft Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-22 11:14:27 UTC
+# Generated: 2026-12-24 11:17:29 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: microsoft.com, microsoftonline.com, office.com, outlook.com, live.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -47,6 +47,7 @@
 0.0.0.0 klive.com
 0.0.0.0 koffice.com
 0.0.0.0 koutlook.com
+0.0.0.0 kutlook.com
 0.0.0.0 l-ive.com
 0.0.0.0 l.ive.com
 0.0.0.0 l1ue.com
@@ -224,7 +225,6 @@
 0.0.0.0 microcoft.com
 0.0.0.0 microcoftonline.com
 0.0.0.0 microdoft.com
-0.0.0.0 microdoftonline.com
 0.0.0.0 microdsoft.com
 0.0.0.0 microesoft.com
 0.0.0.0 microisoft.com
@@ -494,7 +494,6 @@
 0.0.0.0 mmicrosoft.com
 0.0.0.0 mmicrosoftonline.com
 0.0.0.0 mnicrosoft.com
-0.0.0.0 mnicrosoftonline.com
 0.0.0.0 mocrosoft.com
 0.0.0.0 mocrosoftonline.com
 0.0.0.0 moicrosoft.com
@@ -638,11 +637,13 @@
 0.0.0.0 oitlook.com
 0.0.0.0 oiutlook.com
 0.0.0.0 oive.com
+0.0.0.0 ojtlook.com
 0.0.0.0 ojutlook.com
 0.0.0.0 okffice.com
 0.0.0.0 okutlook.com
 0.0.0.0 olffice.com
 0.0.0.0 olive.com
+0.0.0.0 olutlook.com
 0.0.0.0 onfice.com
 0.0.0.0 ootlook.com
 0.0.0.0 ooutlook.com
@@ -712,10 +713,10 @@
 0.0.0.0 outlooi.com
 0.0.0.0 outlooik.com
 0.0.0.0 outlooj.com
-0.0.0.0 outlook1.com
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
+0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com

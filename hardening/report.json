@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5309,
+      "count": 5316,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5309,
-      "union_count": 5571
+      "served_count": 5316,
+      "union_count": 5578
     }
   ],
-  "generated_at": "2026-12-22T11:24:13.972808+00:00",
+  "generated_at": "2026-12-24T11:27:06.674059+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -332,7 +332,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 329,
+      "count": 330,
       "had_skipped_seed": false,
       "name": "Apple",
       "path": "hardening/lists/brand_impersonation/apple.txt",
@@ -344,17 +344,17 @@
       ],
       "seed_results": [
         {
-          "count": 174,
+          "count": 173,
           "seed_domain": "apple.com",
           "skipped": false
         },
         {
-          "count": 155,
+          "count": 157,
           "seed_domain": "icloud.com",
           "skipped": false
         }
       ],
-      "served_count": 329,
+      "served_count": 330,
       "service_id": "apple"
     },
     {
@@ -407,7 +407,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 506,
+      "count": 512,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -419,17 +419,17 @@
       ],
       "seed_results": [
         {
-          "count": 278,
+          "count": 281,
           "seed_domain": "google.com",
           "skipped": false
         },
         {
-          "count": 228,
+          "count": 231,
           "seed_domain": "gmail.com",
           "skipped": false
         }
       ],
-      "served_count": 506,
+      "served_count": 512,
       "service_id": "google"
     },
     {
@@ -581,7 +581,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 878,
+      "count": 879,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -601,7 +601,7 @@
           "skipped": false
         },
         {
-          "count": 175,
+          "count": 173,
           "seed_domain": "microsoftonline.com",
           "skipped": false
         },
@@ -611,7 +611,7 @@
           "skipped": false
         },
         {
-          "count": 164,
+          "count": 167,
           "seed_domain": "outlook.com",
           "skipped": false
         },
@@ -621,7 +621,7 @@
           "skipped": false
         }
       ],
-      "served_count": 878,
+      "served_count": 879,
       "service_id": "microsoft"
     },
     {
@@ -668,7 +668,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 104,
+      "count": 103,
       "had_skipped_seed": false,
       "name": "Salesforce",
       "path": "hardening/lists/brand_impersonation/salesforce.txt",
@@ -679,12 +679,12 @@
       ],
       "seed_results": [
         {
-          "count": 104,
+          "count": 103,
           "seed_domain": "salesforce.com",
           "skipped": false
         }
       ],
-      "served_count": 104,
+      "served_count": 103,
       "service_id": "salesforce"
     },
     {
@@ -899,7 +899,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 65,
+      "count": 64,
       "had_skipped_seed": false,
       "name": "GitLab",
       "path": "hardening/lists/brand_impersonation/gitlab.txt",
@@ -910,12 +910,12 @@
       ],
       "seed_results": [
         {
-          "count": 65,
+          "count": 64,
           "seed_domain": "gitlab.com",
           "skipped": false
         }
       ],
-      "served_count": 65,
+      "served_count": 64,
       "service_id": "gitlab"
     },
     {
@@ -1088,7 +1088,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 82,
+      "count": 83,
       "had_skipped_seed": false,
       "name": "Shopify",
       "path": "hardening/lists/brand_impersonation/shopify.txt",
@@ -1099,12 +1099,12 @@
       ],
       "seed_results": [
         {
-          "count": 82,
+          "count": 83,
           "seed_domain": "shopify.com",
           "skipped": false
         }
       ],
-      "served_count": 82,
+      "served_count": 83,
       "service_id": "shopify"
     },
     {

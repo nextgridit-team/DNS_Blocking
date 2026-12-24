@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-22 11:14:27 UTC
+# Generated: 2026-12-24 11:17:29 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -49,7 +49,6 @@
 0.0.0.0 8ntuit.com
 0.0.0.0 8ps.com
 0.0.0.0 8ups.com
-0.0.0.0 9cloud.com
 0.0.0.0 9ffice.com
 0.0.0.0 9ntuit.com
 0.0.0.0 9office.com
@@ -1754,7 +1753,6 @@
 0.0.0.0 gitlar.com
 0.0.0.0 gitlawb.com
 0.0.0.0 gitlb.com
-0.0.0.0 gitlba.com
 0.0.0.0 gitleb.com
 0.0.0.0 gitlhub.com
 0.0.0.0 gitlhud.com
@@ -1815,7 +1813,6 @@
 0.0.0.0 gmael.com
 0.0.0.0 gmahl.com
 0.0.0.0 gmai-l.com
-0.0.0.0 gmai.com
 0.0.0.0 gmai8l.com
 0.0.0.0 gmai9l.com
 0.0.0.0 gmaid.com
@@ -1847,6 +1844,7 @@
 0.0.0.0 gmailn.com
 0.0.0.0 gmailo.com
 0.0.0.0 gmailp.com
+0.0.0.0 gmailr.com
 0.0.0.0 gmailt.com
 0.0.0.0 gmailu.com
 0.0.0.0 gmailv.com
@@ -1873,6 +1871,7 @@
 0.0.0.0 gmaol.com
 0.0.0.0 gmaqil.com
 0.0.0.0 gmasil.com
+0.0.0.0 gmauil.com
 0.0.0.0 gmaul.com
 0.0.0.0 gmawil.com
 0.0.0.0 gmayil.com
@@ -2001,6 +2000,7 @@
 0.0.0.0 googlle.com
 0.0.0.0 googlme.com
 0.0.0.0 googlo.com
+0.0.0.0 googloe.com
 0.0.0.0 googlpe.com
 0.0.0.0 googlr.com
 0.0.0.0 googls.com
@@ -2125,6 +2125,7 @@
 0.0.0.0 icioud.com
 0.0.0.0 ickloud.com
 0.0.0.0 icl0ud.com
+0.0.0.0 icl9ud.com
 0.0.0.0 iclaud.com
 0.0.0.0 icleud.com
 0.0.0.0 iclgud.com
@@ -2194,6 +2195,7 @@
 0.0.0.0 iclout.com
 0.0.0.0 icloux.com
 0.0.0.0 iclouyd.com
+0.0.0.0 iclouzd.com
 0.0.0.0 iclovd.com
 0.0.0.0 iclovdl.com
 0.0.0.0 icloyd.com
@@ -2201,6 +2203,7 @@
 0.0.0.0 iclozd.com
 0.0.0.0 iclpoud.com
 0.0.0.0 iclpud.com
+0.0.0.0 iclsoud.com
 0.0.0.0 iclud.com
 0.0.0.0 icluod.com
 0.0.0.0 icluud.com
@@ -2466,6 +2469,7 @@
 0.0.0.0 kota.com
 0.0.0.0 koutlook.com
 0.0.0.0 kta.com
+0.0.0.0 kutlook.com
 0.0.0.0 l-ive.com
 0.0.0.0 l.ive.com
 0.0.0.0 l1ue.com
@@ -2671,7 +2675,6 @@
 0.0.0.0 microcoft.com
 0.0.0.0 microcoftonline.com
 0.0.0.0 microdoft.com
-0.0.0.0 microdoftonline.com
 0.0.0.0 microdsoft.com
 0.0.0.0 microesoft.com
 0.0.0.0 microisoft.com
@@ -2944,7 +2947,6 @@
 0.0.0.0 mmicrosoft.com
 0.0.0.0 mmicrosoftonline.com
 0.0.0.0 mnicrosoft.com
-0.0.0.0 mnicrosoftonline.com
 0.0.0.0 mntuit.com
 0.0.0.0 mocrosoft.com
 0.0.0.0 mocrosoftonline.com
@@ -3122,6 +3124,7 @@
 0.0.0.0 oive.com
 0.0.0.0 ojkta.com
 0.0.0.0 ojta.com
+0.0.0.0 ojtlook.com
 0.0.0.0 ojutlook.com
 0.0.0.0 ok-ta.com
 0.0.0.0 ok5a.com
@@ -3191,6 +3194,7 @@
 0.0.0.0 olive.com
 0.0.0.0 olkta.com
 0.0.0.0 olta.com
+0.0.0.0 olutlook.com
 0.0.0.0 omail.com
 0.0.0.0 omelogin.com
 0.0.0.0 omta.com
@@ -3292,10 +3296,10 @@
 0.0.0.0 outlooi.com
 0.0.0.0 outlooik.com
 0.0.0.0 outlooj.com
-0.0.0.0 outlook1.com
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
+0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3564,6 +3568,7 @@
 0.0.0.0 quicibooks.com
 0.0.0.0 quicikbooks.com
 0.0.0.0 quicjbooks.com
+0.0.0.0 quicjkbooks.com
 0.0.0.0 quick-books.com
 0.0.0.0 quickb00ks.com
 0.0.0.0 quickbaoks.com
@@ -3580,7 +3585,6 @@
 0.0.0.0 quickbnooks.com
 0.0.0.0 quickbo0ks.com
 0.0.0.0 quickbo0oks.com
-0.0.0.0 quickboaks.com
 0.0.0.0 quickbogks.com
 0.0.0.0 quickboioks.com
 0.0.0.0 quickbokks.com
@@ -3615,7 +3619,6 @@
 0.0.0.0 quickbooksk.com
 0.0.0.0 quickbooksl.com
 0.0.0.0 quickbookss.com
-0.0.0.0 quickbooksu.com
 0.0.0.0 quickbooksw.com
 0.0.0.0 quickbooksy.com
 0.0.0.0 quickbookw.com
@@ -3651,6 +3654,7 @@
 0.0.0.0 quickrooks.com
 0.0.0.0 quicksbooks.com
 0.0.0.0 quickvbooks.com
+0.0.0.0 quickvooks.com
 0.0.0.0 quiclbooks.com
 0.0.0.0 quiclkbooks.com
 0.0.0.0 quicobooks.com
@@ -3800,7 +3804,6 @@
 0.0.0.0 salesorce.com
 0.0.0.0 salessforce.com
 0.0.0.0 salesvorce.com
-0.0.0.0 salewsforce.com
 0.0.0.0 salexforce.com
 0.0.0.0 salezforce.com
 0.0.0.0 salgsforce.com
@@ -3883,6 +3886,7 @@
 0.0.0.0 shopify1.com
 0.0.0.0 shopify2.com
 0.0.0.0 shopify9.com
+0.0.0.0 shopifya.com
 0.0.0.0 shopifyc.com
 0.0.0.0 shopifycom.com
 0.0.0.0 shopifyd.com
@@ -4565,7 +4569,6 @@
 0.0.0.0 xn--appe-21a.com
 0.0.0.0 xn--appe-7w5a.com
 0.0.0.0 xn--appe-xpa.com
-0.0.0.0 xn--appi-ou5a.com
 0.0.0.0 xn--appl-3zb.com
 0.0.0.0 xn--appl-8oa.com
 0.0.0.0 xn--appl-8va.com
@@ -4767,6 +4770,7 @@
 0.0.0.0 xn--gmal-7w5a.com
 0.0.0.0 xn--gmal-d9b.com
 0.0.0.0 xn--gmal-dnb.com
+0.0.0.0 xn--gmal-spa.com
 0.0.0.0 xn--gmal-sya.com
 0.0.0.0 xn--gmal-xpa.com
 0.0.0.0 xn--gmi-fla06b.com
@@ -4860,6 +4864,7 @@
 0.0.0.0 xn--gool-yva2d.com
 0.0.0.0 xn--gool-yva84j.com
 0.0.0.0 xn--goole-b2a.com
+0.0.0.0 xn--goole-b3b.com
 0.0.0.0 xn--goole-k0b.com
 0.0.0.0 xn--goole-tmc.com
 0.0.0.0 xn--goole-w0b.com
@@ -4914,6 +4919,7 @@
 0.0.0.0 xn--mail-9wa.com
 0.0.0.0 xn--mail-ksb.com
 0.0.0.0 xn--mail-kxa.com
+0.0.0.0 xn--mail-pwa.com
 0.0.0.0 xn--mcosoft-rfb211a.com
 0.0.0.0 xn--mcrosft-7ya2d.com
 0.0.0.0 xn--mcrosft-7ya3c.com
@@ -4973,6 +4979,7 @@
 0.0.0.0 xn--offce-p4a.com
 0.0.0.0 xn--offce-vsa.com
 0.0.0.0 xn--offce-ywb.com
+0.0.0.0 xn--ogle-lgb07i.com
 0.0.0.0 xn--oice-geba.com
 0.0.0.0 xn--oinbase-15a.com
 0.0.0.0 xn--oinbase-i6a.com

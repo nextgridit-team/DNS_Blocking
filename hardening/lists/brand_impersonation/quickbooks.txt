@@ -1,6 +1,6 @@
 # QuickBooks Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-22 11:14:27 UTC
+# Generated: 2026-12-24 11:17:29 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: quickbooks.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -43,6 +43,7 @@
 0.0.0.0 quicibooks.com
 0.0.0.0 quicikbooks.com
 0.0.0.0 quicjbooks.com
+0.0.0.0 quicjkbooks.com
 0.0.0.0 quick-books.com
 0.0.0.0 quickb00ks.com
 0.0.0.0 quickbaoks.com
@@ -59,7 +60,6 @@
 0.0.0.0 quickbnooks.com
 0.0.0.0 quickbo0ks.com
 0.0.0.0 quickbo0oks.com
-0.0.0.0 quickboaks.com
 0.0.0.0 quickbogks.com
 0.0.0.0 quickboioks.com
 0.0.0.0 quickbokks.com
@@ -94,7 +94,6 @@
 0.0.0.0 quickbooksk.com
 0.0.0.0 quickbooksl.com
 0.0.0.0 quickbookss.com
-0.0.0.0 quickbooksu.com
 0.0.0.0 quickbooksw.com
 0.0.0.0 quickbooksy.com
 0.0.0.0 quickbookw.com
@@ -130,6 +129,7 @@
 0.0.0.0 quickrooks.com
 0.0.0.0 quicksbooks.com
 0.0.0.0 quickvbooks.com
+0.0.0.0 quickvooks.com
 0.0.0.0 quiclbooks.com
 0.0.0.0 quiclkbooks.com
 0.0.0.0 quicobooks.com

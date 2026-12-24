@@ -1,6 +1,6 @@
 # Apple Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-22 11:14:27 UTC
+# Generated: 2026-12-24 11:17:29 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: apple.com, icloud.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -11,7 +11,6 @@
 0.0.0.0 1pple.com
 0.0.0.0 2pple.com
 0.0.0.0 8cloud.com
-0.0.0.0 9cloud.com
 0.0.0.0 a-pple.com
 0.0.0.0 a.pple.com
 0.0.0.0 a0ple.com
@@ -127,6 +126,7 @@
 0.0.0.0 icioud.com
 0.0.0.0 ickloud.com
 0.0.0.0 icl0ud.com
+0.0.0.0 icl9ud.com
 0.0.0.0 iclaud.com
 0.0.0.0 icleud.com
 0.0.0.0 iclgud.com
@@ -196,6 +196,7 @@
 0.0.0.0 iclout.com
 0.0.0.0 icloux.com
 0.0.0.0 iclouyd.com
+0.0.0.0 iclouzd.com
 0.0.0.0 iclovd.com
 0.0.0.0 iclovdl.com
 0.0.0.0 icloyd.com
@@ -203,6 +204,7 @@
 0.0.0.0 iclozd.com
 0.0.0.0 iclpoud.com
 0.0.0.0 iclpud.com
+0.0.0.0 iclsoud.com
 0.0.0.0 iclud.com
 0.0.0.0 icluod.com
 0.0.0.0 icluud.com
@@ -257,7 +259,6 @@
 0.0.0.0 xn--appe-21a.com
 0.0.0.0 xn--appe-7w5a.com
 0.0.0.0 xn--appe-xpa.com
-0.0.0.0 xn--appi-ou5a.com
 0.0.0.0 xn--appl-3zb.com
 0.0.0.0 xn--appl-8oa.com
 0.0.0.0 xn--appl-8va.com
