@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-24 08:37:15 UTC
+; Generated: 2026-12-25 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9667
+; Original domains (before deduplication): 9665
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798101502 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798163474 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -625,6 +625,7 @@ auroradore.com CNAME .
 aurorastocks.com CNAME .
 aurorastore.pro CNAME .
 aurudium.com CNAME .
+aurum-foundation.com CNAME .
 aurum.foundation CNAME .
 aussiecarsupplies.com CNAME .
 australiannewstoday.com CNAME .
@@ -725,7 +726,6 @@ babygluckde.com CNAME .
 babyglueck.shop CNAME .
 babynippon.com CNAME .
 babyschlafsack-abc.de CNAME .
-babywarepromo.com CNAME .
 bacharmohamed.com CNAME .
 bachmann-handel.de CNAME .
 bacigalupo-autoteile.de CNAME .
@@ -1362,7 +1362,6 @@ brooksschuheberlin.de CNAME .
 brooksshoesuk.com CNAME .
 brotbackenshop.com CNAME .
 browningforsale.com CNAME .
-brunateschuhewerksverkauf.de CNAME .
 brunnercampen.com CNAME .
 brunoberg.com CNAME .
 brunsohnbrennholz.de CNAME .
@@ -2622,7 +2621,6 @@ erektilnipilulky.net CNAME .
 ergo-brennholz.de CNAME .
 erinnersegel.com CNAME .
 erix9.myshopify.com CNAME .
-erjteroerp.xyz CNAME .
 erleseneweine24.com CNAME .
 ermatransport.com CNAME .
 ernaehrungundenergie.de CNAME .
@@ -5256,7 +5254,6 @@ lkwpetru-shop.com CNAME .
 ll-sheins.com CNAME .
 ller.net CNAME .
 lloydschuhesale.de CNAME .
-lmfmotoculture.com CNAME .
 loadbike.com CNAME .
 lobrecht.net CNAME .
 locajardin.com CNAME .
@@ -5339,6 +5336,7 @@ luckybrand-deutschland.com CNAME .
 lucyloopshop.com CNAME .
 lukasplazapauls.shop CNAME .
 lukeshoe.com CNAME .
+luladiffusion.com CNAME .
 lululemonrabatt.de CNAME .
 lumerabeautyclub.com CNAME .
 lumetrix-ai.com CNAME .
@@ -5522,7 +5520,6 @@ mascpi.fr CNAME .
 masculputernic.com CNAME .
 masogrodo.com CNAME .
 masonlinda.com CNAME .
-massen.shop CNAME .
 masterbaushop.de CNAME .
 masters-dipl-kfm.de CNAME .
 masti.store CNAME .
@@ -8956,6 +8953,7 @@ vandoxo.com CNAME .
 vanea-barfussschuhe.com CNAME .
 vanguarddetailco.com CNAME .
 vanofashion.de CNAME .
+vanss.de CNAME .
 vantagetrades.com CNAME .
 vapegunstig.de CNAME .
 vapekitprime.com CNAME .

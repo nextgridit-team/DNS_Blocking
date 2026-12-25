@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-24 08:37:15 UTC
+; Generated: 2026-12-25 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1402
+; Original domains (before deduplication): 1404
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798101504 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798163476 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -184,6 +184,7 @@ changeip.biz CNAME .
 changeip.co CNAME .
 changeip.co.uk CNAME .
 changeip.com CNAME .
+changeip.me CNAME .
 changeip.name CNAME .
 changeip.net CNAME .
 changeip.org CNAME .
@@ -827,6 +828,7 @@ mithrandir.us CNAME .
 mnode.net CNAME .
 mobie.in CNAME .
 moneyhome.biz CNAME .
+monitorip.com CNAME .
 monopolepower.com CNAME .
 moonangel.com CNAME .
 mooo.com CNAME .

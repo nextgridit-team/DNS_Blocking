@@ -1,7 +1,7 @@
 # Shopping Blocklist
-# Generated: 2026-12-24 08:37:15 UTC
+# Generated: 2026-12-25 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 567
+# Original domains (before deduplication): 570
 
 0.0.0.0 21centuryaccess.com
 0.0.0.0 4ebaytraders.com
@@ -403,12 +403,15 @@
 0.0.0.0 halfcanada.com
 0.0.0.0 halfjapan.com
 0.0.0.0 handbagsoutletebay.com
+0.0.0.0 honey.io
+0.0.0.0 honeycdn.com
 0.0.0.0 iebay.com
 0.0.0.0 images-amazon.com
 0.0.0.0 imdb.com
 0.0.0.0 imdb.to
 0.0.0.0 irribay.com
 0.0.0.0 itsbetterwhenyouwinit.com
+0.0.0.0 joinhoney.com
 0.0.0.0 kindle.cn
 0.0.0.0 kindle.co.jp
 0.0.0.0 kindle.co.uk

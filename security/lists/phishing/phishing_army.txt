@@ -1,10 +1,10 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-24 08:37:15 UTC
+# Generated: 2026-12-25 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-# Original domains (before deduplication): 387214
+# Original domains (before deduplication): 387215
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -271486,6 +271486,7 @@
 0.0.0.0 macc-mettasign1x.godaddysites.com
 0.0.0.0 maccamx.gq
 0.0.0.0 macchiashop.it
+0.0.0.0 macchinine.com
 0.0.0.0 maccl0ude.com
 0.0.0.0 maccoraelectrics.com.au
 0.0.0.0 maccorb.com

@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-24 08:37:15 UTC
+; Generated: 2026-12-25 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302972
+; Original domains (before deduplication): 302970
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798101507 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798163479 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -19871,6 +19871,7 @@ aurpatriova.live CNAME .
 aurtrhovina-ai.com CNAME .
 aurudium.com CNAME .
 aurum-bank.com CNAME .
+aurum-foundation.com CNAME .
 aurum.biz CNAME .
 aurum.foundation CNAME .
 aurum7.to CNAME .
@@ -21083,7 +21084,6 @@ babystar123.com CNAME .
 babystreetfun.com CNAME .
 babytopone.info CNAME .
 babyusshop.com CNAME .
-babywarepromo.com CNAME .
 bacalao.stream CNAME .
 baccagomis.cyou CNAME .
 baccaratnyc.com CNAME .
@@ -27091,7 +27091,6 @@ bruising.stream CNAME .
 bruliedito.cyou CNAME .
 brulvaxenai-app.com CNAME .
 brunafondaria.live CNAME .
-brunateschuhewerksverkauf.de CNAME .
 brunnercampen.com CNAME .
 brunoberg.com CNAME .
 brunomasi.com CNAME .
@@ -52379,7 +52378,6 @@ erisilplus.pl CNAME .
 eristics.us CNAME .
 erix9.myshopify.com CNAME .
 erjh00sapport.tk CNAME .
-erjteroerp.xyz CNAME .
 erkugo.ru CNAME .
 erleseneweine24.com CNAME .
 erlkings.us CNAME .
@@ -89573,7 +89571,6 @@ lmejuamdbtwc.com CNAME .
 lmelitesupport.com CNAME .
 lmeseveraltimes.tk CNAME .
 lmeth.best CNAME .
-lmfmotoculture.com CNAME .
 lmhgc.net CNAME .
 lmhong.com CNAME .
 lmjjenhdubpu.com CNAME .
@@ -93106,6 +93103,7 @@ lukmada.online CNAME .
 lukrowald-de.live CNAME .
 lukrowald.live CNAME .
 luksfamily.com CNAME .
+luladiffusion.com CNAME .
 luliporst.com CNAME .
 lullabyonline.com CNAME .
 lulljogging.host CNAME .
@@ -95561,7 +95559,6 @@ massappsecuresupportvalidationsid.org CNAME .
 massazher.com CNAME .
 masscommunicationcolleges.in CNAME .
 massedisle.cyou CNAME .
-massen.shop CNAME .
 massextreme.pl CNAME .
 massfoll.ru CNAME .
 massfollowing-instagram.com CNAME .
@@ -162512,6 +162509,7 @@ vanslaiz.club CNAME .
 vansmarket.club CNAME .
 vansmust.club CNAME .
 vansoutlet.us.com CNAME .
+vanss.de CNAME .
 vanssaleshop.club CNAME .
 vanssneakerjp.com CNAME .
 vanstore.net CNAME .

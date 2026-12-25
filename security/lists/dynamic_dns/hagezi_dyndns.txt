@@ -1,9 +1,9 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-24 08:37:15 UTC
+# Generated: 2026-12-25 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-# Original domains (before deduplication): 1402
+# Original domains (before deduplication): 1404
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -182,6 +182,7 @@
 0.0.0.0 changeip.co
 0.0.0.0 changeip.co.uk
 0.0.0.0 changeip.com
+0.0.0.0 changeip.me
 0.0.0.0 changeip.name
 0.0.0.0 changeip.net
 0.0.0.0 changeip.org
@@ -825,6 +826,7 @@
 0.0.0.0 mnode.net
 0.0.0.0 mobie.in
 0.0.0.0 moneyhome.biz
+0.0.0.0 monitorip.com
 0.0.0.0 monopolepower.com
 0.0.0.0 moonangel.com
 0.0.0.0 mooo.com

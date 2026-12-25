@@ -1,9 +1,9 @@
 # HaGeZi Fake
 # Category: scam
-# Generated: 2026-12-24 08:37:15 UTC
+# Generated: 2026-12-25 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-# Original domains (before deduplication): 9667
+# Original domains (before deduplication): 9665
 
 0.0.0.0 01crypto.com
 0.0.0.0 0el-preiswert-kaufen.de
@@ -602,6 +602,7 @@
 0.0.0.0 aurorastocks.com
 0.0.0.0 aurorastore.pro
 0.0.0.0 aurudium.com
+0.0.0.0 aurum-foundation.com
 0.0.0.0 aurum.foundation
 0.0.0.0 aussiecarsupplies.com
 0.0.0.0 australiannewstoday.com
@@ -703,7 +704,6 @@
 0.0.0.0 babyglueck.shop
 0.0.0.0 babynippon.com
 0.0.0.0 babyschlafsack-abc.de
-0.0.0.0 babywarepromo.com
 0.0.0.0 bacharmohamed.com
 0.0.0.0 bachmann-handel.de
 0.0.0.0 bacigalupo-autoteile.de
@@ -1344,7 +1344,6 @@
 0.0.0.0 brooksshoesuk.com
 0.0.0.0 brotbackenshop.com
 0.0.0.0 browningforsale.com
-0.0.0.0 brunateschuhewerksverkauf.de
 0.0.0.0 brunnercampen.com
 0.0.0.0 brunoberg.com
 0.0.0.0 brunsohnbrennholz.de
@@ -2607,7 +2606,6 @@
 0.0.0.0 ergo-brennholz.de
 0.0.0.0 erinnersegel.com
 0.0.0.0 erix9.myshopify.com
-0.0.0.0 erjteroerp.xyz
 0.0.0.0 erleseneweine24.com
 0.0.0.0 ermatransport.com
 0.0.0.0 ernaehrungundenergie.de
@@ -5229,7 +5227,6 @@
 0.0.0.0 ll-sheins.com
 0.0.0.0 ller.net
 0.0.0.0 lloydschuhesale.de
-0.0.0.0 lmfmotoculture.com
 0.0.0.0 loadbike.com
 0.0.0.0 lobrecht.net
 0.0.0.0 locajardin.com
@@ -5311,6 +5308,7 @@
 0.0.0.0 lucyloopshop.com
 0.0.0.0 lukasplazapauls.shop
 0.0.0.0 lukeshoe.com
+0.0.0.0 luladiffusion.com
 0.0.0.0 lululemonrabatt.de
 0.0.0.0 lumerabeautyclub.com
 0.0.0.0 lumetrix-ai.com
@@ -5492,7 +5490,6 @@
 0.0.0.0 masculputernic.com
 0.0.0.0 masogrodo.com
 0.0.0.0 masonlinda.com
-0.0.0.0 massen.shop
 0.0.0.0 masterbaushop.de
 0.0.0.0 masters-dipl-kfm.de
 0.0.0.0 masti.store
@@ -8918,6 +8915,7 @@
 0.0.0.0 vanea-barfussschuhe.com
 0.0.0.0 vanguarddetailco.com
 0.0.0.0 vanofashion.de
+0.0.0.0 vanss.de
 0.0.0.0 vantagetrades.com
 0.0.0.0 vapegunstig.de
 0.0.0.0 vapekitprime.com
