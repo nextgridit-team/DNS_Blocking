@@ -25,9 +25,9 @@ The repository is meant to be a one-stop source instead of requiring users to co
 
 | Layer | Domains | Files | Quality report |
 |-------|---------|-------|----------------|
-| Services | 2,134,971 | 1,417 | 2026-12-25T01:51:29.468641+00:00 (passed) |
-| Security | 1,420,897 | 16 | 2026-12-25T01:51:35.752321+00:00 (passed) |
-| RPZ | 1,420,893 | 16 | 2026-12-25T01:51:43.248694+00:00 (passed) |
+| Services | 2,134,839 | 1,417 | 2026-12-25T08:51:53.147343+00:00 (passed) |
+| Security | 1,420,762 | 16 | 2026-12-25T08:52:00.486912+00:00 (passed) |
+| RPZ | 1,420,758 | 16 | 2026-12-25T08:52:09.104380+00:00 (passed) |
 | Hardening | 5,347 | 3 | none (counted from the tree) |
 | Tunneling | n/a | 7,058 | none (counted from the tree) |
 
@@ -39,21 +39,21 @@ Path: `services/`
 
 Standard hosts-style blocklists using registrable-domain oriented outputs for broad DNS filter compatibility.
 
-- Domains: 2,134,971
+- Domains: 2,134,839
 - Files validated: 1,417
-- Validation: 2026-12-25T01:51:29.468641+00:00 (passed)
+- Validation: 2026-12-25T08:51:53.147343+00:00 (passed)
 
 Domains per category:
 
 - abuse: 481,292
-- adult: 164,715
+- adult: 164,723
 - ai: 62
-- badware_hoster: 2,634
+- badware_hoster: 2,636
 - cdn: 48
 - crypto: 2,538
 - dating: 2,912
 - dns: 4
-- dns_bypass: 30,830
+- dns_bypass: 30,808
 - drugs: 36,634
 - dynamic_dns: 2,808
 - gambling: 122
@@ -61,11 +61,11 @@ Domains per category:
 - hosting: 66
 - malware: 6,526
 - messenger: 112
-- phishing: 594,205
+- phishing: 594,111
 - piracy: 2,132
 - privacy: 12
 - redirect: 198,404
-- scam: 349,632
+- scam: 349,618
 - shopping: 1,140
 - smart_tv: 140
 - social_network: 1,893
@@ -73,7 +73,7 @@ Domains per category:
 - streaming: 942
 - torrent: 4,380
 - tracking: 231,496
-- url_shortener: 18,678
+- url_shortener: 18,666
 - vaping: 64
 
 Docs:
@@ -86,17 +86,17 @@ Path: `security/`
 
 Exact-host security blocklists for phishing, malware, scams, dynamic DNS, and badware hosters.
 
-- Domains: 1,420,897
+- Domains: 1,420,762
 - Files validated: 16
-- Validation: 2026-12-25T01:51:35.752321+00:00 (passed)
+- Validation: 2026-12-25T08:52:00.486912+00:00 (passed)
 
 Domains per category:
 
-- badware_hoster: 2,642
+- badware_hoster: 2,644
 - dynamic_dns: 2,808
 - malware: 7,241
-- phishing: 802,022
-- scam: 606,184
+- phishing: 801,899
+- scam: 606,170
 
 Docs:
 
@@ -108,17 +108,17 @@ Path: `rpz/`
 
 RPZ outputs generated from the same exact-host security layer for Unbound and similar resolvers.
 
-- Domains: 1,420,893
+- Domains: 1,420,758
 - Files validated: 16
-- Validation: 2026-12-25T01:51:43.248694+00:00 (passed)
+- Validation: 2026-12-25T08:52:09.104380+00:00 (passed)
 
 Domains per category:
 
-- badware_hoster: 2,642
+- badware_hoster: 2,644
 - dynamic_dns: 2,808
 - malware: 7,241
-- phishing: 802,018
-- scam: 606,184
+- phishing: 801,895
+- scam: 606,170
 
 Docs:
 
@@ -162,7 +162,7 @@ Docs:
 - Path: `services/recommended/home_safe.txt`
 - Raw URL: https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/home_safe.txt
 - Best for: Most home users
-- Original domains (before deduplication): 1,386,591
+- Original domains (before deduplication): 1,386,525
 - Categories: abuse, badware_hoster, dynamic_dns, malware, phishing, redirect, scam, tracking
 
 ### Family
@@ -170,7 +170,7 @@ Docs:
 - Path: `services/recommended/family.txt`
 - Raw URL: https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/family.txt
 - Best for: Shared devices and kid-safe networks
-- Original domains (before deduplication): 1,553,990
+- Original domains (before deduplication): 1,553,932
 - Categories: abuse, adult, badware_hoster, dating, drugs, dynamic_dns, gambling, malware, phishing, redirect, scam, tracking, vaping
 
 ### Aggressive
@@ -178,7 +178,7 @@ Docs:
 - Path: `services/recommended/aggressive.txt`
 - Raw URL: https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/services/recommended/aggressive.txt
 - Best for: Stronger all-in-one blocking
-- Original domains (before deduplication): 1,559,000
+- Original domains (before deduplication): 1,558,942
 - Categories: abuse, adult, badware_hoster, crypto, dating, drugs, dynamic_dns, gambling, malware, phishing, piracy, redirect, scam, torrent, tracking, vaping
 
 ### Security
@@ -186,7 +186,7 @@ Docs:
 - Path: `security/recommended/security.txt`
 - Raw URL: https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/security/recommended/security.txt
 - Best for: Exact-host phishing and malware blocking
-- Original domains (before deduplication): 709,659
+- Original domains (before deduplication): 709,593
 - Categories: badware_hoster, dynamic_dns, malware, phishing, scam
 
 ### Security RPZ
@@ -194,7 +194,7 @@ Docs:
 - Path: `rpz/recommended/security.rpz`
 - Raw URL: https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/rpz/recommended/security.rpz
 - Best for: Unbound and RPZ-capable resolvers
-- Original domains (before deduplication): 709,659
+- Original domains (before deduplication): 709,593
 - Categories: badware_hoster, dynamic_dns, malware, phishing, scam
 
 ## Trust and quality model

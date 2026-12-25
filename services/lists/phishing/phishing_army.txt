@@ -1,10 +1,10 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-25 01:50:11 UTC
+# Generated: 2026-12-25 08:50:30 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-# Original domains (before deduplication): 387215
+# Original domains (before deduplication): 387217
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -111766,6 +111766,7 @@
 0.0.0.0 e-partage-onedrive.webflow.io
 0.0.0.0 e-payu24.pl
 0.0.0.0 e-photoshop.com
+0.0.0.0 e-pidtrumka.news
 0.0.0.0 e-plasticcard.com
 0.0.0.0 e-platform-aidat-ucreti-geri-iadesi-basvur.xyz
 0.0.0.0 e-platnosc24h.pl
@@ -265679,6 +265680,7 @@
 0.0.0.0 smartypie112.github.io
 0.0.0.0 smartzip-marketing.com
 0.0.0.0 smartzr.top
+0.0.0.0 smasheditua.up.railway.app
 0.0.0.0 smathis.com
 0.0.0.0 smautorepuestos.com
 0.0.0.0 smavak.pages.dev

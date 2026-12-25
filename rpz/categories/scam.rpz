@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-25 01:50:11 UTC
+; Generated: 2026-12-25 08:50:30 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302970
+; Original domains (before deduplication): 302963
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798163479 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798188698 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -230,7 +230,6 @@ $TTL 300
 1-help.online CNAME .
 1-help.tech CNAME .
 1-nqpcotpdem-fesa5.f9tvsl.casa CNAME .
-1-rx-shop.com CNAME .
 1-tech.brussels CNAME .
 1-tech.vlaanderen CNAME .
 1-vinstaller.com CNAME .
@@ -2168,7 +2167,6 @@ $TTL 300
 3qpool.com CNAME .
 3quency.com CNAME .
 3quicklyca1ling3121212345.tk CNAME .
-3racingparts.com CNAME .
 3renbags.com CNAME .
 3rerucallus.tk CNAME .
 3riends.com CNAME .
@@ -5683,7 +5681,6 @@ addfollowers.org CNAME .
 addgems.xyz CNAME .
 addicted2.at CNAME .
 addingzero.com CNAME .
-addinno-kauf.de CNAME .
 additionalinfo-secure-verifyaccount.com CNAME .
 additioy.com CNAME .
 additivities.us CNAME .
@@ -26606,7 +26603,6 @@ brennholzhaus.de CNAME .
 brennholzhochwald-de.com CNAME .
 brennholzhof-marktzeuln.de CNAME .
 brennholzkamin.de CNAME .
-brennholzkontorscharf.de CNAME .
 brennholzmeister.de CNAME .
 brennholzmuscheid.com CNAME .
 brennholzrupp.de CNAME .
@@ -55890,7 +55886,6 @@ ewelyna.com CNAME .
 ewgtanybkkch.com CNAME .
 ewhatsappstatus.com CNAME .
 ewhzjev2.com CNAME .
-ewigerbund.org CNAME .
 ewijjirwejiw.club CNAME .
 ewills.access.ly CNAME .
 ewinfirewallthree.com CNAME .
@@ -84096,7 +84091,6 @@ juliasuwalski.com CNAME .
 juliataylorme.tumblr.com CNAME .
 julie90.com CNAME .
 juliebrowninteriors.com CNAME .
-julielektronik.de CNAME .
 juliemertens.com CNAME .
 julioferrer.es CNAME .
 julit1x.com CNAME .
@@ -89462,7 +89456,6 @@ livewithoutwars.org CNAME .
 livexrs.shop CNAME .
 livfurn.com CNAME .
 liviasomkuti.com CNAME .
-liviele.com CNAME .
 living-manual.life CNAME .
 living-smarter24.com CNAME .
 living-stead-spot.life CNAME .
@@ -108100,6 +108093,7 @@ nutshellten.stream CNAME .
 nutucoin.club CNAME .
 nutyruisofisfi.site CNAME .
 nutzholz.com CNAME .
+nuubu.com CNAME .
 nuudisjfduajdjshfhfj.site CNAME .
 nuvarendo.shop CNAME .
 nuvessafit.com CNAME .
@@ -131216,6 +131210,7 @@ sageaccounting.support CNAME .
 sagecustomersupport.tumblr.com CNAME .
 sagehelp.support CNAME .
 sageintlusa.shop CNAME .
+sagemaster.io CNAME .
 sagenumber.support CNAME .
 sagesupportnumbers.com CNAME .
 sagewerkdumler.com CNAME .
@@ -131644,6 +131639,7 @@ santastee.com CNAME .
 sante360plus.com CNAME .
 santenaturelle.com CNAME .
 santimu.stream CNAME .
+santorinicasa.com CNAME .
 santrend.de CNAME .
 santunion.club CNAME .
 sanuk-philippines.com CNAME .
@@ -146566,7 +146562,6 @@ swiss-watches.top CNAME .
 swiss123.com CNAME .
 swissalpha.io CNAME .
 swissbasel.cn CNAME .
-swissborg.com-prime.app CNAME .
 swisscartier.cn CNAME .
 swisscorummanagement.com CNAME .
 swisscred.info.185-101-158-246.139.hosttech.eu CNAME .
@@ -153752,7 +153747,6 @@ the-armoury.com CNAME .
 the-best-bonuses-here.com CNAME .
 the-best-revenue.com CNAME .
 the-bit5-evista.com CNAME .
-the-bitcoin-bank.com CNAME .
 the-bitcoin-code-bitcoin.com CNAME .
 the-bitcoin-code-trading.com CNAME .
 the-bitcoin-revolution.org CNAME .
@@ -173930,7 +173924,6 @@ wwgysckwouvzkm.bid CNAME .
 wwhaorr.shop CNAME .
 wwhatsapp.win CNAME .
 wwlm.net CNAME .
-wwmode.de CNAME .
 wwq.24x7help.org CNAME .
 wwqw.24x7help.org CNAME .
 wws.24x7help.org CNAME .

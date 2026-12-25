@@ -3,24 +3,24 @@
     {
       "bundle": "security",
       "category_counts": {
-        "badware_hoster": 1321,
+        "badware_hoster": 1322,
         "dynamic_dns": 1404,
         "malware": 3610,
-        "phishing": 400586,
-        "scam": 302970
+        "phishing": 400527,
+        "scam": 302963
       },
-      "domain_count": 709659,
+      "domain_count": 709593,
       "matches_union": true,
       "path": "security/recommended/security.txt",
       "profile": "security",
-      "union_count": 709659
+      "union_count": 709593
     }
   ],
   "files": [
     {
       "baseline_count": 1321,
-      "delta_pct": 0.0,
-      "domain_count": 1321,
+      "delta_pct": 0.08,
+      "domain_count": 1322,
       "group": "badware_hoster",
       "kind": "service",
       "path": "security/lists/badware_hoster/hagezi_hoster.txt",
@@ -28,8 +28,8 @@
       "service": "hagezi_hoster"
     },
     {
-      "baseline_count": 1402,
-      "delta_pct": 0.14,
+      "baseline_count": 1404,
+      "delta_pct": 0.0,
       "domain_count": 1404,
       "group": "dynamic_dns",
       "kind": "service",
@@ -68,8 +68,8 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 252,
-      "delta_pct": 0.79,
+      "baseline_count": 250,
+      "delta_pct": 0.0,
       "domain_count": 250,
       "group": "phishing",
       "kind": "service",
@@ -78,9 +78,9 @@
       "service": "openphish"
     },
     {
-      "baseline_count": 387214,
+      "baseline_count": 387215,
       "delta_pct": 0.0,
-      "domain_count": 387215,
+      "domain_count": 387217,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishing_army.txt",
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 14123,
-      "delta_pct": 1.08,
-      "domain_count": 13971,
+      "baseline_count": 13971,
+      "delta_pct": 0.47,
+      "domain_count": 13905,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -118,9 +118,9 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 9667,
-      "delta_pct": 0.02,
-      "domain_count": 9665,
+      "baseline_count": 9665,
+      "delta_pct": 0.07,
+      "domain_count": 9658,
       "group": "scam",
       "kind": "service",
       "path": "security/lists/scam/hagezi_fake.txt",
@@ -129,8 +129,8 @@
     },
     {
       "baseline_count": 1321,
-      "delta_pct": 0.0,
-      "domain_count": 1321,
+      "delta_pct": 0.08,
+      "domain_count": 1322,
       "group": "badware_hoster",
       "kind": "category",
       "path": "security/categories/badware_hoster.txt",
@@ -138,8 +138,8 @@
       "service": null
     },
     {
-      "baseline_count": 1402,
-      "delta_pct": 0.14,
+      "baseline_count": 1404,
+      "delta_pct": 0.0,
       "domain_count": 1404,
       "group": "dynamic_dns",
       "kind": "category",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 400738,
-      "delta_pct": 0.04,
-      "domain_count": 400586,
+      "baseline_count": 400586,
+      "delta_pct": 0.01,
+      "domain_count": 400527,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -168,9 +168,9 @@
       "service": null
     },
     {
-      "baseline_count": 302972,
+      "baseline_count": 302970,
       "delta_pct": 0.0,
-      "domain_count": 302970,
+      "domain_count": 302963,
       "group": "scam",
       "kind": "category",
       "path": "security/categories/scam.txt",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-25T01:51:35.752321+00:00",
+  "generated_at": "2026-12-25T08:52:00.486912+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1420897
+    "total_domains": 1420762
   },
   "unavailable_sources": [
     {

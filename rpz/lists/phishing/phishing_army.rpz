@@ -1,14 +1,14 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-25 01:50:11 UTC
+; Generated: 2026-12-25 08:50:30 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-; Original domains (before deduplication): 387215
+; Original domains (before deduplication): 387217
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798163466 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798188685 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -165671,6 +165671,7 @@ e-payment-postfinance.ecom-psp.com CNAME .
 e-payment5769282146.faskoniamo.com CNAME .
 e-perpus.sidoarjokab.go.id CNAME .
 e-photoshop.com CNAME .
+e-pidtrumka.news CNAME .
 e-plasticcard.com CNAME .
 e-plugh4.ntw.pt CNAME .
 e-podroznik.pages.dev CNAME .
@@ -372118,6 +372119,7 @@ smartsankarcode.github.io CNAME .
 smartsitecompany.com CNAME .
 smartwebtechnologies.in CNAME .
 smartypie112.github.io CNAME .
+smasheditua.up.railway.app CNAME .
 smautorepuestos.com CNAME .
 smavak.pages.dev CNAME .
 smbc-service.22721.me CNAME .

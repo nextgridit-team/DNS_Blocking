@@ -1,19 +1,18 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-25 01:50:11 UTC
+; Generated: 2026-12-25 08:50:30 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9665
+; Original domains (before deduplication): 9658
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798163474 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798188693 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
 0dgwn.bemobtrcks.com CNAME .
 0el-preiswert-kaufen.de CNAME .
 0hyzxx-rc.myshopify.com CNAME .
-1-rx-shop.com CNAME .
 10xdealership.com CNAME .
 123kamagra.cz CNAME .
 123kamagra.net CNAME .
@@ -53,7 +52,6 @@ $TTL 300
 365tageedelmetall.de CNAME .
 3863dgpcpb.vuudoa.shop CNAME .
 3beauty-gym.com CNAME .
-3racingparts.com CNAME .
 3sixteenonline.org CNAME .
 4bike.net CNAME .
 4dmarkt.de CNAME .
@@ -113,7 +111,6 @@ actualys.com CNAME .
 ad.toygzv.shop CNAME .
 addedtechnology.com CNAME .
 addicted2.at CNAME .
-addinno-kauf.de CNAME .
 adidas-spezial.at CNAME .
 adidas.us.com CNAME .
 adidasbrasil.net CNAME .
@@ -1316,7 +1313,6 @@ brennholzhaus.de CNAME .
 brennholzhochwald-de.com CNAME .
 brennholzhof-marktzeuln.de CNAME .
 brennholzkamin.de CNAME .
-brennholzkontorscharf.de CNAME .
 brennholzmeister.de CNAME .
 brennholzmuscheid.com CNAME .
 brennholzrupp.de CNAME .
@@ -2737,7 +2733,6 @@ evo-pharmacy.com CNAME .
 evolgrafix.de CNAME .
 evoqueebikeshop.shop CNAME .
 evoragaming.com CNAME .
-ewigerbund.org CNAME .
 ewzmvasz.shop CNAME .
 exakubusinessclub.com CNAME .
 excelia.net CNAME .
@@ -4551,7 +4546,6 @@ juergen-runge.de CNAME .
 jufahotels.de CNAME .
 juicycouturedeutschland.de CNAME .
 juliapostunternehmensberatung.de CNAME .
-julielektronik.de CNAME .
 juma-finanzen.de CNAME .
 jumaartshop.de CNAME .
 jungbauermodellbau.de CNAME .
@@ -5235,7 +5229,6 @@ liujoukshop.com CNAME .
 livemintnewstoday.com CNAME .
 liverpoolgear.shop CNAME .
 livewithoutwars.org CNAME .
-liviele.com CNAME .
 living-smarter24.com CNAME .
 livinghome-shop.de CNAME .
 livingpartsstore.com CNAME .
@@ -6280,6 +6273,7 @@ nur-hier.net CNAME .
 nurioso.com CNAME .
 nusalemqjxy.click CNAME .
 nutzholz.com CNAME .
+nuubu.com CNAME .
 nuvessafit.com CNAME .
 nuxxu.de CNAME .
 nvcxa.com CNAME .
@@ -7426,6 +7420,7 @@ safebikesa.com CNAME .
 safefin.org CNAME .
 safenordicsolutions.com CNAME .
 safewayus.com CNAME .
+sagemaster.io CNAME .
 sagewerkdumler.com CNAME .
 sahibimnden.com CNAME .
 saia-maschinen.com CNAME .
@@ -7488,6 +7483,7 @@ sanitaer-meier.de CNAME .
 sanitaerfreude.com CNAME .
 sanitaetshausshop.com CNAME .
 sante360plus.com CNAME .
+santorinicasa.com CNAME .
 sanuk-philippines.com CNAME .
 sanukdublin.com CNAME .
 sanuknz.com CNAME .
@@ -8295,7 +8291,6 @@ swatchs-outlet.de CNAME .
 swedishwild.shop CNAME .
 sweet-dealz.com CNAME .
 swissalpha.io CNAME .
-swissborg.com-prime.app CNAME .
 swisscorummanagement.com CNAME .
 swisslosonline.com CNAME .
 swissmain.com CNAME .
@@ -8457,7 +8452,6 @@ thailaendischekuecheberlin.de CNAME .
 thailives.com CNAME .
 thaisawadee.de CNAME .
 thanesar.com CNAME .
-the-bitcoin-bank.com CNAME .
 the-ethereumcode-pro.com CNAME .
 the-garden-pavilions-of-sobranie-russian.eshop.t-online.de CNAME .
 the-immediateconnect.com CNAME .
@@ -9470,7 +9464,6 @@ wuffstore.de CNAME .
 wufundmiau.de CNAME .
 wunderzeit-baby.de CNAME .
 wv-langen.de CNAME .
-wwmode.de CNAME .
 wwwhamsterkiste.de CNAME .
 wyrmkinsolar.shop CNAME .
 x-clarity.com CNAME .
