@@ -5,7 +5,6 @@ appproxy.trafficmanager.net
 bootstrap-1.appproxy.trafficmanager.net
 ctxathp-dsauthweb-fdproxy.trafficmanager.net
 ctxathp-identity4-fdproxy.trafficmanager.net
-ctxathp-samlweb-fdproxy.trafficmanager.net
 ctxwsp-agwproxy-global.trafficmanager.net
 ctxwsp-agwproxy-us.trafficmanager.net
 eur.proxy-1.appproxy.trafficmanager.net
@@ -23,7 +22,6 @@ gs-achievements-shadowproxy-prodpme-traffic-manager.trafficmanager.net
 gs-multiplayeractivity-shadowproxy-prodpme-traffic-manager.trafficmanager.net
 nam.bootstrap-1.appproxy.trafficmanager.net
 nam.proxy-1.appproxy.trafficmanager.net
-nam.proxy-2.appproxy.trafficmanager.net
 nam.proxy-3.appproxy.trafficmanager.net
 nam.update-1.appproxy.trafficmanager.net
 proxy-1.appproxy.trafficmanager.net
@@ -36,10 +34,8 @@ tm.eur.proxy-2.appproxy.trafficmanager.net
 tm.eur.proxy-3.appproxy.trafficmanager.net
 tm.nam.bootstrap-1.appproxy.trafficmanager.net
 tm.nam.proxy-1.appproxy.trafficmanager.net
-tm.nam.proxy-2.appproxy.trafficmanager.net
 tm.nam.proxy-3.appproxy.trafficmanager.net
 tm.nam.update-1.appproxy.trafficmanager.net
-tunnels-prod-rel-tm.trafficmanager.net
 uet-proxy-edge.trafficmanager.net
 update-1.appproxy.trafficmanager.net
 vastproxy-brand-inmobi-comtm.trafficmanager.net
@@ -48,6 +44,5 @@ www.tm.eur.proxy-2.appproxy.trafficmanager.net
 www.tm.eur.proxy-3.appproxy.trafficmanager.net
 www.tm.nam.bootstrap-1.appproxy.trafficmanager.net
 www.tm.nam.proxy-1.appproxy.trafficmanager.net
-www.tm.nam.proxy-2.appproxy.trafficmanager.net
 www.tm.nam.proxy-3.appproxy.trafficmanager.net
 www.tm.nam.update-1.appproxy.trafficmanager.net

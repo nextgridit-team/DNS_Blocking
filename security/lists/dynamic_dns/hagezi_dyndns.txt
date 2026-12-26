@@ -1,6 +1,6 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-25 08:50:30 UTC
+# Generated: 2026-12-26 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
 # Original domains (before deduplication): 1404
@@ -64,7 +64,6 @@
 0.0.0.0 8005566.net
 0.0.0.0 8800.org
 0.0.0.0 8866.org
-0.0.0.0 88zkt.com
 0.0.0.0 911domain.com
 0.0.0.0 9966.org
 0.0.0.0 aa.am
@@ -96,6 +95,7 @@
 0.0.0.0 aneisa.com
 0.0.0.0 angelcamddns.com
 0.0.0.0 anondns.net
+0.0.0.0 antongorbunov.com
 0.0.0.0 any64.de
 0.0.0.0 anyitsolution.com
 0.0.0.0 api64.de

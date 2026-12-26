@@ -1,9 +1,9 @@
 # HaGeZi Fake
 # Category: scam
-# Generated: 2026-12-25 08:50:30 UTC
+# Generated: 2026-12-26 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-# Original domains (before deduplication): 9658
+# Original domains (before deduplication): 9662
 
 0.0.0.0 01crypto.com
 0.0.0.0 0el-preiswert-kaufen.de
@@ -131,7 +131,6 @@
 0.0.0.0 aerzteregistrat.de
 0.0.0.0 aetiducri.com
 0.0.0.0 aetos-deutschland.de
-0.0.0.0 aewr4rshrrn490l.shop
 0.0.0.0 aeydeschuhe.de
 0.0.0.0 affen-kaufen.com
 0.0.0.0 affen-park.de
@@ -427,6 +426,7 @@
 0.0.0.0 apharmacie.com
 0.0.0.0 aplamzelte.com
 0.0.0.0 apo-order-online.com
+0.0.0.0 apollus24.com
 0.0.0.0 apotekb213.com
 0.0.0.0 apotekrx.com
 0.0.0.0 apotheke-berlin-marzahn.de
@@ -820,7 +820,6 @@
 0.0.0.0 bdxkepem.shop
 0.0.0.0 be-aetlcnshop.com
 0.0.0.0 beachitem.com
-0.0.0.0 beambright.de
 0.0.0.0 beamg.de
 0.0.0.0 beatusbikes.com
 0.0.0.0 beautifyshop.de
@@ -911,7 +910,6 @@
 0.0.0.0 best-elekt.com
 0.0.0.0 best-good-winery.com
 0.0.0.0 best-lightingfixtures.com
-0.0.0.0 best-onlinedeal.club
 0.0.0.0 best-pdf.com
 0.0.0.0 best-pharmacy.to
 0.0.0.0 best-sauna.org
@@ -1115,7 +1113,6 @@
 0.0.0.0 bitaiapp.pro
 0.0.0.0 bitcoin-pharmacy.com
 0.0.0.0 bitcoin-xact.fr
-0.0.0.0 bitcoineer.ai
 0.0.0.0 bitcoinera.app
 0.0.0.0 bitcoinera.com
 0.0.0.0 bitfinancial.info
@@ -1196,6 +1193,7 @@
 0.0.0.0 boldsports.de
 0.0.0.0 boltenelion.com
 0.0.0.0 bomiafx.com
+0.0.0.0 bonashelonza.com
 0.0.0.0 bonficegermany.myshopify.com
 0.0.0.0 bongochat.de
 0.0.0.0 bongochat.me
@@ -1248,6 +1246,7 @@
 0.0.0.0 brainlabz.ru
 0.0.0.0 braintester.net
 0.0.0.0 bralettesstore.com
+0.0.0.0 branchenfuehrer.online
 0.0.0.0 brandclothesshop.site
 0.0.0.0 brandschutzfachbuero-engler.de
 0.0.0.0 brandsoutlet.at
@@ -1277,7 +1276,6 @@
 0.0.0.0 brennholz-market.com
 0.0.0.0 brennholz-pellets.com
 0.0.0.0 brennholz-quelle.de
-0.0.0.0 brennholz-sale.com
 0.0.0.0 brennholz-wieslohn.de
 0.0.0.0 brennholz-world.at
 0.0.0.0 brennholzanhanger.de
@@ -1358,6 +1356,7 @@
 0.0.0.0 bubaloo.de
 0.0.0.0 bubenlatschen.com
 0.0.0.0 buchlaterne.de
+0.0.0.0 buchnergmbh.com
 0.0.0.0 buchverlag-scholz.de
 0.0.0.0 buddingscholarsonline.com
 0.0.0.0 budgethardware.net
@@ -1620,6 +1619,7 @@
 0.0.0.0 citmarkets.com
 0.0.0.0 citrades.com
 0.0.0.0 cityclima.myshopify.com
+0.0.0.0 cityguidegewerberadar.com
 0.0.0.0 citypetexpress.com
 0.0.0.0 ciushop.com
 0.0.0.0 civey.at
@@ -2126,6 +2126,7 @@
 0.0.0.0 dgkktero.shop
 0.0.0.0 diaetoxil.de
 0.0.0.0 diag-wagen.de
+0.0.0.0 dialloatelierllc.com
 0.0.0.0 diamant-eventcenter.de
 0.0.0.0 diamants-invest.com
 0.0.0.0 diamond-tradeltd.com
@@ -3267,6 +3268,7 @@
 0.0.0.0 gartenzon.de
 0.0.0.0 gartmotor.com
 0.0.0.0 gasflaschensale.com
+0.0.0.0 gasparmarkets.com
 0.0.0.0 gastigarenergie.com
 0.0.0.0 gastro-max-profi.com
 0.0.0.0 gastromore.de
@@ -3281,6 +3283,7 @@
 0.0.0.0 gcash-casino-ph.com
 0.0.0.0 gcitrading.com
 0.0.0.0 gdprice.co.uk
+0.0.0.0 gebietsradar.de
 0.0.0.0 gebraucht-sixt-car-sales.de
 0.0.0.0 gebraucht-sixt-carsales.de
 0.0.0.0 gebrauchte-haushaltsgeraete-hamburg.de
@@ -3301,7 +3304,6 @@
 0.0.0.0 genericeupills.com
 0.0.0.0 generika-original.com
 0.0.0.0 generika-profi.shop
-0.0.0.0 geneticrypto.com
 0.0.0.0 genialbau.com
 0.0.0.0 geniusfunds.com
 0.0.0.0 gentleman-krawatte.de
@@ -3426,6 +3428,7 @@
 0.0.0.0 glaeubigerid-portal.de
 0.0.0.0 glaeubigerid.de
 0.0.0.0 glamkit.shop
+0.0.0.0 glanzlampen.com
 0.0.0.0 glanzschuh.com
 0.0.0.0 glasermodehaus.de
 0.0.0.0 glassybabyofficial.shop
@@ -3568,6 +3571,7 @@
 0.0.0.0 greencrosspharmacy.online
 0.0.0.0 greeneggstore.de
 0.0.0.0 greenhousesshop.com
+0.0.0.0 greeninpieces.shop
 0.0.0.0 greentec-handel.de
 0.0.0.0 greenthin.net
 0.0.0.0 greentrimmer.de
@@ -4412,7 +4416,6 @@
 0.0.0.0 janteshuiles.com
 0.0.0.0 janusz-reichelt.de
 0.0.0.0 japansmartmarketing.com
-0.0.0.0 jardinovano.com
 0.0.0.0 jardipest.com
 0.0.0.0 javanit.myshopify.com
 0.0.0.0 javius.com
@@ -4782,7 +4785,6 @@
 0.0.0.0 kiwidrug.com
 0.0.0.0 kiwifunk.com
 0.0.0.0 kizaro.de
-0.0.0.0 kizndderstadttrend.com
 0.0.0.0 kjbeautysalon.com
 0.0.0.0 kkz-insolvenz.de
 0.0.0.0 kkz-insolvenzrecht.de
@@ -5415,6 +5417,7 @@
 0.0.0.0 manda-marketing.de
 0.0.0.0 mandashop.de
 0.0.0.0 mandon.top
+0.0.0.0 maneatelierllc.com
 0.0.0.0 mangroupfx.com
 0.0.0.0 manigliealzavetri.com
 0.0.0.0 manoelconta.com
@@ -5642,7 +5645,6 @@
 0.0.0.0 metallurgydaily.com
 0.0.0.0 metallurgyglobal.com
 0.0.0.0 metaproinvest.com
-0.0.0.0 metatrada.com
 0.0.0.0 metoliussale.com
 0.0.0.0 meukit.com
 0.0.0.0 mexicotabs.com
@@ -5669,7 +5671,6 @@
 0.0.0.0 micro-spiele.de
 0.0.0.0 microption.com
 0.0.0.0 microsotfsstore.com
-0.0.0.0 midasmarkt.com
 0.0.0.0 midea-deutschland.de
 0.0.0.0 midea-europa.de
 0.0.0.0 midea-europe.de
@@ -5748,6 +5749,7 @@
 0.0.0.0 mobefind.com
 0.0.0.0 mobel-lenk.shop
 0.0.0.0 mobel-lenk.store
+0.0.0.0 mobelborse.com
 0.0.0.0 mobelimfreien.com
 0.0.0.0 mobelmagie.com
 0.0.0.0 mobelmomente.com
@@ -6067,7 +6069,6 @@
 0.0.0.0 navessaa.com
 0.0.0.0 navirexep.de
 0.0.0.0 navoria.de
-0.0.0.0 naxinv.com
 0.0.0.0 nchen.de
 0.0.0.0 ndb-shop.com
 0.0.0.0 neatherlandnewstoday.com
@@ -6158,6 +6159,7 @@
 0.0.0.0 nkbiobxn.shop
 0.0.0.0 nkd-store.com
 0.0.0.0 nl-fashion.de
+0.0.0.0 nllifestivesale.com
 0.0.0.0 nloia.shop
 0.0.0.0 nlynelly.com
 0.0.0.0 nms-stmichael.at
@@ -6492,6 +6494,7 @@
 0.0.0.0 oryokigeschirr.com
 0.0.0.0 oschuetz.de
 0.0.0.0 osgear.ws
+0.0.0.0 osiris.com.de
 0.0.0.0 osiriscards.store
 0.0.0.0 osirisfi.com
 0.0.0.0 osirisshoes.de
@@ -6555,7 +6558,6 @@
 0.0.0.0 owalaflascheosterreich.shop
 0.0.0.0 owalaofficialstore.com
 0.0.0.0 owalasale.de
-0.0.0.0 owjswdks.shop
 0.0.0.0 ownyourregion.eu
 0.0.0.0 oxelvian.com
 0.0.0.0 oxfordmarkets.com
@@ -6816,6 +6818,7 @@
 0.0.0.0 poolcleaningfortmyersfl.com
 0.0.0.0 pooldayshop.shop
 0.0.0.0 pooldealsus.com
+0.0.0.0 poolfreunde.com
 0.0.0.0 poolheaterpump.com
 0.0.0.0 poollogin.com
 0.0.0.0 poolsaunasupply.com
@@ -6908,6 +6911,7 @@
 0.0.0.0 prodiviagroup.com
 0.0.0.0 produceshop.de
 0.0.0.0 produit-structure.com
+0.0.0.0 prof-vet.com
 0.0.0.0 profi-entruempelung.at
 0.0.0.0 profibikes.de
 0.0.0.0 profibrennde.com
@@ -7132,6 +7136,8 @@
 0.0.0.0 regattas.de
 0.0.0.0 regenschloss.de
 0.0.0.0 regio-treuhand.de
+0.0.0.0 regional-events.de
+0.0.0.0 regional.events
 0.0.0.0 rehaubrandstore.com
 0.0.0.0 reifen-dreyer.com
 0.0.0.0 reifenaro.com
@@ -7428,7 +7434,6 @@
 0.0.0.0 salmingslovenija.com
 0.0.0.0 salmingsuomi.com
 0.0.0.0 salomon-deutschland.de
-0.0.0.0 salomondeutschlandsale.de
 0.0.0.0 salomonoutletgermany.de
 0.0.0.0 salomonoutletireland.com
 0.0.0.0 salomonoutletstoresusa.com
@@ -7755,7 +7760,6 @@
 0.0.0.0 simplemoderndeutschland.de
 0.0.0.0 simplykito.com
 0.0.0.0 simsino-online.de
-0.0.0.0 sinarbrand.com
 0.0.0.0 singlespeedde.com
 0.0.0.0 sinhala.de
 0.0.0.0 sissoko-keita.com
@@ -8120,6 +8124,7 @@
 0.0.0.0 stockyis.com
 0.0.0.0 stoertebekkerbeauty.shop
 0.0.0.0 stoff-heim.com
+0.0.0.0 stoicdraussen.com
 0.0.0.0 stoneislandjapan.com
 0.0.0.0 stoneislandlietuva.com
 0.0.0.0 stoneislandsuomi.org
@@ -8195,6 +8200,7 @@
 0.0.0.0 sukhadaonlineservices.com
 0.0.0.0 sultanuhren.de
 0.0.0.0 summer-island.de
+0.0.0.0 summerhill.co
 0.0.0.0 summersandalsdeals.shop
 0.0.0.0 summit.io
 0.0.0.0 sunbike-shop.de
@@ -8475,6 +8481,7 @@
 0.0.0.0 thl-handel.de
 0.0.0.0 thlifureshop.com
 0.0.0.0 thongish.store
+0.0.0.0 thriftypartysuppliess.com
 0.0.0.0 thrustmarkets.com
 0.0.0.0 thtruth.com
 0.0.0.0 thule-anhaenger.de
@@ -8536,7 +8543,6 @@
 0.0.0.0 tmeamg.com
 0.0.0.0 tmeamh.com
 0.0.0.0 tmkunstinberkersheim.de
-0.0.0.0 tnlinvesting.co
 0.0.0.0 tntroyal.com
 0.0.0.0 tobias-leben.de
 0.0.0.0 todaymarketdeal.com
@@ -8777,6 +8783,7 @@
 0.0.0.0 tts-beratung.de
 0.0.0.0 tuerschlossratgeber.com
 0.0.0.0 tuinbalkon.com
+0.0.0.0 tunamexbootss.com
 0.0.0.0 tunepart.com
 0.0.0.0 tuninglinie.de
 0.0.0.0 tupexbaby.com
@@ -8886,7 +8893,6 @@
 0.0.0.0 uspickleballpaddle.com
 0.0.0.0 ustennisaccessories.com
 0.0.0.0 uswestnews.com
-0.0.0.0 utilitech-anhaenger.com
 0.0.0.0 uttpforum.st
 0.0.0.0 utubechannelsforsale.com
 0.0.0.0 uvives.de
@@ -9008,7 +9014,6 @@
 0.0.0.0 via-bestdeal24.com
 0.0.0.0 viagra-cialis-kamagra.sk
 0.0.0.0 viagra-en-pharmacie.com
-0.0.0.0 viagra-shop.cz
 0.0.0.0 viagraeshop.sk
 0.0.0.0 viagraobchod.cz
 0.0.0.0 vibevapeshop.com
@@ -9467,7 +9472,6 @@
 0.0.0.0 xn--pooldcher-z2a.de
 0.0.0.0 xn--rnoholzpelletsgmbh-d3b.de
 0.0.0.0 xn--vejazrich-u9a.com
-0.0.0.0 xnjxhhys.shop
 0.0.0.0 xnvest.com
 0.0.0.0 xo-trier.de
 0.0.0.0 xpertmarket.com

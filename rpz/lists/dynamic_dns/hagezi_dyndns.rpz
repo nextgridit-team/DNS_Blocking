@@ -1,12 +1,12 @@
 ; HaGeZi Dynamic DNS
 ; Category: dynamic_dns
-; Generated: 2026-12-25 08:50:30 UTC
+; Generated: 2026-12-26 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
 ; Original domains (before deduplication): 1404
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798188691 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798249875 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -68,7 +68,6 @@ $TTL 300
 8005566.net CNAME .
 8800.org CNAME .
 8866.org CNAME .
-88zkt.com CNAME .
 911domain.com CNAME .
 9966.org CNAME .
 aa.am CNAME .
@@ -100,6 +99,7 @@ anastasion.com CNAME .
 aneisa.com CNAME .
 angelcamddns.com CNAME .
 anondns.net CNAME .
+antongorbunov.com CNAME .
 any64.de CNAME .
 anyitsolution.com CNAME .
 api64.de CNAME .
