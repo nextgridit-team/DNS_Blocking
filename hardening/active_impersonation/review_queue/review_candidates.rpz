@@ -1,5 +1,5 @@
 ; Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-; Generated: 2026-12-25T12:43:38.144711+00:00
+; Generated: 2026-12-26T12:04:49.307136+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
 ; Entries: 64
 
@@ -12,7 +12,6 @@ live5.com CNAME .
 liveu.com CNAME .
 livex.com CNAME .
 maypal.com CNAME .
-microsofvt.com CNAME .
 micvosoft.com CNAME .
 nnicr0soft.com CNAME .
 o7tlook.com CNAME .
@@ -35,6 +34,7 @@ outpook.com CNAME .
 pyypal.com CNAME .
 servicemow.com CNAME .
 xn--0ffce-vsa.com CNAME .
+xn--gogl-epa1d.com CNAME .
 xn--gogl-jpa1d.com CNAME .
 xn--gogle-1ta.com CNAME .
 xn--gogle-g91b.com CNAME .
