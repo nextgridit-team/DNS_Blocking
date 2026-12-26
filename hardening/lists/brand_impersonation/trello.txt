@@ -1,6 +1,6 @@
 # Trello Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-24 11:17:29 UTC
+# Generated: 2026-12-26 10:53:10 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: trello.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -41,7 +41,6 @@
 0.0.0.0 trellos.com
 0.0.0.0 trellow.com
 0.0.0.0 trellox.com
-0.0.0.0 trellp.com
 0.0.0.0 trellu.com
 0.0.0.0 trelmo.com
 0.0.0.0 trelo.com

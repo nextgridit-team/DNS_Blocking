@@ -1,6 +1,6 @@
 # Auth0 Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-24 11:17:29 UTC
+# Generated: 2026-12-26 10:53:10 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: auth0.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -86,7 +86,6 @@
 0.0.0.0 auth0u.com
 0.0.0.0 auth0v.com
 0.0.0.0 auth0w.com
-0.0.0.0 auth0x.com
 0.0.0.0 auth0y.com
 0.0.0.0 auth0z.com
 0.0.0.0 auth1.com

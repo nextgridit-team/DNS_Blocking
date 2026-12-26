@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-24 11:17:29 UTC
+# Generated: 2026-12-26 10:53:10 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -436,7 +436,6 @@
 0.0.0.0 auth0u.com
 0.0.0.0 auth0v.com
 0.0.0.0 auth0w.com
-0.0.0.0 auth0x.com
 0.0.0.0 auth0y.com
 0.0.0.0 auth0z.com
 0.0.0.0 auth1.com
@@ -1502,7 +1501,6 @@
 0.0.0.0 ffice.com
 0.0.0.0 fgdex.com
 0.0.0.0 fgedex.com
-0.0.0.0 fgima.com
 0.0.0.0 fgithub.com
 0.0.0.0 fgma.com
 0.0.0.0 fgmail.com
@@ -1558,7 +1556,6 @@
 0.0.0.0 fima.com
 0.0.0.0 fimga.com
 0.0.0.0 fioma.com
-0.0.0.0 fiqma.com
 0.0.0.0 fithub.com
 0.0.0.0 fitlab.com
 0.0.0.0 fitma.com
@@ -2334,6 +2331,7 @@
 0.0.0.0 intuoit.com
 0.0.0.0 intuot.com
 0.0.0.0 intut.com
+0.0.0.0 intuti.com
 0.0.0.0 intuuit.com
 0.0.0.0 intuut.com
 0.0.0.0 intuyit.com
@@ -2721,7 +2719,6 @@
 0.0.0.0 microsof.com
 0.0.0.0 microsof5.com
 0.0.0.0 microsof6.com
-0.0.0.0 microsofct.com
 0.0.0.0 microsofdt.com
 0.0.0.0 microsoff.com
 0.0.0.0 microsoffonline.com
@@ -2834,7 +2831,6 @@
 0.0.0.0 microsoftx.com
 0.0.0.0 microsofty.com
 0.0.0.0 microsofu.com
-0.0.0.0 microsofvt.com
 0.0.0.0 microsofy.com
 0.0.0.0 microsofyonline.com
 0.0.0.0 microsofz.com
@@ -3083,7 +3079,6 @@
 0.0.0.0 offiice.com
 0.0.0.0 offike.com
 0.0.0.0 offioce.com
-0.0.0.0 offisce.com
 0.0.0.0 offiuce.com
 0.0.0.0 offivce.com
 0.0.0.0 offixce.com
@@ -4152,7 +4147,6 @@
 0.0.0.0 trellos.com
 0.0.0.0 trellow.com
 0.0.0.0 trellox.com
-0.0.0.0 trellp.com
 0.0.0.0 trellu.com
 0.0.0.0 trelmo.com
 0.0.0.0 trelo.com

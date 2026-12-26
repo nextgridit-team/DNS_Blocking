@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5316,
+      "count": 5310,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5316,
-      "union_count": 5578
+      "served_count": 5310,
+      "union_count": 5572
     }
   ],
-  "generated_at": "2026-12-24T11:27:06.674059+00:00",
+  "generated_at": "2026-12-26T11:02:13.333598+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -322,7 +322,7 @@
       ],
       "seed_results": [
         {
-          "count": 309,
+          "count": 308,
           "seed_domain": "amazon.com",
           "skipped": true
         }
@@ -497,7 +497,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 183,
+      "count": 182,
       "had_skipped_seed": false,
       "name": "Auth0",
       "path": "hardening/lists/brand_impersonation/auth0.txt",
@@ -508,12 +508,12 @@
       ],
       "seed_results": [
         {
-          "count": 183,
+          "count": 182,
           "seed_domain": "auth0.com",
           "skipped": false
         }
       ],
-      "served_count": 183,
+      "served_count": 182,
       "service_id": "auth0"
     },
     {
@@ -581,7 +581,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 879,
+      "count": 876,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -596,7 +596,7 @@
       ],
       "seed_results": [
         {
-          "count": 261,
+          "count": 259,
           "seed_domain": "microsoft.com",
           "skipped": false
         },
@@ -606,7 +606,7 @@
           "skipped": false
         },
         {
-          "count": 149,
+          "count": 148,
           "seed_domain": "office.com",
           "skipped": false
         },
@@ -621,7 +621,7 @@
           "skipped": false
         }
       ],
-      "served_count": 879,
+      "served_count": 876,
       "service_id": "microsoft"
     },
     {
@@ -773,7 +773,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 129,
+      "count": 130,
       "had_skipped_seed": false,
       "name": "Intuit",
       "path": "hardening/lists/brand_impersonation/intuit.txt",
@@ -784,12 +784,12 @@
       ],
       "seed_results": [
         {
-          "count": 129,
+          "count": 130,
           "seed_domain": "intuit.com",
           "skipped": false
         }
       ],
-      "served_count": 129,
+      "served_count": 130,
       "service_id": "intuit"
     },
     {
@@ -983,7 +983,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 75,
+      "count": 73,
       "had_skipped_seed": false,
       "name": "Figma",
       "path": "hardening/lists/brand_impersonation/figma.txt",
@@ -994,12 +994,12 @@
       ],
       "seed_results": [
         {
-          "count": 75,
+          "count": 73,
           "seed_domain": "figma.com",
           "skipped": false
         }
       ],
-      "served_count": 75,
+      "served_count": 73,
       "service_id": "figma"
     },
     {
@@ -1151,7 +1151,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 61,
+      "count": 60,
       "had_skipped_seed": false,
       "name": "Trello",
       "path": "hardening/lists/brand_impersonation/trello.txt",
@@ -1162,18 +1162,18 @@
       ],
       "seed_results": [
         {
-          "count": 61,
+          "count": 60,
           "seed_domain": "trello.com",
           "skipped": false
         }
       ],
-      "served_count": 61,
+      "served_count": 60,
       "service_id": "trello"
     }
   ],
   "thread_override": 12,
   "warnings": [
-    "amazon seed amazon.com produced 309 live variants, exceeding the limit of 300; skipping that seed",
+    "amazon seed amazon.com produced 308 live variants, exceeding the limit of 300; skipping that seed",
     "amazon produced no live lookalike domains; keeping the previously published list instead of an empty one"
   ]
 }
