@@ -1,12 +1,12 @@
 ; OpenPhish
 ; Category: phishing
-; Generated: 2026-12-26 01:50:12 UTC
+; Generated: 2026-12-26 08:28:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://openphish.com/feed.txt
 ; Original domains (before deduplication): 254
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798249870 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798273742 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 029365amyl.com CNAME .

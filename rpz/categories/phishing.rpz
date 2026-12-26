@@ -1,11 +1,11 @@
 ; Phishing Blocklist
-; Generated: 2026-12-26 01:50:12 UTC
+; Generated: 2026-12-26 08:28:11 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 400433
+; Original domains (before deduplication): 400411
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798249881 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798273753 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -50921,7 +50921,6 @@ allegro.swsjws.sbs CNAME .
 allegro.team CNAME .
 allegro.techcatch.cfd CNAME .
 allegro.thisnitro.sbs CNAME .
-allegro.thor-487.sbs CNAME .
 allegro.tm.pl CNAME .
 allegro.transakcja-eu-901329.sbs CNAME .
 allegro.tree17.cfd CNAME .
@@ -51355,7 +51354,6 @@ allegrolokalnie.ov8a72.pl CNAME .
 allegrolokalnie.owsows.sbs CNAME .
 allegrolokalnie.p09oferta9374zvs93.rest CNAME .
 allegrolokalnie.p0v0a0s.pl CNAME .
-allegrolokalnie.p1.lat CNAME .
 allegrolokalnie.p13972.top CNAME .
 allegrolokalnie.p24-0v910y198v.shop CNAME .
 allegrolokalnie.p24-0va0sa1.icu CNAME .
@@ -51492,7 +51490,6 @@ allegrolokalnie.pl-oferta2957192.pl CNAME .
 allegrolokalnie.pl-oferta341511.icu CNAME .
 allegrolokalnie.pl-oferta34534.cfd CNAME .
 allegrolokalnie.pl-oferta42304069.top CNAME .
-allegrolokalnie.pl-oferta43534.sbs CNAME .
 allegrolokalnie.pl-oferta4356f5647.buzz CNAME .
 allegrolokalnie.pl-oferta493354.icu CNAME .
 allegrolokalnie.pl-oferta50455.cfd CNAME .
@@ -98344,7 +98341,6 @@ bafkreieprrqfxhe5defq3szb4jegaiq772buyz34yelel2m4nntrhkpe74.ipfs.dweb.link CNAME
 bafkreiepvfpf5h2555cycaixclklwgoo27zxfjimdirg3uutuceu6mbf5e.ipfs.dweb.link CNAME .
 bafkreieqbs5jsyg4wl5g5ink2k7zvutd4gcuwykie5zxs2b5cmj6efw6ci.ipfs.dweb.link CNAME .
 bafkreieqrdqgzwzsic7ww4adcroavhitqvppfsh44xa2kh7uxhq6gcyyyy.ipfs.dweb.link CNAME .
-bafkreieqwlxcg3fa4evsrfje4wfj2staylce33jvirpl7pebamwfniq2pq.ipfs.dweb.link CNAME .
 bafkreieqybgmcmbzg3mmazv7zmthh7jb6wbttptn5vrf7gunlm6csplvxq.ipfs.inbrowser.link CNAME .
 bafkreieszahnbyl3d3qqzg3x5haitg4knvth2anb6ek3n7mpunnrhgtkvy.ipfs.dweb.link CNAME .
 bafkreieti7yk7oz2gq3vobxm7wbe42wtgqtkv6ibai4xjudeaisp6neysa.ipfs.dweb.link CNAME .
@@ -124323,16 +124319,13 @@ brt-payj.eu.cc CNAME .
 brt-payk.eu.cc CNAME .
 brt-paym.eu.cc CNAME .
 brt-payn.eu.cc CNAME .
-brt-payw.eu.cc CNAME .
 brt-payx.eu.cc CNAME .
 brt-payz.eu.cc CNAME .
-brt-rca.eu.cc CNAME .
 brt-rcs.eu.cc CNAME .
 brt-rct.eu.cc CNAME .
 brt-rue.eu.cc CNAME .
 brt-rum.eu.cc CNAME .
 brt-rur.eu.cc CNAME .
-brt-rut.eu.cc CNAME .
 brt-ruv.eu.cc CNAME .
 brt-ruz.eu.cc CNAME .
 brt-rva.eu.cc CNAME .
@@ -124382,7 +124375,6 @@ brt-zsu.eu.cc CNAME .
 brt-zsx.eu.cc CNAME .
 brt-zxa.eu.cc CNAME .
 brt.eeodfr.click CNAME .
-brt.gyqpxc.buzz CNAME .
 brt.gzxom.top CNAME .
 brt.oegmte.help CNAME .
 brtcvzikrz.duckdns.org CNAME .
@@ -126967,7 +126959,6 @@ btinternetrtyu-103963.weeblysite.com CNAME .
 btinternetsddfgfh.weeblysite.com CNAME .
 btinternetself.sellfy.store CNAME .
 btinternetsell.sellfy.store CNAME .
-btinternetservice-108692.weeblysite.com CNAME .
 btinternetsfcdc.weebly.com CNAME .
 btinternetss.mystrikingly.com CNAME .
 btinternetss.sellfy.store CNAME .
@@ -158006,7 +157997,6 @@ dehl-exp-ress.tempurl.host CNAME .
 dehojepromocionallu28228.com CNAME .
 deholkomx.click CNAME .
 dehumidifiersindia.net CNAME .
-dehusodm-plaos.com CNAME .
 dehyzmyfhcmmzlrf-dot-millinium.ey.r.appspot.com CNAME .
 deiccui.nl CNAME .
 deiccuid.com CNAME .
@@ -164533,7 +164523,6 @@ dk.positiveinfluencer.com CNAME .
 dk.precision-conceptsllc.com CNAME .
 dk.quantumbeatstudio.com CNAME .
 dk11863340282.activehosted.com CNAME .
-dk11863350763.activehosted.com CNAME .
 dk11863356269.activehosted.com CNAME .
 dk73e.weiyikuai.top CNAME .
 dk917868.github.io CNAME .
@@ -166503,7 +166492,6 @@ domanagessodocssecure.trpsignnsdc.com CNAME .
 domappcheckelnino13.firebaseapp.com CNAME .
 domappcheckelnino13.web.app CNAME .
 domappcheckomeg15.firebaseapp.com CNAME .
-domappcheckomeg16.web.app CNAME .
 domappcheckomeg17.firebaseapp.com CNAME .
 domappcheckomeg19.web.app CNAME .
 domappcheckomeg23.firebaseapp.com CNAME .
@@ -225888,7 +225876,6 @@ hizli-acikdenizmobilkredisubesizonayi.click CNAME .
 hizli-mobildenizonay.com CNAME .
 hizlibsvrlrnztokl.info CNAME .
 hizliisler.net CNAME .
-hizlitak1p.duckdns.org CNAME .
 hizmet.rogerclarkehigh.edu.jm CNAME .
 hizmetleriade.com CNAME .
 hizmtrtki1.click CNAME .
@@ -304781,7 +304768,6 @@ mpkcapital.com CNAME .
 mpkmro.com CNAME .
 mpksmpg.com.my CNAME .
 mpktvrdosin.sk CNAME .
-mpkup.com CNAME .
 mpl.duckdns.org CNAME .
 mplaw.mk CNAME .
 mplimpo-16300.firebaseapp.com CNAME .
@@ -325932,7 +325918,6 @@ olx.posthost.top CNAME .
 olx.postoffer24.top CNAME .
 olx.postoffer32.top CNAME .
 olx.postofferz.top CNAME .
-olx.sassadss.top CNAME .
 olx.sbbsbssbsbs.sbs CNAME .
 olx.session-now684.world CNAME .
 olx.smart-ofert464723.sbs CNAME .
@@ -359466,7 +359451,6 @@ qdgs.areu.ir CNAME .
 qdgzccza.blue CNAME .
 qdheshan.com CNAME .
 qdhjboge.heartchakracheckup.com CNAME .
-qdhqsd.com CNAME .
 qdiagnostics.io CNAME .
 qdirdbejaj.duckdns.org CNAME .
 qdirjj.webwave.dev CNAME .
@@ -372651,7 +372635,6 @@ roblox-verification.com CNAME .
 roblox.cam CNAME .
 roblox.cd CNAME .
 roblox.com.ag CNAME .
-roblox.com.am CNAME .
 roblox.com.do CNAME .
 roblox.com.et CNAME .
 roblox.com.ge CNAME .
@@ -382620,7 +382603,6 @@ silly-orange-cerqvgddbo-vvncmt51b0.edgeone.dev CNAME .
 silly-spot-496439.framer.app CNAME .
 silly-vacation-679771.framer.app CNAME .
 silm-onscn.vercel.app CNAME .
-silobydesign.cfd CNAME .
 silrva.com CNAME .
 silver-bay.pages.dev CNAME .
 silver-illuminate-854441.framer.app CNAME .
@@ -394468,7 +394450,6 @@ v0-exodus-wallet-app.vercel.app CNAME .
 v0-ff-advance.vercel.app CNAME .
 v0-new-project-ba9dwse2ci7.vercel.app CNAME .
 v0-portalsodresantoro.vercel.app CNAME .
-v0-product-page-with-timer.vercel.app CNAME .
 v0-superoddth2.vercel.app CNAME .
 v0-vendas-sodresantoro.vercel.app CNAME .
 v03k.xyz CNAME .
@@ -396826,7 +396807,6 @@ webmailboxsecurity.weebly.com CNAME .
 webmaildodocomau.weebly.com CNAME .
 webmailerswisscom.wixsite.com CNAME .
 webmailit3.serv00.net CNAME .
-webmailitecalgovn.weebly.com CNAME .
 webmailkorea-eee.mdbgo.io CNAME .
 webmaill-029949.netlify.app CNAME .
 webmaillll-login.duckdns.org CNAME .
@@ -399347,7 +399327,6 @@ xxs.mall-l.top CNAME .
 xxudxwo.square.site CNAME .
 xxvas.danaapayylatterrrxxds.my.id CNAME .
 xxvbd.my.id CNAME .
-xxvv435.weebly.com CNAME .
 xxx-onedrive-shared-communication.vercel.app CNAME .
 xxx565xx90-9.weebly.com CNAME .
 xxxconnect-prd.vercel.app CNAME .
@@ -400218,7 +400197,6 @@ zirratkrdini.baby CNAME .
 ziru.codynovatech.com CNAME .
 zitco.ir CNAME .
 ziu.ysa.mybluehost.me CNAME .
-ziukj.com CNAME .
 zivaministries.org CNAME .
 zixroj.click CNAME .
 zizmibra.weebly.com CNAME .

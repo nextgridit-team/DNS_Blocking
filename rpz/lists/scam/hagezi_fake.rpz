@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-26 01:50:12 UTC
+; Generated: 2026-12-26 08:28:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9662
+; Original domains (before deduplication): 9670
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798249877 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798273749 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -300,6 +300,7 @@ aloyogasuomi.net CNAME .
 alpacamining.com CNAME .
 alpakafreunde.de CNAME .
 alpenapothekebgl.de CNAME .
+alpenkraft1.com CNAME .
 alpenmode.com CNAME .
 alpenpellets.pro CNAME .
 alpenpetcare.com CNAME .
@@ -1718,6 +1719,7 @@ comexpartners.com CNAME .
 comfastwifi.com CNAME .
 comfie.de CNAME .
 comfitunderwear-suomi.com CNAME .
+comfyure.com CNAME .
 comicpickshop.com CNAME .
 commedesgarconsstore.de CNAME .
 commercewealth.com CNAME .
@@ -1989,6 +1991,7 @@ deallinkconnect.com CNAME .
 dealpinaverkauf.com CNAME .
 dealseguro.store CNAME .
 dealsmia.com CNAME .
+dealsscan.bhutmurr.shop CNAME .
 dealsthatcount.com CNAME .
 dealswithjordan.com CNAME .
 dealviral.de CNAME .
@@ -2004,7 +2007,6 @@ decor-muse.com CNAME .
 decorateess.shop CNAME .
 decorationdeal.com CNAME .
 decorationmaterialsonline.com CNAME .
-decorhomechristmas.com CNAME .
 decorlivio.com CNAME .
 decorstore.club CNAME .
 decorworld.shop CNAME .
@@ -3711,6 +3713,9 @@ hagezi.com CNAME .
 hahncontainer.de CNAME .
 haibikerabatt.com CNAME .
 haiehausschuhen.de CNAME .
+hainring-online.de CNAME .
+hainring.de CNAME .
+hainringonline.de CNAME .
 hairive.com CNAME .
 hairlinebeautysalon.de CNAME .
 hakimrazalan.com CNAME .
@@ -3944,6 +3949,7 @@ heizup.de CNAME .
 heizuri.de CNAME .
 heizwelt.com CNAME .
 heizx.de CNAME .
+heizzubehor.com CNAME .
 heldholz.com CNAME .
 helene-ida-schmuck.de CNAME .
 helinoxlife.com CNAME .
@@ -4052,6 +4058,7 @@ hokasale.de CNAME .
 hoksdvde.shop CNAME .
 holdinggb.com CNAME .
 holdirwerkzeug.de CNAME .
+holidays.lathelyc.shop CNAME .
 hollister.com.de CNAME .
 hollzhausenug.de CNAME .
 holmwerk.de CNAME .
@@ -4623,7 +4630,6 @@ kamagra-original.sk CNAME .
 kamagra-premium.net CNAME .
 kamagra-pro.net CNAME .
 kamagra-pro.online CNAME .
-kamagra-prodej.cz CNAME .
 kamagra-shop-cesko.com CNAME .
 kamagra-shop.eu CNAME .
 kamagra-shop.sk CNAME .
@@ -4683,6 +4689,7 @@ kamingmbh.de CNAME .
 kaminholz-premium.de CNAME .
 kaminholz-wohnort.com CNAME .
 kaminholzbeumer.de CNAME .
+kaminholzfritz.eu CNAME .
 kaminholzkonig.de CNAME .
 kaminholzliebe.com CNAME .
 kaminkehrer-dachau.com CNAME .
@@ -5477,6 +5484,7 @@ markeat.net CNAME .
 markenboss.de CNAME .
 market.cedarbourne.com CNAME .
 market.darrowmere.com CNAME .
+market.fieldcrofton.com CNAME .
 market.galeririva.com CNAME .
 market.glenleigha.com CNAME .
 market.livaxxen.org CNAME .
@@ -5626,6 +5634,7 @@ meinelbakonto.com CNAME .
 meinepflegeapotheke.de CNAME .
 meinfahrradstore.com CNAME .
 meingartenwelt.com CNAME .
+meinhainring.de CNAME .
 meinindustriebedarf24.com CNAME .
 meinkofferde.com CNAME .
 meinperfekterlebenslauf.de CNAME .
@@ -6477,7 +6486,6 @@ operakuechen.de CNAME .
 ophirum-web.de CNAME .
 opholzimpexgmbh.com CNAME .
 oppermann-versand.de CNAME .
-opt-toysbase.com CNAME .
 opte-grup.com CNAME .
 opti-nova.net CNAME .
 opticlegacy.com CNAME .
@@ -6667,7 +6675,6 @@ pekira.de CNAME .
 pelkruvilanz.at CNAME .
 pellet-bio.company.site CNAME .
 pellet-ecos.company.site CNAME .
-pellet-haus.com CNAME .
 pelletexpressitalia.com CNAME .
 pelletkraft.de CNAME .
 pelletopia.de CNAME .
@@ -6786,6 +6793,7 @@ pinneberg-handel.de CNAME .
 pioneersxs.com CNAME .
 pipelineroster.com CNAME .
 piragroup.com CNAME .
+pistenlotse.eu CNAME .
 pit-stop-parts.shop CNAME .
 pitwopi.com CNAME .
 pixelkatze.de CNAME .
@@ -6810,6 +6818,7 @@ playfast-online.de CNAME .
 playgamingheaven77.top CNAME .
 playstation-boome.myshopify.com CNAME .
 playstationstore.shop CNAME .
+playtronia.com CNAME .
 playvenix.de CNAME .
 playzoner.com CNAME .
 pleaserchaussures.com CNAME .
@@ -6845,7 +6854,6 @@ polenetasche.de CNAME .
 polluxer.com CNAME .
 polska-ed.com CNAME .
 polstersofa.com CNAME .
-polycondistribution.com CNAME .
 pontonexo.com.br CNAME .
 poodlestoresaigon.com CNAME .
 pool-shop-de.com CNAME .
@@ -7641,7 +7649,6 @@ sensecap.io CNAME .
 senvix.de CNAME .
 seoeeo.com CNAME .
 sepgoal.com CNAME .
-sepkicks.com CNAME .
 serenitybookshop.com CNAME .
 seriesplus.org CNAME .
 serndalle.com CNAME .
@@ -8221,6 +8228,7 @@ studivia.de CNAME .
 stuhleangebote.com CNAME .
 stuhleshop.com CNAME .
 stuhlgaeng.de CNAME .
+sturmius-dehm-brennholz.de CNAME .
 stussy-berlin.de CNAME .
 stussy-italia.com CNAME .
 stussyaustrias.com CNAME .
@@ -8296,6 +8304,7 @@ swarovskiclub.myshoplaza.com CNAME .
 swatchs-outlet.de CNAME .
 swedishwild.shop CNAME .
 sweet-dealz.com CNAME .
+swiss-capitalinvest.com CNAME .
 swissalpha.io CNAME .
 swisscorummanagement.com CNAME .
 swisslosonline.com CNAME .
@@ -8519,6 +8528,7 @@ theurbenieus.com CNAME .
 thewituka.shop CNAME .
 theworkshopoflife.com CNAME .
 thinkcarde.com CNAME .
+thio-store.com CNAME .
 thl-handel.de CNAME .
 thlifureshop.com CNAME .
 thongish.store CNAME .
@@ -8798,7 +8808,6 @@ truft.de CNAME .
 trumanschuhe.com CNAME .
 trumerholz-store.shop CNAME .
 trupharmacbd.com CNAME .
-trusted-online-generic.com CNAME .
 trustedcroatian.com CNAME .
 trustedmedstore24.com CNAME .
 trustedrxsolutions.com CNAME .
@@ -8808,7 +8817,6 @@ trustmeds24.com CNAME .
 trustmedz.com CNAME .
 trustonlinepharmacy.com CNAME .
 trustpharm.to CNAME .
-trustpharmsonline.com CNAME .
 trustss.com CNAME .
 trustydealmarket.com CNAME .
 truuly.de CNAME .
@@ -8858,6 +8866,7 @@ udoke.com CNAME .
 uggat.at CNAME .
 uggfans.myshoplaza.com CNAME .
 uggs.co.at CNAME .
+uhland-tools.com CNAME .
 uhrenausholz.de CNAME .
 uhrenkunst.shop CNAME .
 uhrenpaule.de CNAME .
@@ -9082,7 +9091,6 @@ vinihouse.com CNAME .
 vinneo.fr CNAME .
 vintagetechsavvydealsgrou.shop CNAME .
 vintedreselling.eu CNAME .
-vinvieux.com CNAME .
 vipbinary.com CNAME .
 viraltiktokshop.com CNAME .
 vircominfo.de CNAME .
@@ -9149,7 +9157,6 @@ vorratswerk.shop CNAME .
 vorsorge-karte.com CNAME .
 vortexashop.net CNAME .
 vorwerk-com.de CNAME .
-vorwerk-de.com CNAME .
 vorwerk-deutschland.de CNAME .
 vorwerk-tm7.de CNAME .
 vorwerkhub.com CNAME .
@@ -9260,7 +9267,6 @@ weber-werkstatt.com CNAME .
 weber-werkzeug.com CNAME .
 weberelektronik.de CNAME .
 webermode.com CNAME .
-webseite-gratis.com CNAME .
 webseite.de CNAME .
 webshoplease.de CNAME .
 webtrader-ai.com CNAME .
@@ -9303,6 +9309,7 @@ weleda.sa.com CNAME .
 wellensteynjacke.de CNAME .
 wellensteynshopde.com CNAME .
 wellindal.de CNAME .
+wellness-kabinen.de CNAME .
 wellnesssiteshop.com CNAME .
 wellott.com CNAME .
 welpenkaufen.at CNAME .
@@ -9421,6 +9428,7 @@ wodstand.de CNAME .
 wohlivia.de CNAME .
 wohlwaren.de CNAME .
 wohndekode.com CNAME .
+wohnelora.shop CNAME .
 wohngartenshop.de CNAME .
 wohnish.de CNAME .
 wohnlichtshop.com CNAME .

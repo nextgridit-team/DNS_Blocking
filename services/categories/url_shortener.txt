@@ -1,5 +1,5 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-26 01:50:12 UTC
+# Generated: 2026-12-26 08:28:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Original domains (before deduplication): 9332
 
@@ -1679,6 +1679,7 @@
 0.0.0.0 convertcase.org
 0.0.0.0 converterpanda.com
 0.0.0.0 convertloom.com
+0.0.0.0 conviva.live
 0.0.0.0 cookcenter.info
 0.0.0.0 coop.uk
 0.0.0.0 coopurl.com
@@ -5959,6 +5960,7 @@
 0.0.0.0 quiturl.com
 0.0.0.0 quiturl.net
 0.0.0.0 qulixe.com
+0.0.0.0 qurrl.ink
 0.0.0.0 qut.to
 0.0.0.0 qutt.me
 0.0.0.0 qutt.us
@@ -6786,7 +6788,6 @@
 0.0.0.0 shorts.codes
 0.0.0.0 shortshare.app
 0.0.0.0 shortslinks.com
-0.0.0.0 shortslinks.site
 0.0.0.0 shortstat.com
 0.0.0.0 shortster.net
 0.0.0.0 shortswitch.com
@@ -9011,7 +9012,6 @@
 0.0.0.0 xoxourl.com
 0.0.0.0 xozap.com
 0.0.0.0 xplinks.com
-0.0.0.0 xpol.com.tr
 0.0.0.0 xpr.li
 0.0.0.0 xprt.re
 0.0.0.0 xqr.ai

@@ -1,7 +1,7 @@
 # Adult Blocklist
-# Generated: 2026-12-26 01:50:12 UTC
+# Generated: 2026-12-26 08:28:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 140294
+# Original domains (before deduplication): 140298
 
 0.0.0.0 00000.uno
 0.0.0.0 00045040492.surf
@@ -49346,6 +49346,7 @@
 0.0.0.0 pl-oferta374512.sbs
 0.0.0.0 pl-oferta37623.sbs
 0.0.0.0 pl-oferta38025.cfd
+0.0.0.0 pl-oferta43534.sbs
 0.0.0.0 pl-oferta440185.sbs
 0.0.0.0 pl-oferta492017.sbs
 0.0.0.0 pl-oferta49329.sbs

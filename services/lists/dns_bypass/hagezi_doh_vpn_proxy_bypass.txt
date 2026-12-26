@@ -1,9 +1,9 @@
 # HaGeZi DoH VPN Proxy Bypass
 # Category: dns_bypass
-# Generated: 2026-12-26 01:50:12 UTC
+# Generated: 2026-12-26 08:28:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
-# Original domains (before deduplication): 15401
+# Original domains (before deduplication): 15389
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -1794,15 +1794,11 @@
 0.0.0.0 aoxlink.net
 0.0.0.0 aoxlite.s3.ap-east-1.amazonaws.com
 0.0.0.0 aoxnetwork.com
-0.0.0.0 aoxnetwork.net
 0.0.0.0 aoxnetwork.org
 0.0.0.0 aoxquest.com
 0.0.0.0 aoxsave.cc
-0.0.0.0 aoxshare.net
 0.0.0.0 aoxspeed.cc
 0.0.0.0 aoxspeed.net
-0.0.0.0 aoxtech.cc
-0.0.0.0 aoxvnet.com
 0.0.0.0 aoxvpn.co
 0.0.0.0 aoxvpn.com
 0.0.0.0 aoxvpn.io
@@ -5574,7 +5570,6 @@
 0.0.0.0 doh.xfinity.com
 0.0.0.0 doh.xorlet.ru
 0.0.0.0 doh.xyz
-0.0.0.0 doh.yspv.ru
 0.0.0.0 doh.ywhost.com
 0.0.0.0 doh.zhongbr.uk
 0.0.0.0 doh.zknt.org
@@ -6931,15 +6926,12 @@
 0.0.0.0 friendlysum.com
 0.0.0.0 frigginpacketyo.global.ssl.fastly.net
 0.0.0.0 frigginpaketyo.global.ssl.fastly.net
-0.0.0.0 frittledb.bostoncareercounselor.com
-0.0.0.0 frittledsocool.bostoncareercounselor.com
 0.0.0.0 frkn.frkn.cloud
 0.0.0.0 frog.dns.qwer.pw
 0.0.0.0 frog.szvy.win
 0.0.0.0 froggies.kozow.com
 0.0.0.0 frogiee1stoolbox.eu.org
 0.0.0.0 frogieeisback-edu.zone.id
-0.0.0.0 frogierecatontop.shop
 0.0.0.0 frogies.global.ssl.fastly.net
 0.0.0.0 frogiesarcade.com
 0.0.0.0 frogiesarcade.dev
@@ -8724,7 +8716,6 @@
 0.0.0.0 kaiser.int.eu.org
 0.0.0.0 kaiwu.xyz
 0.0.0.0 kaixincloud.top
-0.0.0.0 kaka3yd.cactostel.site
 0.0.0.0 kakaduvpn.blog
 0.0.0.0 kakawka05.duckdns.org
 0.0.0.0 kakocloud.pro
@@ -9336,7 +9327,6 @@
 0.0.0.0 libertyvpn.app
 0.0.0.0 libertyvpn.net
 0.0.0.0 libertyvpn.org
-0.0.0.0 library.bostoncareercounselor.com
 0.0.0.0 libredns.gr
 0.0.0.0 librevpn.org
 0.0.0.0 liebaojiasu.net
@@ -10186,7 +10176,6 @@
 0.0.0.0 nectar39.quest
 0.0.0.0 neibu.911s5.net
 0.0.0.0 nekobox.tools
-0.0.0.0 nekoray.help
 0.0.0.0 nekoray.org
 0.0.0.0 nelsonleung.org
 0.0.0.0 nemuinemui-nemui.easterndns.com
@@ -11114,7 +11103,6 @@
 0.0.0.0 pork.beer
 0.0.0.0 pork.icu
 0.0.0.0 pork.immo
-0.0.0.0 porkssr.com
 0.0.0.0 portal.app.dontdrinkthekoolaid.duckdns.org
 0.0.0.0 portal.dont-let-securly-block-this.duckdns.org
 0.0.0.0 portbj.xyz
@@ -12596,6 +12584,7 @@
 0.0.0.0 speedycdn.fun
 0.0.0.0 speedycdn.space
 0.0.0.0 speedycdn.xyz
+0.0.0.0 speedyth.com
 0.0.0.0 spells.myaddr.dev
 0.0.0.0 spicevpn.com
 0.0.0.0 spide.network
@@ -12769,7 +12758,6 @@
 0.0.0.0 studioexpresstt.com
 0.0.0.0 study.englishpapers.online
 0.0.0.0 study.wiki-edu.xyz.cdn.cloudflare.net
-0.0.0.0 studystuff.bostoncareercounselor.com
 0.0.0.0 studysurf.com
 0.0.0.0 stufy.englishpapers.online
 0.0.0.0 stun.su

@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-26 01:50:12 UTC
+# Generated: 2026-12-26 08:28:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 400433
+# Original domains (before deduplication): 400411
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -59010,7 +59010,6 @@
 0.0.0.0 bafkreiepvfpf5h2555cycaixclklwgoo27zxfjimdirg3uutuceu6mbf5e.ipfs.dweb.link
 0.0.0.0 bafkreieqbs5jsyg4wl5g5ink2k7zvutd4gcuwykie5zxs2b5cmj6efw6ci.ipfs.dweb.link
 0.0.0.0 bafkreieqrdqgzwzsic7ww4adcroavhitqvppfsh44xa2kh7uxhq6gcyyyy.ipfs.dweb.link
-0.0.0.0 bafkreieqwlxcg3fa4evsrfje4wfj2staylce33jvirpl7pebamwfniq2pq.ipfs.dweb.link
 0.0.0.0 bafkreieqybgmcmbzg3mmazv7zmthh7jb6wbttptn5vrf7gunlm6csplvxq.ipfs.inbrowser.link
 0.0.0.0 bafkreieszahnbyl3d3qqzg3x5haitg4knvth2anb6ek3n7mpunnrhgtkvy.ipfs.dweb.link
 0.0.0.0 bafkreieti7yk7oz2gq3vobxm7wbe42wtgqtkv6ibai4xjudeaisp6neysa.ipfs.dweb.link
@@ -78537,16 +78536,13 @@
 0.0.0.0 brt-payk.eu.cc
 0.0.0.0 brt-paym.eu.cc
 0.0.0.0 brt-payn.eu.cc
-0.0.0.0 brt-payw.eu.cc
 0.0.0.0 brt-payx.eu.cc
 0.0.0.0 brt-payz.eu.cc
-0.0.0.0 brt-rca.eu.cc
 0.0.0.0 brt-rcs.eu.cc
 0.0.0.0 brt-rct.eu.cc
 0.0.0.0 brt-rue.eu.cc
 0.0.0.0 brt-rum.eu.cc
 0.0.0.0 brt-rur.eu.cc
-0.0.0.0 brt-rut.eu.cc
 0.0.0.0 brt-ruv.eu.cc
 0.0.0.0 brt-ruz.eu.cc
 0.0.0.0 brt-rva.eu.cc
@@ -104833,7 +104829,6 @@
 0.0.0.0 dehoyymananas.com
 0.0.0.0 dehrang.com
 0.0.0.0 dehumidifiersindia.net
-0.0.0.0 dehusodm-plaos.com
 0.0.0.0 dehyzmyfhcmmzlrf-dot-millinium.ey.r.appspot.com
 0.0.0.0 deiccui.nl
 0.0.0.0 deiccuid.com
@@ -111743,7 +111738,6 @@
 0.0.0.0 domappcheckelnino13.firebaseapp.com
 0.0.0.0 domappcheckelnino13.web.app
 0.0.0.0 domappcheckomeg15.firebaseapp.com
-0.0.0.0 domappcheckomeg16.web.app
 0.0.0.0 domappcheckomeg17.firebaseapp.com
 0.0.0.0 domappcheckomeg19.web.app
 0.0.0.0 domappcheckomeg23.firebaseapp.com
@@ -148199,7 +148193,6 @@
 0.0.0.0 gypwu.com
 0.0.0.0 gyqfc.com
 0.0.0.0 gyqghjfqeafhfogg-dot-millinium.ey.r.appspot.com
-0.0.0.0 gyqpxc.buzz
 0.0.0.0 gyrdaqiecqgntcgc-dot-millinium.ey.r.appspot.com
 0.0.0.0 gyrometre.myftp.biz
 0.0.0.0 gyroscoo.ru
@@ -153615,7 +153608,6 @@
 0.0.0.0 hizli-mobildenizonay.com
 0.0.0.0 hizlibsvrlrnztokl.info
 0.0.0.0 hizliisler.net
-0.0.0.0 hizlitak1p.duckdns.org
 0.0.0.0 hizmetleriade.com
 0.0.0.0 hizmetweb.com.tr
 0.0.0.0 hizmtrtki1.click
@@ -211439,7 +211431,6 @@
 0.0.0.0 mpkmro.com
 0.0.0.0 mpksmpg.com.my
 0.0.0.0 mpktvrdosin.sk
-0.0.0.0 mpkup.com
 0.0.0.0 mpl.duckdns.org
 0.0.0.0 mpl.pages.dev
 0.0.0.0 mplain.biz
@@ -239530,7 +239521,6 @@
 0.0.0.0 pl-oferta341511.icu
 0.0.0.0 pl-oferta34534.cfd
 0.0.0.0 pl-oferta42304069.top
-0.0.0.0 pl-oferta43534.sbs
 0.0.0.0 pl-oferta4356f5647.buzz
 0.0.0.0 pl-oferta493354.icu
 0.0.0.0 pl-oferta50455.cfd
@@ -254367,7 +254357,6 @@
 0.0.0.0 qdfaeefcqauqtnfkjyxnrqexdt-dot-gleowayel400503.uc.r.appspot.com
 0.0.0.0 qdgzccza.blue
 0.0.0.0 qdheshan.com
-0.0.0.0 qdhqsd.com
 0.0.0.0 qdhuahe.com
 0.0.0.0 qdiagnostics.io
 0.0.0.0 qdirdbejaj.duckdns.org
@@ -264632,7 +264621,6 @@
 0.0.0.0 roblox.cam
 0.0.0.0 roblox.cd
 0.0.0.0 roblox.com.ag
-0.0.0.0 roblox.com.am
 0.0.0.0 roblox.com.do
 0.0.0.0 roblox.com.et
 0.0.0.0 roblox.com.ge
@@ -273698,7 +273686,6 @@
 0.0.0.0 silly-vacation-679771.framer.app
 0.0.0.0 silm-onscn.vercel.app
 0.0.0.0 siloamhospitalsgroup.com
-0.0.0.0 silobydesign.cfd
 0.0.0.0 silomanagement.gr
 0.0.0.0 silrva.com
 0.0.0.0 silver-bay.pages.dev
@@ -287429,7 +287416,6 @@
 0.0.0.0 v0-ff-advance.vercel.app
 0.0.0.0 v0-new-project-ba9dwse2ci7.vercel.app
 0.0.0.0 v0-portalsodresantoro.vercel.app
-0.0.0.0 v0-product-page-with-timer.vercel.app
 0.0.0.0 v0-superoddth2.vercel.app
 0.0.0.0 v0-vendas-sodresantoro.vercel.app
 0.0.0.0 v03k.xyz
@@ -296068,7 +296054,6 @@
 0.0.0.0 zistobistu3968.workers.dev
 0.0.0.0 zitco.ir
 0.0.0.0 zitic.duckdns.org
-0.0.0.0 ziukj.com
 0.0.0.0 zivaministries.org
 0.0.0.0 ziwo.io
 0.0.0.0 zixbl.cn
