@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5310,
+      "count": 5303,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5310,
-      "union_count": 5572
+      "served_count": 5303,
+      "union_count": 5565
     }
   ],
-  "generated_at": "2026-12-26T11:02:13.333598+00:00",
+  "generated_at": "2026-12-27T11:10:31.820876+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -518,7 +518,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 20,
+      "count": 21,
       "had_skipped_seed": false,
       "name": "OneLogin",
       "path": "hardening/lists/brand_impersonation/onelogin.txt",
@@ -529,12 +529,12 @@
       ],
       "seed_results": [
         {
-          "count": 20,
+          "count": 21,
           "seed_domain": "onelogin.com",
           "skipped": false
         }
       ],
-      "served_count": 20,
+      "served_count": 21,
       "service_id": "onelogin"
     },
     {
@@ -626,7 +626,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 102,
+      "count": 103,
       "had_skipped_seed": false,
       "name": "Okta",
       "path": "hardening/lists/brand_impersonation/okta.txt",
@@ -637,12 +637,12 @@
       ],
       "seed_results": [
         {
-          "count": 102,
+          "count": 103,
           "seed_domain": "okta.com",
           "skipped": false
         }
       ],
-      "served_count": 102,
+      "served_count": 103,
       "service_id": "okta"
     },
     {
@@ -983,7 +983,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 73,
+      "count": 74,
       "had_skipped_seed": false,
       "name": "Figma",
       "path": "hardening/lists/brand_impersonation/figma.txt",
@@ -994,12 +994,12 @@
       ],
       "seed_results": [
         {
-          "count": 73,
+          "count": 74,
           "seed_domain": "figma.com",
           "skipped": false
         }
       ],
-      "served_count": 73,
+      "served_count": 74,
       "service_id": "figma"
     },
     {
@@ -1088,7 +1088,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 83,
+      "count": 72,
       "had_skipped_seed": false,
       "name": "Shopify",
       "path": "hardening/lists/brand_impersonation/shopify.txt",
@@ -1099,17 +1099,17 @@
       ],
       "seed_results": [
         {
-          "count": 83,
+          "count": 72,
           "seed_domain": "shopify.com",
           "skipped": false
         }
       ],
-      "served_count": 83,
+      "served_count": 72,
       "service_id": "shopify"
     },
     {
       "category": "brand_impersonation",
-      "count": 114,
+      "count": 115,
       "had_skipped_seed": false,
       "name": "eBay",
       "path": "hardening/lists/brand_impersonation/ebay.txt",
@@ -1120,12 +1120,12 @@
       ],
       "seed_results": [
         {
-          "count": 114,
+          "count": 115,
           "seed_domain": "ebay.com",
           "skipped": false
         }
       ],
-      "served_count": 114,
+      "served_count": 115,
       "service_id": "ebay"
     },
     {

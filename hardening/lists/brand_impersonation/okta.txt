@@ -1,6 +1,6 @@
 # Okta Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-26 10:53:10 UTC
+# Generated: 2026-12-27 11:01:13 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: okta.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -65,6 +65,7 @@
 0.0.0.0 oktar.com
 0.0.0.0 oktas.com
 0.0.0.0 oktat.com
+0.0.0.0 oktau.com
 0.0.0.0 oktav.com
 0.0.0.0 oktaw.com
 0.0.0.0 oktax.com

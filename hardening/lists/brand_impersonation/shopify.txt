@@ -1,6 +1,6 @@
 # Shopify Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-26 10:53:10 UTC
+# Generated: 2026-12-27 11:01:13 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: shopify.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -22,7 +22,6 @@
 0.0.0.0 shomify.com
 0.0.0.0 shoopify.com
 0.0.0.0 shopafy.com
-0.0.0.0 shopefy.com
 0.0.0.0 shopfiy.com
 0.0.0.0 shopfy.com
 0.0.0.0 shopi-fy.com
@@ -33,15 +32,10 @@
 0.0.0.0 shopifi.com
 0.0.0.0 shopifry.com
 0.0.0.0 shopifs.com
-0.0.0.0 shopifu.com
 0.0.0.0 shopifx.com
-0.0.0.0 shopify1.com
-0.0.0.0 shopify2.com
-0.0.0.0 shopify9.com
 0.0.0.0 shopifya.com
 0.0.0.0 shopifyc.com
 0.0.0.0 shopifycom.com
-0.0.0.0 shopifyd.com
 0.0.0.0 shopifye.com
 0.0.0.0 shopifyf.com
 0.0.0.0 shopifyi.com
@@ -52,17 +46,13 @@
 0.0.0.0 shopifyo.com
 0.0.0.0 shopifyp.com
 0.0.0.0 shopifyq.com
-0.0.0.0 shopifys.com
 0.0.0.0 shopifyu.com
 0.0.0.0 shopifyv.com
 0.0.0.0 shopifyw.com
 0.0.0.0 shopifyx.com
 0.0.0.0 shopifyy.com
 0.0.0.0 shopifyz.com
-0.0.0.0 shopigy.com
 0.0.0.0 shopiify.com
-0.0.0.0 shopiny.com
-0.0.0.0 shopiry.com
 0.0.0.0 shopisfy.com
 0.0.0.0 shopivy.com
 0.0.0.0 shopiy.com
@@ -71,7 +61,6 @@
 0.0.0.0 shopmify.com
 0.0.0.0 shopofy.com
 0.0.0.0 shopsify.com
-0.0.0.0 shopufy.com
 0.0.0.0 shoqify.com
 0.0.0.0 shorify.com
 0.0.0.0 shotify.com
