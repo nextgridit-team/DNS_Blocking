@@ -29,7 +29,6 @@ apiproxy-ftl-http-nlb-9ca76ece395fe934.elb.us-east-1.amazonaws.com
 apiproxy-ftl-http-nlb-cc971c97dfc340e4.elb.eu-west-1.amazonaws.com
 apiproxy-helpcenter-nlb-8f45ed8b6aa9cee1.elb.us-east-1.amazonaws.com
 apiproxy-helpcenter-nlb-c7098e1ee413230a.elb.us-west-2.amazonaws.com
-apiproxy-island-prod-nlb-d0597974a2822a9e.elb.us-east-1.amazonaws.com
 apiproxy-log-nlb-0dbe90394fe752bf.elb.us-west-2.amazonaws.com
 apiproxy-log-nlb-1f304af4d3ac01a4.elb.us-east-2.amazonaws.com
 apiproxy-log-nlb-72c5f7ae51b322e8.elb.us-east-1.amazonaws.com
@@ -122,6 +121,7 @@ collector-proxy-alb-219327045.eu-west-2.elb.amazonaws.com
 collector-proxy-alb-744229001.ap-southeast-2.elb.amazonaws.com
 connect-prod-rev-proxy-1939600382.us-east-1.elb.amazonaws.com
 consproxy-usw2-prod-alb-655411174.us-west-2.elb.amazonaws.com
+cortex-mcny-prod1-proxies.s3-external-1.amazonaws.com
 cortex-mcny-prod1-proxies.s3.amazonaws.com
 cortex-mcny-prod1-proxies.s3.dualstack.us-east-1.amazonaws.com
 cortex-mcny-prod1-proxies.s3.us-east-1.amazonaws.com
@@ -134,7 +134,6 @@ cortex-universityofcalgary-prod-proxies.s3.dualstack.ca-central-1.amazonaws.com
 cortex-usc-prod-proxies.s3.dualstack.us-west-2.amazonaws.com
 cortex-usc-prod-proxies.s3.us-west-2.amazonaws.com
 ct-phoenix-proxy-it-prod-v6-44d1f2230a55cb76.elb.eu-west-3.amazonaws.com
-diffend-proxies-nlb-c9cb8cc4746c46b6.elb.us-east-1.amazonaws.com
 ecr-haproxy-prod-network-lb-1866656a79c6f789.elb.us-east-1.amazonaws.com
 ecr-haproxy-prod-network-lb-644baca4840ef47f.elb.ap-northeast-1.amazonaws.com
 ecr-haproxy-prod-network-lb-aa8e7e1a72bf6923.elb.eu-central-1.amazonaws.com
@@ -150,7 +149,7 @@ gbproxy-lb-666270904.us-west-2.elb.amazonaws.com
 haproxy-prod-link-nlb-9484743b55d7f6b1.elb.us-east-1.amazonaws.com
 haproxywildnlb-2e3f6bff22e84a79.elb.us-west-2.amazonaws.com
 ingress-sticky-haproxy-mt1-912d8b7308f82d6c.elb.us-east-1.amazonaws.com
-k8s-gloosyst-gnaproxy-9bc646838b-2077168269.us-east-1.elb.amazonaws.com
+isolate-usw1-kproxy-1-2070789165.us-west-1.elb.amazonaws.com
 k8s-haproxy-haproxyk-cd88a36a54-f5a23c1398be81e8.elb.eu-west-3.amazonaws.com
 k8s-mvtunnel-tunnelsv-26131b105c-a03c19a9e18e983a.elb.us-west-2.amazonaws.com
 k8s-nextunne-mtunneln-186c7f8fce-c327033d2bc495fe.elb.ap-southeast-1.amazonaws.com
@@ -161,7 +160,7 @@ k8s-web-prod4-haproxy-376e0afc2bc4614f.elb.us-east-1.amazonaws.com
 lb-proxy-webssl-uoldiveo-prod-584546862.us-east-1.elb.amazonaws.com
 ldhproxy-aps1-prod-nlb-3e1012397235291b.elb.ap-south-1.amazonaws.com
 mav-gyr-dmz-p-ngsiem-proxy-42df12a8eabfece8.elb.us-west-2.amazonaws.com
-netdial-udp-tunnel-ca-21ff36bb893ca1f6.elb.us-west-1.amazonaws.com
+nginx-proxy-975137200.us-west-2.elb.amazonaws.com
 nlb-proxy-prod-us-east-2-v2-0775b3e35e2dc05d.elb.us-east-2.amazonaws.com
 outsideproxy-3-577978871fbc7864.elb.us-east-1.amazonaws.com
 posthog-proxy-service-prod-eu-bfb365ef029ea8b9.elb.eu-central-1.amazonaws.com
@@ -178,6 +177,7 @@ proxy-nlb-a9ecc2f9566fd74a.elb.eu-central-2.amazonaws.com
 proxy-nlb-prod-eu-central-1-v3-6af28df56b6dcb14.elb.eu-central-1.amazonaws.com
 proxy-nlb-prod-eu-west-1-v5-8da84ce7881a88cc.elb.eu-west-1.amazonaws.com
 proxy-nlb-prod-us-west-2-v5-ac4e52c97755301b.elb.us-west-2.amazonaws.com
+proxy-uni-login-cigna-prod-1630199742.us-east-1.elb.amazonaws.com
 proxybox-lb-250966913.us-east-1.elb.amazonaws.com
 proxys-ecscl-fy0oi8jdxdki-295572098.us-east-2.elb.amazonaws.com
 registry-proxy-134442355.us-east-1.elb.amazonaws.com

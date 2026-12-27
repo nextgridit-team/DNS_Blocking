@@ -1,9 +1,9 @@
 # HaGeZi DoH VPN Proxy Bypass
 # Category: dns_bypass
-# Generated: 2026-12-26 08:28:11 UTC
+# Generated: 2026-12-27 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
-# Original domains (before deduplication): 15389
+# Original domains (before deduplication): 15387
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -1893,7 +1893,6 @@
 0.0.0.0 area9.uk
 0.0.0.0 areas.fun
 0.0.0.0 arenaproxy.xyz
-0.0.0.0 areyousure.bostoncareercounselor.com
 0.0.0.0 argovpn.com
 0.0.0.0 argus1.jcconnell.com
 0.0.0.0 ariadnevpn.xyz
@@ -4032,7 +4031,6 @@
 0.0.0.0 delgombe.be
 0.0.0.0 deli-canzone.com
 0.0.0.0 demon.azurewebsites.net
-0.0.0.0 demonzero.space
 0.0.0.0 demy.name
 0.0.0.0 den9ve73l4rwc.cloudfront.net
 0.0.0.0 dendrolatry.karrozzin.cloud-ip.cc
@@ -8185,7 +8183,6 @@
 0.0.0.0 ight.vercel.app
 0.0.0.0 ignify.co.uk
 0.0.0.0 iguoniejichang.com
-0.0.0.0 ihaveadream.bostoncareercounselor.com
 0.0.0.0 ihcloud.cc
 0.0.0.0 ihctw.synology.me
 0.0.0.0 iictwid.com
@@ -11180,7 +11177,6 @@
 0.0.0.0 privado.live
 0.0.0.0 privado.wtf
 0.0.0.0 privadovpn.com
-0.0.0.0 privadovpn.lol
 0.0.0.0 privana.ru
 0.0.0.0 private-personal.duckdns.org
 0.0.0.0 privatebard.com
@@ -11265,6 +11261,7 @@
 0.0.0.0 proxssl.com
 0.0.0.0 proxtstar.live
 0.0.0.0 proxy-123.com
+0.0.0.0 proxy-best.com
 0.0.0.0 proxy-bypass.com
 0.0.0.0 proxy-cheap.com
 0.0.0.0 proxy-creator-shadow-browser-1.duckdns.org
@@ -12004,7 +12001,6 @@
 0.0.0.0 s17-us2.startpage.com
 0.0.0.0 s18sef67.com
 0.0.0.0 s2.d3mik.ru
-0.0.0.0 s2.eniqx.online
 0.0.0.0 s2wd5kbq.com
 0.0.0.0 s3-oregon-1.s3-us-west-2.amazonaws.com
 0.0.0.0 s4-us2.startpage.com
@@ -13038,6 +13034,7 @@
 0.0.0.0 thanostheoldgrapeguy.lbry.ru
 0.0.0.0 thatswhattheywantyoutothink.bostoncareercounselor.com
 0.0.0.0 the-cloak.com
+0.0.0.0 the-social-proxy.com
 0.0.0.0 the.simplecharity.com
 0.0.0.0 theadblocksg.duckdns.org
 0.0.0.0 thebestestproxyever.bid
@@ -13201,6 +13198,7 @@
 0.0.0.0 tomasvpn.pro
 0.0.0.0 tommattinglyda.site
 0.0.0.0 tonvpn.com
+0.0.0.0 toocoolforschool.donhoo.com
 0.0.0.0 toolara.net
 0.0.0.0 toolcio.com
 0.0.0.0 tools.development.sanluix.org
@@ -14372,6 +14370,7 @@
 0.0.0.0 vpnzebra.com
 0.0.0.0 vpnzo-application.com
 0.0.0.0 vpork.com
+0.0.0.0 vpr.lol
 0.0.0.0 vprskun.com
 0.0.0.0 vps-11cf82ff.vps.ovh.ca
 0.0.0.0 vps-1a.rokian.net
@@ -15147,7 +15146,6 @@
 0.0.0.0 yowhatsthe.date
 0.0.0.0 yowus.html-5.me
 0.0.0.0 yoyovpn.org
-0.0.0.0 yozoragames.mills-family.us
 0.0.0.0 ypork.com
 0.0.0.0 yrikse.com
 0.0.0.0 yrk70rea.com

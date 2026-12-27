@@ -1,9 +1,9 @@
 # HaGeZi Badware Hoster
 # Category: badware_hoster
-# Generated: 2026-12-26 08:28:11 UTC
+# Generated: 2026-12-27 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-# Original domains (before deduplication): 1322
+# Original domains (before deduplication): 1321
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -514,7 +514,6 @@
 0.0.0.0 ezyro.com
 0.0.0.0 f11.us
 0.0.0.0 facebookid.live
-0.0.0.0 faceboook-app.com
 0.0.0.0 facepl.com
 0.0.0.0 familylobby.com
 0.0.0.0 fanclub.rocks
