@@ -1,7 +1,7 @@
 ; Active Impersonation Review Queue (MEDIUM_MATCH candidates, not blocked)
-; Generated: 2026-12-26T12:04:49.307136+00:00
+; Generated: 2026-12-27T12:10:10.288915+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 64
+; Entries: 63
 
 acrodat.com CNAME .
 atiassian.com CNAME .
@@ -34,7 +34,6 @@ outpook.com CNAME .
 pyypal.com CNAME .
 servicemow.com CNAME .
 xn--0ffce-vsa.com CNAME .
-xn--gogl-epa1d.com CNAME .
 xn--gogl-jpa1d.com CNAME .
 xn--gogle-1ta.com CNAME .
 xn--gogle-g91b.com CNAME .
