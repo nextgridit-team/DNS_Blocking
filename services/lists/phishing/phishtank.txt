@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-27 01:50:11 UTC
+# Generated: 2026-12-27 08:34:43 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Source: https://data.phishtank.com/data/online-valid.json
-# Original domains (before deduplication): 13719
+# Source: https://data.phishtank.com/data/online-valid.json.gz
+# Original domains (before deduplication): 13688
 
 0.0.0.0 001k.pro
 0.0.0.0 00m.in
@@ -22,7 +22,6 @@
 0.0.0.0 0hi.me
 0.0.0.0 0lx.net
 0.0.0.0 0oferta3649ztsn80.forum
-0.0.0.0 0q36wp-624423-waq6ul-btq5.pages.dev
 0.0.0.0 0qwk5f.lat
 0.0.0.0 0vsnbv.info
 0.0.0.0 1-bdmbet.com
@@ -1370,7 +1369,6 @@
 0.0.0.0 bradenstoke.com
 0.0.0.0 bradesco-app-redesign.vercel.app
 0.0.0.0 bradesco-veloe.com
-0.0.0.0 bradescoexclusivo.app
 0.0.0.0 bradescopjcontato.com
 0.0.0.0 bradescoportalempresas.app
 0.0.0.0 bradescoprincipalinvestimentos.com
@@ -1430,7 +1428,6 @@
 0.0.0.0 brt-ane.eu.cc
 0.0.0.0 brt-ans.eu.cc
 0.0.0.0 brt-asv.eu.cc
-0.0.0.0 brt-avs.eu.cc
 0.0.0.0 brt-avz.eu.cc
 0.0.0.0 brt-axr.eu.cc
 0.0.0.0 brt-aze.eu.cc
@@ -1581,7 +1578,6 @@
 0.0.0.0 bt-108478inline.square.site
 0.0.0.0 bt-109509.square.site
 0.0.0.0 btbusnieis.github.io
-0.0.0.0 btcchange24.sbs
 0.0.0.0 bteeonlineupdate.blogspot.com
 0.0.0.0 btguxxnft.firebaseapp.com
 0.0.0.0 btguxxnft.web.app
@@ -1962,7 +1958,6 @@
 0.0.0.0 charity-suite-uk1.web.app
 0.0.0.0 charles0781.github.io
 0.0.0.0 charliec-glenn.workers.dev
-0.0.0.0 chartreuse-fox-501659.framer.app
 0.0.0.0 chaseauth0927.firebaseapp.com
 0.0.0.0 chaseauth0927.web.app
 0.0.0.0 chasebnkonline.web.app
@@ -2136,7 +2131,6 @@
 0.0.0.0 cloudinfolibrary.com
 0.0.0.0 cloudmich-a7968.firebaseapp.com
 0.0.0.0 cloudmich-a7968.web.app
-0.0.0.0 cloudtahoe.cloud
 0.0.0.0 cloudwaysapps.com
 0.0.0.0 cloudwp.dev
 0.0.0.0 cloudy-absolute-236990.framer.app
@@ -2327,7 +2321,6 @@
 0.0.0.0 coppellchild.com
 0.0.0.0 copyright-videofb.net
 0.0.0.0 corbid-refund-portal-mzmt.bolt.host
-0.0.0.0 coria.webflow.io
 0.0.0.0 corpmail.vercel.app
 0.0.0.0 corrector.co
 0.0.0.0 correo-web-68fd25.webflow.io
@@ -2339,7 +2332,6 @@
 0.0.0.0 costellotm.com
 0.0.0.0 cosyvoiceai.com
 0.0.0.0 cotacoarcelormittal.homes
-0.0.0.0 cotizadorautofinanciado-production.up.railway.app
 0.0.0.0 coujimade.firebaseapp.com
 0.0.0.0 coujimade.web.app
 0.0.0.0 couloubamassa-2fda6.firebaseapp.com
@@ -2379,7 +2371,6 @@
 0.0.0.0 cpnsdbcxbmyyf.web.app
 0.0.0.0 cprojetc-oney0125.firebaseapp.com
 0.0.0.0 cprojetc-oney0125.web.app
-0.0.0.0 cqgwrig.com
 0.0.0.0 cqioixyp2z2u6f-pages-dev.translate.goog
 0.0.0.0 cqmzla.com
 0.0.0.0 cqsxjcdtbdbsbt.firebaseapp.com
@@ -3865,7 +3856,6 @@
 0.0.0.0 geaqrgaq-d.blogspot.com
 0.0.0.0 gear-flon.de
 0.0.0.0 gearflon.de
-0.0.0.0 geargranularvision.com
 0.0.0.0 gebrauchte.at
 0.0.0.0 geckotristate.com
 0.0.0.0 geek-nerd-server.firebaseapp.com
@@ -4739,7 +4729,6 @@
 0.0.0.0 jdzaaas.firebaseapp.com
 0.0.0.0 jdzaaas.web.app
 0.0.0.0 je-partage.online
-0.0.0.0 jeanniemarkosky.com
 0.0.0.0 jeeves.com
 0.0.0.0 jefgoakjaaa.blogspot.com
 0.0.0.0 jefod63372.wixsite.com
@@ -4781,7 +4770,6 @@
 0.0.0.0 jnintllc.com
 0.0.0.0 jnvfywgscznzg.firebaseapp.com
 0.0.0.0 jnvfywgscznzg.web.app
-0.0.0.0 joaiakapaiker.com
 0.0.0.0 joancoscodina.com
 0.0.0.0 jobnep.com.np
 0.0.0.0 jobnirvana.netlify.app
@@ -4835,7 +4823,6 @@
 0.0.0.0 jyothycirrussaviation.com
 0.0.0.0 jzehalkmalna.blogspot.com
 0.0.0.0 jzljhgdazo.blogspot.com
-0.0.0.0 k-delta-ten.vercel.app
 0.0.0.0 k1z8q5v.pics
 0.0.0.0 k2x7b5v.cyou
 0.0.0.0 kabum-beta.vercel.app
@@ -5225,7 +5212,6 @@
 0.0.0.0 lipnqqmebq.web.app
 0.0.0.0 liquidspace.ng
 0.0.0.0 liquiformdesigns.wixstudio.com
-0.0.0.0 lirs.net
 0.0.0.0 lisboapoio.pt
 0.0.0.0 lish.li
 0.0.0.0 list-manage.com
@@ -5284,6 +5270,7 @@
 0.0.0.0 loading-pages-manualy-10892438.firebaseapp.com
 0.0.0.0 loading-pages-manualy-10892438.web.app
 0.0.0.0 loanspq.com
+0.0.0.0 loanwebcenter.com
 0.0.0.0 lobstrwaaaalletttt.gitbook.io
 0.0.0.0 localauthoritymethod.com
 0.0.0.0 localiser-mdrelay.com
@@ -6426,7 +6413,6 @@
 0.0.0.0 noventaenergy-ca161.web.app
 0.0.0.0 novoacordochatbr.vercel.app
 0.0.0.0 novopayment.net
-0.0.0.0 nowe-07-12-26.click
 0.0.0.0 nowleapinstant.cfd
 0.0.0.0 npscanada.com
 0.0.0.0 nr-237827s3.lat
@@ -6599,7 +6585,6 @@
 0.0.0.0 ogloszeniesze8965432.click
 0.0.0.0 ogoszenie-85237163.sbs
 0.0.0.0 ogoszenie-8628276106.sbs
-0.0.0.0 ogoszenie-8690384.sbs
 0.0.0.0 ohksxitservicefr.firebaseapp.com
 0.0.0.0 ohksxitservicefr.web.app
 0.0.0.0 ohl.world
@@ -6825,7 +6810,6 @@
 0.0.0.0 pagoscuscatlan.firebaseapp.com
 0.0.0.0 pagoscuscatlan.web.app
 0.0.0.0 painel-capacidade-nu.vercel.app
-0.0.0.0 pako.us.cc
 0.0.0.0 palacioduhau-8817s-projects-agent.vercel.app
 0.0.0.0 palikakolika.wpenginepowered.com
 0.0.0.0 pallars.org
@@ -7303,7 +7287,6 @@
 0.0.0.0 portalevaluacionvehicular.click
 0.0.0.0 portalfinancierocrediticio.replit.app
 0.0.0.0 portalgerentepj.click
-0.0.0.0 portall-stpmex.com
 0.0.0.0 portalnegociosonline.lat
 0.0.0.0 portalnetpj.net
 0.0.0.0 portalnutrimania.com.br
@@ -8192,7 +8175,6 @@
 0.0.0.0 pub-cae4ded32a464f59879d1e8d6cc6dfbf.r2.dev
 0.0.0.0 pub-cbc31dc84ee04c70888389599c1a13d0.r2.dev
 0.0.0.0 pub-cc1e036106b1451aa817ecd8d61dbca9.r2.dev
-0.0.0.0 pub-cc1ed51e8e7f49f19e4f5e61a22b7a40.r2.dev
 0.0.0.0 pub-cc526d65239f4fbc9a9ea9571b094043.r2.dev
 0.0.0.0 pub-cc7bf707aeb947348410516568da0fb6.r2.dev
 0.0.0.0 pub-ccb5bde39ee94fb4ab451be04b030570.r2.dev
@@ -8362,7 +8344,6 @@
 0.0.0.0 pub-f9c175f3c6a9412cbc18bf2731a073a4.r2.dev
 0.0.0.0 pub-f9f1a9f3d3834d4c9efd2873e134f51d.r2.dev
 0.0.0.0 pub-f9fa31b057ef4dfd8753c30678c5d1e4.r2.dev
-0.0.0.0 pub-fbb8b9a22b2647a18d1781befb1e70f2.r2.dev
 0.0.0.0 pub-fbbe318dbc994ca1a49eaf6564351296.r2.dev
 0.0.0.0 pub-fbcc9cd30d2f4f4793500c39a15307b1.r2.dev
 0.0.0.0 pub-fbe6fd4e8cae4599b13b8db10b19ff13.r2.dev
@@ -8409,7 +8390,6 @@
 0.0.0.0 q3m8b5n.pics
 0.0.0.0 q43aw0vh.pages.dev
 0.0.0.0 q9t1c8xzsbfqm-pages-dev.translate.goog
-0.0.0.0 q9v2c7z.pics
 0.0.0.0 qa-track-au.com
 0.0.0.0 qa0sb4mjucd7-pages-dev.translate.goog
 0.0.0.0 qaap0qaap.framer.ai
@@ -8509,7 +8489,6 @@
 0.0.0.0 rackspacesecuring.web.app
 0.0.0.0 radheshyamrsm5.blogspot.com
 0.0.0.0 radiance-m.com
-0.0.0.0 radiorsj.be
 0.0.0.0 radios-app.firebaseapp.com
 0.0.0.0 radios-app.web.app
 0.0.0.0 radioszhahrvand.com
@@ -9635,7 +9614,6 @@
 0.0.0.0 supfra.firebaseapp.com
 0.0.0.0 supfra.web.app
 0.0.0.0 suporte-online.click
-0.0.0.0 suportecorporativonet.info
 0.0.0.0 suportedigital.workers.dev
 0.0.0.0 suporteinternopj.digital
 0.0.0.0 suportenetempresa.com
@@ -10017,7 +9995,6 @@
 0.0.0.0 track-lx92f9.firebaseapp.com
 0.0.0.0 track-lx92f9.web.app
 0.0.0.0 track-qf.com
-0.0.0.0 track-qo.com
 0.0.0.0 track-qu.com
 0.0.0.0 trackid-za2702.firebaseapp.com
 0.0.0.0 trackid-za2702.web.app
@@ -10259,7 +10236,6 @@
 0.0.0.0 uscreen.io
 0.0.0.0 usddw.top
 0.0.0.0 used-minnesota-classifieds.com
-0.0.0.0 user-boards.com
 0.0.0.0 user-subscribe.com
 0.0.0.0 usercontent.dev
 0.0.0.0 ushemployeetix.pages.dev
@@ -10429,7 +10405,6 @@
 0.0.0.0 videoleadsmachine.com
 0.0.0.0 view-shared-document.s3.us-east-2.amazonaws.com
 0.0.0.0 view.page
-0.0.0.0 viewf-sso827362.online
 0.0.0.0 viewfileshares.com
 0.0.0.0 vilataquaras.com.br
 0.0.0.0 villaandreas.gr
@@ -10594,7 +10569,6 @@
 0.0.0.0 webtroniq.wixstudio.com
 0.0.0.0 webuyworkshopequipment.com
 0.0.0.0 webwave.dev
-0.0.0.0 webwehda.webflow.io
 0.0.0.0 wedfcboiu.firebaseapp.com
 0.0.0.0 wedfcboiu.web.app
 0.0.0.0 wedr-auth011.pages.dev
@@ -10745,7 +10719,6 @@
 0.0.0.0 xeroxm32.web.app
 0.0.0.0 xetoontbqrtont.sbs
 0.0.0.0 xfgyjm.blogspot.com
-0.0.0.0 xfinity-106534.square.site
 0.0.0.0 xfinity.com
 0.0.0.0 xfnty-102907.square.site
 0.0.0.0 xghdgf.firebaseapp.com
@@ -10759,7 +10732,6 @@
 0.0.0.0 xkaiwtf.cfd
 0.0.0.0 xkpqr.net
 0.0.0.0 xlphp.net
-0.0.0.0 xlzxsxh.com
 0.0.0.0 xmajsiw.wtf
 0.0.0.0 xmr2cex.sbs
 0.0.0.0 xmr7.com

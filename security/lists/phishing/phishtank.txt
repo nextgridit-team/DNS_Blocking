@@ -1,9 +1,9 @@
 # PhishTank
 # Category: phishing
-# Generated: 2026-12-27 01:50:11 UTC
+# Generated: 2026-12-27 08:34:43 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Source: https://data.phishtank.com/data/online-valid.json
-# Original domains (before deduplication): 13719
+# Source: https://data.phishtank.com/data/online-valid.json.gz
+# Original domains (before deduplication): 13688
 
 0.0.0.0 0-lix-a8sbqnxt.d1cdej.top
 0.0.0.0 0.gravatar.com
@@ -34,7 +34,6 @@
 0.0.0.0 0ii-meta-confirm-info.start.page
 0.0.0.0 0nedrive.dropcloud.it
 0.0.0.0 0nllnec0mm0nbiank.weebly.com
-0.0.0.0 0q36wp-624423-waq6ul-btq5.pages.dev
 0.0.0.0 0qwk5f.lat
 0.0.0.0 0vsnbv.info
 0.0.0.0 1-bdmbet.com
@@ -822,7 +821,6 @@
 0.0.0.0 alivecrm.com
 0.0.0.0 alkounrios.mystagingwebsite.com
 0.0.0.0 alkpomna122.github.io
-0.0.0.0 all.joaiakapaiker.com
 0.0.0.0 allbio.link
 0.0.0.0 allbot-b59.pages.dev
 0.0.0.0 allcyberbaubes.com
@@ -1005,7 +1003,6 @@
 0.0.0.0 allegro.ogloszeniesze8965432.click
 0.0.0.0 allegro.ogoszenie-85237163.sbs
 0.0.0.0 allegro.ogoszenie-8628276106.sbs
-0.0.0.0 allegro.ogoszenie-8690384.sbs
 0.0.0.0 allegro.olx-of3rta5534253.sbs
 0.0.0.0 allegro.olx-of3rta993652.sbs
 0.0.0.0 allegro.oplata9120378523.sbs
@@ -1553,7 +1550,6 @@
 0.0.0.0 altriglifting.com
 0.0.0.0 altruistic-garlic-545573.framer.app
 0.0.0.0 alummiteduf.weebly.com
-0.0.0.0 alumnado-uvigo.weebly.com
 0.0.0.0 alyssapizermanagementblog.com
 0.0.0.0 am-prime-sonnerie.com
 0.0.0.0 amagracentos.firebaseapp.com
@@ -1799,7 +1795,6 @@
 0.0.0.0 aramex.qx-track-au.com
 0.0.0.0 aramex.qy-track-au.com
 0.0.0.0 aramex.track-qf.com
-0.0.0.0 aramex.track-qo.com
 0.0.0.0 aramex.track-qu.com
 0.0.0.0 aramex.w-tracking-au.com
 0.0.0.0 aramex.wd-track-au.com
@@ -2199,6 +2194,7 @@
 0.0.0.0 bankauditsystemfr.web.app
 0.0.0.0 bankd.me
 0.0.0.0 bankfivenine.payrollhub.org
+0.0.0.0 bankofguam.loanwebcenter.com
 0.0.0.0 bankole2000.github.io
 0.0.0.0 banktowne.com
 0.0.0.0 banplus-online-creditos.iceiy.com
@@ -2598,7 +2594,6 @@
 0.0.0.0 bradesco.servicosjuridico.com
 0.0.0.0 bradesco.sistema-netempresa.com
 0.0.0.0 bradesco.sistemajuridico.live
-0.0.0.0 bradesco.suportecorporativonet.info
 0.0.0.0 bradesco.suportepjrapido.info
 0.0.0.0 bradesco.suporteredejuridico.pro
 0.0.0.0 bradesco.u4netempresa.com
@@ -2679,7 +2674,6 @@
 0.0.0.0 brt-ane.eu.cc
 0.0.0.0 brt-ans.eu.cc
 0.0.0.0 brt-asv.eu.cc
-0.0.0.0 brt-avs.eu.cc
 0.0.0.0 brt-avz.eu.cc
 0.0.0.0 brt-axr.eu.cc
 0.0.0.0 brt-aze.eu.cc
@@ -2859,7 +2853,6 @@
 0.0.0.0 btc024.33113.cc
 0.0.0.0 btc089.77768.cc
 0.0.0.0 btcarl.onepage.me
-0.0.0.0 btcchange24.sbs
 0.0.0.0 btclip.m-pages.com
 0.0.0.0 btco.w3spaces.com
 0.0.0.0 btcom.fibery.io
@@ -3331,7 +3324,6 @@
 0.0.0.0 charity-suite-uk1.web.app
 0.0.0.0 charles0781.github.io
 0.0.0.0 chartermailfdeagg78.weebly.com
-0.0.0.0 chartreuse-fox-501659.framer.app
 0.0.0.0 chaseauth0927.firebaseapp.com
 0.0.0.0 chaseauth0927.web.app
 0.0.0.0 chasebnkonline.web.app
@@ -3511,7 +3503,6 @@
 0.0.0.0 cloudmich-a7968.web.app
 0.0.0.0 cloudspechierde.storage.googleapis.com
 0.0.0.0 cloudsupport5.storage.googleapis.com
-0.0.0.0 cloudtahoe.cloud
 0.0.0.0 cloudy-absolute-236990.framer.app
 0.0.0.0 clovegallery.live
 0.0.0.0 clozer.io
@@ -3734,7 +3725,6 @@
 0.0.0.0 copyright-videofb.net
 0.0.0.0 corallycuonlinee.weebly.com
 0.0.0.0 corbid-refund-portal-mzmt.bolt.host
-0.0.0.0 coria.webflow.io
 0.0.0.0 corpmail.vercel.app
 0.0.0.0 corre0web.weebly.com
 0.0.0.0 corrector.co
@@ -3753,7 +3743,6 @@
 0.0.0.0 cosyvoiceai.com
 0.0.0.0 cotacoarcelormittal.homes
 0.0.0.0 coteeazur.weebly.com
-0.0.0.0 cotizadorautofinanciado-production.up.railway.app
 0.0.0.0 cotizar.evaluacionvehicular.online
 0.0.0.0 coujimade.firebaseapp.com
 0.0.0.0 coujimade.web.app
@@ -3803,7 +3792,6 @@
 0.0.0.0 cprojetc-oney0125.firebaseapp.com
 0.0.0.0 cprojetc-oney0125.web.app
 0.0.0.0 cq13541.tw1.ru
-0.0.0.0 cqgwrig.com
 0.0.0.0 cqioixyp2z2u6f-pages-dev.translate.goog
 0.0.0.0 cqsxjcdtbdbsbt.firebaseapp.com
 0.0.0.0 cqsxjcdtbdbsbt.web.app
@@ -4413,7 +4401,6 @@
 0.0.0.0 dpd.intl.us.cc
 0.0.0.0 dpd.into.us.cc
 0.0.0.0 dpd.kjplqrvbn.ink
-0.0.0.0 dpd.pako.us.cc
 0.0.0.0 dpd.sexnavor.cfd
 0.0.0.0 dpdlocakqa.shop
 0.0.0.0 dpomstlms.firebaseapp.com
@@ -5527,7 +5514,6 @@
 0.0.0.0 geaqrgaq-d.blogspot.com
 0.0.0.0 gear-flon.de
 0.0.0.0 gearflon.de
-0.0.0.0 geargranularvision.com
 0.0.0.0 geastweq.weebly.com
 0.0.0.0 geckotristate.com
 0.0.0.0 gedddev.weebly.com
@@ -6557,7 +6543,6 @@
 0.0.0.0 jdzaaas.firebaseapp.com
 0.0.0.0 jdzaaas.web.app
 0.0.0.0 je-partage.online
-0.0.0.0 jeanniemarkosky.com
 0.0.0.0 jeffstones313.mvt.so
 0.0.0.0 jefgoakjaaa.blogspot.com
 0.0.0.0 jefod63372.wixsite.com
@@ -6672,7 +6657,6 @@
 0.0.0.0 jyothycirrussaviation.com
 0.0.0.0 jzehalkmalna.blogspot.com
 0.0.0.0 jzljhgdazo.blogspot.com
-0.0.0.0 k-delta-ten.vercel.app
 0.0.0.0 k1z8q5v.pics
 0.0.0.0 k2x7b5v.cyou
 0.0.0.0 k3bwzvn92.ukit.me
@@ -7120,7 +7104,6 @@
 0.0.0.0 links.farofa.work
 0.0.0.0 links.info-correoargentino.com.ar
 0.0.0.0 links.letsroam.com
-0.0.0.0 links.lirs.net
 0.0.0.0 links.mkt51.net
 0.0.0.0 links.us1.defend.egress.com
 0.0.0.0 linksta.cc
@@ -8372,7 +8355,6 @@
 0.0.0.0 ndlions.netlify.app
 0.0.0.0 ndscarrefdspv.firebaseapp.com
 0.0.0.0 ndscarrefdspv.web.app
-0.0.0.0 ne12.bradescoexclusivo.app
 0.0.0.0 ne12empresas-atualizar.digital
 0.0.0.0 ne12netempresas.com
 0.0.0.0 ne12pjempresa.com
@@ -8562,7 +8544,6 @@
 0.0.0.0 novoacordochatbr.vercel.app
 0.0.0.0 novoba1.systeme.io
 0.0.0.0 novoprogramaonline.run.place
-0.0.0.0 nowe-07-12-26.click
 0.0.0.0 npscanada.com
 0.0.0.0 nq7iqv.webwave.dev
 0.0.0.0 nrf9876234.firebaseapp.com
@@ -9286,7 +9267,6 @@
 0.0.0.0 portalevaluacionvehicular.click
 0.0.0.0 portalfinancierocrediticio.replit.app
 0.0.0.0 portalgerentepj.click
-0.0.0.0 portall-stpmex.com
 0.0.0.0 portalmailupdate.weebly.com
 0.0.0.0 portalnutrimania.com.br
 0.0.0.0 portalpichinchaoport.lovable.app
@@ -10167,7 +10147,6 @@
 0.0.0.0 pub-cae4ded32a464f59879d1e8d6cc6dfbf.r2.dev
 0.0.0.0 pub-cbc31dc84ee04c70888389599c1a13d0.r2.dev
 0.0.0.0 pub-cc1e036106b1451aa817ecd8d61dbca9.r2.dev
-0.0.0.0 pub-cc1ed51e8e7f49f19e4f5e61a22b7a40.r2.dev
 0.0.0.0 pub-cc526d65239f4fbc9a9ea9571b094043.r2.dev
 0.0.0.0 pub-cc7bf707aeb947348410516568da0fb6.r2.dev
 0.0.0.0 pub-ccb5bde39ee94fb4ab451be04b030570.r2.dev
@@ -10337,7 +10316,6 @@
 0.0.0.0 pub-f9c175f3c6a9412cbc18bf2731a073a4.r2.dev
 0.0.0.0 pub-f9f1a9f3d3834d4c9efd2873e134f51d.r2.dev
 0.0.0.0 pub-f9fa31b057ef4dfd8753c30678c5d1e4.r2.dev
-0.0.0.0 pub-fbb8b9a22b2647a18d1781befb1e70f2.r2.dev
 0.0.0.0 pub-fbbe318dbc994ca1a49eaf6564351296.r2.dev
 0.0.0.0 pub-fbcc9cd30d2f4f4793500c39a15307b1.r2.dev
 0.0.0.0 pub-fbe6fd4e8cae4599b13b8db10b19ff13.r2.dev
@@ -10392,7 +10370,6 @@
 0.0.0.0 q3m8b5n.pics
 0.0.0.0 q43aw0vh.pages.dev
 0.0.0.0 q9t1c8xzsbfqm-pages-dev.translate.goog
-0.0.0.0 q9v2c7z.pics
 0.0.0.0 qa0sb4mjucd7-pages-dev.translate.goog
 0.0.0.0 qaap0qaap.framer.ai
 0.0.0.0 qaieoyureybre.weebly.com
@@ -10517,7 +10494,6 @@
 0.0.0.0 rackspacesecuring.web.app
 0.0.0.0 radheshyamrsm5.blogspot.com
 0.0.0.0 radiance-m.com
-0.0.0.0 radiorsj.be
 0.0.0.0 radios-app.firebaseapp.com
 0.0.0.0 radios-app.web.app
 0.0.0.0 radioszhahrvand.com
@@ -11891,7 +11867,6 @@
 0.0.0.0 suite57.emarsys.net
 0.0.0.0 suitestartr.wixstudio.com
 0.0.0.0 suivi-colis-consigne.com
-0.0.0.0 suivi5537r.serv4571563.pro
 0.0.0.0 suivi5687s.serv4571563.pro
 0.0.0.0 suivipersonnalise.com
 0.0.0.0 sujznqrapzugi.firebaseapp.com
@@ -12151,7 +12126,6 @@
 0.0.0.0 telmita-gld-larquni-r8x3hp26.pages.dev
 0.0.0.0 telstra-mail-kyc-suite.weebly.com
 0.0.0.0 telstra-mywebmailsync.weebly.com
-0.0.0.0 telstramail-jsk-mogin.weebly.com
 0.0.0.0 telstramail-kyc-try.weebly.com
 0.0.0.0 telstrawebmaiilerr29.weebly.com
 0.0.0.0 temp-owkexuorwkyoibanumaq.webadorsite.com
@@ -12722,7 +12696,6 @@
 0.0.0.0 usataxirs.com
 0.0.0.0 usc1.contabostorage.com
 0.0.0.0 used-minnesota-classifieds.com
-0.0.0.0 user-boards.com
 0.0.0.0 user-logn-ledgr.weebly.com
 0.0.0.0 user-subscribe.com
 0.0.0.0 user7076013.weebly.com
@@ -13219,7 +13192,6 @@
 0.0.0.0 webtrans.yodao.com
 0.0.0.0 webtroniq.wixstudio.com
 0.0.0.0 webuyworkshopequipment.com
-0.0.0.0 webwehda.webflow.io
 0.0.0.0 wedfcboiu.firebaseapp.com
 0.0.0.0 wedfcboiu.web.app
 0.0.0.0 weebmailleastlinkcaa.weebly.com
@@ -13250,7 +13222,6 @@
 0.0.0.0 weswgb.bitrix24.site
 0.0.0.0 wetransconect-71216.firebaseapp.com
 0.0.0.0 wetransconect-71216.web.app
-0.0.0.0 wetrl-file18273892.viewf-sso827362.online
 0.0.0.0 wevpn.vercel.app
 0.0.0.0 wexinc.passkeyconnect.com
 0.0.0.0 weyouandtech.com
@@ -13415,7 +13386,6 @@
 0.0.0.0 xfgyjm.blogspot.tw
 0.0.0.0 xfiikj87.weebly.com
 0.0.0.0 xfimityy.weebly.com
-0.0.0.0 xfinity-106534.square.site
 0.0.0.0 xfinity-restore.weebly.com
 0.0.0.0 xfinityecure.weebly.com
 0.0.0.0 xfinityinfoltdorgltd.weebly.com
@@ -13444,7 +13414,6 @@
 0.0.0.0 xkaiwtf.cfd
 0.0.0.0 xkpqr.net
 0.0.0.0 xl07yz.webwave.dev
-0.0.0.0 xlzxsxh.com
 0.0.0.0 xmajsiw.wtf
 0.0.0.0 xmr2cex.sbs
 0.0.0.0 xmr7.com

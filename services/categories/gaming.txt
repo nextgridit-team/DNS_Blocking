@@ -1,7 +1,7 @@
 # Gaming Blocklist
-# Generated: 2026-12-27 01:50:11 UTC
+# Generated: 2026-12-27 08:34:43 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 339
+# Original domains (before deduplication): 351
 
 0.0.0.0 163.com
 0.0.0.0 8686c.com
@@ -25,8 +25,12 @@
 0.0.0.0 blzstatic.cn
 0.0.0.0 bnet.cn
 0.0.0.0 bscstorage.net
+0.0.0.0 c4355.com
 0.0.0.0 callofduty.com
 0.0.0.0 callofdutyleague.com
+0.0.0.0 chess.com
+0.0.0.0 chesscomfiles.com
+0.0.0.0 chezz.xyz
 0.0.0.0 clngaa.com
 0.0.0.0 codmwest.com
 0.0.0.0 combateggs.com
@@ -90,10 +94,13 @@
 0.0.0.0 homecomingservers.com
 0.0.0.0 humanorganising.org
 0.0.0.0 ioi.dk
+0.0.0.0 justdoinghomework.com
 0.0.0.0 ksyna.com
 0.0.0.0 lanparty.fyi
 0.0.0.0 leagueoflegends.co.kr
 0.0.0.0 leagueoflegends.com
+0.0.0.0 lichess.org
+0.0.0.0 lichess1.org
 0.0.0.0 llnwd.net
 0.0.0.0 lolstatic.com
 0.0.0.0 lolusercontent.com
@@ -139,11 +146,13 @@
 0.0.0.0 overeasy.club
 0.0.0.0 pathofexile.com
 0.0.0.0 pinyuncloud.com
+0.0.0.0 plansformyfuture.com
 0.0.0.0 playartifact.com
 0.0.0.0 playstation-cloud.net
 0.0.0.0 playstation.com
 0.0.0.0 playstation.net
 0.0.0.0 playvalorant.com
+0.0.0.0 pleasedontblockchess.com
 0.0.0.0 pphimalayanrt.com
 0.0.0.0 psn.akadns.net
 0.0.0.0 pvp.net
@@ -170,6 +179,8 @@
 0.0.0.0 rsg.sc
 0.0.0.0 s.team
 0.0.0.0 scea.com
+0.0.0.0 schoolnetworkadminsarethebest.com
+0.0.0.0 schoolschoolschool.com
 0.0.0.0 scrambled.tech
 0.0.0.0 scrambled.today
 0.0.0.0 scrambled.us
@@ -213,6 +224,7 @@
 0.0.0.0 steamusercontent.com
 0.0.0.0 steamuserimages-a.akamaihd.net
 0.0.0.0 steamvideo-a.akamaihd.net
+0.0.0.0 superhardalgebraproblems.com
 0.0.0.0 swtor.com
 0.0.0.0 thesims3.com
 0.0.0.0 tnkjmec.com
