@@ -1,9 +1,9 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-28 01:50:11 UTC
+# Generated: 2026-12-28 09:36:44 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-# Original domains (before deduplication): 1404
+# Original domains (before deduplication): 1406
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -1040,6 +1040,7 @@
 0.0.0.0 portchecktool.com
 0.0.0.0 portfwd.com
 0.0.0.0 portmap.host
+0.0.0.0 portrelay.com
 0.0.0.0 possessed.us
 0.0.0.0 prettyweak.com
 0.0.0.0 priamaakcia.sk
@@ -1344,6 +1345,7 @@
 0.0.0.0 whyi.org
 0.0.0.0 wicp.net
 0.0.0.0 wicp.vip
+0.0.0.0 wificam.org
 0.0.0.0 wifizone.org
 0.0.0.0 wikaba.com
 0.0.0.0 wiki.gd

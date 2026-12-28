@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-28 01:50:11 UTC
+; Generated: 2026-12-28 09:36:44 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1404
+; Original domains (before deduplication): 1406
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798422666 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798450690 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -1042,6 +1042,7 @@ port25.biz CNAME .
 portchecktool.com CNAME .
 portfwd.com CNAME .
 portmap.host CNAME .
+portrelay.com CNAME .
 possessed.us CNAME .
 prettyweak.com CNAME .
 priamaakcia.sk CNAME .
@@ -1346,6 +1347,7 @@ whyboner.com CNAME .
 whyi.org CNAME .
 wicp.net CNAME .
 wicp.vip CNAME .
+wificam.org CNAME .
 wifizone.org CNAME .
 wikaba.com CNAME .
 wiki.gd CNAME .

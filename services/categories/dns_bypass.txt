@@ -1,7 +1,7 @@
 # Dns Bypass Blocklist
-# Generated: 2026-12-28 01:50:11 UTC
+# Generated: 2026-12-28 09:36:44 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 15375
+# Original domains (before deduplication): 15372
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -3287,6 +3287,7 @@
 0.0.0.0 corsproxy.io
 0.0.0.0 cosmo.info.north-kazakhstan.su.cdn.cloudflare.net
 0.0.0.0 cosmohacker.space
+0.0.0.0 counttimes.online
 0.0.0.0 couplesow.com
 0.0.0.0 coverproxy.com
 0.0.0.0 covertproxy.com
@@ -5561,7 +5562,6 @@
 0.0.0.0 doh.xfinity.com
 0.0.0.0 doh.xorlet.ru
 0.0.0.0 doh.xyz
-0.0.0.0 doh.yspv.ru
 0.0.0.0 doh.ywhost.com
 0.0.0.0 doh.zhongbr.uk
 0.0.0.0 doh.zknt.org
@@ -9620,7 +9620,6 @@
 0.0.0.0 mathhomeworkplus.chickenkiller.com
 0.0.0.0 mathisawesome.lol
 0.0.0.0 mathisl.ife.bostoncareercounselor.com
-0.0.0.0 mathisli.fe.bostoncareercounselor.com
 0.0.0.0 mathislif.e.bostoncareercounselor.com
 0.0.0.0 mathislife.bostoncareercounselor.com
 0.0.0.0 mathisveryfun.theworkpc.com
@@ -13025,7 +13024,6 @@
 0.0.0.0 thankvpn.com
 0.0.0.0 thanos.pleumkungz.com
 0.0.0.0 thanostheoldgrapeguy.lbry.ru
-0.0.0.0 thatswhattheywantyoutothink.bostoncareercounselor.com
 0.0.0.0 the-cloak.com
 0.0.0.0 the-social-proxy.com
 0.0.0.0 the.simplecharity.com
@@ -13191,7 +13189,6 @@
 0.0.0.0 tomasvpn.pro
 0.0.0.0 tommattinglyda.site
 0.0.0.0 tonvpn.com
-0.0.0.0 toocoolforschool.donhoo.com
 0.0.0.0 toolara.net
 0.0.0.0 toolcio.com
 0.0.0.0 tools.development.sanluix.org
