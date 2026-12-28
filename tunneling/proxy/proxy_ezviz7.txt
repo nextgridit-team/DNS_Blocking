@@ -22,21 +22,16 @@ appapi-apius.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-client.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-conf.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-content.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapi-corp.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-k8s.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-mysql.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-payment.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-sa.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapi-test.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-v1.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-v2.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi-www.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapi-www2.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapi.admin.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.apisa.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.asset.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapi.cms1.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.forum.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.origin.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.public.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
@@ -44,7 +39,6 @@ appapi.service.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.tapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.tech.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapi.usauth.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapi.webproxy.idsru-0-idsru-0-splunk-miservicemanagerorwarder-cnbj5sorg6s.0-idsru-0-splunk-miservicemanagerorwarder-apac1-prd.ezviz7.com
 appapi.webproxy.idsru-0-idsru-0-splunk-miservicemanagerorwarder-meseu-prd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj5sawss8s.ezviz7.com
 appapi.webproxy.idsru-0-idsru-0-splunk-miservicemanagerorwarder-signed1.0-idsru-0-splunk-miservicemanagerorwarder-ebsbj6semea6semea.ezviz7.com
 appapi.webproxy.idsru-administrators.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6sisgp1s.ezviz7.com
@@ -99,7 +93,6 @@ appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj2ssupport
 appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj2stdev5s.ezviz7.com
 appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj4sks5seu.ezviz7.com
 appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj4smeseu11-prd.ezviz7.com
-appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6.ezviz7.com
 appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6saccountsip.ezviz7.com
 appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6sapisa2s4.ezviz7.com
 appapi.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea-admin.cnbj6shd7s.ezviz7.com
@@ -165,7 +158,6 @@ appapi.webproxy.idsru-hd.0-idsru-0-usauth-miservicemanagerorwarder-apius5.ezviz7
 appapi.webproxy.idsru-hd.0-idsru-0-vip-miservicemanagerorwarder-cnbj6semea2sip.ezviz7.com
 appapi.webproxy.idsru-hd.actionmailer.ezviz7.com
 appapi.webproxy.idsru-hd.admin-0-idsru-0-splunk-miservicemanagerorwarder-cnbj3ss66semea.ezviz7.com
-appapi.webproxy.idsru-hd.backend6sip.ezviz7.com
 appapi.webproxy.idsru-hd.betabj4bj6.ezviz7.com
 appapi.webproxy.idsru-hd.c0-idsru-0-splunk-miservicemanagerorwarder-test2bjsemeal3dev.ezviz7.com
 appapi.webproxy.idsru-hd.cake3r.ezviz7.com
@@ -205,11 +197,9 @@ appapiapius.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapibuilds.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapicareers.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapicloud.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapidev.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapideveloper.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapiimage.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapiinfo.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-appapilive.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapilog.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapinetlify.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 appapioauth.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
@@ -234,7 +224,6 @@ blogs.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 cartasesfericas.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 cas6dev.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-chef.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6sdashboard.ezviz7.com
 citidirectssoproxy-itg.mercaripost.tagme.tesvtmng2dev.ezviz7.com
 client.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 cms.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
@@ -261,8 +250,6 @@ henniucha.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea
 hexbright-flex.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 idsru-hd.0-idsru-0-admg-miservicewebproxyrorwarder-cnbj6semea.ezviz7.com
 idsru4ru.push-center-sandbox-dev.us-research-ua.ep-idsru-hd-mobile-connectrooms5-baume-et-mercier-exeurope.citidirectssoproxy-itg.mercaripost.tagme.tesvtmng2dev.ezviz7.com
-ieu-appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-image.appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 internal.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 isgp.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 ius-appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
@@ -311,7 +298,6 @@ review.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 s226semea.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-vtmsgp6sip.ezviz7.com
 s3.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 saathoff.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
-saauth.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 search.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 service.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 sgp.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
@@ -322,7 +308,6 @@ ssh166semea.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj7s-p
 stage.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 stats.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 stg-score-service.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
-storage.appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 sts.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 swinburne.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 t2dev.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
@@ -331,28 +316,19 @@ targetselector.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6
 tauth.webproxy.idsru-hd-mx.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 tconf5.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 tdev.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-teams.appapi.webproxy.idsru-hd.events.ezviz7.com
-teams.jp.pcskubsnmp.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 tech.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 telops.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 temp.appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1appapi20.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1appapi7.appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1appapiapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-tester1appapicore.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-tester1appapiimage.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-tester1appapilog.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1appapimesgp.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1assets.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1cas.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1cassgp1.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1client.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-tester1ius.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-tester1media.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1meseu.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 tester1my.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-tester1new.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-tester1review.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 trans.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
 ulyncae.webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.com
 us-research-ua.ep-idsru-hd-mobile-connectrooms5-baume-et-mercier-exeurope.citidirectssoproxy-itg.mercaripost.tagme.tesvtmng2dev.ezviz7.com
@@ -439,7 +415,6 @@ webproxy.idsru-hd.0-idsru-0-cascn1-miservicemanagerorwarder66semea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-cnbj2sids5s-miservicemanagerorwarder-us4s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-cnbj5sawss8-miservicemanagerorwarder-appapi2sip-prd.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-cnbj5seu-miservicemanagerorwarder-transsip.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-cnbj5shd3-miservicemanagerorwarder-testbj6semea6semea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-contentdata-ref.cdn.vision-miservicemanagerorwarder-cnbj6semeaeuauth5.tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-datacollector-miservicemanagerorwarder-cloudapp2.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-docker-miservicemanagerorwarder-cnbj6semea.ezviz7.com
@@ -493,11 +468,9 @@ webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-chprsemea-cloudapp.e
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-client3s5slbs3s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-client7s-prd.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cloudapp6sip-prd.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj.aws.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj2ssupport2sip1s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj2stdev5s.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj4sisgp8.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj4sks5seu.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj4smeseu11-prd.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj4smxs.ezviz7.com
@@ -516,7 +489,6 @@ webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semea.ezviz7.co
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semeaeuauth5.tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6semeas.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6shelp7-prd.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6sredir1sbj6semea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6sslavedb8s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj6stest3s2smx5s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-cnbj7s-prd.ezviz7.com
@@ -568,7 +540,6 @@ webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-support2sip.ezviz7.c
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-swagdevministrator.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-team4sphp8s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-test1semea6semea.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-test2bjsaccount4sip.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-test2bjsemea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-testbj6semea6.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-tesvtmng2dev.ezviz7.com
@@ -579,7 +550,6 @@ webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-tvtmbj1bj2smails4.ez
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-tvtmdev43s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-vpcauth3s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-vtmsgp6sip.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-vtmus8.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-worker2smails2s.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-wwwbjsemea6.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-miservicemanagerorwarder-xrm7op.ezviz7.com
@@ -602,7 +572,6 @@ webproxy.idsru-hd.0-idsru-0-splunk-mistaging3smanagerorwarder-cnbj5slbs3s.ezviz7
 webproxy.idsru-hd.0-idsru-0-splunk-miswagdevmanagerorwarder-testbj3semeasemea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-mx-store3-prd.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-net5-cnbj5sctl5.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-splunk-net5-edge8.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-ny-cnbj6semea-admin.skins.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-production-cnbj6semea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-production-edge36semea.ezviz7.com
@@ -612,7 +581,6 @@ webproxy.idsru-hd.0-idsru-0-splunk-s1-tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-sa26semea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-search-ext8.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-sgp1-0-idsru-0-splunk-ssh166semea6.ezviz7.com
-webproxy.idsru-hd.0-idsru-0-splunk-sgp1-cnbj4sredir5sbj6.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-sgp1-miserviceebsrorwarder.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-static16semea6semea.ezviz7.com
 webproxy.idsru-hd.0-idsru-0-splunk-svc356semea-ebsbj6bjsemeasemea.ezviz7.com
@@ -1197,7 +1165,6 @@ webproxy.idsru-hd.casus1.ezviz7.com
 webproxy.idsru-hd.casus2.ezviz7.com
 webproxy.idsru-hd.casus4.ezviz7.com
 webproxy.idsru-hd.casus5.ezviz7.com
-webproxy.idsru-hd.casus5s.ezviz7.com
 webproxy.idsru-hd.casus6dev.ezviz7.com
 webproxy.idsru-hd.casus8.ezviz7.com
 webproxy.idsru-hd.casusdev.ezviz7.com
@@ -1465,7 +1432,6 @@ webproxy.idsru-hd.ids1dev.ezviz7.com
 webproxy.idsru-hd.ids2dev.ezviz7.com
 webproxy.idsru-hd.ids3dev.ezviz7.com
 webproxy.idsru-hd.ids5dev.ezviz7.com
-webproxy.idsru-hd.ids6.ezviz7.com
 webproxy.idsru-hd.ids6dev.ezviz7.com
 webproxy.idsru-hd.idsdev-hd.ezviz7.com
 webproxy.idsru-hd.idsdev.ezviz7.com
@@ -1597,7 +1563,6 @@ webproxy.idsru-hd.miservicemesus1rorwarder-tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.miservicetdevrorwarder26semeasemeabjsemea6.ezviz7.com
 webproxy.idsru-hd.miservicetdevrorwarder2rorwarder66semea.ezviz7.com
 webproxy.idsru-hd.navivrfy.symptoms.preview.0-idsru-0-splunk-cashproonline-ex-static-uat1c.vj-js-advisorgrouprorwarder-cnbjscassa65s3.ezviz7.com
-webproxy.idsru-hd.org7dev.ezviz7.com
 webproxy.idsru-hd.perfsp.payrollcassa3dev-catalogo.m.monthlybilling.secure.mobile.crownbet.tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.phpspec-1rssvc3s.ezviz7.com
 webproxy.idsru-hd.pite.wpi.mortgage-cassa3dev.ph-stagestage.sbx.use.business-bos-nft.test-westonfoods.pulse.treinamentotesvtmng2dev.ezviz7.com
@@ -1605,10 +1570,7 @@ webproxy.idsru-hd.pite.wpi.mortgage-cassa3dev.stage.sbx.use.business-bos-nft.tes
 webproxy.idsru-hd.qa.km-int.ebs-dam.cassa3dev.stage.sbx.use.cdnacademy-westonfoods.pulse.dev-ci-policy-accountapi.ezviz7.com
 webproxy.idsru-hd.retailfinancing-ti.apisxhr1cassa3dev.tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.rm4-f5.democassa3dev.stage.sbx.use.business-bos-nft.test-westonfoods.pulse.treinamentotesvtmng2dev.ezviz7.com
-webproxy.idsru-hd.s5.ezviz7.com
-webproxy.idsru-hd.s6.ezviz7.com
 webproxy.idsru-hd.sastream5-dev.ezviz7.com
-webproxy.idsru-hd.skinssemea-admin.skins.ezviz7.com
 webproxy.idsru-hd.sqa-tpm-eur104-ingest-pcd-emea2.cdcassa3dev.tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.sqa-tpm-eur104.cdcassa3dev.myfastermoneytesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.sqa-tpm-eur104.cdcassa3dev.tesvtmng2dev.ezviz7.com
@@ -1691,7 +1653,6 @@ webproxy.idsru-hd.vox.stage-staging-www-cassa3dev.stage.sbx.usecbjs.cdnacademy-w
 webproxy.idsru-hd.vpn4smxs.ezviz7.com
 webproxy.idsru-hd.vr.iflightneoopsppe.cassa3dev.stage.sbx.use.cdnacademy-westonfoods.moogsoft-dev.treinamentotesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.vsip1s-0-idsru-0-splunk-miservicemanagerorwarder-cnbj6sawssdevs.ezviz7.com
-webproxy.idsru-hd.w1.ezviz7.com
 webproxy.idsru-hd.w3.ezviz7.com
 webproxy.idsru-hd.w3tesvtmng2dev.ezviz7.com
 webproxy.idsru-hd.w4.ezviz7.com
@@ -2082,7 +2043,6 @@ webproxy.idsru4ru.push-center-sandbox-dev.us-ratt.control.cloud-sqa2-ua.ep-idsru
 webproxy.idsru4ru.push-center-sandbox-dev.us-ratt.control.cloud-sqa2-ua.ep-idsru-hd-mobile-rmisc-ssl-baume-et-mercier-ext-api-itg.mercaripost.tesvtmng2dev-eudemo.ezviz7.com
 webproxy.idsru4ru.push-center-sandbox-dev.us-ratt.control.cloud-sqa2-ua.ep-idsru-hd-mobile-rmisc-ssl-baume-et-mercier-ext-api-itg.mercaripost.tesvtmng2dev.ezviz7.com
 webproxy.idsru4ru.push-center-sandbox-dev.us-ratt.control.m.japancloud-sqa2-ua.ep-idsru-hd-mobile-rmisc-ssl-baume-et-mercier-ext-api-itg.mercaripost.tesvtmng2dev.ezviz7.com
-webproxy.idsru4ru.push-center-sandbox-dev.us-ratt.staging.picklecontrol.cloud-sqa2-ua.ep-idsru-hd-mobile-rmisc-ssl-baume-et-mercier-ext-api-itg.mercaripost.tesvtmng2dev.ezviz7.com
 webproxy.idsru4ru.push-center-sandbox-dev.us-recomptes-pp-ua.azure.ams.ep-idsru-hd-mobile-copainsdavant-baume-et-mercier-ext-api-itg.mercaripost.tesvtmng2dev.ezviz7.com
 webproxy.idsru4ru.push-center-sandbox-dev.us-recomptes-pp-ua.azure.ams.ep-idsru-hd-mobile-retail-baume-et-lighthouse.nonprod-ext-api-itg.mercaripost.tesvtmng2dev.ezviz7.com
 webproxy.idsru4ru.push-center-sandbox-dev.us-recomptes-pp-ua.azure.ams.ep-idsru-hd-mobile-retail-baume-et-mercier-ext-api-itg.mercaripost.tesvtmng2dev.ezviz7.com
@@ -2225,4 +2185,3 @@ webproxy.idsru4rurator.myprofile-preapi.scheduling.cargoservices.micro.tesvtmng2
 webproxy.idsru4rurator.qa2mobloy2-myprofile-pre.micro.tesvtmng2devchichera.ezviz7.com
 webproxy.idsru4rusit04.accountonline.push-center-sandbox-dev.qabook2insights.us-research-ua.ep-idsru-hd-mobile-retail-baume-et-mercier-ext-api-itg.mercaripost.tesvtmng2dev.ezviz7.com
 www1.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com
-www2.appapi.cas6dev.webproxy.idsru-hd.tester1.ezviz7.com

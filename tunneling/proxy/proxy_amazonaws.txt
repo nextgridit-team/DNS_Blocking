@@ -121,11 +121,9 @@ collector-proxy-alb-219327045.eu-west-2.elb.amazonaws.com
 collector-proxy-alb-744229001.ap-southeast-2.elb.amazonaws.com
 connect-prod-rev-proxy-1939600382.us-east-1.elb.amazonaws.com
 consproxy-usw2-prod-alb-655411174.us-west-2.elb.amazonaws.com
-cortex-mcny-prod1-proxies.s3-external-1.amazonaws.com
 cortex-mcny-prod1-proxies.s3.amazonaws.com
 cortex-mcny-prod1-proxies.s3.dualstack.us-east-1.amazonaws.com
 cortex-mcny-prod1-proxies.s3.us-east-1.amazonaws.com
-cortex-reuterspictures-prod-proxies.s3-external-1.amazonaws.com
 cortex-reuterspictures-prod-proxies.s3.amazonaws.com
 cortex-reuterspictures-prod-proxies.s3.dualstack.us-east-1.amazonaws.com
 cortex-reuterspictures-prod-proxies.s3.us-east-1.amazonaws.com
@@ -160,7 +158,6 @@ k8s-web-prod4-haproxy-376e0afc2bc4614f.elb.us-east-1.amazonaws.com
 lb-proxy-webssl-uoldiveo-prod-584546862.us-east-1.elb.amazonaws.com
 ldhproxy-aps1-prod-nlb-3e1012397235291b.elb.ap-south-1.amazonaws.com
 mav-gyr-dmz-p-ngsiem-proxy-42df12a8eabfece8.elb.us-west-2.amazonaws.com
-nginx-proxy-975137200.us-west-2.elb.amazonaws.com
 nlb-proxy-prod-us-east-2-v2-0775b3e35e2dc05d.elb.us-east-2.amazonaws.com
 outsideproxy-3-577978871fbc7864.elb.us-east-1.amazonaws.com
 posthog-proxy-service-prod-eu-bfb365ef029ea8b9.elb.eu-central-1.amazonaws.com

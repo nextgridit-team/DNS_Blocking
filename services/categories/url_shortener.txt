@@ -1,7 +1,7 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-27 08:34:43 UTC
+# Generated: 2026-12-28 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9362
+# Original domains (before deduplication): 9356
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -1448,7 +1448,6 @@
 0.0.0.0 ceklink.vip
 0.0.0.0 celfam.us
 0.0.0.0 centi.ai
-0.0.0.0 centratag.com
 0.0.0.0 cepat.link
 0.0.0.0 cepet.in
 0.0.0.0 certifyde.app
@@ -2576,6 +2575,7 @@
 0.0.0.0 fu.ag
 0.0.0.0 fuaip.com
 0.0.0.0 fukt.link
+0.0.0.0 full-measure.org
 0.0.0.0 fumacrom.com
 0.0.0.0 fund.school
 0.0.0.0 fundgop.co
@@ -2937,6 +2937,7 @@
 0.0.0.0 gosite.org
 0.0.0.0 gosm.link
 0.0.0.0 gosmart.fit
+0.0.0.0 gosnip.app
 0.0.0.0 gosniply.com
 0.0.0.0 got.cr
 0.0.0.0 got.to
@@ -3107,7 +3108,6 @@
 0.0.0.0 hiroqr.com
 0.0.0.0 hisc.app
 0.0.0.0 histori.ca
-0.0.0.0 hisweb.site
 0.0.0.0 hit.kg
 0.0.0.0 hiturl.at
 0.0.0.0 hive.arf.dev
@@ -4354,6 +4354,7 @@
 0.0.0.0 linkto.eu
 0.0.0.0 linktop.site
 0.0.0.0 linktr.ee
+0.0.0.0 linktrack.app
 0.0.0.0 linktrack.ihsansoloads.com
 0.0.0.0 linktransform.com
 0.0.0.0 linktrap.co
@@ -5098,7 +5099,6 @@
 0.0.0.0 naa.gg
 0.0.0.0 naik-terus.com
 0.0.0.0 nal.la
-0.0.0.0 nalo.life
 0.0.0.0 name.ly
 0.0.0.0 nanourl.org
 0.0.0.0 napmkt.com
@@ -5409,7 +5409,6 @@
 0.0.0.0 opent2.com
 0.0.0.0 opf.sh
 0.0.0.0 opkale.me
-0.0.0.0 opli.xyz
 0.0.0.0 oplink.club
 0.0.0.0 opn.my
 0.0.0.0 opr.as
@@ -5687,6 +5686,7 @@
 0.0.0.0 popden.link
 0.0.0.0 popfeed.co
 0.0.0.0 popm.ch
+0.0.0.0 poprl.com
 0.0.0.0 pops.bio
 0.0.0.0 por.nz
 0.0.0.0 posh.mk
@@ -5932,7 +5932,6 @@
 0.0.0.0 qrlinkgenerator.com
 0.0.0.0 qrlinkhub.com
 0.0.0.0 qrlinkolustur.com
-0.0.0.0 qrlinky.app
 0.0.0.0 qrlit.com
 0.0.0.0 qrlnk.co.uk
 0.0.0.0 qrly.io
@@ -6195,7 +6194,6 @@
 0.0.0.0 ritmarket.com
 0.0.0.0 rivablu.net
 0.0.0.0 riz.cz
-0.0.0.0 rizchi.com
 0.0.0.0 rizy.ir
 0.0.0.0 rj99.site
 0.0.0.0 rjpl.link
@@ -6256,7 +6254,6 @@
 0.0.0.0 rtxt.co
 0.0.0.0 rumahide.my.id
 0.0.0.0 rumahlink.com
-0.0.0.0 runi.surf
 0.0.0.0 runty.link
 0.0.0.0 rupilinks.com
 0.0.0.0 ruplink.com
@@ -6601,7 +6598,6 @@
 0.0.0.0 short-url.co
 0.0.0.0 short-url.link
 0.0.0.0 short-url.org
-0.0.0.0 short-url.upr.ac.id
 0.0.0.0 short.andreg.com.br
 0.0.0.0 short.bid
 0.0.0.0 short.cc
@@ -6758,7 +6754,6 @@
 0.0.0.0 shortlinkpanel.com
 0.0.0.0 shortlinks.co.uk
 0.0.0.0 shortlinks.com.br
-0.0.0.0 shortlinksakti.xyz
 0.0.0.0 shortlinkurl.id
 0.0.0.0 shortlinkz.net
 0.0.0.0 shortlk.co
@@ -8598,7 +8593,6 @@
 0.0.0.0 velink.me
 0.0.0.0 vena.sh
 0.0.0.0 venkateswaragases.com
-0.0.0.0 venocards.com
 0.0.0.0 ventia.app
 0.0.0.0 vercel.link
 0.0.0.0 verd.in
