@@ -1,7 +1,7 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-28 09:36:44 UTC
+# Generated: 2026-12-29 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9356
+# Original domains (before deduplication): 9351
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -502,7 +502,6 @@
 0.0.0.0 ads.so
 0.0.0.0 adshort.click
 0.0.0.0 adshort.co
-0.0.0.0 adslinks.site
 0.0.0.0 adsmoker.com
 0.0.0.0 adtival.network
 0.0.0.0 adtr.ee
@@ -690,6 +689,7 @@
 0.0.0.0 anp.su
 0.0.0.0 answ.xyz
 0.0.0.0 antiadblockcore.org
+0.0.0.0 antinawala.team
 0.0.0.0 anx.io
 0.0.0.0 any.gs
 0.0.0.0 anyimage.io
@@ -707,6 +707,7 @@
 0.0.0.0 apcargocourier.com
 0.0.0.0 apertibumn.org
 0.0.0.0 apexhost.gg
+0.0.0.0 apiguinee.org
 0.0.0.0 apkpurs.com
 0.0.0.0 apkurl.xyz
 0.0.0.0 apll.es
@@ -952,7 +953,6 @@
 0.0.0.0 beepurl.com
 0.0.0.0 beeshort.de
 0.0.0.0 beeurls.com
-0.0.0.0 beingtek.com
 0.0.0.0 belink.me
 0.0.0.0 belink.vebto.com
 0.0.0.0 belinki.cloud
@@ -2400,7 +2400,6 @@
 0.0.0.0 farmacrm.com.br
 0.0.0.0 fastbio.app
 0.0.0.0 fasthouse.me
-0.0.0.0 fastjpeg.net
 0.0.0.0 fastlinks.com.tr
 0.0.0.0 fastserp.com
 0.0.0.0 fasttory.com
@@ -3171,7 +3170,6 @@
 0.0.0.0 hpvk.com
 0.0.0.0 hrbl.me
 0.0.0.0 hrbrg.co
-0.0.0.0 href.ar
 0.0.0.0 href.li
 0.0.0.0 href.pw
 0.0.0.0 hs-uk.co
@@ -3316,7 +3314,6 @@
 0.0.0.0 imdb.to
 0.0.0.0 imgo.cc
 0.0.0.0 imgus.cc
-0.0.0.0 imlcc.link
 0.0.0.0 imo.cx
 0.0.0.0 impl.us
 0.0.0.0 imrobpolit.pro
@@ -4016,6 +4013,7 @@
 0.0.0.0 link.ameerusa.com
 0.0.0.0 link.caripvcard.com
 0.0.0.0 link.cc
+0.0.0.0 link.chanrobotics.org
 0.0.0.0 link.climatemessengers.ca
 0.0.0.0 link.cnr.it
 0.0.0.0 link.colborlight.com
@@ -6101,6 +6099,7 @@
 0.0.0.0 redirectly.link
 0.0.0.0 redirectools.com
 0.0.0.0 redirects.ca
+0.0.0.0 redirectthisclick.buzz
 0.0.0.0 redirigere.com
 0.0.0.0 redirme.com
 0.0.0.0 redly.vip
@@ -6613,7 +6612,6 @@
 0.0.0.0 short.neos.eu
 0.0.0.0 short.organicweb.top
 0.0.0.0 short.ovh
-0.0.0.0 short.pe
 0.0.0.0 short.php8developer.com
 0.0.0.0 short.profi.lv
 0.0.0.0 short.razinj.com
@@ -7131,7 +7129,6 @@
 0.0.0.0 snappyurl.com
 0.0.0.0 snapt.io
 0.0.0.0 snapurl.org
-0.0.0.0 snapurl.to
 0.0.0.0 snapurlupdated.vercel.app
 0.0.0.0 snapybio.com
 0.0.0.0 snapylink.com
@@ -7552,7 +7549,6 @@
 0.0.0.0 terabox.in
 0.0.0.0 terakki.link
 0.0.0.0 terashort.com
-0.0.0.0 teratai888.ink
 0.0.0.0 terbukti.info
 0.0.0.0 terijoss.com
 0.0.0.0 tetherlink.us
@@ -7732,7 +7728,6 @@
 0.0.0.0 tinyurl.se
 0.0.0.0 tinyurl.smart-home.com.co
 0.0.0.0 tinyurlforbusiness.com
-0.0.0.0 tinyurll.io
 0.0.0.0 tinyurls.io
 0.0.0.0 tinyurlwebsite.com
 0.0.0.0 tinyurlz.co
@@ -7948,6 +7943,7 @@
 0.0.0.0 tryaiseo.com
 0.0.0.0 trybitly.com
 0.0.0.0 trydevi.to
+0.0.0.0 tryedesign.com
 0.0.0.0 trymongodb.com
 0.0.0.0 trynggi.com
 0.0.0.0 trynw.net.cutestat.com
@@ -8126,6 +8122,7 @@
 0.0.0.0 unapologeticzionist.org
 0.0.0.0 unc.live
 0.0.0.0 unclic.info
+0.0.0.0 underswo.de
 0.0.0.0 undrarmr.co
 0.0.0.0 unesa.me
 0.0.0.0 unesa.xyz
@@ -8294,7 +8291,6 @@
 0.0.0.0 url2s.com
 0.0.0.0 url302x.icu
 0.0.0.0 url302x.top
-0.0.0.0 url4.eu
 0.0.0.0 url4.uk
 0.0.0.0 url5.eu
 0.0.0.0 url5.org
@@ -8419,7 +8415,6 @@
 0.0.0.0 urlshort.click
 0.0.0.0 urlshort.dev
 0.0.0.0 urlshort.rest
-0.0.0.0 urlshort.xyz
 0.0.0.0 urlshort4.com
 0.0.0.0 urlshorten.link
 0.0.0.0 urlshortener-client.vercel.app

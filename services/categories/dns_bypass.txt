@@ -1,7 +1,7 @@
 # Dns Bypass Blocklist
-# Generated: 2026-12-28 09:36:44 UTC
+# Generated: 2026-12-29 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 15372
+# Original domains (before deduplication): 15369
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -152,7 +152,6 @@
 0.0.0.0 1238643100.rsc.cdn77.org
 0.0.0.0 123adsas.store
 0.0.0.0 123anonymous.com
-0.0.0.0 123app.info
 0.0.0.0 123book.info
 0.0.0.0 123book.org
 0.0.0.0 123goproxy.com
@@ -529,7 +528,6 @@
 0.0.0.0 260cf113f4b2df5946b13fe5d74a4ae3.top
 0.0.0.0 268222219.xyz
 0.0.0.0 27ssr.com
-0.0.0.0 2805hammandrive.shop
 0.0.0.0 281.info
 0.0.0.0 283e2b0c6e2ee43a1c6db7121b08468fd9af6432.com
 0.0.0.0 2a87.com
@@ -1833,6 +1831,7 @@
 0.0.0.0 apinodes.net
 0.0.0.0 apiserv.org
 0.0.0.0 apivpn.io
+0.0.0.0 apk-kuailian.com
 0.0.0.0 aplusvpn.com
 0.0.0.0 apne1.dns.terumi.club
 0.0.0.0 apolloskeep.com
@@ -2494,8 +2493,6 @@
 0.0.0.0 big.tent.cloud-ip.cc
 0.0.0.0 bigbang.pics
 0.0.0.0 bigbang.pics.cdn.cloudflare.net
-0.0.0.0 bigdih.shop
-0.0.0.0 bigdihuptheahh.buzz
 0.0.0.0 bigma.org
 0.0.0.0 bigmoney.cc
 0.0.0.0 bigquerycdn.com
@@ -2613,7 +2610,6 @@
 0.0.0.0 boda12306.com
 0.0.0.0 bodbox.easterndns.com
 0.0.0.0 bodvpn.com
-0.0.0.0 bog-bot.cfd
 0.0.0.0 bogatyr.kemerovo.online
 0.0.0.0 boi9osyg1uwtyafn.com
 0.0.0.0 boldridges.com
@@ -2877,7 +2873,6 @@
 0.0.0.0 capybaravpn.app
 0.0.0.0 car.registration.abrdns.com
 0.0.0.0 carebuzz.io
-0.0.0.0 careersandjobs.org
 0.0.0.0 careproxy.com
 0.0.0.0 carnegle.com
 0.0.0.0 carolinareaper.heeremans.net
@@ -4013,7 +4008,6 @@
 0.0.0.0 dedvpn.blog
 0.0.0.0 dedvpn.net
 0.0.0.0 dedvpn.xyz
-0.0.0.0 deep-henchman-excuse.cfd
 0.0.0.0 deeper.network
 0.0.0.0 deepstateplatypus.com
 0.0.0.0 deepwebvpn.net
@@ -6795,6 +6789,7 @@
 0.0.0.0 fotiaoqiang.vip
 0.0.0.0 fotiaoqiang.xyz
 0.0.0.0 fouwer.ru
+0.0.0.0 foxyvpnshop.com
 0.0.0.0 fpn.firefox.com
 0.0.0.0 fproxy.net
 0.0.0.0 fqmfwhpx.com
@@ -7078,7 +7073,6 @@
 0.0.0.0 geo.keepsolidcdn.com
 0.0.0.0 geoguessr.lol
 0.0.0.0 geometrycalculatorhelprvhs.college
-0.0.0.0 geometryislife.bostoncareercounselor.com
 0.0.0.0 geonix.com
 0.0.0.0 geonode.com
 0.0.0.0 geoplace.info
@@ -7489,7 +7483,6 @@
 0.0.0.0 happproxya.com
 0.0.0.0 happy-bean-roastery.com
 0.0.0.0 happy-vpn.com
-0.0.0.0 happydata.info
 0.0.0.0 happykuailian.com
 0.0.0.0 happykuailian.net
 0.0.0.0 harbor-lane-bistro.com
@@ -7513,6 +7506,7 @@
 0.0.0.0 hbiew.ipv64.net
 0.0.0.0 hbnjm.easterndns.com
 0.0.0.0 hbvofffr.ipv64.net
+0.0.0.0 hcpss.keriss.co.id
 0.0.0.0 hcstemm.org
 0.0.0.0 hd999.xyz
 0.0.0.0 hdapi.work
@@ -8049,6 +8043,8 @@
 0.0.0.0 httpdns.music.163.com
 0.0.0.0 httpdns.n.netease.com
 0.0.0.0 httpdns.n.shifen.com
+0.0.0.0 httpdns.nie.easebar.com
+0.0.0.0 httpdns.nie.netease.com
 0.0.0.0 httpdns.ocloud.heytapmobi.com
 0.0.0.0 httpdns.ocloud.oppomobile.com
 0.0.0.0 httpdns.platform.dbankcloud.cn
@@ -8461,6 +8457,7 @@
 0.0.0.0 jarvis5.ddns.net
 0.0.0.0 jashwin.is.wierd.spacejamhd.com
 0.0.0.0 jazrif.com
+0.0.0.0 jazz-band-goated.malam.or.id
 0.0.0.0 jcbb.cc
 0.0.0.0 jcbm-mc.uk
 0.0.0.0 jcbm-mc.uk.cdn.cloudflare.net
@@ -9342,6 +9339,7 @@
 0.0.0.0 linbei.net
 0.0.0.0 lindsay.run
 0.0.0.0 lindung.pp.ua
+0.0.0.0 linewize.broomleigh.org
 0.0.0.0 linewizenet.easterndns.com
 0.0.0.0 linewizesucks.myclarevision.com
 0.0.0.0 linghun999.com
@@ -9518,7 +9516,6 @@
 0.0.0.0 m2bw3p7s.com
 0.0.0.0 m7x2hdre.com
 0.0.0.0 m9ynqi6d.com
-0.0.0.0 ma.thislife.bostoncareercounselor.com
 0.0.0.0 mabuktogel.builders
 0.0.0.0 mabuktogel.business
 0.0.0.0 mabuktogel.cards
@@ -11070,6 +11067,7 @@
 0.0.0.0 point.scheduleholiday.christmas
 0.0.0.0 pointed.cc
 0.0.0.0 pointtoserver.com
+0.0.0.0 pojkldfsdn.sdjkfnm.saahee.cn
 0.0.0.0 pokc.top
 0.0.0.0 polargrizzly.com
 0.0.0.0 policlone.pro
@@ -11436,6 +11434,7 @@
 0.0.0.0 proxystride.com
 0.0.0.0 proxysupply.com
 0.0.0.0 proxysurfing.org
+0.0.0.0 proxytea.com
 0.0.0.0 proxytime.net
 0.0.0.0 proxytitan.com
 0.0.0.0 proxytrue.xyz
@@ -12038,7 +12037,6 @@
 0.0.0.0 safesurfer.io
 0.0.0.0 safetysurf.net
 0.0.0.0 safeunblock.com
-0.0.0.0 safevpn.help
 0.0.0.0 safevpnphone.xyz
 0.0.0.0 safeweb.name
 0.0.0.0 safing.io
@@ -12115,13 +12113,12 @@
 0.0.0.0 schoolwork.broomleigh.org
 0.0.0.0 schooxy.com
 0.0.0.0 schulhelfer-mathe-deutsch.de
-0.0.0.0 scienc.eislife.bostoncareercounselor.com
-0.0.0.0 science.islife.bostoncareercounselor.com
 0.0.0.0 science.mathforkids.buzz.cdn.cloudflare.net
 0.0.0.0 science.sillygoose12.org
 0.0.0.0 science.vincenzodimaro.it
 0.0.0.0 science.vincenzodimaro.it.cdn.cloudflare.net
 0.0.0.0 science.wikidelia.net
+0.0.0.0 scienceforkids.saahee.cn
 0.0.0.0 sciencenews.cc
 0.0.0.0 sciences.run
 0.0.0.0 sciencevictory.com
@@ -13682,7 +13679,6 @@
 0.0.0.0 usxui.13142233.xyz
 0.0.0.0 utopianpal.com
 0.0.0.0 utopiaunblocker.crabdance.com
-0.0.0.0 utube.cc
 0.0.0.0 utyrqg.com
 0.0.0.0 uubb.website
 0.0.0.0 uuuu.loan
@@ -14263,7 +14259,6 @@
 0.0.0.0 vpnool.com
 0.0.0.0 vpnooo.com
 0.0.0.0 vpnoverview.com
-0.0.0.0 vpnpc.help
 0.0.0.0 vpnpie.org
 0.0.0.0 vpnplanet-free.ru
 0.0.0.0 vpnplus.help
@@ -14598,6 +14593,7 @@
 0.0.0.0 william.tienda.cdn.cloudflare.net
 0.0.0.0 willow.sorrelbay.xyz
 0.0.0.0 wilway.christmas
+0.0.0.0 wilway.today
 0.0.0.0 wilway.today.cdn.cloudflare.net
 0.0.0.0 wimorala.ru
 0.0.0.0 windler.co.uk
@@ -14672,6 +14668,7 @@
 0.0.0.0 wssss.shop
 0.0.0.0 wsu.ams3.digitaloceanspaces.com
 0.0.0.0 wtjfiij.com
+0.0.0.0 wtools.eu
 0.0.0.0 wtysublink.com
 0.0.0.0 wuat2.xyz
 0.0.0.0 wuli009821.net
@@ -14712,6 +14709,7 @@
 0.0.0.0 www-proxy.pyxelworld.com
 0.0.0.0 www-proxy.sayed.page
 0.0.0.0 www-proxy.spin.rip
+0.0.0.0 www-proxy.tykki.cyou
 0.0.0.0 www-proxy.valentiin.com
 0.0.0.0 www-q.nolife.uk
 0.0.0.0 www-reflect4.buachi.work
@@ -15313,7 +15311,6 @@
 0.0.0.0 ziyun.cyou
 0.0.0.0 zjavr.cn
 0.0.0.0 zjog12.site
-0.0.0.0 zkcfi3szz.online
 0.0.0.0 zkit.above.gay
 0.0.0.0 zlhp6jksk5.execute-api.eu-west-3.amazonaws.com
 0.0.0.0 zlpa.loan
