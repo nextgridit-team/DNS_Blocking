@@ -1,9 +1,9 @@
 # HaGeZi Fake
 # Category: scam
-# Generated: 2026-12-29 01:50:11 UTC
+# Generated: 2026-12-29 09:20:45 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-# Original domains (before deduplication): 9676
+# Original domains (before deduplication): 9673
 
 0.0.0.0 01crypto.com
 0.0.0.0 0el-preiswert-kaufen.de
@@ -593,7 +593,6 @@
 0.0.0.0 aupills.net
 0.0.0.0 aura-epargne.com
 0.0.0.0 auraboutique-shop.com
-0.0.0.0 auradeals.shop
 0.0.0.0 aurenbridge.com
 0.0.0.0 aurendal.com
 0.0.0.0 aureoncorevix-fr.com
@@ -2069,7 +2068,6 @@
 0.0.0.0 denuvostore.com
 0.0.0.0 depierone.com
 0.0.0.0 depot-official-store.com
-0.0.0.0 depot-sale.top
 0.0.0.0 depoz.company
 0.0.0.0 der-einblick.de
 0.0.0.0 der-reiseexperte.de
@@ -2279,7 +2277,6 @@
 0.0.0.0 drelkuvizen.co.at
 0.0.0.0 drelkuvizen.com
 0.0.0.0 drelkuvizen.net
-0.0.0.0 dreodeutschland-de.com
 0.0.0.0 dreodeutschland.com
 0.0.0.0 dresdem.com
 0.0.0.0 drexlerbreholz.de
@@ -3452,6 +3449,7 @@
 0.0.0.0 globalmat-maschinen.com
 0.0.0.0 globalmetal.fr
 0.0.0.0 globalpartners-ltd.com
+0.0.0.0 globalpharmacystore.com
 0.0.0.0 globalsmokehub.com
 0.0.0.0 globetrotteroutlet.de
 0.0.0.0 globuscapitallimited.com
@@ -3530,7 +3528,6 @@
 0.0.0.0 good-pills.com
 0.0.0.0 good-whiskey.com
 0.0.0.0 goodensolarenergylimited.com
-0.0.0.0 goodersatzteileshop.com
 0.0.0.0 goodguanvs.click
 0.0.0.0 goodideatrade.com
 0.0.0.0 goodotisnop.click
@@ -4790,6 +4787,7 @@
 0.0.0.0 kitomagazine.com
 0.0.0.0 kittwst.com
 0.0.0.0 kittykaiser.de
+0.0.0.0 kiwidrug.com
 0.0.0.0 kiwifunk.com
 0.0.0.0 kizaro.de
 0.0.0.0 kjbeautysalon.com
@@ -6375,7 +6373,6 @@
 0.0.0.0 onestopdrip.shop
 0.0.0.0 onetteches.de
 0.0.0.0 onetwotrade.com
-0.0.0.0 onex-trade.com
 0.0.0.0 onfinery.com
 0.0.0.0 ongrowth.de
 0.0.0.0 onitech.de
@@ -6479,7 +6476,6 @@
 0.0.0.0 orchidblazebeauty.com
 0.0.0.0 orchidnailpooler.com
 0.0.0.0 ordercarecenter.shop
-0.0.0.0 orderrxstore.com
 0.0.0.0 orderumbrella.com
 0.0.0.0 ordinarybarbershop.com
 0.0.0.0 oreahome.de
@@ -6958,7 +6954,6 @@
 0.0.0.0 proveri.de
 0.0.0.0 provise24.com
 0.0.0.0 proxtrend.com
-0.0.0.0 prozess-profi.de
 0.0.0.0 pruefautomation.de
 0.0.0.0 ps-tools-deals.shop
 0.0.0.0 psicoelenicebonato.com
@@ -7660,6 +7655,7 @@
 0.0.0.0 shop-kaminholz.de
 0.0.0.0 shop-pecuni.at
 0.0.0.0 shop-pharmacie-france.com
+0.0.0.0 shop-pharmacie-france.net
 0.0.0.0 shop-pierce.com
 0.0.0.0 shop-vergleicher.de
 0.0.0.0 shopandie.com
@@ -8370,6 +8366,7 @@
 0.0.0.0 techno-x.de
 0.0.0.0 technologykr.com
 0.0.0.0 technopers.com
+0.0.0.0 techsupportchat.de
 0.0.0.0 techswap.de
 0.0.0.0 techtraum.com
 0.0.0.0 techviy.com
@@ -8702,7 +8699,6 @@
 0.0.0.0 traktorheld.de
 0.0.0.0 traktorwerk.ch
 0.0.0.0 transfertrain.de
-0.0.0.0 transfsermarkt.de
 0.0.0.0 transparenzregisterportal.de
 0.0.0.0 transportangatahy.com
 0.0.0.0 transportes-angel-salinas.com
@@ -8766,6 +8762,7 @@
 0.0.0.0 trumanschuhe.com
 0.0.0.0 trumerholz-store.shop
 0.0.0.0 trupharmacbd.com
+0.0.0.0 trusted-online-generic.com
 0.0.0.0 trustedcroatian.com
 0.0.0.0 trustedmedstore24.com
 0.0.0.0 trustedrxsolutions.com
@@ -8900,6 +8897,7 @@
 0.0.0.0 uspickleballpaddle.com
 0.0.0.0 ustennisaccessories.com
 0.0.0.0 uswestnews.com
+0.0.0.0 uttpforum.st
 0.0.0.0 utubechannelsforsale.com
 0.0.0.0 uvives.de
 0.0.0.0 uwb-beratung.com
@@ -9344,7 +9342,6 @@
 0.0.0.0 wiesndress.com
 0.0.0.0 wika-shop.de
 0.0.0.0 wikebygb.shop
-0.0.0.0 wikfinal.shop
 0.0.0.0 wilax.de
 0.0.0.0 wildlingschuh.com
 0.0.0.0 wildlingschuhe.com

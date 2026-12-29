@@ -45,6 +45,7 @@ am03-ca3.int.windscribe.com
 am03-hq.int.windscribe.com
 am03.mgmt.ca1.int.windscribe.com
 am03.mgmt.hq.int.windscribe.com
+amazon-checkip.windscribe.com
 ams-120-ike.windscribe.com
 ams-120.windscribe.com
 ams-193-ike.windscribe.com
@@ -128,6 +129,7 @@ bne-225.windscribe.com
 bne-357-ike.windscribe.com
 bne-357.windscribe.com
 bog-360-ike.windscribe.com
+bog-360-wg.windscribe.com
 bog-360.windscribe.com
 bom-372-ike.windscribe.com
 bom-372.windscribe.com
@@ -148,6 +150,7 @@ bts-213-ike.windscribe.com
 bts-213.windscribe.com
 bud-438-ike.windscribe.com
 bud-438.windscribe.com
+bud-90-ike.windscribe.com
 bud-90.windscribe.com
 buf-281-ike.windscribe.com
 buf-281.windscribe.com
@@ -187,6 +190,7 @@ cgk-416-ike.windscribe.com
 cgk-416-wg.windscribe.com
 cgk-416.windscribe.com
 ch-017.windscribe.com
+ch-018.windscribe.com
 ch-019.windscribe.com
 ch-020.windscribe.com
 ch-021.windscribe.com
@@ -345,6 +349,7 @@ graf.int.windscribe.com
 grafana-ca1.int.windscribe.com
 grafana-ca3.int.windscribe.com
 grafana-hq.int.windscribe.com
+grafana-lab-ca3.int.windscribe.com
 grafana-stg.int.windscribe.com
 grafana.int.windscribe.com
 gru-165-ike.windscribe.com
@@ -446,6 +451,7 @@ jfk-330.windscribe.com
 jfk-384-ike.windscribe.com
 jfk-384-wg.windscribe.com
 jfk-384.windscribe.com
+jitsi-test.int.windscribe.com
 jnb-164-ike.windscribe.com
 jnb-164-wg.windscribe.com
 jnb-164.windscribe.com
@@ -541,7 +547,6 @@ mci-444.windscribe.com
 md-003.windscribe.com
 md-004.windscribe.com
 md.windscribe.com
-meet-backup.int.windscribe.com
 meet.int.windscribe.com
 meet02.int.windscribe.com
 mel-224-ike.windscribe.com
@@ -565,6 +570,7 @@ minio03.stor.ca1.int.windscribe.com
 minio04.prd.ca3.int.windscribe.com
 minio04.stor.ca1.int.windscribe.com
 minio05.prd.ca3.int.windscribe.com
+minio05.stor.ca1.int.windscribe.com
 minio06.prd.ca3.int.windscribe.com
 minio06.stor.ca1.int.windscribe.com
 mirror.windscribe.com
@@ -616,6 +622,7 @@ netbox.int.windscribe.com
 netflix-checkip.windscribe.com
 nextcloud.int.windscribe.com
 nextjs-docker-001.dev.ca3.int.windscribe.com
+nexus.int.windscribe.com
 ng-001.windscribe.com
 ng.windscribe.com
 nl-024.windscribe.com
@@ -685,6 +692,7 @@ phx-325-ike.windscribe.com
 phx-325.windscribe.com
 ping.windscribe.com
 pki-do.ca1.int.windscribe.com
+pki-do.int.windscribe.com
 pki.int.windscribe.com
 pl-007.windscribe.com
 pl-008.windscribe.com

@@ -1,7 +1,7 @@
 # Url Shortener Blocklist
-# Generated: 2026-12-29 01:50:11 UTC
+# Generated: 2026-12-29 09:20:45 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9351
+# Original domains (before deduplication): 9349
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -4291,7 +4291,6 @@
 0.0.0.0 links.seepaa.com
 0.0.0.0 links.thetravelbirds.at
 0.0.0.0 links.uv.es
-0.0.0.0 links.wpmhs.com
 0.0.0.0 links2.me
 0.0.0.0 links4money.com
 0.0.0.0 linksa.me
@@ -7345,7 +7344,6 @@
 0.0.0.0 sub2unlock.net
 0.0.0.0 subxresults.com
 0.0.0.0 suge.blog
-0.0.0.0 sukatobrut.xyz
 0.0.0.0 sumal.ly
 0.0.0.0 suo.fyi
 0.0.0.0 suo.im
@@ -7727,6 +7725,7 @@
 0.0.0.0 tinyurl.rocks
 0.0.0.0 tinyurl.se
 0.0.0.0 tinyurl.smart-home.com.co
+0.0.0.0 tinyurl.win
 0.0.0.0 tinyurlforbusiness.com
 0.0.0.0 tinyurls.io
 0.0.0.0 tinyurlwebsite.com
@@ -8647,7 +8646,6 @@
 0.0.0.0 vipshort.in
 0.0.0.0 vipslot4d.site
 0.0.0.0 viraatlabs.com
-0.0.0.0 viralblade.com
 0.0.0.0 viraln.co
 0.0.0.0 viralpep.com
 0.0.0.0 virl.com

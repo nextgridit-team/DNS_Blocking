@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-29 01:50:11 UTC
+; Generated: 2026-12-29 09:20:45 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302981
+; Original domains (before deduplication): 302978
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798509072 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798536107 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -19791,7 +19791,6 @@ aur-patriova.live CNAME .
 aura-epargne.com CNAME .
 aura-fuse.com CNAME .
 auraboutique-shop.com CNAME .
-auradeals.shop CNAME .
 auradelunadao.com CNAME .
 auraguvenlik.com CNAME .
 auraklurgenden-app.com CNAME .
@@ -45574,7 +45573,6 @@ depositcompany.com CNAME .
 depositonline-account.com CNAME .
 depositplaza.com CNAME .
 depot-official-store.com CNAME .
-depot-sale.top CNAME .
 depoxtra.com CNAME .
 depoz.company CNAME .
 depress.stream CNAME .
@@ -48825,7 +48823,6 @@ drellkubizen.live CNAME .
 drelvaximo.shop CNAME .
 drelvixora.com CNAME .
 drentheonderneemthet.nl CNAME .
-dreodeutschland-de.com CNAME .
 dreodeutschland.com CNAME .
 drep38pa4n7rv.cloudfront.net CNAME .
 drepanocyte.stream CNAME .
@@ -67108,6 +67105,7 @@ globalpaymentprovider.com CNAME .
 globalpccure.com CNAME .
 globalpcsupport247.com CNAME .
 globalperspectivewire.com CNAME .
+globalpharmacystore.com CNAME .
 globalphonesupport.com CNAME .
 globalplu.com CNAME .
 globalpool.org CNAME .
@@ -68320,7 +68318,6 @@ gooddealm.com CNAME .
 gooddog.com CNAME .
 goodenough.tk CNAME .
 goodensolarenergylimited.com CNAME .
-goodersatzteileshop.com CNAME .
 goodeveningmine.tk CNAME .
 goodfindthatbefore.tk CNAME .
 goodfirms.co CNAME .
@@ -85890,6 +85887,7 @@ kiuoskdoaksidoawedsa.site CNAME .
 kiveken.com CNAME .
 kivex.shop CNAME .
 kiwi.kiev.ua CNAME .
+kiwidrug.com CNAME .
 kiwifunk.com CNAME .
 kiwilikes.com CNAME .
 kiwiminers.com CNAME .
@@ -110692,7 +110690,6 @@ onewaydocuments.com CNAME .
 oneweb-support.net CNAME .
 onewofadozen.tk CNAME .
 onewould-new.tk CNAME .
-onex-trade.com CNAME .
 onexal.com CNAME .
 onezdhpu.com CNAME .
 onfidenceve.com CNAME .
@@ -111868,7 +111865,6 @@ orderis-online.mom CNAME .
 ordermoreboxes.com CNAME .
 orderquilt.com CNAME .
 orderrids482.eu.cc CNAME .
-orderrxstore.com CNAME .
 orders247support.com CNAME .
 ordersonlinesthesblusheslaneszonesyoutubesshoppingschannels.com CNAME .
 ordersonlinesthesbostonspizzaszonesyoutubesshoppingschannels.com CNAME .
@@ -123714,7 +123710,6 @@ proyandextaxi.com CNAME .
 proyectos3g.com CNAME .
 prozenvora-ai.live CNAME .
 prozenvora.live CNAME .
-prozess-profi.de CNAME .
 prqwqt.com CNAME .
 prrsjsdk.shop CNAME .
 prsaln.com CNAME .
@@ -135588,6 +135583,7 @@ shop-kvlcm.com CNAME .
 shop-microsoftstore.com CNAME .
 shop-pecuni.at CNAME .
 shop-pharmacie-france.com CNAME .
+shop-pharmacie-france.net CNAME .
 shop-pierce.com CNAME .
 shop-pulse.de CNAME .
 shop-support-24x7.com CNAME .
@@ -151608,6 +151604,7 @@ techsupportcare.blogspot.com CNAME .
 techsupportcare.com CNAME .
 techsupportcenter.org CNAME .
 techsupportcenters.com CNAME .
+techsupportchat.de CNAME .
 techsupportcomputersolutions.online CNAME .
 techsupportconnect.com CNAME .
 techsupportcreditcardprocessing.com CNAME .
@@ -157407,7 +157404,6 @@ transfixes.stream CNAME .
 transfixfour.pw CNAME .
 transformationaltechsupport.com CNAME .
 transformeri.com CNAME .
-transfsermarkt.de CNAME .
 transgender-nextdoor.com CNAME .
 transhealth.com.au CNAME .
 tranship.stream CNAME .
@@ -158226,6 +158222,7 @@ trustcial.com CNAME .
 truste-verified-accounts.online CNAME .
 trusted-broker-reviews.com CNAME .
 trusted-monitor.com CNAME .
+trusted-online-generic.com CNAME .
 trustedantivirusreview.com CNAME .
 trustedcompanyonly.com CNAME .
 trustedcroatian.com CNAME .
@@ -162077,6 +162074,7 @@ utp.y4iwbj.top CNAME .
 utpokealerts.com CNAME .
 utrvl.com CNAME .
 utschlaek.com CNAME .
+uttpforum.st CNAME .
 uttsmanavgat.com CNAME .
 utubechannelsforsale.com CNAME .
 utwhgyjgjw.bid CNAME .
@@ -171829,7 +171827,6 @@ wiitrade.com CNAME .
 wika-shop.de CNAME .
 wikapi.info CNAME .
 wikebygb.shop CNAME .
-wikfinal.shop CNAME .
 wiki.bos.bz CNAME .
 wiki.john-m-moore.com CNAME .
 wiki.jonathancoulton.com CNAME .

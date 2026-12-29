@@ -1,5 +1,5 @@
 # Dynamic Dns Blocklist
-# Generated: 2026-12-29 01:50:11 UTC
+# Generated: 2026-12-29 09:20:45 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Original domains (before deduplication): 1406
 
@@ -521,7 +521,6 @@
 0.0.0.0 freewww.biz
 0.0.0.0 freewww.info
 0.0.0.0 freshdns.com
-0.0.0.0 ftp.sh
 0.0.0.0 ftp1.biz
 0.0.0.0 ftpserver.biz
 0.0.0.0 fxnxs.com
@@ -946,6 +945,7 @@
 0.0.0.0 nufszone.com
 0.0.0.0 o-r.kr
 0.0.0.0 ocry.com
+0.0.0.0 ods.org
 0.0.0.0 oemdns.com
 0.0.0.0 oganilirkab.go.id
 0.0.0.0 ohbah.com

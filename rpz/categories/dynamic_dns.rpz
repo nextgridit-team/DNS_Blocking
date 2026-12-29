@@ -1,10 +1,10 @@
 ; Dynamic Dns Blocklist
-; Generated: 2026-12-29 01:50:11 UTC
+; Generated: 2026-12-29 09:20:45 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Original domains (before deduplication): 1406
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798509069 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798536104 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -525,7 +525,6 @@ freetcp.com CNAME .
 freewww.biz CNAME .
 freewww.info CNAME .
 freshdns.com CNAME .
-ftp.sh CNAME .
 ftp1.biz CNAME .
 ftpserver.biz CNAME .
 fxnxs.com CNAME .
@@ -950,6 +949,7 @@ ns360.info CNAME .
 nufszone.com CNAME .
 o-r.kr CNAME .
 ocry.com CNAME .
+ods.org CNAME .
 oemdns.com CNAME .
 oganilirkab.go.id CNAME .
 ohbah.com CNAME .

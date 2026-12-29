@@ -1,9 +1,9 @@
 # HaGeZi DoH VPN Proxy Bypass
 # Category: dns_bypass
-# Generated: 2026-12-29 01:50:11 UTC
+# Generated: 2026-12-29 09:20:45 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
-# Original domains (before deduplication): 15369
+# Original domains (before deduplication): 15368
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -165,6 +165,7 @@
 0.0.0.0 123proxy.biz
 0.0.0.0 123proxy.me
 0.0.0.0 123sumo.net
+0.0.0.0 123torr.com
 0.0.0.0 123xhj.com
 0.0.0.0 1243523605.rsc.cdn77.org
 0.0.0.0 1257389168.rsc.cdn77.org
@@ -2639,6 +2640,7 @@
 0.0.0.0 boowuu.com
 0.0.0.0 borbgbfx.cc
 0.0.0.0 borderlessvpn.io
+0.0.0.0 bore.pub
 0.0.0.0 boredomarcade.xyz
 0.0.0.0 boredomss.a.ssl.fastly.net
 0.0.0.0 boredonasndkf.global.ssl.fastly.net
@@ -2910,7 +2912,6 @@
 0.0.0.0 cavecn.com
 0.0.0.0 caxc.atamanco.eu
 0.0.0.0 caytitf.com
-0.0.0.0 cb.gripe
 0.0.0.0 cc.075555.xyz
 0.0.0.0 cc2.v8er.net
 0.0.0.0 ccadguard.dynu.net
@@ -3376,6 +3377,7 @@
 0.0.0.0 cvpnm.org
 0.0.0.0 cvt-ic-us-adns-001.clearviewtechnology.net
 0.0.0.0 cxjxtnjdziinxq.xyz
+0.0.0.0 cxvklkjxcvlksfd.wkjlofdsfe.saahee.cn
 0.0.0.0 cybear.website
 0.0.0.0 cybearvpn.com
 0.0.0.0 cyber-gateway.net
@@ -5282,6 +5284,7 @@
 0.0.0.0 dns9.quad9.net
 0.0.0.0 dns9999.duckdns.org
 0.0.0.0 dnsadguard.destaafif.my.id
+0.0.0.0 dnsbaru.id
 0.0.0.0 dnsbk.wns.watch
 0.0.0.0 dnsblock.grisumedia.de
 0.0.0.0 dnsbycomodo.com
@@ -5558,6 +5561,7 @@
 0.0.0.0 doh.xfinity.com
 0.0.0.0 doh.xorlet.ru
 0.0.0.0 doh.xyz
+0.0.0.0 doh.yspv.ru
 0.0.0.0 doh.ywhost.com
 0.0.0.0 doh.zhongbr.uk
 0.0.0.0 doh.zknt.org
@@ -6112,6 +6116,7 @@
 0.0.0.0 efanapi.com
 0.0.0.0 efanccyun.org
 0.0.0.0 efcloudvpn.com
+0.0.0.0 effuz.cn
 0.0.0.0 eglobaleducation.com
 0.0.0.0 egorovna.su
 0.0.0.0 egshe.myqnapcloud.com
@@ -6597,7 +6602,6 @@
 0.0.0.0 fei.youtop.top
 0.0.0.0 feiba.cyou
 0.0.0.0 feihouyun.com
-0.0.0.0 feijicloud.info
 0.0.0.0 feijijiasu.net
 0.0.0.0 feijiyunvpn.org
 0.0.0.0 feilunvpn.com
@@ -6986,7 +6990,6 @@
 0.0.0.0 fyvp8joh.com
 0.0.0.0 fzvip.cc
 0.0.0.0 g-65j.pages.dev
-0.0.0.0 g.eometryislife.bostoncareercounselor.com
 0.0.0.0 g01-cn.club
 0.0.0.0 g01.info
 0.0.0.0 g018fp82.com
@@ -9619,8 +9622,6 @@
 0.0.0.0 mathhomeworkplus.chickenkiller.com
 0.0.0.0 mathisawesome.lol
 0.0.0.0 mathisl.ife.bostoncareercounselor.com
-0.0.0.0 mathislif.e.bostoncareercounselor.com
-0.0.0.0 mathislife.bostoncareercounselor.com
 0.0.0.0 mathisveryfun.theworkpc.com
 0.0.0.0 mathlearning.tech
 0.0.0.0 mathnodes.com
@@ -9738,7 +9739,6 @@
 0.0.0.0 mikatos.de
 0.0.0.0 mikewaddick.com
 0.0.0.0 mikrobill.dns-cloud.net
-0.0.0.0 mikrotikvpn.help
 0.0.0.0 miku.hair
 0.0.0.0 miku.hair.cdn.cloudflare.net
 0.0.0.0 miku.lat
@@ -10179,6 +10179,7 @@
 0.0.0.0 net4ebur.fra1.digitaloceanspaces.com
 0.0.0.0 netaltr.com
 0.0.0.0 netapult.net
+0.0.0.0 netaver.my.id
 0.0.0.0 netbird.io
 0.0.0.0 netcup.mismat.ch
 0.0.0.0 netdefenderpro.com
@@ -13039,7 +13040,6 @@
 0.0.0.0 thehoneyponger.org
 0.0.0.0 thejungla.com
 0.0.0.0 thelastempire.easterndns.com
-0.0.0.0 themathoffun.xyz
 0.0.0.0 theme.basic.voomi.com
 0.0.0.0 themebm.com
 0.0.0.0 thenotionplus.top
@@ -14784,7 +14784,6 @@
 0.0.0.0 xhj1314.com
 0.0.0.0 xhj777.com
 0.0.0.0 xhjpro.com
-0.0.0.0 xholgm.top
 0.0.0.0 xianmfenglinktools.com
 0.0.0.0 xianxinhn.xyz
 0.0.0.0 xianyujsq.com
