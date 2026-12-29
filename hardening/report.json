@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5303,
+      "count": 5314,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,17 +274,17 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5303,
-      "union_count": 5565
+      "served_count": 5314,
+      "union_count": 5576
     }
   ],
-  "generated_at": "2026-12-27T11:10:31.820876+00:00",
+  "generated_at": "2026-12-29T12:20:08.065204+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
     {
       "category": "brand_impersonation",
-      "count": 177,
+      "count": 178,
       "had_skipped_seed": false,
       "name": "Adobe",
       "path": "hardening/lists/brand_impersonation/adobe.txt",
@@ -301,12 +301,12 @@
           "skipped": false
         },
         {
-          "count": 42,
+          "count": 43,
           "seed_domain": "acrobat.com",
           "skipped": false
         }
       ],
-      "served_count": 177,
+      "served_count": 178,
       "service_id": "adobe"
     },
     {
@@ -407,7 +407,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 512,
+      "count": 513,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -419,7 +419,7 @@
       ],
       "seed_results": [
         {
-          "count": 281,
+          "count": 282,
           "seed_domain": "google.com",
           "skipped": false
         },
@@ -429,7 +429,7 @@
           "skipped": false
         }
       ],
-      "served_count": 512,
+      "served_count": 513,
       "service_id": "google"
     },
     {
@@ -518,7 +518,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 21,
+      "count": 20,
       "had_skipped_seed": false,
       "name": "OneLogin",
       "path": "hardening/lists/brand_impersonation/onelogin.txt",
@@ -529,12 +529,12 @@
       ],
       "seed_results": [
         {
-          "count": 21,
+          "count": 20,
           "seed_domain": "onelogin.com",
           "skipped": false
         }
       ],
-      "served_count": 21,
+      "served_count": 20,
       "service_id": "onelogin"
     },
     {
@@ -596,7 +596,7 @@
       ],
       "seed_results": [
         {
-          "count": 259,
+          "count": 260,
           "seed_domain": "microsoft.com",
           "skipped": false
         },
@@ -611,7 +611,7 @@
           "skipped": false
         },
         {
-          "count": 167,
+          "count": 166,
           "seed_domain": "outlook.com",
           "skipped": false
         },
@@ -752,7 +752,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 236,
+      "count": 235,
       "had_skipped_seed": false,
       "name": "Coinbase",
       "path": "hardening/lists/brand_impersonation/coinbase.txt",
@@ -763,12 +763,12 @@
       ],
       "seed_results": [
         {
-          "count": 236,
+          "count": 235,
           "seed_domain": "coinbase.com",
           "skipped": false
         }
       ],
-      "served_count": 236,
+      "served_count": 235,
       "service_id": "coinbase"
     },
     {
@@ -878,7 +878,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 149,
+      "count": 150,
       "had_skipped_seed": false,
       "name": "Cloudflare",
       "path": "hardening/lists/brand_impersonation/cloudflare.txt",
@@ -889,12 +889,12 @@
       ],
       "seed_results": [
         {
-          "count": 149,
+          "count": 150,
           "seed_domain": "cloudflare.com",
           "skipped": false
         }
       ],
-      "served_count": 149,
+      "served_count": 150,
       "service_id": "cloudflare"
     },
     {
@@ -1004,7 +1004,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 55,
+      "count": 54,
       "had_skipped_seed": false,
       "name": "Zendesk",
       "path": "hardening/lists/brand_impersonation/zendesk.txt",
@@ -1015,12 +1015,12 @@
       ],
       "seed_results": [
         {
-          "count": 55,
+          "count": 54,
           "seed_domain": "zendesk.com",
           "skipped": false
         }
       ],
-      "served_count": 55,
+      "served_count": 54,
       "service_id": "zendesk"
     },
     {
@@ -1088,7 +1088,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 72,
+      "count": 83,
       "had_skipped_seed": false,
       "name": "Shopify",
       "path": "hardening/lists/brand_impersonation/shopify.txt",
@@ -1099,12 +1099,12 @@
       ],
       "seed_results": [
         {
-          "count": 72,
+          "count": 83,
           "seed_domain": "shopify.com",
           "skipped": false
         }
       ],
-      "served_count": 72,
+      "served_count": 83,
       "service_id": "shopify"
     },
     {

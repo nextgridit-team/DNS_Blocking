@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-27 11:01:13 UTC
+# Generated: 2026-12-29 12:11:19 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -95,6 +95,7 @@
 0.0.0.0 acrobate.com
 0.0.0.0 acrobath.com
 0.0.0.0 acrobati.com
+0.0.0.0 acrobato.com
 0.0.0.0 acrobats.com
 0.0.0.0 acrobatx.com
 0.0.0.0 acrobatz.com
@@ -738,6 +739,7 @@
 0.0.0.0 cloudrlare.com
 0.0.0.0 cloudsflare.com
 0.0.0.0 cloudtlare.com
+0.0.0.0 cloudvflare.com
 0.0.0.0 cloueflare.com
 0.0.0.0 cloufdlare.com
 0.0.0.0 cloufflare.com
@@ -1992,6 +1994,7 @@
 0.0.0.0 googlev.com
 0.0.0.0 googlew.com
 0.0.0.0 googlex.com
+0.0.0.0 googley.com
 0.0.0.0 googlez.com
 0.0.0.0 googlg.com
 0.0.0.0 googli.com
@@ -2748,6 +2751,7 @@
 0.0.0.0 microsoftd.com
 0.0.0.0 microsofte.com
 0.0.0.0 microsoftenline.com
+0.0.0.0 microsoftf.com
 0.0.0.0 microsoftfonline.com
 0.0.0.0 microsoftg.com
 0.0.0.0 microsofth.com
@@ -3214,7 +3218,6 @@
 0.0.0.0 oneogin.com
 0.0.0.0 onfice.com
 0.0.0.0 onlogin.com
-0.0.0.0 onrlogin.com
 0.0.0.0 ontuit.com
 0.0.0.0 oogle.com
 0.0.0.0 ookta.com
@@ -3298,7 +3301,6 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
-0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3520,7 +3522,6 @@
 0.0.0.0 qaypal.com
 0.0.0.0 qdobe.com
 0.0.0.0 qeickbooks.com
-0.0.0.0 qendesk.com
 0.0.0.0 qhickbooks.com
 0.0.0.0 qiickbooks.com
 0.0.0.0 qithub.com
@@ -3869,6 +3870,7 @@
 0.0.0.0 shomify.com
 0.0.0.0 shoopify.com
 0.0.0.0 shopafy.com
+0.0.0.0 shopefy.com
 0.0.0.0 shopfiy.com
 0.0.0.0 shopfy.com
 0.0.0.0 shopi-fy.com
@@ -3879,10 +3881,15 @@
 0.0.0.0 shopifi.com
 0.0.0.0 shopifry.com
 0.0.0.0 shopifs.com
+0.0.0.0 shopifu.com
 0.0.0.0 shopifx.com
+0.0.0.0 shopify1.com
+0.0.0.0 shopify2.com
+0.0.0.0 shopify9.com
 0.0.0.0 shopifya.com
 0.0.0.0 shopifyc.com
 0.0.0.0 shopifycom.com
+0.0.0.0 shopifyd.com
 0.0.0.0 shopifye.com
 0.0.0.0 shopifyf.com
 0.0.0.0 shopifyi.com
@@ -3893,13 +3900,17 @@
 0.0.0.0 shopifyo.com
 0.0.0.0 shopifyp.com
 0.0.0.0 shopifyq.com
+0.0.0.0 shopifys.com
 0.0.0.0 shopifyu.com
 0.0.0.0 shopifyv.com
 0.0.0.0 shopifyw.com
 0.0.0.0 shopifyx.com
 0.0.0.0 shopifyy.com
 0.0.0.0 shopifyz.com
+0.0.0.0 shopigy.com
 0.0.0.0 shopiify.com
+0.0.0.0 shopiny.com
+0.0.0.0 shopiry.com
 0.0.0.0 shopisfy.com
 0.0.0.0 shopivy.com
 0.0.0.0 shopiy.com
@@ -3908,6 +3919,7 @@
 0.0.0.0 shopmify.com
 0.0.0.0 shopofy.com
 0.0.0.0 shopsify.com
+0.0.0.0 shopufy.com
 0.0.0.0 shoqify.com
 0.0.0.0 shorify.com
 0.0.0.0 shotify.com
@@ -4676,7 +4688,6 @@
 0.0.0.0 xn--coinbse-30c.com
 0.0.0.0 xn--coinbse-9wa.com
 0.0.0.0 xn--coinbse-d4a.com
-0.0.0.0 xn--coinbse-dwa.com
 0.0.0.0 xn--coinbse-ixa.com
 0.0.0.0 xn--coinbse-lwa.com
 0.0.0.0 xn--coinbse-rgc.com
