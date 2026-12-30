@@ -1,1 +1,6 @@
-apiproxy-website-o2tvi-canry-chap-canary.prod.netflix.net
+apiproxy-device-staging.us-east-1.dynprod.netflix.net
+apiproxy-ocp-ocingest.dyntest.netflix.net
+apiproxy-ocp-ocingest.test.netflix.net
+apiproxy-test-non-psk-msl.test.netflix.net
+apiproxy-test-non-psk-tls.test.netflix.net
+ksproxy-eu-west-1.net.netflix.net

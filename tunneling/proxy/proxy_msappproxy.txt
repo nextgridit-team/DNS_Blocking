@@ -10,15 +10,16 @@ chartcrl-chartindustries.msappproxy.net
 connector.his.msappproxy.net
 connector.msappproxy.net
 crl-sunocoinc.msappproxy.net
+crl-wmic.msappproxy.net
 crldistributionpoint-viadcorp.msappproxy.net
 cwap-eur1-runtime.routing.msappproxy.net
 cwap-eur2-runtime.routing.msappproxy.net
 cwap-nam1-runtime.routing.msappproxy.net
 cwap-nam2-runtime.routing.msappproxy.net
 cwap-nam3-runtime.routing.msappproxy.net
+dhscares-nychra.msappproxy.net
 his.msappproxy.net
 intunendes-aeliadutyfree.msappproxy.net
-intunendes-penskeauto.msappproxy.net
 intunendesscep-jtekt.msappproxy.net
 kotakworld-kotakeo.msappproxy.net
 msappproxy.net
@@ -38,7 +39,6 @@ recastgateway-armstrongceilings.msappproxy.net
 renewtrust.msappproxy.net
 routing.msappproxy.net
 runtime.msappproxy.net
-scepintune-braskemsa.msappproxy.net
 syncfabric.bootstrap.his.msappproxy.net
 tenant.runtime.msappproxy.net
 updater-nam1-routing.msappproxy.net
@@ -62,7 +62,6 @@ vm0-proxy-pta-wus-sjc01p-3.connector.his.msappproxy.net
 vm1-proxy-hisgeneral-eus-bl02p-2.connector.his.msappproxy.net
 vm1-proxy-hisgeneral-eus-bl2p-1.connector.his.msappproxy.net
 vm1-proxy-hisgeneral-eus-mnz01p-3.connector.his.msappproxy.net
-vm1-proxy-hisgeneral-ncus-ch1p-4.connector.his.msappproxy.net
 vm1-proxy-hisgeneral-ncus-chi01p-2.connector.his.msappproxy.net
 vm1-proxy-hisgeneral-ncus-chi01p-6.connector.his.msappproxy.net
 vm1-proxy-hisgeneral-wus2-mwh02p-2.connector.his.msappproxy.net
@@ -93,9 +92,7 @@ vm15-proxy-hisgeneral-eus-bl02p-2.connector.his.msappproxy.net
 vm16-proxy-hisgeneral-eus-bl02p-2.connector.his.msappproxy.net
 vm17-proxy-hisgeneral-eus-bl02p-2.connector.his.msappproxy.net
 vm2-proxy-hisgeneral-eus-bl02p-2.connector.his.msappproxy.net
-vm2-proxy-hisgeneral-eus-bl2p-1.connector.his.msappproxy.net
 vm2-proxy-hisgeneral-eus-mnz01p-3.connector.his.msappproxy.net
-vm2-proxy-hisgeneral-ncus-ch1p-4.connector.his.msappproxy.net
 vm2-proxy-hisgeneral-ncus-chi01p-2.connector.his.msappproxy.net
 vm2-proxy-hisgeneral-ncus-chi01p-6.connector.his.msappproxy.net
 vm2-proxy-hisgeneral-wus2-mwh02p-2.connector.his.msappproxy.net
@@ -113,7 +110,6 @@ vm3-proxy-hisgeneral-eus-mnz01p-3.connector.his.msappproxy.net
 vm3-proxy-hisgeneral-ncus-ch1p-4.connector.his.msappproxy.net
 vm3-proxy-hisgeneral-ncus-chi01p-2.connector.his.msappproxy.net
 vm3-proxy-hisgeneral-ncus-chi01p-6.connector.his.msappproxy.net
-vm3-proxy-hisgeneral-wus2-mw1p-1.connector.his.msappproxy.net
 vm3-proxy-hisgeneral-wus2-mwh01p-3.connector.his.msappproxy.net
 vm3-proxy-hisgeneral-wus2-mwh02p-2.connector.his.msappproxy.net
 vm3-proxy-pta-eus-bl02p-2.connector.his.msappproxy.net
@@ -127,7 +123,6 @@ vm3-proxy-pta-wus-sjc01p-3.connector.his.msappproxy.net
 vm4-proxy-hisgeneral-eus-bl02p-2.connector.his.msappproxy.net
 vm4-proxy-hisgeneral-eus-bl2p-1.connector.his.msappproxy.net
 vm4-proxy-hisgeneral-eus-mnz01p-3.connector.his.msappproxy.net
-vm4-proxy-hisgeneral-ncus-ch1p-4.connector.his.msappproxy.net
 vm4-proxy-hisgeneral-ncus-chi01p-2.connector.his.msappproxy.net
 vm4-proxy-hisgeneral-wus2-mwh02p-2.connector.his.msappproxy.net
 vm4-proxy-pta-eus-bl02p-2.connector.his.msappproxy.net
