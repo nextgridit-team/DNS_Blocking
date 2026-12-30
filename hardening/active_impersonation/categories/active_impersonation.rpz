@@ -1,8 +1,10 @@
 ; Active Impersonation Blocklist
-; Generated: 2026-12-29T14:03:07.756050+00:00
+; Generated: 2026-12-30T13:16:01.329664+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 29
+; Entries: 31
 
+coinhase.com CNAME .
+cuinbase.com CNAME .
 iicrosoft.com CNAME .
 jicrosoft.com CNAME .
 micr0soft0nline.com CNAME .

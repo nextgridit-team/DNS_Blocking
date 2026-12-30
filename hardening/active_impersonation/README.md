@@ -1,6 +1,6 @@
 # Active Impersonation Review
 
-**Generated:** 2026-12-29T14:03:07.756050+00:00
+**Generated:** 2026-12-30T13:16:01.329664+00:00
 
 This stage scores live DNSTwist lookalike domains against the real brand sites using lightweight fingerprinting, then emits conservative blocking lists from only the highest-confidence non-canonical findings.
 
@@ -21,10 +21,10 @@ Domains that only canonical-redirect to the real brand are filtered out of the v
 ## Settings
 
 - Targets audited: `40`
-- Candidate domains audited: `5323`
-- Visible findings kept: `4943`
+- Candidate domains audited: `5198`
+- Visible findings kept: `4818`
 - Canonical brand redirects filtered out: `380`
-- Blocklist entries emitted: `29`
+- Blocklist entries emitted: `31`
 - Max workers: `10`
 - Target jobs: `2`
 - Connect timeout: `3.0` seconds
@@ -40,17 +40,17 @@ Domains that only canonical-redirect to the real brand are filtered out of the v
 
 - Rule: A visible finding is promoted to the blocklists only when its status is HIGH_MATCH (score >= 6) and it does not canonical-redirect to the real brand. MEDIUM_MATCH findings (score >= 3) are written to the analyst review queue instead of the blocklists.
 - Promotion status this run: `promoted`
-- Last promoted count: `29` blocklist domain(s) from `4943` visible finding(s)
-- Last review queue count: `63` domain(s) awaiting analyst judgment
+- Last promoted count: `31` blocklist domain(s) from `4818` visible finding(s)
+- Last review queue count: `62` domain(s) awaiting analyst judgment
 - Review queue artifacts: [review_queue/review_candidates.txt](review_queue/review_candidates.txt), [review_queue/review_candidates.rpz](review_queue/review_candidates.rpz)
 
-> Promoted 29 HIGH_MATCH domain(s) to the blocklists; 63 finding(s) are queued for analyst review.
+> Promoted 31 HIGH_MATCH domain(s) to the blocklists; 62 finding(s) are queued for analyst review.
 
 ## Overall Summary
 
 | HIGH | MEDIUM | LOW | INCONCLUSIVE | OFFLINE | ERROR |
 |------|--------|-----|--------------|---------|-------|
-| 29 | 63 | 2701 | 1204 | 946 | 0 |
+| 31 | 62 | 2647 | 1146 | 932 | 0 |
 
 ## Blocking Lists
 
@@ -58,65 +58,68 @@ Only `HIGH_MATCH` domains (score >= 6) that do **not** canonical-redirect to the
 
 | Output | Entries | File |
 |--------|---------|------|
-| Hosts | 29 | [categories/active_impersonation.txt](categories/active_impersonation.txt) |
-| RPZ | 29 | [categories/active_impersonation.rpz](categories/active_impersonation.rpz) |
-| Review queue (not blocked) | 63 | [review_queue/review_candidates.txt](review_queue/review_candidates.txt) |
+| Hosts | 31 | [categories/active_impersonation.txt](categories/active_impersonation.txt) |
+| RPZ | 31 | [categories/active_impersonation.rpz](categories/active_impersonation.rpz) |
+| Review queue (not blocked) | 62 | [review_queue/review_candidates.txt](review_queue/review_candidates.txt) |
 
 ## Per-Target Summary
 
 | Target | Seeds | Audited | Visible | Blocklist | Review Queue | Filtered Redirects | High | Medium | Low | Offline | Errors | Note |
 |--------|-------|---------|---------|-----------|--------------|--------------------|------|--------|-----|---------|--------|------|
-| Adobe | 2 | 178 | 135 | 0 | 1 | 43 | 0 | 1 | 102 | 11 | 0 |  |
-| Amazon | 1 | 262 | 122 | 0 | 0 | 140 | 0 | 0 | 36 | 11 | 0 |  |
-| Apple | 2 | 330 | 312 | 0 | 0 | 18 | 0 | 0 | 142 | 73 | 0 |  |
-| Atlassian | 1 | 41 | 36 | 0 | 1 | 5 | 0 | 1 | 20 | 7 | 0 |  |
+| Adobe | 2 | 178 | 135 | 0 | 1 | 43 | 0 | 1 | 104 | 11 | 0 |  |
+| Amazon | 1 | 262 | 122 | 0 | 0 | 140 | 0 | 0 | 34 | 12 | 0 |  |
+| Apple | 2 | 330 | 312 | 0 | 0 | 18 | 0 | 0 | 137 | 77 | 0 |  |
+| Atlassian | 1 | 41 | 36 | 0 | 1 | 5 | 0 | 1 | 21 | 6 | 0 |  |
 | Auth0 | 1 | 182 | 178 | 0 | 0 | 4 | 0 | 0 | 69 | 1 | 0 |  |
 | Box | 1 | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 75 | 14 | 0 |  |
-| Cloudflare | 1 | 150 | 147 | 0 | 0 | 3 | 0 | 0 | 123 | 19 | 0 |  |
-| Coinbase | 1 | 235 | 235 | 0 | 0 | 0 | 0 | 0 | 43 | 15 | 0 |  |
+| Cloudflare | 1 | 150 | 147 | 0 | 0 | 3 | 0 | 0 | 123 | 20 | 0 |  |
+| Coinbase | 1 | 235 | 235 | 2 | 0 | 0 | 2 | 0 | 42 | 13 | 0 |  |
 | DHL | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
 | Docker | 1 | 79 | 79 | 0 | 0 | 0 | 0 | 0 | 54 | 15 | 0 |  |
-| DocuSign | 1 | 85 | 80 | 0 | 0 | 5 | 0 | 0 | 54 | 11 | 0 |  |
-| Dropbox | 2 | 100 | 99 | 0 | 0 | 1 | 0 | 0 | 63 | 28 | 0 |  |
+| DocuSign | 1 | 85 | 80 | 0 | 0 | 5 | 0 | 0 | 44 | 21 | 0 |  |
+| Dropbox | 2 | 100 | 99 | 0 | 0 | 1 | 0 | 0 | 61 | 28 | 0 |  |
 | Duo | 1 | 98 | 98 | 0 | 0 | 0 | 0 | 0 | 73 | 11 | 0 |  |
-| FedEx | 1 | 125 | 125 | 0 | 0 | 0 | 0 | 0 | 57 | 14 | 0 |  |
+| FedEx | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
 | Figma | 1 | 74 | 74 | 0 | 0 | 0 | 0 | 0 | 57 | 11 | 0 |  |
-| GitHub | 1 | 148 | 142 | 0 | 0 | 6 | 0 | 0 | 79 | 35 | 0 |  |
+| GitHub | 1 | 148 | 142 | 0 | 0 | 6 | 0 | 0 | 83 | 32 | 0 |  |
 | GitLab | 1 | 64 | 64 | 0 | 0 | 0 | 0 | 0 | 52 | 9 | 0 |  |
-| Google | 2 | 513 | 501 | 0 | 10 | 12 | 0 | 10 | 201 | 96 | 0 |  |
-| Intuit | 1 | 130 | 130 | 0 | 0 | 0 | 0 | 0 | 70 | 28 | 0 |  |
+| Google | 2 | 513 | 501 | 0 | 9 | 12 | 0 | 9 | 205 | 95 | 0 |  |
+| Intuit | 1 | 130 | 130 | 0 | 0 | 0 | 0 | 0 | 68 | 30 | 0 |  |
 | Jira | 1 | 89 | 89 | 0 | 0 | 0 | 0 | 0 | 71 | 11 | 0 |  |
-| Microsoft | 5 | 876 | 808 | 29 | 48 | 68 | 29 | 48 | 449 | 223 | 0 |  |
+| Microsoft | 5 | 876 | 808 | 29 | 48 | 68 | 29 | 48 | 454 | 221 | 0 |  |
 | Notion | 1 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |  |
 | Okta | 1 | 103 | 102 | 0 | 0 | 1 | 0 | 0 | 73 | 11 | 0 |  |
-| OneLogin | 1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 11 | 5 | 0 |  |
-| PayPal | 1 | 200 | 192 | 0 | 2 | 8 | 0 | 2 | 68 | 26 | 0 |  |
+| OneLogin | 1 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 12 | 4 | 0 |  |
+| PayPal | 1 | 200 | 192 | 0 | 2 | 8 | 0 | 2 | 72 | 25 | 0 |  |
 | Ping Identity | 1 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 2 | 25 | 0 |  |
 | QuickBooks | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Skipped target because no reachable baselines were available. |
 | Salesforce | 1 | 103 | 88 | 0 | 0 | 15 | 0 | 0 | 45 | 28 | 0 |  |
 | ServiceNow | 1 | 34 | 32 | 0 | 1 | 2 | 0 | 1 | 15 | 10 | 0 |  |
 | Shopify | 1 | 83 | 81 | 0 | 0 | 2 | 0 | 0 | 55 | 11 | 0 |  |
-| Slack | 1 | 91 | 91 | 0 | 0 | 0 | 0 | 0 | 61 | 13 | 0 |  |
-| Stripe | 1 | 96 | 90 | 0 | 0 | 6 | 0 | 0 | 56 | 17 | 0 |  |
+| Slack | 1 | 91 | 91 | 0 | 0 | 0 | 0 | 0 | 61 | 12 | 0 |  |
+| Stripe | 1 | 96 | 90 | 0 | 0 | 6 | 0 | 0 | 54 | 17 | 0 |  |
 | Trello | 1 | 60 | 59 | 0 | 0 | 1 | 0 | 0 | 41 | 11 | 0 |  |
-| TurboTax | 1 | 144 | 120 | 0 | 0 | 24 | 0 | 0 | 46 | 50 | 0 |  |
-| UPS | 1 | 93 | 93 | 0 | 0 | 0 | 0 | 0 | 75 | 8 | 0 |  |
-| USPS | 1 | 91 | 91 | 0 | 0 | 0 | 0 | 0 | 66 | 13 | 0 |  |
-| Venmo | 1 | 70 | 69 | 0 | 0 | 1 | 0 | 0 | 47 | 12 | 0 |  |
-| Zendesk | 1 | 54 | 52 | 0 | 0 | 2 | 0 | 0 | 36 | 14 | 0 |  |
+| TurboTax | 1 | 144 | 120 | 0 | 0 | 24 | 0 | 0 | 48 | 48 | 0 |  |
+| UPS | 1 | 93 | 93 | 0 | 0 | 0 | 0 | 0 | 76 | 8 | 0 |  |
+| USPS | 1 | 91 | 91 | 0 | 0 | 0 | 0 | 0 | 70 | 8 | 0 |  |
+| Venmo | 1 | 70 | 69 | 0 | 0 | 1 | 0 | 0 | 47 | 13 | 0 |  |
+| Zendesk | 1 | 54 | 52 | 0 | 0 | 2 | 0 | 0 | 37 | 14 | 0 |  |
 | Zoom | 1 | 75 | 75 | 0 | 0 | 0 | 0 | 0 | 38 | 29 | 0 |  |
-| eBay | 1 | 115 | 102 | 0 | 0 | 13 | 0 | 0 | 69 | 20 | 0 |  |
+| eBay | 1 | 115 | 102 | 0 | 0 | 13 | 0 | 0 | 67 | 20 | 0 |  |
 
 ## Per-Target Blocking Lists
 
 | Target | Entries | Hosts | RPZ |
 |--------|---------|-------|-----|
+| Coinbase | 2 | [lists/coinbase.txt](lists/coinbase.txt) | [lists/coinbase.rpz](lists/coinbase.rpz) |
 | Microsoft | 29 | [lists/microsoft.txt](lists/microsoft.txt) | [lists/microsoft.rpz](lists/microsoft.rpz) |
 
 ## Top Suspicious Matches
 
 | Target | Domain | Status | Score | Baseline | Redirect | Title | Content |
 |--------|--------|--------|-------|----------|----------|-------|---------|
+| Coinbase | `coinhase.com` | HIGH_MATCH | 9 | `coinbase.com` | `www.hugedomains.com` | 1.00 | 1.00 |
+| Coinbase | `cuinbase.com` | HIGH_MATCH | 9 | `coinbase.com` | `www.hugedomains.com` | 1.00 | 1.00 |
 | Microsoft | `microsoftfonline.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `microsoftfonline.com` | 0.99 | 0.98 |
 | Microsoft | `microsofton1ine.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `microsofton1ine.com` | 0.98 | 0.98 |
 | Microsoft | `microsoftonlinme.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `microsoftonlinme.com` | 0.99 | 0.98 |
@@ -133,15 +136,13 @@ Only `HIGH_MATCH` domains (score >= 6) that do **not** canonical-redirect to the
 | Microsoft | `micr0soft0nline.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `micr0soft0nline.com` | 0.96 | 0.96 |
 | Microsoft | `microsgft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `microsgft.com` | 0.92 | 0.96 |
 | Microsoft | `microsorft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `microsorft.com` | 0.93 | 0.96 |
-| Microsoft | `jicrosoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `jicrosoft.com` | 0.92 | 0.95 |
+| Microsoft | `iicrosoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `iicrosoft.com` | 0.92 | 0.95 |
 | Microsoft | `micr9soft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `micr9soft.com` | 0.92 | 0.95 |
 | Microsoft | `micrasoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `micrasoft.com` | 0.92 | 0.95 |
 | Microsoft | `micrisoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `micrisoft.com` | 0.92 | 0.95 |
 | Microsoft | `microasoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `microasoft.com` | 0.93 | 0.95 |
 | Microsoft | `micrtosoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `micrtosoft.com` | 0.93 | 0.95 |
 | Microsoft | `miczosoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `miczosoft.com` | 0.92 | 0.95 |
-| Microsoft | `mixrosoft.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `mixrosoft.com` | 0.92 | 0.95 |
-| Microsoft | `mlcrosoft0nline.com` | HIGH_MATCH | 6 | `microsoftonline.com` | `mlcrosoft0nline.com` | 0.96 | 0.95 |
 
 ## Operational Notes
 
