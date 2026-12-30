@@ -1,5 +1,5 @@
 # Dns Bypass Blocklist
-# Generated: 2026-12-30 01:50:23 UTC
+# Generated: 2026-12-30 09:11:18 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Original domains (before deduplication): 15365
 
@@ -592,6 +592,7 @@
 0.0.0.0 3aa22b13965a8588910d26b8f12d6cf1dc10f0c3.com
 0.0.0.0 3b5216f351080d69e9421f5b80e2260294e2f87f.com
 0.0.0.0 3d7a187615fbbf3385d3a18a71d2bcc1.top
+0.0.0.0 3dcosas.xyz
 0.0.0.0 3dns.eu
 0.0.0.0 3dphototwitch.com
 0.0.0.0 3e3c.org
@@ -2794,7 +2795,6 @@
 0.0.0.0 bxvpn5.top
 0.0.0.0 bydcs.ipv64.net
 0.0.0.0 byebyedpivpn.help
-0.0.0.0 byevpn.help
 0.0.0.0 byewall.com
 0.0.0.0 bypassable.com
 0.0.0.0 bypassed.wtf
@@ -5191,6 +5191,7 @@
 0.0.0.0 dns03.almir1904.eu
 0.0.0.0 dns1-secure.wifire.it
 0.0.0.0 dns1.13evl.com
+0.0.0.0 dns1.adblox.net
 0.0.0.0 dns1.api110.com
 0.0.0.0 dns1.blackrandcrf.ru
 0.0.0.0 dns1.conne.net
@@ -5558,7 +5559,6 @@
 0.0.0.0 doh.xfinity.com
 0.0.0.0 doh.xorlet.ru
 0.0.0.0 doh.xyz
-0.0.0.0 doh.yspv.ru
 0.0.0.0 doh.ywhost.com
 0.0.0.0 doh.zhongbr.uk
 0.0.0.0 doh.zknt.org
@@ -9081,6 +9081,7 @@
 0.0.0.0 kuailianfast.com
 0.0.0.0 kuailiangf.com
 0.0.0.0 kuailiangw.cyou
+0.0.0.0 kuailianivpn.com
 0.0.0.0 kuailianjiasu.com
 0.0.0.0 kuailianlets.com
 0.0.0.0 kuailianletsvpn.com
@@ -9971,7 +9972,6 @@
 0.0.0.0 myadg.ru
 0.0.0.0 myagh.claptrap.me
 0.0.0.0 myapps.classlink.trelease.net
-0.0.0.0 myatris.sbs
 0.0.0.0 myau-vpn.online
 0.0.0.0 mycactus.duckdns.org
 0.0.0.0 mycheapfqvpnlist.com
@@ -10589,6 +10589,7 @@
 0.0.0.0 omqpguha.com
 0.0.0.0 onards.am
 0.0.0.0 onconnect.info
+0.0.0.0 ondevicevpn.xyz
 0.0.0.0 one.one.one.one
 0.0.0.0 onecat.cloud
 0.0.0.0 onecat01-ltya8xek.top
@@ -12087,7 +12088,6 @@
 0.0.0.0 school-cool.f5.si
 0.0.0.0 school-ilove.vercel.app
 0.0.0.0 school-websites.us
-0.0.0.0 school.bostoncareercounselor.com
 0.0.0.0 schoolcar1.camdvr.org
 0.0.0.0 schoolcomminicate.com
 0.0.0.0 schoolcool.ddnsfree.com

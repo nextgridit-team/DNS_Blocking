@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-30 01:50:23 UTC
+; Generated: 2026-12-30 09:11:18 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302996
+; Original domains (before deduplication): 302991
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798595484 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798621959 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -20250,7 +20250,6 @@ autoteile-wf.de CNAME .
 autoteileanton.de CNAME .
 autoteilefachmarkt.de CNAME .
 autoteileonlineshop.com CNAME .
-autoteilepilotpluss.de CNAME .
 autoteilepreisvergleich.org CNAME .
 autotfigli.cyou CNAME .
 autoti.ru CNAME .
@@ -50887,7 +50886,6 @@ elektricworld24.de CNAME .
 elektrikcidarica.com CNAME .
 elektriker-hilfe.at CNAME .
 elektriker-hoffmeyer.de CNAME .
-elektriker-koc.at CNAME .
 elektriker.lindens.at CNAME .
 elektro-bau.com CNAME .
 elektro-bechtle.de CNAME .
@@ -64978,7 +64976,6 @@ gamesportz.com CNAME .
 gamesrevenu24.com CNAME .
 gamessupportnumber.com CNAME .
 gamestopde.com CNAME .
-gamestopland.com CNAME .
 gamestoredownload.download CNAME .
 gamesupport.space CNAME .
 gamesupportnumber.com CNAME .
@@ -68318,6 +68315,7 @@ gooddealm.com CNAME .
 gooddog.com CNAME .
 goodenough.tk CNAME .
 goodensolarenergylimited.com CNAME .
+goodersatzteileshop.com CNAME .
 goodeveningmine.tk CNAME .
 goodfindthatbefore.tk CNAME .
 goodfirms.co CNAME .
@@ -100605,7 +100603,6 @@ moebelpfad.com CNAME .
 moebelquelle.com CNAME .
 moebelstil.com CNAME .
 moebeluber.de CNAME .
-moebelundgarten.com CNAME .
 moebelundzubehoer.com CNAME .
 moebelverlosung.de CNAME .
 moebelwunerland.de CNAME .
@@ -122217,7 +122214,6 @@ premiumfrozenlivestockexperts.com CNAME .
 premiumgift.ro CNAME .
 premiumgunsandfirearms.com CNAME .
 premiumgunshop.com CNAME .
-premiumholzhandel.pl CNAME .
 premiumhome.shop CNAME .
 premiumhookupclubs.com CNAME .
 premiumlivesupport.com CNAME .
@@ -125833,7 +125829,6 @@ rabattstoves.de CNAME .
 rabattswix.de CNAME .
 rabatttiffanyschmuck.com CNAME .
 rabattwerkzeuge.com CNAME .
-rabattzelte.com CNAME .
 rabatydom.shop CNAME .
 rabbce.com CNAME .
 rabbeatsvapes.com CNAME .
@@ -135252,7 +135247,6 @@ sgavamisob.cyou CNAME .
 sgbulkwhatsapp.com CNAME .
 sgccsauvct.bid CNAME .
 sgdrugtesting.com CNAME .
-sgelectrics24.com CNAME .
 sgerefinawys.site CNAME .
 sgfreepdf.site CNAME .
 sgfx.co CNAME .
@@ -138472,7 +138466,6 @@ soloporewerty.com CNAME .
 soloporey.site CNAME .
 solopreorefyni.site CNAME .
 soloredolik.com CNAME .
-solovair.at CNAME .
 solovairbelgium.net CNAME .
 solovairbrasil.com CNAME .
 solovaircanada.net CNAME .
@@ -158269,6 +158262,7 @@ trustner.pro CNAME .
 trustnverifywireless.com CNAME .
 trustonlinepharmacy.com CNAME .
 trustpharm.to CNAME .
+trustpharmsonline.com CNAME .
 trustpool.cc CNAME .
 trustpool.ru CNAME .
 trustra.top CNAME .
@@ -158295,6 +158289,7 @@ try-geniux.com CNAME .
 try-nitricstorm.com CNAME .
 try.homepromag.com CNAME .
 try9ring.tk CNAME .
+trybal.net CNAME .
 trybikowo.pl CNAME .
 trycognimaxx-xl.com CNAME .
 trycounter20.info CNAME .

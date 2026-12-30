@@ -1,9 +1,9 @@
 # HaGeZi Badware Hoster
 # Category: badware_hoster
-# Generated: 2026-12-30 01:50:23 UTC
+# Generated: 2026-12-30 09:11:18 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-# Original domains (before deduplication): 1321
+# Original domains (before deduplication): 1320
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -578,7 +578,6 @@
 0.0.0.0 freewebhosting4u.com
 0.0.0.0 freewebhostingarea.com
 0.0.0.0 freewebpages.org
-0.0.0.0 freewebportal.com
 0.0.0.0 freewebs.com
 0.0.0.0 freewebsitehosting.com
 0.0.0.0 freewebspace.com

@@ -1,9 +1,9 @@
 # HaGeZi Fake
 # Category: scam
-# Generated: 2026-12-30 01:50:23 UTC
+# Generated: 2026-12-30 09:11:18 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-# Original domains (before deduplication): 9691
+# Original domains (before deduplication): 9686
 
 0.0.0.0 01crypto.com
 0.0.0.0 0dgwn.bemobtrcks.com
@@ -664,7 +664,6 @@
 0.0.0.0 autoteileanton.de
 0.0.0.0 autoteilefachmarkt.de
 0.0.0.0 autoteileonlineshop.com
-0.0.0.0 autoteilepilotpluss.de
 0.0.0.0 autoteilepreisvergleich.org
 0.0.0.0 autotoolmaster24.com
 0.0.0.0 autry-deutschland.de
@@ -2495,7 +2494,6 @@
 0.0.0.0 elektricworld24.de
 0.0.0.0 elektriker-hilfe.at
 0.0.0.0 elektriker-hoffmeyer.de
-0.0.0.0 elektriker-koc.at
 0.0.0.0 elektriker.lindens.at
 0.0.0.0 elektro-bau.com
 0.0.0.0 elektro-bechtle.de
@@ -3183,7 +3181,6 @@
 0.0.0.0 gamesmania.shop
 0.0.0.0 gamespoolsgel.com
 0.0.0.0 gamestopde.com
-0.0.0.0 gamestopland.com
 0.0.0.0 gameverkauf.de
 0.0.0.0 gamifo.com
 0.0.0.0 gaming-experte-de.com
@@ -3551,6 +3548,7 @@
 0.0.0.0 good-pills.com
 0.0.0.0 good-whiskey.com
 0.0.0.0 goodensolarenergylimited.com
+0.0.0.0 goodersatzteileshop.com
 0.0.0.0 goodguanvs.click
 0.0.0.0 goodideatrade.com
 0.0.0.0 goodotisnop.click
@@ -5869,7 +5867,6 @@
 0.0.0.0 moebelquelle.com
 0.0.0.0 moebelstil.com
 0.0.0.0 moebeluber.de
-0.0.0.0 moebelundgarten.com
 0.0.0.0 moebelundzubehoer.com
 0.0.0.0 moebelverlosung.de
 0.0.0.0 moebelwunerland.de
@@ -6922,7 +6919,6 @@
 0.0.0.0 premiumbrennholz.com
 0.0.0.0 premiumedelnicetrachtenmo.shop
 0.0.0.0 premiumfeuer.com
-0.0.0.0 premiumholzhandel.pl
 0.0.0.0 presentpanda.de
 0.0.0.0 preshop-online.com
 0.0.0.0 presseausweis-beantragen.at
@@ -7083,7 +7079,6 @@
 0.0.0.0 rabattstoves.de
 0.0.0.0 rabattswix.de
 0.0.0.0 rabattwerkzeuge.com
-0.0.0.0 rabattzelte.com
 0.0.0.0 rabbce.com
 0.0.0.0 rabbeatsvapes.com
 0.0.0.0 rabbit-fitness.de
@@ -7674,7 +7669,6 @@
 0.0.0.0 sevillafanshop.de
 0.0.0.0 sfraldruko.at
 0.0.0.0 sgaonkd.com
-0.0.0.0 sgelectrics24.com
 0.0.0.0 sgtruffe.com
 0.0.0.0 shaarks.com
 0.0.0.0 shaktibharat.com
@@ -7959,7 +7953,6 @@
 0.0.0.0 solixal.com
 0.0.0.0 sollivanshop.com
 0.0.0.0 solofa.de
-0.0.0.0 solovair.at
 0.0.0.0 solovairbelgium.net
 0.0.0.0 solovairbrasil.com
 0.0.0.0 solovaircanada.net
@@ -8828,11 +8821,13 @@
 0.0.0.0 trustmedz.com
 0.0.0.0 trustonlinepharmacy.com
 0.0.0.0 trustpharm.to
+0.0.0.0 trustpharmsonline.com
 0.0.0.0 trustss.com
 0.0.0.0 trustydealmarket.com
 0.0.0.0 truuly.de
 0.0.0.0 trxdynis.com
 0.0.0.0 try.homepromag.com
+0.0.0.0 trybal.net
 0.0.0.0 tryglycogenplus.com
 0.0.0.0 trypurisaki.com
 0.0.0.0 trysolara.store

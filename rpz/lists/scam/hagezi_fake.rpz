@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-30 01:50:23 UTC
+; Generated: 2026-12-30 09:11:18 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9691
+; Original domains (before deduplication): 9686
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798595479 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798621954 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -668,7 +668,6 @@ autoteile-wf.de CNAME .
 autoteileanton.de CNAME .
 autoteilefachmarkt.de CNAME .
 autoteileonlineshop.com CNAME .
-autoteilepilotpluss.de CNAME .
 autoteilepreisvergleich.org CNAME .
 autotoolmaster24.com CNAME .
 autry-deutschland.de CNAME .
@@ -2499,7 +2498,6 @@ elektora.de CNAME .
 elektricworld24.de CNAME .
 elektriker-hilfe.at CNAME .
 elektriker-hoffmeyer.de CNAME .
-elektriker-koc.at CNAME .
 elektriker.lindens.at CNAME .
 elektro-bau.com CNAME .
 elektro-bechtle.de CNAME .
@@ -3187,7 +3185,6 @@ games-modellbau-shop.com CNAME .
 gamesmania.shop CNAME .
 gamespoolsgel.com CNAME .
 gamestopde.com CNAME .
-gamestopland.com CNAME .
 gameverkauf.de CNAME .
 gamifo.com CNAME .
 gaming-experte-de.com CNAME .
@@ -3555,6 +3552,7 @@ good-outdoor-shop.com CNAME .
 good-pills.com CNAME .
 good-whiskey.com CNAME .
 goodensolarenergylimited.com CNAME .
+goodersatzteileshop.com CNAME .
 goodguanvs.click CNAME .
 goodideatrade.com CNAME .
 goodotisnop.click CNAME .
@@ -5873,7 +5871,6 @@ moebelpfad.com CNAME .
 moebelquelle.com CNAME .
 moebelstil.com CNAME .
 moebeluber.de CNAME .
-moebelundgarten.com CNAME .
 moebelundzubehoer.com CNAME .
 moebelverlosung.de CNAME .
 moebelwunerland.de CNAME .
@@ -6926,7 +6923,6 @@ premium-heizholz.com CNAME .
 premiumbrennholz.com CNAME .
 premiumedelnicetrachtenmo.shop CNAME .
 premiumfeuer.com CNAME .
-premiumholzhandel.pl CNAME .
 presentpanda.de CNAME .
 preshop-online.com CNAME .
 presseausweis-beantragen.at CNAME .
@@ -7087,7 +7083,6 @@ rabattsport.de CNAME .
 rabattstoves.de CNAME .
 rabattswix.de CNAME .
 rabattwerkzeuge.com CNAME .
-rabattzelte.com CNAME .
 rabbce.com CNAME .
 rabbeatsvapes.com CNAME .
 rabbit-fitness.de CNAME .
@@ -7678,7 +7673,6 @@ seveninter.com CNAME .
 sevillafanshop.de CNAME .
 sfraldruko.at CNAME .
 sgaonkd.com CNAME .
-sgelectrics24.com CNAME .
 sgtruffe.com CNAME .
 shaarks.com CNAME .
 shaktibharat.com CNAME .
@@ -7963,7 +7957,6 @@ solidewaren.com CNAME .
 solixal.com CNAME .
 sollivanshop.com CNAME .
 solofa.de CNAME .
-solovair.at CNAME .
 solovairbelgium.net CNAME .
 solovairbrasil.com CNAME .
 solovaircanada.net CNAME .
@@ -8832,11 +8825,13 @@ trustmeds24.com CNAME .
 trustmedz.com CNAME .
 trustonlinepharmacy.com CNAME .
 trustpharm.to CNAME .
+trustpharmsonline.com CNAME .
 trustss.com CNAME .
 trustydealmarket.com CNAME .
 truuly.de CNAME .
 trxdynis.com CNAME .
 try.homepromag.com CNAME .
+trybal.net CNAME .
 tryglycogenplus.com CNAME .
 trypurisaki.com CNAME .
 trysolara.store CNAME .

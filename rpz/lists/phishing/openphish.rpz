@@ -1,12 +1,12 @@
 ; OpenPhish
 ; Category: phishing
-; Generated: 2026-12-30 01:50:23 UTC
+; Generated: 2026-12-30 09:11:18 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://openphish.com/feed.txt
 ; Original domains (before deduplication): 235
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798595472 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798621947 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 123ecos.com CNAME .

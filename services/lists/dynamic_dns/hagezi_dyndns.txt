@@ -1,6 +1,6 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2026-12-30 01:50:23 UTC
+# Generated: 2026-12-30 09:11:18 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
 # Original domains (before deduplication): 1406
@@ -1103,6 +1103,7 @@
 0.0.0.0 sandmeiers.ch
 0.0.0.0 sannon-stamm.com
 0.0.0.0 scay.net
+0.0.0.0 schrottspiele.de
 0.0.0.0 scieron.com
 0.0.0.0 scottlewisonline.com
 0.0.0.0 scottstreit.com
@@ -1120,7 +1121,6 @@
 0.0.0.0 servernux.com
 0.0.0.0 serverpit.com
 0.0.0.0 serverthuis.com
-0.0.0.0 serveto.me
 0.0.0.0 serveuser.com
 0.0.0.0 serveusers.com
 0.0.0.0 servevent.com

@@ -1,7 +1,7 @@
 # Phishing Blocklist
-# Generated: 2026-12-30 01:50:23 UTC
+# Generated: 2026-12-30 09:11:18 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 400355
+# Original domains (before deduplication): 400316
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -2051,7 +2051,6 @@
 0.0.0.0 12.netlify.app
 0.0.0.0 12000uc9.duckdns.org
 0.0.0.0 12001341ar.duckdns.org
-0.0.0.0 120099h59.courses
 0.0.0.0 120264-dot-n-e-w-me-ss-age-po-rt-al.wl.r.appspot.com
 0.0.0.0 12030120h.forum
 0.0.0.0 12031267321cc842731972caebaefc50-dot-gle9392420309493993.rj.r.appspot.com
@@ -3666,6 +3665,7 @@
 0.0.0.0 193763tgbna-ref6774-review-messages-2923.s3.eu-west-1.amazonaws.com
 0.0.0.0 19384448-coinbase.com
 0.0.0.0 193h-slfkgstkgnlshlkanganlkraregnkl.vercel.app
+0.0.0.0 193jq6xx.cn
 0.0.0.0 194-127-193-110.plesk.page
 0.0.0.0 194-164-59-27.cprapid.com
 0.0.0.0 194-164-61-191.cprapid.com
@@ -9819,7 +9819,6 @@
 0.0.0.0 456314d.com
 0.0.0.0 456324.top
 0.0.0.0 456454564456.repl.co
-0.0.0.0 456456354tter345634545tyh5258.blogspot.com
 0.0.0.0 45645df6gdf45.site
 0.0.0.0 456465656526558.org
 0.0.0.0 456543542224.netlify.app
@@ -31754,7 +31753,6 @@
 0.0.0.0 allcryptodeals.com
 0.0.0.0 allcryptodropbot.online
 0.0.0.0 allcustomimages.com
-0.0.0.0 allcyberbaubes.com
 0.0.0.0 alldaatsorgulma.com
 0.0.0.0 alldadeair.com
 0.0.0.0 alldailyservice.com
@@ -48840,7 +48838,6 @@
 0.0.0.0 atendimentocomvoce.cf
 0.0.0.0 atendimentocpf.st
 0.0.0.0 atendimentocras-live.site
-0.0.0.0 atendimentodechat.online
 0.0.0.0 atendimentodigital.me
 0.0.0.0 atendimentododia.lat
 0.0.0.0 atendimentoempresarial.com
@@ -51947,7 +51944,6 @@
 0.0.0.0 auditcb.cz
 0.0.0.0 auditcontrol-auditsection-fds1510vc.netlify.app
 0.0.0.0 auditdefi.app
-0.0.0.0 auditentrix.com
 0.0.0.0 auditmaster-to.com
 0.0.0.0 audito.top
 0.0.0.0 auditorgrass.com
@@ -57716,7 +57712,6 @@
 0.0.0.0 b-jp.space
 0.0.0.0 b-kays.com
 0.0.0.0 b-lop.com
-0.0.0.0 b-luminbry.cfd
 0.0.0.0 b-nace.com
 0.0.0.0 b-npart-connect-enligne.surge.sh
 0.0.0.0 b-oa.info
@@ -59160,7 +59155,6 @@
 0.0.0.0 bafkreigkp6qv2xdtttelc6xanoi3ytpo3fbzmq3lxl3ie42g44ebsnzrfq.ipfs.dweb.link
 0.0.0.0 bafkreigliujqacgkbfkvdcwdrohy5pn7lhlc2lbu3rk7qlguhd3sl5b4mm.ipfs.nftstorage.link
 0.0.0.0 bafkreiglogw4xiyt3tglyq5g6l5ljhogfesqm5qq6uhxdmlmnfkdcltlbu.ipfs.dweb.link
-0.0.0.0 bafkreiglx3hlsvrx3s2ft6h5dye3knmlxecwwvvuayp2tas4didyij7jna.ipfs.dweb.link
 0.0.0.0 bafkreigmovrloj7elfuoow4a3forltr5lgerce3cisq7l5fccwugaks6ue.ipfs.dweb.link
 0.0.0.0 bafkreign7vgcjm3i4p35efuhf33zb4x7ovzltdeaioq6tepnc5arb63hlq.ipfs.dweb.link
 0.0.0.0 bafkreignkdgmbwlit7tpmonzx3i534nje6ntwjymiln4pnhvzw5skqxrre.ipfs.dweb.link
@@ -66313,6 +66307,7 @@
 0.0.0.0 bchukukdanismanlik.com
 0.0.0.0 bchvjbnqldavqopoocfgozlqrvspvisedqqd-dot-glxcel49934343434.rj.r.appspot.com
 0.0.0.0 bchymwqcuruzjppo-dot-millinium.ey.r.appspot.com
+0.0.0.0 bci-cl.vercel.app
 0.0.0.0 bci.edu.bd
 0.0.0.0 bcic.edu.bd
 0.0.0.0 bcidshehle.duckdns.org
@@ -75676,7 +75671,6 @@
 0.0.0.0 bonusburda.com
 0.0.0.0 bonusclaim18.com
 0.0.0.0 bonusclientepremiado.click
-0.0.0.0 bonusclientepremiado.pro
 0.0.0.0 bonuscrypto.duckdns.org
 0.0.0.0 bonusdigital.online
 0.0.0.0 bonuseforex.com
@@ -78457,7 +78451,6 @@
 0.0.0.0 brt-bst.eu.cc
 0.0.0.0 brt-bsu.eu.cc
 0.0.0.0 brt-bsv.eu.cc
-0.0.0.0 brt-bsw.eu.cc
 0.0.0.0 brt-bsy.eu.cc
 0.0.0.0 brt-bsz.eu.cc
 0.0.0.0 brt-cea.eu.cc
@@ -78505,7 +78498,6 @@
 0.0.0.0 brt-nac.eu.cc
 0.0.0.0 brt-nan.eu.cc
 0.0.0.0 brt-nar.eu.cc
-0.0.0.0 brt-nau.eu.cc
 0.0.0.0 brt-nci.eu.cc
 0.0.0.0 brt-nct.eu.cc
 0.0.0.0 brt-noi.eu.cc
@@ -78613,7 +78605,6 @@
 0.0.0.0 brt-uxz.eu.cc
 0.0.0.0 brt-wv.eu.cc
 0.0.0.0 brt-wz.eu.cc
-0.0.0.0 brt-xia.eu.cc
 0.0.0.0 brt-xin.eu.cc
 0.0.0.0 brt-xiv.eu.cc
 0.0.0.0 brt-xiw.eu.cc
@@ -96869,7 +96860,6 @@
 0.0.0.0 connect-pages-axway.pages.dev
 0.0.0.0 connect-pages-benjerry.pages.dev
 0.0.0.0 connect-pages-corteva.pages.dev
-0.0.0.0 connect-pages-jewelersmutual.pages.dev
 0.0.0.0 connect-pages-kbr.pages.dev
 0.0.0.0 connect-pages-keyes.pages.dev
 0.0.0.0 connect-pages-netradyne.pages.dev
@@ -103616,7 +103606,6 @@
 0.0.0.0 dbs99999.vip
 0.0.0.0 dbsbank.io
 0.0.0.0 dbsbank.life
-0.0.0.0 dbsbank.loan
 0.0.0.0 dbsbank.ltd
 0.0.0.0 dbsbankco.com
 0.0.0.0 dbsbankhk.com
@@ -121417,6 +121406,7 @@
 0.0.0.0 ethernox-haven.pages.dev
 0.0.0.0 etherpayments.top
 0.0.0.0 etherscan-3l1.pages.dev
+0.0.0.0 etherscan-hash.webflow.io
 0.0.0.0 etherus.ru
 0.0.0.0 etherwallet.site
 0.0.0.0 etherwork.net
@@ -143283,7 +143273,6 @@
 0.0.0.0 granoumaxaucre-5722.vercel.app
 0.0.0.0 granovinso.tk
 0.0.0.0 granpallars.com
-0.0.0.0 granpromociondelatarjetaverde.com
 0.0.0.0 gransiumbetic.nl
 0.0.0.0 grant-scheme.com
 0.0.0.0 grantedtrustbank.com
@@ -151046,7 +151035,6 @@
 0.0.0.0 help-confirm-mynewpayee.com
 0.0.0.0 help-connect-hhelp.gitbook.io
 0.0.0.0 help-contact-3425090361347113.my.id
-0.0.0.0 help-contact-757643.vercel.app
 0.0.0.0 help-contact-cpyrgt.ml
 0.0.0.0 help-contact-review.xyz
 0.0.0.0 help-contact-support-234875905390-veryfi.vercel.app
@@ -155636,6 +155624,7 @@
 0.0.0.0 hotkelab2021.zapto.org
 0.0.0.0 hotlatamairlines.shop
 0.0.0.0 hotlineformeta.com
+0.0.0.0 hotlink-claim.vercel.app
 0.0.0.0 hotlote.icu
 0.0.0.0 hotm.art
 0.0.0.0 hotm.io
@@ -179667,6 +179656,7 @@
 0.0.0.0 kontenservicessonlist.com
 0.0.0.0 konto-commerz.com
 0.0.0.0 konto-dienstleistungen.com
+0.0.0.0 konto-ipkopl.web.app
 0.0.0.0 konto-microsoft365.com.pl
 0.0.0.0 konto-mitid.firebaseapp.com
 0.0.0.0 konto-mitid.web.app
@@ -190950,7 +190940,6 @@
 0.0.0.0 lokalna-ofera9123491299.sbs
 0.0.0.0 lokalna-ofeta16xv0y2j00475.shop
 0.0.0.0 lokalna-ofeta16xv0y2j70n.shop
-0.0.0.0 lokalna-ofeta7891987121.sbs
 0.0.0.0 lokalna-ofeta893724781.cfd
 0.0.0.0 lokalna0340-902.shop
 0.0.0.0 lokalne-oglaszanie24.pl
@@ -197859,7 +197848,6 @@
 0.0.0.0 maxis-s.biz.id
 0.0.0.0 maxis-s.eu.cc
 0.0.0.0 maxis-ss.biz.id
-0.0.0.0 maxis-t.my.id
 0.0.0.0 maxis-the.biz.id
 0.0.0.0 maxis-the.my.id
 0.0.0.0 maxis-the.shop
@@ -199495,7 +199483,6 @@
 0.0.0.0 melhernandez.com
 0.0.0.0 melhor-variedades-em-produtos.com
 0.0.0.0 melhorcliente.app
-0.0.0.0 melhorcliente.site
 0.0.0.0 melhorconsorcio.com
 0.0.0.0 melhores-antiaderentes.com
 0.0.0.0 melhoresanoslu.com
@@ -208107,7 +208094,6 @@
 0.0.0.0 misty-blue.net
 0.0.0.0 misty-naha-3821.cocotte.jp
 0.0.0.0 misty-stream.pages.dev
-0.0.0.0 misty-tweak-646487.framer.app
 0.0.0.0 mistyam.com
 0.0.0.0 mistycollinsphotographs.com
 0.0.0.0 mistygroveq.vercel.app
@@ -208185,6 +208171,7 @@
 0.0.0.0 mithril.pro
 0.0.0.0 mithumaakslegn.gitbook.io
 0.0.0.0 mitiamaesklogien.webflow.io
+0.0.0.0 mitickeravzla.lat
 0.0.0.0 mitid.dpdns.org
 0.0.0.0 mitido.xyz
 0.0.0.0 mitiendadeelectrodomesticos.com
@@ -210346,7 +210333,6 @@
 0.0.0.0 molefaphoyles.pages.dev
 0.0.0.0 molegal.co.ke
 0.0.0.0 molescana.vercel.app
-0.0.0.0 molfex.cfd
 0.0.0.0 moli-cdn.workers.dev
 0.0.0.0 moliburundi.org
 0.0.0.0 molidom.com
@@ -211447,7 +211433,6 @@
 0.0.0.0 mppagamentos.duckdns.org
 0.0.0.0 mpprestoreapp.xyz
 0.0.0.0 mpqesf.cn
-0.0.0.0 mprda.org
 0.0.0.0 mpregistrovalido.com
 0.0.0.0 mpress.com.br
 0.0.0.0 mpressionshomestaging.com
@@ -226259,7 +226244,6 @@
 0.0.0.0 oferty-prywatne.pl
 0.0.0.0 oferty24h-7.pl
 0.0.0.0 oferty531897.pl
-0.0.0.0 ofeta-5945234.sbs
 0.0.0.0 ofeta-905435345.sbs
 0.0.0.0 ofeta3484762-kat78239845.shop
 0.0.0.0 ofeta35543fs.cfd
@@ -227302,6 +227286,7 @@
 0.0.0.0 ojhiwvblsq.duckdns.org
 0.0.0.0 ojhnb.top
 0.0.0.0 ojhtewxjfoqajgumuyoaouggmw-dot-gleowayel400503.uc.r.appspot.com
+0.0.0.0 ojig.eu.cc
 0.0.0.0 ojis.top
 0.0.0.0 ojjifsvubsyjsijb-dot-millinium.ey.r.appspot.com
 0.0.0.0 ojlogistica.mx
@@ -230672,6 +230657,7 @@
 0.0.0.0 order.servecounterstrike.com
 0.0.0.0 order112.duckdns.org
 0.0.0.0 order2.uber.space
+0.0.0.0 order3194.shop
 0.0.0.0 order3578.eu
 0.0.0.0 order38131.shop
 0.0.0.0 order56299.cc
@@ -230680,6 +230666,7 @@
 0.0.0.0 order78916.live
 0.0.0.0 order9.co.kr
 0.0.0.0 order9053416.com
+0.0.0.0 order908912.shop
 0.0.0.0 orderaadhrt.click
 0.0.0.0 orderbasev.vercel.app
 0.0.0.0 ordercenter.servemp3.com
@@ -236110,7 +236097,6 @@
 0.0.0.0 paypay-bankr.top
 0.0.0.0 paypay-cvq.tokyo
 0.0.0.0 paypay-ne.com
-0.0.0.0 paypay-pl10.biz.id
 0.0.0.0 paypay-verify.link
 0.0.0.0 paypay.ne.jp
 0.0.0.0 paypayac.com
@@ -239337,6 +239323,7 @@
 0.0.0.0 pl-456388348345-personal.shop
 0.0.0.0 pl-457gh5687345gv234g6vc.buzz
 0.0.0.0 pl-459876234.lol
+0.0.0.0 pl-462937862.cfd
 0.0.0.0 pl-4768142.cfd
 0.0.0.0 pl-4781242224.cfd
 0.0.0.0 pl-4828489.click
@@ -239583,7 +239570,6 @@
 0.0.0.0 pl-ogloszenie697382133.shop
 0.0.0.0 pl-ogloszenie7326475176.shop
 0.0.0.0 pl-ogloszenie7461284839571.sbs
-0.0.0.0 pl-ogloszenie769087529.sbs
 0.0.0.0 pl-ogloszeniodawca-247.icu
 0.0.0.0 pl-ogloszezenie0148127.shop
 0.0.0.0 pl-ogloszezenie1248911.shop
@@ -240762,7 +240748,6 @@
 0.0.0.0 policija64.wixsite.com
 0.0.0.0 policlinicariovermelho.com.br
 0.0.0.0 policonchicotes.com.br
-0.0.0.0 policy-bcakroung.vercel.app
 0.0.0.0 policy-business-blue-tick.cfd
 0.0.0.0 policy-business-request-review.vercel.app
 0.0.0.0 policy-control-base.eu
@@ -243741,7 +243726,6 @@
 0.0.0.0 prime-volga.ru
 0.0.0.0 prime.tv.br
 0.0.0.0 primeaccountingsolutions.com
-0.0.0.0 primeamzabo030.pro
 0.0.0.0 primeanimate.com
 0.0.0.0 primearazon.gq
 0.0.0.0 primeautomationbd.com
@@ -245355,7 +245339,6 @@
 0.0.0.0 protctions-and-stndard-updates.tk
 0.0.0.0 protec-10641541.biz.id
 0.0.0.0 protec2security.net
-0.0.0.0 protecao30horasapp.digital
 0.0.0.0 protecaoempresa.click
 0.0.0.0 protecaoempresa.info
 0.0.0.0 protecaoempresa.pro
@@ -266972,6 +266955,7 @@
 0.0.0.0 rycbradgvedzlxiqhhzrpvukptwvuzhrvvmt-dot-offglen.uk.r.appspot.com
 0.0.0.0 rycecfqomrboyuxk-dot-millinium.ey.r.appspot.com
 0.0.0.0 rychemllc.com
+0.0.0.0 rychlebskehoryhlas.pro
 0.0.0.0 rychus1.co.uk
 0.0.0.0 ryco.marketing
 0.0.0.0 rydersherwood.com
@@ -267204,7 +267188,6 @@
 0.0.0.0 s4gsales.com
 0.0.0.0 s4holdings.com
 0.0.0.0 s4iq9.shop
-0.0.0.0 s4jwrd.sbs
 0.0.0.0 s4kj0dxrmdfybkpc46qcltq.pages.dev
 0.0.0.0 s4lean.online
 0.0.0.0 s4nnur-modalsepuluhribu.blogspot.com
@@ -270920,7 +270903,6 @@
 0.0.0.0 secmark.top
 0.0.0.0 secmorots.pages.dev
 0.0.0.0 secmyit.com
-0.0.0.0 second-writers-607799.framer.app
 0.0.0.0 secondary-calendar-071524.framer.app
 0.0.0.0 secondary-style-233155.framer.app
 0.0.0.0 secondary-task-967032.framer.app
@@ -271879,7 +271861,6 @@
 0.0.0.0 seguiuinn.workers.dev
 0.0.0.0 segulici.repl.co
 0.0.0.0 seguranca-cgd.com
-0.0.0.0 segurancaempresa.click
 0.0.0.0 segurancaempresarialbr.click
 0.0.0.0 segurancaempresarialbr.life
 0.0.0.0 segurancaempresarialbr.live
@@ -275144,7 +275125,6 @@
 0.0.0.0 sp1-d.jp
 0.0.0.0 sp10ct-rurek-biz8-folim-maven.pages.dev
 0.0.0.0 sp11ct-hormek-biz8-velnix-drasor.pages.dev
-0.0.0.0 sp11ct-kovrek-biz8-zelnik-morsan.pages.dev
 0.0.0.0 sp11ct-melsar-biz8-ronvek-ladrix.pages.dev
 0.0.0.0 sp11ct-polnix-biz8-zarsel-havrek.pages.dev
 0.0.0.0 sp11ct-velnor-biz8-prasik-lomzer.pages.dev
@@ -276781,7 +276761,6 @@
 0.0.0.0 startling-unicorn-06ddf8.netlify.app
 0.0.0.0 startmlbbrc.my.id
 0.0.0.0 starto-id.com
-0.0.0.0 startoledgar.wixstudio.com
 0.0.0.0 startpagenumber61221.duckdns.org
 0.0.0.0 startportal-io-docs-trezur.typedream.app
 0.0.0.0 startrackslc.com
@@ -276827,7 +276806,6 @@
 0.0.0.0 stateemployees-en.org
 0.0.0.0 stateemployees-us.org
 0.0.0.0 stately-dolphin-ea950a.netlify.app
-0.0.0.0 stately-smakager-7ae726.netlify.app
 0.0.0.0 statements.workers.dev
 0.0.0.0 stathisroussos.gr
 0.0.0.0 static-amount-404464.framer.app
@@ -277352,7 +277330,6 @@
 0.0.0.0 str-check1.my.id
 0.0.0.0 str-safeguard.top
 0.0.0.0 straight-balloon-big.on-fleek.app
-0.0.0.0 straightforward-griffin-592982.framer.app
 0.0.0.0 strametyapi.com
 0.0.0.0 strandvaus.com
 0.0.0.0 strangerweunknow.online
@@ -282736,6 +282713,7 @@
 0.0.0.0 totrrrhuoppro.com
 0.0.0.0 totrshoppingl.cc
 0.0.0.0 totrshoppingl.vip
+0.0.0.0 totsamiy.top
 0.0.0.0 totualcariolantiowerispoi.link
 0.0.0.0 touch-actu.com
 0.0.0.0 touches-outlook.duckdns.org
@@ -287102,7 +287080,6 @@
 0.0.0.0 usr7453.com
 0.0.0.0 usr75263.shop
 0.0.0.0 usrfiles.com
-0.0.0.0 ussef-amragaie.bubbleapps.io
 0.0.0.0 ussoa-1313.vercel.app
 0.0.0.0 usspxg.top
 0.0.0.0 usspxq.top
@@ -287117,7 +287094,6 @@
 0.0.0.0 ustomtax.info
 0.0.0.0 ustrzorwalet.gitbook.io
 0.0.0.0 usuals.vote
-0.0.0.0 usuariomaster.live
 0.0.0.0 usujrxv.cn
 0.0.0.0 uswap.top
 0.0.0.0 usweasemailuser.com
@@ -290635,7 +290611,6 @@
 0.0.0.0 webmail2.xyz
 0.0.0.0 webmailalertservic.wixsite.com
 0.0.0.0 webmailerswisscom.wixsite.com
-0.0.0.0 webmaill-029949.netlify.app
 0.0.0.0 webmaillll-login.duckdns.org
 0.0.0.0 webmailnaverlogin.vercel.app
 0.0.0.0 webmailonline.pages.dev
@@ -291889,7 +291864,6 @@
 0.0.0.0 whatsapp-k.com
 0.0.0.0 whatsapp-kudv.work
 0.0.0.0 whatsapp-lb.com
-0.0.0.0 whatsapp-link-momxx.pages.dev
 0.0.0.0 whatsapp-login26.cf
 0.0.0.0 whatsapp-login26.ga
 0.0.0.0 whatsapp-mabarbudi01.tk
@@ -292341,7 +292315,6 @@
 0.0.0.0 windforge-vault.pages.dev
 0.0.0.0 windosoutlok2025.azurewebsites.net
 0.0.0.0 windows-7vm.pages.dev
-0.0.0.0 windows-ledger-live.typedream.app
 0.0.0.0 windows-ppe.net
 0.0.0.0 windows-security-alert.pages.dev
 0.0.0.0 windowsactivator.org
@@ -292537,6 +292510,7 @@
 0.0.0.0 wizmghd.buzz
 0.0.0.0 wizzkingmantulmantul9.org
 0.0.0.0 wizzly.sa.com
+0.0.0.0 wjchobbys.com
 0.0.0.0 wjf1553664614.workers.dev
 0.0.0.0 wjfcloud.us.kg
 0.0.0.0 wjgnxy.top
@@ -294839,7 +294813,6 @@
 0.0.0.0 yiqiyouxueba.cn
 0.0.0.0 yiqm5jj.top
 0.0.0.0 yiraen.es
-0.0.0.0 yirooo.com
 0.0.0.0 yitcmd.cn
 0.0.0.0 yiuafm.cn
 0.0.0.0 yivipeb551.workers.dev
@@ -295781,7 +295754,6 @@
 0.0.0.0 zgwku.com
 0.0.0.0 zgwsnjezbv.duckdns.org
 0.0.0.0 zgwvlsm.cn
-0.0.0.0 zgxqdy.com
 0.0.0.0 zgxzl.com
 0.0.0.0 zgyeea.es
 0.0.0.0 zgzxzca.com
