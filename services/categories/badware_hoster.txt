@@ -1,7 +1,7 @@
 # Badware Hoster Blocklist
-# Generated: 2026-12-30 09:11:18 UTC
+# Generated: 2026-12-31 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 1320
+# Original domains (before deduplication): 1319
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -463,7 +463,6 @@
 0.0.0.0 e-docssig.com
 0.0.0.0 e-kei.pl
 0.0.0.0 e.gp
-0.0.0.0 easyfreehosting.com
 0.0.0.0 eb2a.com
 0.0.0.0 ec.gp
 0.0.0.0 ecardalert.com

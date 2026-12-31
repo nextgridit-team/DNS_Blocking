@@ -1,10 +1,10 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2026-12-30 09:11:18 UTC
+# Generated: 2026-12-31 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-# Original domains (before deduplication): 387186
+# Original domains (before deduplication): 387185
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -113077,7 +113077,6 @@
 0.0.0.0 bitlink.gg
 0.0.0.0 bitlink.vn
 0.0.0.0 bitlinkoffice.duckdns.org
-0.0.0.0 bitly.cx
 0.0.0.0 bitly.go.vn
 0.0.0.0 bitly.net
 0.0.0.0 bitly.resmi-id.art

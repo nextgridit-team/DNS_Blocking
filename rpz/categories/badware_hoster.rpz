@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-30 09:11:18 UTC
+; Generated: 2026-12-31 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1320
+; Original domains (before deduplication): 1319
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798621955 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798681870 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -466,7 +466,6 @@ dx.am CNAME .
 e-docssig.com CNAME .
 e-kei.pl CNAME .
 e.gp CNAME .
-easyfreehosting.com CNAME .
 eb2a.com CNAME .
 ec.gp CNAME .
 ecardalert.com CNAME .

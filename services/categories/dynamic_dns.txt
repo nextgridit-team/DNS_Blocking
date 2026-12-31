@@ -1,5 +1,5 @@
 # Dynamic Dns Blocklist
-# Generated: 2026-12-30 09:11:18 UTC
+# Generated: 2026-12-31 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Original domains (before deduplication): 1406
 
@@ -40,7 +40,6 @@
 0.0.0.0 4040.idv.tw
 0.0.0.0 416nvr.com
 0.0.0.0 4dq.com
-0.0.0.0 4khdcamera.com
 0.0.0.0 4mydomain.com
 0.0.0.0 4nmn.com
 0.0.0.0 4pu.com
@@ -519,6 +518,7 @@
 0.0.0.0 freewww.biz
 0.0.0.0 freewww.info
 0.0.0.0 freshdns.com
+0.0.0.0 ftp.sh
 0.0.0.0 ftp1.biz
 0.0.0.0 ftpserver.biz
 0.0.0.0 fxnxs.com

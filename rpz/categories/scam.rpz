@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2026-12-30 09:11:18 UTC
+; Generated: 2026-12-31 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302991
+; Original domains (before deduplication): 302993
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798621959 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798681874 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -26587,7 +26587,6 @@ brennholz-market.com CNAME .
 brennholz-pellets.com CNAME .
 brennholz-quelle.de CNAME .
 brennholz-wieslohn.de CNAME .
-brennholz-world.at CNAME .
 brennholzanhanger.de CNAME .
 brennholzauswahl.de CNAME .
 brennholzbestpreis.com CNAME .
@@ -26603,6 +26602,7 @@ brennholzhaus.de CNAME .
 brennholzhochwald-de.com CNAME .
 brennholzhof-marktzeuln.de CNAME .
 brennholzkamin.de CNAME .
+brennholzlager.com CNAME .
 brennholzmeister.de CNAME .
 brennholzmuscheid.com CNAME .
 brennholzrupp.de CNAME .
@@ -27726,6 +27726,7 @@ bugsliker.net CNAME .
 bugyman.biz CNAME .
 build.waikatocycleways.info CNAME .
 buildersrope.roomkrakow.com CNAME .
+buildmaterialstore.com CNAME .
 buildmydownloads.org CNAME .
 buildmyfollowers.org CNAME .
 buildmylikes.org CNAME .
@@ -31254,6 +31255,7 @@ chaisetowhelp.online CNAME .
 chaitox.com CNAME .
 chakraden.com CNAME .
 chaletfiat.eu CNAME .
+chaletwelt.com CNAME .
 chalked.stream CNAME .
 chalklane.eu CNAME .
 chalkyard.eu CNAME .
@@ -60811,6 +60813,7 @@ finach.top CNAME .
 finagled.us CNAME .
 finagler.us CNAME .
 finagles.us CNAME .
+finalatransports.com CNAME .
 finalcutproxforwindows.com CNAME .
 finalise.us CNAME .
 finalism.us CNAME .
@@ -70724,6 +70727,7 @@ hardtoreconcilemy.tk CNAME .
 hardwagalery.com CNAME .
 hardware-support.org CNAME .
 hardwaretoolzone.de CNAME .
+hardwarewelt.com CNAME .
 hardwarewerkzeugshop.com CNAME .
 hardwatches.com CNAME .
 hardwire.us CNAME .
@@ -85605,7 +85609,6 @@ kilopolakdoadodopdaoda.site CNAME .
 kilopool.com CNAME .
 kiloreders.com CNAME .
 kilotkatat.cyou CNAME .
-kilowen.com CNAME .
 kimajattejiver.com CNAME .
 kimanosnfnfnmdnbgj.site CNAME .
 kimchia.net CNAME .
@@ -95417,6 +95420,7 @@ marktpro.de CNAME .
 marktsmart.de CNAME .
 markvexo-ai-de.com CNAME .
 markvexo-ai.com CNAME .
+markvexoki.at CNAME .
 markwhatsapp.com CNAME .
 markwilson.ru CNAME .
 marleydisuja.tumblr.com CNAME .
@@ -99758,6 +99762,7 @@ mizuno-hungary.com CNAME .
 mizuno-running.net CNAME .
 mizunode.com CNAME .
 mizunonorway.com CNAME .
+mizunos.de CNAME .
 mizzenpimple.host CNAME .
 mj-coin.xyz CNAME .
 mj-pool.work CNAME .
@@ -102146,7 +102151,6 @@ muchmistaken.tk CNAME .
 muchpuzzled.tk CNAME .
 muchshocked.tk CNAME .
 muckbootdanmark.com CNAME .
-muckbootsosterreich.at CNAME .
 muckbootsoutletstore.de CNAME .
 muckbootssverige.com CNAME .
 muckles.stream CNAME .
@@ -129488,7 +129492,6 @@ robo-center.com CNAME .
 robo-center.de CNAME .
 roboeria.com CNAME .
 robometra.site CNAME .
-roborockosterreich.at CNAME .
 roborocks.de CNAME .
 robot-cash.biz CNAME .
 robot-tonde-aspir.com CNAME .
@@ -146322,7 +146325,6 @@ suttrridis.cyou CNAME .
 suudiarabistantasimacilik.com CNAME .
 suuport-boa-help.com CNAME .
 suuspenduverifinfo.support CNAME .
-suveneoutlet.com CNAME .
 suvsee.com CNAME .
 suwadesdshrg.com CNAME .
 suwarisara.com CNAME .

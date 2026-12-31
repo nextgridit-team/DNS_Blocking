@@ -1,14 +1,14 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2026-12-30 09:11:18 UTC
+; Generated: 2026-12-31 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-; Original domains (before deduplication): 387186
+; Original domains (before deduplication): 387185
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798621946 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798681861 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -113081,7 +113081,6 @@ bitli.pro CNAME .
 bitlink.gg CNAME .
 bitlink.vn CNAME .
 bitlinkoffice.duckdns.org CNAME .
-bitly.cx CNAME .
 bitly.go.vn CNAME .
 bitly.net CNAME .
 bitly.resmi-id.art CNAME .

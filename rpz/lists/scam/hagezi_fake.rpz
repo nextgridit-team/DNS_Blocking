@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2026-12-30 09:11:18 UTC
+; Generated: 2026-12-31 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9686
+; Original domains (before deduplication): 9688
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798621954 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798681869 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -1297,7 +1297,6 @@ brennholz-market.com CNAME .
 brennholz-pellets.com CNAME .
 brennholz-quelle.de CNAME .
 brennholz-wieslohn.de CNAME .
-brennholz-world.at CNAME .
 brennholzanhanger.de CNAME .
 brennholzauswahl.de CNAME .
 brennholzbestpreis.com CNAME .
@@ -1313,6 +1312,7 @@ brennholzhaus.de CNAME .
 brennholzhochwald-de.com CNAME .
 brennholzhof-marktzeuln.de CNAME .
 brennholzkamin.de CNAME .
+brennholzlager.com CNAME .
 brennholzmeister.de CNAME .
 brennholzmuscheid.com CNAME .
 brennholzrupp.de CNAME .
@@ -1384,6 +1384,7 @@ bueromoebels.de CNAME .
 buerozauber.de CNAME .
 buestyle.com CNAME .
 buffaloskorsverige.com CNAME .
+buildmaterialstore.com CNAME .
 buislearny.com CNAME .
 bullbittrade.com CNAME .
 bullplay.de CNAME .
@@ -1579,6 +1580,7 @@ cgctv.com CNAME .
 cgystuby.shop CNAME .
 chacos.at CNAME .
 chaitox.com CNAME .
+chaletwelt.com CNAME .
 champion-bulldoggen.com CNAME .
 champion-polska.pl CNAME .
 champion.co.at CNAME .
@@ -2934,6 +2936,7 @@ filmkorn.shop CNAME .
 filmsuitve.com CNAME .
 filzkunstwerkstatt.de CNAME .
 fin-tradix.com CNAME .
+finalatransports.com CNAME .
 finalize-onlineagora.org CNAME .
 finalonline.store CNAME .
 finance-futur.com CNAME .
@@ -3772,6 +3775,7 @@ happyhun.de CNAME .
 happykidtoys.ru CNAME .
 harderex.com CNAME .
 hardwaretoolzone.de CNAME .
+hardwarewelt.com CNAME .
 hardwarewerkzeugshop.com CNAME .
 harithasolar.com CNAME .
 harleydavidsons.at CNAME .
@@ -4792,7 +4796,6 @@ kidebro.com CNAME .
 kidgames.life CNAME .
 kids-craft.de CNAME .
 kiezstoff.shop CNAME .
-kilowen.com CNAME .
 kinderbetreuungsgeldportal.at CNAME .
 kindergarten-supplies.com CNAME .
 kindergarten-waldenrath.de CNAME .
@@ -5516,6 +5519,7 @@ marktplatzzoner.de CNAME .
 marktpro.de CNAME .
 marktsmart.de CNAME .
 markvexo-ai.com CNAME .
+markvexoki.at CNAME .
 marmot-deutschland.de CNAME .
 martin-luther-kindergarten-arnsberg.de CNAME .
 marvelcasino-online.de CNAME .
@@ -5780,6 +5784,7 @@ miyasale.com CNAME .
 mizuno-hungary.com CNAME .
 mizunode.com CNAME .
 mizunonorway.com CNAME .
+mizunos.de CNAME .
 mkc-invest.com CNAME .
 mkdfx.fr CNAME .
 mkentertainment.nl CNAME .
@@ -5988,7 +5993,6 @@ mtbandroad.com CNAME .
 mtbcapitals.com CNAME .
 mto-service.com CNAME .
 muckbootdanmark.com CNAME .
-muckbootsosterreich.at CNAME .
 muckbootsoutletstore.de CNAME .
 muckbootssverige.com CNAME .
 mudanzasideal.com CNAME .
@@ -7330,7 +7334,6 @@ robinhood-563824.com CNAME .
 robinienmoebel.de CNAME .
 robo-center.com CNAME .
 robo-center.de CNAME .
-roborockosterreich.at CNAME .
 roborocks.de CNAME .
 robot-tonde-aspir.com CNAME .
 robotikstore.com CNAME .
@@ -8306,7 +8309,6 @@ supraschuheonlineshop.de CNAME .
 suprashoescanada.com CNAME .
 surflyn.myshopify.com CNAME .
 suscap-ag.de CNAME .
-suveneoutlet.com CNAME .
 suxxessfx.com CNAME .
 svitla-vip.co CNAME .
 svojaljekarna.hr CNAME .

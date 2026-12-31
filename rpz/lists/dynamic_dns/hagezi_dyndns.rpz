@@ -1,12 +1,12 @@
 ; HaGeZi Dynamic DNS
 ; Category: dynamic_dns
-; Generated: 2026-12-30 09:11:18 UTC
+; Generated: 2026-12-31 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
 ; Original domains (before deduplication): 1406
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798621952 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798681867 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -46,7 +46,6 @@ $TTL 300
 4040.idv.tw CNAME .
 416nvr.com CNAME .
 4dq.com CNAME .
-4khdcamera.com CNAME .
 4mydomain.com CNAME .
 4nmn.com CNAME .
 4pu.com CNAME .
@@ -527,6 +526,7 @@ freetcp.com CNAME .
 freewww.biz CNAME .
 freewww.info CNAME .
 freshdns.com CNAME .
+ftp.sh CNAME .
 ftp1.biz CNAME .
 ftpserver.biz CNAME .
 fxnxs.com CNAME .
