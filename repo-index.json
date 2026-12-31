@@ -314,12 +314,12 @@
         "active_impersonation": {
           "path": "hardening/active_impersonation/categories/active_impersonation.txt",
           "entries": 31,
-          "generated_at": "2026-12-30T13:16:01.329664+00:00"
+          "generated_at": "2026-12-31T13:36:10.213476+00:00"
         },
         "active_impersonation_rpz": {
           "path": "hardening/active_impersonation/categories/active_impersonation.rpz",
           "entries": 31,
-          "generated_at": "2026-12-30T13:16:01.329664+00:00"
+          "generated_at": "2026-12-31T13:36:10.213476+00:00"
         }
       },
       "totals": {
