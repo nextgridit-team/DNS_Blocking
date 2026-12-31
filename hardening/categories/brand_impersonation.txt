@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-29 12:11:19 UTC
+# Generated: 2026-12-31 12:02:03 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -738,7 +738,6 @@
 0.0.0.0 cloudrflare.com
 0.0.0.0 cloudrlare.com
 0.0.0.0 cloudsflare.com
-0.0.0.0 cloudtlare.com
 0.0.0.0 cloudvflare.com
 0.0.0.0 cloueflare.com
 0.0.0.0 cloufdlare.com
@@ -3301,6 +3300,7 @@
 0.0.0.0 outlook2.com
 0.0.0.0 outlook3.com
 0.0.0.0 outlook4.com
+0.0.0.0 outlook5.com
 0.0.0.0 outlookc.com
 0.0.0.0 outlookcom.com
 0.0.0.0 outlookd.com
@@ -3906,7 +3906,6 @@
 0.0.0.0 shopifyw.com
 0.0.0.0 shopifyx.com
 0.0.0.0 shopifyy.com
-0.0.0.0 shopifyz.com
 0.0.0.0 shopigy.com
 0.0.0.0 shopiify.com
 0.0.0.0 shopiny.com
@@ -4295,7 +4294,6 @@
 0.0.0.0 tyrbotax.com
 0.0.0.0 tyurbotax.com
 0.0.0.0 tzoom.us
-0.0.0.0 u-ps.com
 0.0.0.0 u3ps.com
 0.0.0.0 u8ps.com
 0.0.0.0 u8sps.com
@@ -4556,7 +4554,6 @@
 0.0.0.0 wuth0.com
 0.0.0.0 xcoinbase.com
 0.0.0.0 xduo.com
-0.0.0.0 xendesk.com
 0.0.0.0 xhl.com
 0.0.0.0 xlack.com
 0.0.0.0 xn--0ffce-vsa.com
@@ -4948,7 +4945,6 @@
 0.0.0.0 xn--microsft-9fd.com
 0.0.0.0 xn--microsft-j4a.com
 0.0.0.0 xn--microsft-r3a.com
-0.0.0.0 xn--microsof-69c.com
 0.0.0.0 xn--microsof-hk0d.com
 0.0.0.0 xn--microsoftnline-tob.com
 0.0.0.0 xn--microsoftnline-y88g.com
@@ -5210,6 +5206,7 @@
 0.0.0.0 z9om.us
 0.0.0.0 zacrobat.com
 0.0.0.0 zadobe.com
+0.0.0.0 zaendesk.com
 0.0.0.0 zaoom.us
 0.0.0.0 zapple.com
 0.0.0.0 zbay.com

@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5314,
+      "count": 5311,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5314,
-      "union_count": 5576
+      "served_count": 5311,
+      "union_count": 5573
     }
   ],
-  "generated_at": "2026-12-29T12:20:08.065204+00:00",
+  "generated_at": "2026-12-31T12:11:19.988152+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -596,7 +596,7 @@
       ],
       "seed_results": [
         {
-          "count": 260,
+          "count": 259,
           "seed_domain": "microsoft.com",
           "skipped": false
         },
@@ -611,7 +611,7 @@
           "skipped": false
         },
         {
-          "count": 166,
+          "count": 167,
           "seed_domain": "outlook.com",
           "skipped": false
         },
@@ -878,7 +878,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 150,
+      "count": 149,
       "had_skipped_seed": false,
       "name": "Cloudflare",
       "path": "hardening/lists/brand_impersonation/cloudflare.txt",
@@ -889,12 +889,12 @@
       ],
       "seed_results": [
         {
-          "count": 150,
+          "count": 149,
           "seed_domain": "cloudflare.com",
           "skipped": false
         }
       ],
-      "served_count": 150,
+      "served_count": 149,
       "service_id": "cloudflare"
     },
     {
@@ -1025,7 +1025,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 93,
+      "count": 92,
       "had_skipped_seed": false,
       "name": "UPS",
       "path": "hardening/lists/brand_impersonation/ups.txt",
@@ -1036,12 +1036,12 @@
       ],
       "seed_results": [
         {
-          "count": 93,
+          "count": 92,
           "seed_domain": "ups.com",
           "skipped": false
         }
       ],
-      "served_count": 93,
+      "served_count": 92,
       "service_id": "ups"
     },
     {
@@ -1088,7 +1088,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 83,
+      "count": 82,
       "had_skipped_seed": false,
       "name": "Shopify",
       "path": "hardening/lists/brand_impersonation/shopify.txt",
@@ -1099,12 +1099,12 @@
       ],
       "seed_results": [
         {
-          "count": 83,
+          "count": 82,
           "seed_domain": "shopify.com",
           "skipped": false
         }
       ],
-      "served_count": 83,
+      "served_count": 82,
       "service_id": "shopify"
     },
     {

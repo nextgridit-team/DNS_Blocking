@@ -1,6 +1,6 @@
 # DNSTwist Hardening Lists
 
-**Generated:** 2026-12-29 12:11:19 UTC
+**Generated:** 2026-12-31 12:02:03 UTC
 
 This section contains optional high-sensitivity blocklists generated from curated brand seeds with [dnstwist](https://github.com/elceef/dnstwist).
 
@@ -62,7 +62,7 @@ That resolver must **not** be the filtering resolver these lists feed: a blocked
 
 | Category | Exact Hosts | All Targets | Covers Every Target? | File | Raw URL |
 |----------|-------------|-------------|----------------------|------|---------|
-| Brand Impersonation | 5,314 | 5,576 | no — 262 from Amazon | [brand_impersonation.txt](categories/brand_impersonation.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/categories/brand_impersonation.txt) |
+| Brand Impersonation | 5,311 | 5,573 | no — 262 from Amazon | [brand_impersonation.txt](categories/brand_impersonation.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/categories/brand_impersonation.txt) |
 
 `Exact Hosts` is what the category file serves and `All Targets` is what the same category serves across every per-target list added together. They differ when a target produced nothing this run and kept its previous list (see `Status` under Per-Target Lists): the category file is built from freshly collected names only, so it does not re-state those older names. **To block everything published for a category, subscribe to the per-target lists as well as the category file** — or subscribe to the per-target lists alone. Both numbers are in [`report.json`](report.json) as `served_count`, `union_count` and `missing_from_aggregate`.
 
@@ -78,7 +78,7 @@ That resolver must **not** be the filtering resolver these lists feed: a blocked
 | Atlassian | 1 | 41 | published | [atlassian.txt](lists/brand_impersonation/atlassian.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/atlassian.txt) |
 | Auth0 | 1 | 182 | published | [auth0.txt](lists/brand_impersonation/auth0.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/auth0.txt) |
 | Box | 1 | 96 | published | [box.txt](lists/brand_impersonation/box.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/box.txt) |
-| Cloudflare | 1 | 150 | published | [cloudflare.txt](lists/brand_impersonation/cloudflare.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/cloudflare.txt) |
+| Cloudflare | 1 | 149 | published | [cloudflare.txt](lists/brand_impersonation/cloudflare.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/cloudflare.txt) |
 | Coinbase | 1 | 235 | published | [coinbase.txt](lists/brand_impersonation/coinbase.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/coinbase.txt) |
 | DHL | 1 | 96 | published | [dhl.txt](lists/brand_impersonation/dhl.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/dhl.txt) |
 | Docker | 1 | 79 | published | [docker.txt](lists/brand_impersonation/docker.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/docker.txt) |
@@ -101,12 +101,12 @@ That resolver must **not** be the filtering resolver these lists feed: a blocked
 | QuickBooks | 1 | 164 | published | [quickbooks.txt](lists/brand_impersonation/quickbooks.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/quickbooks.txt) |
 | Salesforce | 1 | 103 | published | [salesforce.txt](lists/brand_impersonation/salesforce.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/salesforce.txt) |
 | ServiceNow | 1 | 34 | published | [servicenow.txt](lists/brand_impersonation/servicenow.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/servicenow.txt) |
-| Shopify | 1 | 83 | published | [shopify.txt](lists/brand_impersonation/shopify.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/shopify.txt) |
+| Shopify | 1 | 82 | published | [shopify.txt](lists/brand_impersonation/shopify.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/shopify.txt) |
 | Slack | 1 | 91 | published | [slack.txt](lists/brand_impersonation/slack.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/slack.txt) |
 | Stripe | 1 | 96 | published | [stripe.txt](lists/brand_impersonation/stripe.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/stripe.txt) |
 | Trello | 1 | 60 | published | [trello.txt](lists/brand_impersonation/trello.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/trello.txt) |
 | TurboTax | 1 | 144 | published | [turbotax.txt](lists/brand_impersonation/turbotax.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/turbotax.txt) |
-| UPS | 1 | 93 | published | [ups.txt](lists/brand_impersonation/ups.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/ups.txt) |
+| UPS | 1 | 92 | published | [ups.txt](lists/brand_impersonation/ups.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/ups.txt) |
 | USPS | 1 | 91 | published | [usps.txt](lists/brand_impersonation/usps.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/usps.txt) |
 | Venmo | 1 | 70 | published | [venmo.txt](lists/brand_impersonation/venmo.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/venmo.txt) |
 | Zendesk | 1 | 54 | published | [zendesk.txt](lists/brand_impersonation/zendesk.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/zendesk.txt) |
