@@ -1,7 +1,7 @@
 # Active Impersonation Blocklist
-# Generated: 2026-12-31T13:36:10.213476+00:00
+# Generated: 2027-01-01T14:06:00.892725+00:00
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Entries: 31
+# Entries: 32
 
 0.0.0.0 coinhase.com
 0.0.0.0 cuinbase.com
@@ -33,4 +33,5 @@
 0.0.0.0 mlcrosoft0nline.com
 0.0.0.0 rnicrosoft.com
 0.0.0.0 rnicrosoftoniine.com
+0.0.0.0 shopivy.com
 0.0.0.0 xn--mcrosoftonline-llb.com

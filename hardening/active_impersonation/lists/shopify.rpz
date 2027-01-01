@@ -1,0 +1,6 @@
+; Shopify Active Impersonation Blocklist
+; Generated: 2027-01-01T14:06:00.892725+00:00
+; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
+; Entries: 1
+
+shopivy.com CNAME .
