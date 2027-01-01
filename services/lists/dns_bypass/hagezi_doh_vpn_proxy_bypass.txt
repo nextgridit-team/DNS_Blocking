@@ -1,9 +1,9 @@
 # HaGeZi DoH VPN Proxy Bypass
 # Category: dns_bypass
-# Generated: 2027-01-01 01:50:12 UTC
+# Generated: 2027-01-01 09:35:07 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
-# Original domains (before deduplication): 15409
+# Original domains (before deduplication): 15413
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -2601,6 +2601,7 @@
 0.0.0.0 blurpath.com
 0.0.0.0 bmetrics.org
 0.0.0.0 bmext1static.b-cdn.net
+0.0.0.0 bmjwk.cn
 0.0.0.0 bmksmmb.cn
 0.0.0.0 bmqan2static.b-cdn.net
 0.0.0.0 bn0dghrx.com
@@ -5566,7 +5567,6 @@
 0.0.0.0 doh.xfinity.com
 0.0.0.0 doh.xorlet.ru
 0.0.0.0 doh.xyz
-0.0.0.0 doh.yspv.ru
 0.0.0.0 doh.ywhost.com
 0.0.0.0 doh.zhongbr.uk
 0.0.0.0 doh.zknt.org
@@ -7168,6 +7168,7 @@
 0.0.0.0 ghostbrowser.com
 0.0.0.0 ghostpath.com
 0.0.0.0 ghostproxies.net
+0.0.0.0 ghproxy.io
 0.0.0.0 ghyust.baodacn.cn
 0.0.0.0 giantproxy.xyz
 0.0.0.0 gifttrees.us
@@ -10168,6 +10169,7 @@
 0.0.0.0 nebularubyrealm.online.cdn.cloudflare.net
 0.0.0.0 nebulo.surge.sh
 0.0.0.0 nectar39.quest
+0.0.0.0 neelproxy.com
 0.0.0.0 neibu.911s5.net
 0.0.0.0 neiroproxy.com
 0.0.0.0 nekobox.tools
@@ -11925,6 +11927,7 @@
 0.0.0.0 robovpn.com
 0.0.0.0 rock1314.com
 0.0.0.0 rocketjiasu.net
+0.0.0.0 rocketprox.com
 0.0.0.0 rocketube.online
 0.0.0.0 rocketvpn.net
 0.0.0.0 rocketxvpn.online
@@ -14659,6 +14662,7 @@
 0.0.0.0 witopia.net
 0.0.0.0 witopiavpn.com
 0.0.0.0 wivpn.help
+0.0.0.0 wizardgain.com
 0.0.0.0 wjpiwixm.com
 0.0.0.0 wkor3yiac4.com
 0.0.0.0 wlvpn.com

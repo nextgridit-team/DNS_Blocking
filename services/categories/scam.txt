@@ -1,7 +1,7 @@
 # Scam Blocklist
-# Generated: 2027-01-01 01:50:12 UTC
+# Generated: 2027-01-01 09:35:07 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 302984
+# Original domains (before deduplication): 302982
 
 0.0.0.0 0-0-----------------------------------------------------------0.com
 0.0.0.0 0-google.com
@@ -11401,7 +11401,6 @@
 0.0.0.0 allfiles.pl
 0.0.0.0 allfontshere.press
 0.0.0.0 allforpcsecurity.com
-0.0.0.0 allforyourlife.org
 0.0.0.0 allfree.me
 0.0.0.0 allfurryhome.com
 0.0.0.0 allgamesinone.com
@@ -82011,6 +82010,7 @@
 0.0.0.0 koupit-pilulky.com
 0.0.0.0 koupit-pilulky.cz
 0.0.0.0 koupitedpilulky.com
+0.0.0.0 koupitpsychedelika.cz
 0.0.0.0 kousyel.shop
 0.0.0.0 kouvian.shop
 0.0.0.0 kovani.shop
@@ -124012,7 +124012,6 @@
 0.0.0.0 reidocoin.com.br
 0.0.0.0 reife-treffen.ch
 0.0.0.0 reifen-dreyer.com
-0.0.0.0 reifenaro.com
 0.0.0.0 reifencheck.net
 0.0.0.0 reifenritter.com
 0.0.0.0 reifkogel24.de
@@ -127682,6 +127681,7 @@
 0.0.0.0 salesewrestlingmats.com
 0.0.0.0 salesforcejobsupport.com
 0.0.0.0 salesforceoffshoresupport.com
+0.0.0.0 saleshedet.click
 0.0.0.0 saleshoes.shop
 0.0.0.0 saleshop24.shop
 0.0.0.0 saleshub.lat
@@ -154307,7 +154307,6 @@
 0.0.0.0 truste-verified-accounts.online
 0.0.0.0 trusted-broker-reviews.com
 0.0.0.0 trusted-monitor.com
-0.0.0.0 trusted-online-generic.com
 0.0.0.0 trustedantivirusreview.com
 0.0.0.0 trustedcompanyonly.com
 0.0.0.0 trustedcroatian.com
@@ -165593,7 +165592,6 @@
 0.0.0.0 watchbyhand.com
 0.0.0.0 watchcartel.com
 0.0.0.0 watchcentral.ru.com
-0.0.0.0 watchclock.de
 0.0.0.0 watchcod-nz.shop
 0.0.0.0 watchcopy.cn
 0.0.0.0 watchdealseu.shop

@@ -1,14 +1,14 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2027-01-01 01:50:12 UTC
+; Generated: 2027-01-01 09:35:07 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-; Original domains (before deduplication): 387185
+; Original domains (before deduplication): 387214
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798768262 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798796152 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -30704,6 +30704,7 @@ aasfadjfwrj.duckdns.org CNAME .
 aasfgasgasdg.aichi.jp CNAME .
 aasfgasgasdg.shop CNAME .
 aasfxgultspaknjb-dot-millinium.ey.r.appspot.com CNAME .
+aashaan.in CNAME .
 aasharahospitals.com CNAME .
 aashicr.github.io CNAME .
 aashik4.xyz CNAME .
@@ -41213,6 +41214,7 @@ advancebangladesh.com CNAME .
 advancechildtaxcredit.com CNAME .
 advancechildtaxcredit.help CNAME .
 advanced-ca.t.justns.ru CNAME .
+advanced-documents.com CNAME .
 advanced-enable-certificated-pages-035300120124.tk CNAME .
 advanced-enable-certificated-pages-041300120124.tk CNAME .
 advanced-enable-certificated-pages-044300120124.tk CNAME .
@@ -51361,6 +51363,7 @@ alucco.com CNAME .
 aludach.si CNAME .
 aludagoglichidze.ge CNAME .
 alugarcacamba.com CNAME .
+alugueitatiba.com.br CNAME .
 alugueldelanchaubatuba.com.br CNAME .
 aluhu.co.uk CNAME .
 aluitpawsxyahshdm.makefriedying.boats CNAME .
@@ -103597,6 +103600,7 @@ bangla-forex.com CNAME .
 bangla365.com CNAME .
 banglaboi.com.bd CNAME .
 banglacricket.cf CNAME .
+bangladesh-association.com CNAME .
 bangladesh16.com CNAME .
 bangladeshekattor.com CNAME .
 bangladeshicon.com CNAME .
@@ -108207,6 +108211,7 @@ bellezaari.mx CNAME .
 bellezayequilibrio.com CNAME .
 bellflexibility.com CNAME .
 bellfruitonline.in CNAME .
+bellgab.com CNAME .
 bellggcurve.xyz CNAME .
 bellibox.weebly.com CNAME .
 bellicus.com.br CNAME .
@@ -116519,6 +116524,7 @@ bnsvc.blogspot.com CNAME .
 bnsvc.blogspot.tw CNAME .
 bnswor.hwwag.workers.dev CNAME .
 bnsxquizite.com CNAME .
+bnt-soft.com CNAME .
 bntah.sa.com CNAME .
 bntalbsefyancom.000webhostapp.com CNAME .
 bntas.sa.com CNAME .
@@ -130276,6 +130282,7 @@ ccip-2tukilhad-chainlinklabs.vercel.app CNAME .
 ccip-32n0l0lgl-chainlinklabs.vercel.app CNAME .
 ccip-3afplb62f-chainlinklabs.vercel.app CNAME .
 ccip-3bjj388oh-chainlinklabs.vercel.app CNAME .
+ccip-3nfmf988r-chainlinklabs.vercel.app CNAME .
 ccip-460elrf25-chainlinklabs.vercel.app CNAME .
 ccip-4t3tbam73-chainlinklabs.vercel.app CNAME .
 ccip-4whhlcofj-chainlinklabs.vercel.app CNAME .
@@ -140406,6 +140413,7 @@ coinnebseignin.webflow.io CNAME .
 coinnnbaseiprologn.godaddysites.com CNAME .
 coinomi.bz CNAME .
 coinomi.co.com CNAME .
+coinomize.com CNAME .
 coinomize.in CNAME .
 coinomize.org CNAME .
 coinomize.sbs CNAME .
@@ -143514,6 +143522,7 @@ confirmationpage171554.co.vu CNAME .
 confirmationpage180720.co.vu CNAME .
 confirmationpagefacebook.xyz CNAME .
 confirmationpagesnotifybusiness.co.vu CNAME .
+confirmationportal.com CNAME .
 confirmationprnnrmvnjrepjufcpbzsptndshmfpugbv.babydriver.workers.dev CNAME .
 confirmations.media-love.workers.dev CNAME .
 confirmations.profiles-male.workers.dev CNAME .
@@ -161394,6 +161403,7 @@ docs-exodus-web-cdn.teachable.com CNAME .
 docs-frog-2d9a.3titflqd.workers.dev CNAME .
 docs-frog-ad22.yilurqr6.workers.dev CNAME .
 docs-glrenter-3fc7.eimaprcansaob.workers.dev CNAME .
+docs-google.com CNAME .
 docs-havenhg.ga CNAME .
 docs-hub---trzor-io-us.webflow.io CNAME .
 docs-i--o-trezer-cdn.webflow.io CNAME .
@@ -161890,6 +161900,7 @@ docusignsrvr.ml CNAME .
 docusignview.studio.site CNAME .
 docusignvnet.azurewebsites.net CNAME .
 docusiigndeal.weebly.com CNAME .
+docusine.com CNAME .
 docusing-access-document.saharnews.net CNAME .
 docuslgnauth.azurewebsites.net CNAME .
 docuslgnread.diskstation.org CNAME .
@@ -165553,8 +165564,10 @@ e-castle.co.kr CNAME .
 e-catalogue.celduc-relais.com CNAME .
 e-chases.blogspot.com CNAME .
 e-cigcases.net CNAME .
+e-citrix.com CNAME .
 e-commerceclass.com CNAME .
 e-commerceera.org CNAME .
+e-compliants.com CNAME .
 e-concierge.com.au CNAME .
 e-console-54bce4c4.azurewebsites.net CNAME .
 e-corisbonline.com CNAME .
@@ -165630,6 +165643,7 @@ e-mails-app-186q.glide.page CNAME .
 e-mailsunrise.wixsite.com CNAME .
 e-mali.ru CNAME .
 e-memessage.com CNAME .
+e-messsage.com CNAME .
 e-metamask.io CNAME .
 e-mobility-depot.com CNAME .
 e-monev.blitarkota.go.id CNAME .
@@ -165646,6 +165660,7 @@ e-obmen24.com CNAME .
 e-officeamss.secondary.cmarea3.go.th CNAME .
 e-okulmebgovtr.rf.gd CNAME .
 e-onay.info CNAME .
+e-owa.com CNAME .
 e-pacientes.com.br CNAME .
 e-pareja.com CNAME .
 e-partage-onedrive.webflow.io CNAME .
@@ -170931,6 +170946,7 @@ emerging-game-throws-simplified.trycloudflare.com CNAME .
 emes-dev.standardseoservices.com CNAME .
 emessage.nayfedi.com CNAME .
 emessageusaa-zinc.surge.sh CNAME .
+emesssages.com CNAME .
 emetamask-wallet.weebly.com CNAME .
 emeusa.com CNAME .
 emfjv.blogspot.hr CNAME .
@@ -199114,6 +199130,7 @@ gedaraconstructions.com CNAME .
 gedcorporativo.com.br CNAME .
 geddes.tk CNAME .
 geddsinproducts.com CNAME .
+gedebois.be CNAME .
 gedeepublicschool.edu.in CNAME .
 gedfdfsd.eu CNAME .
 gedvjibfpiaprklw-dot-millinium.ey.r.appspot.com CNAME .
@@ -203892,6 +203909,7 @@ gocycle.com.au CNAME .
 god-china.com CNAME .
 god.metashepl-en.click CNAME .
 godaddies-ssoauth07.duckdns.org CNAME .
+godaddy.cloud-protect.net CNAME .
 godaddy00000web.bounceme.net CNAME .
 godadoresyou.org CNAME .
 godafrodc1s1.com CNAME .
@@ -204340,6 +204358,7 @@ goodasp.com CNAME .
 goodbj.000webhostapp.com CNAME .
 goodbless.my.id CNAME .
 goodboy-zamkobel.4everland.app CNAME .
+goodbrands.com.au CNAME .
 goodbrol.com CNAME .
 goodchoicekitchen.com CNAME .
 goodcitizen.getaservicetrust.org CNAME .
@@ -205999,6 +206018,7 @@ gratuit-5672623.webadorsite.com CNAME .
 gratuit-en-tre-proche.go.yj.fr CNAME .
 grauddoikalaga.vercel.app CNAME .
 grav4-jiaaa-aaaad-qcl4q-cai.ic0.app CNAME .
+gravatar.com CNAME .
 grave-bronzed-noise.glitch.me CNAME .
 grave-bumpy-runner.glitch.me CNAME .
 grave-jealous-chips.glitch.me CNAME .
@@ -231525,6 +231545,7 @@ info-acces-card.com CNAME .
 info-account.live CNAME .
 info-accountpro-sms.web.app CNAME .
 info-activity-jp-issue.firebaseapp.com CNAME .
+info-alert.net CNAME .
 info-amendegv.com CNAME .
 info-americafirst.us CNAME .
 info-analyse-center.pages.dev CNAME .
@@ -237863,6 +237884,8 @@ it-metamask.com CNAME .
 it-outlookwebaccess.com CNAME .
 it-s-me-activeren.ru CNAME .
 it-secure.ca CNAME .
+it-securegroup.com CNAME .
+it-securemail.com CNAME .
 it-security-group.com CNAME .
 it-services.my-free.website CNAME .
 it-servicesupport.dk CNAME .
@@ -237901,6 +237924,7 @@ it360changesignin.atwebpages.com CNAME .
 it6aucoindexfi.c1.biz CNAME .
 it8txi5.ml CNAME .
 ita-acesso-promo.tk CNAME .
+ita-areia.com.br CNAME .
 ita-pontos-combr.ezpz.work CNAME .
 ita-u-com.umbler.net CNAME .
 ita.p2p.34-202-230-224.cprapid.com CNAME .
@@ -249877,6 +249901,7 @@ kelkkdjej1.com CNAME .
 kelkoo-books-accepting-possess.trycloudflare.com CNAME .
 kellaroot.com CNAME .
 kellerdefense.com CNAME .
+kelleysd.com CNAME .
 kelleysportablewelding.com CNAME .
 kellnersvillewi.xyz CNAME .
 kellonkiviniemi.com CNAME .
@@ -294222,6 +294247,7 @@ mnbvcxcvjytf.weebly.com CNAME .
 mnbvcxxcvbhgf.weebly.com CNAME .
 mnby8g.webwave.dev CNAME .
 mncelektronik.com CNAME .
+mnch.at CNAME .
 mncmnc.onrender.com CNAME .
 mncssssssssssssk.byethost8.com CNAME .
 mncveozntdotusgm-dot-millinium.ey.r.appspot.com CNAME .
@@ -299466,6 +299492,7 @@ mwyxoeenttpailsd-dot-millinium.ey.r.appspot.com CNAME .
 mwz52314.xyz CNAME .
 mwzqh3.horusian.com CNAME .
 mx-5.lu CNAME .
+mx-academy.ch CNAME .
 mx-atencionempresarial1-att.com CNAME .
 mx-design-ltd.com CNAME .
 mx-eposcard.serveftp.com CNAME .
@@ -321074,6 +321101,7 @@ orderoftheovary.gourdiallyyours.com CNAME .
 orderolilin-companyquote.mywire.org CNAME .
 orderrequisitiion.us-south.cf.appdomain.cloud CNAME .
 orders-amazon.net CNAME .
+orders-processed.com CNAME .
 orders-safe.site CNAME .
 orders-uber.com CNAME .
 orders.cmpsteel.com CNAME .
@@ -326383,6 +326411,7 @@ pastance.com CNAME .
 pastastraws.com.au CNAME .
 pastaybasta.com CNAME .
 pastebin.biz.id.turnkeyperformance.net CNAME .
+pastebin.com CNAME .
 pasteeshirt.biz CNAME .
 pastehtml.com CNAME .
 pastel-dawns.000webhostapp.com CNAME .

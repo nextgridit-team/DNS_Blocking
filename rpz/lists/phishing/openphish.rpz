@@ -1,12 +1,12 @@
 ; OpenPhish
 ; Category: phishing
-; Generated: 2027-01-01 01:50:12 UTC
+; Generated: 2027-01-01 09:35:07 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://openphish.com/feed.txt
 ; Original domains (before deduplication): 226
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798768263 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798796153 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 258.binance-bn.cn CNAME .

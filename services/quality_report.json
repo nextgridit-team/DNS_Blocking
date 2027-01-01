@@ -4,68 +4,68 @@
       "bundle": "home_safe",
       "category_counts": {
         "abuse": 240646,
-        "badware_hoster": 1316,
+        "badware_hoster": 1317,
         "dynamic_dns": 1405,
         "malware": 3252,
-        "phishing": 296261,
+        "phishing": 296271,
         "redirect": 99202,
-        "scam": 174723,
+        "scam": 174721,
         "tracking": 115748
       },
-      "domain_count": 917320,
+      "domain_count": 917328,
       "matches_union": true,
       "path": "services/recommended/home_safe.txt",
       "profile": "services",
-      "union_count": 917320
+      "union_count": 917328
     },
     {
       "bundle": "family",
       "category_counts": {
         "abuse": 240646,
-        "adult": 78535,
-        "badware_hoster": 1316,
+        "adult": 78538,
+        "badware_hoster": 1317,
         "dating": 1456,
         "drugs": 18317,
         "dynamic_dns": 1405,
         "gambling": 61,
         "malware": 3252,
-        "phishing": 296261,
+        "phishing": 296271,
         "redirect": 99202,
-        "scam": 174723,
+        "scam": 174721,
         "tracking": 115748,
         "vaping": 32
       },
-      "domain_count": 1015324,
+      "domain_count": 1015337,
       "matches_union": true,
       "path": "services/recommended/family.txt",
       "profile": "services",
-      "union_count": 1015324
+      "union_count": 1015337
     },
     {
       "bundle": "aggressive",
       "category_counts": {
         "abuse": 240646,
-        "adult": 78535,
-        "badware_hoster": 1316,
+        "adult": 78538,
+        "badware_hoster": 1317,
         "crypto": 1269,
         "dating": 1456,
         "drugs": 18317,
         "dynamic_dns": 1405,
         "gambling": 61,
         "malware": 3252,
-        "phishing": 296261,
+        "phishing": 296271,
         "piracy": 1066,
         "redirect": 99202,
-        "scam": 174723,
+        "scam": 174721,
         "torrent": 2190,
         "tracking": 115748,
         "vaping": 32
       },
-      "domain_count": 1018731,
+      "domain_count": 1018744,
       "matches_union": true,
       "path": "services/recommended/aggressive.txt",
       "profile": "services",
-      "union_count": 1018731
+      "union_count": 1018744
     }
   ],
   "files": [
@@ -90,9 +90,9 @@
       "service": "chadmayfield_porn"
     },
     {
-      "baseline_count": 75723,
-      "delta_pct": 0.37,
-      "domain_count": 76002,
+      "baseline_count": 76002,
+      "delta_pct": 0.0,
+      "domain_count": 76005,
       "group": "adult",
       "kind": "service",
       "path": "services/lists/adult/stevenblack_porn.txt",
@@ -220,9 +220,9 @@
       "service": "qwen"
     },
     {
-      "baseline_count": 1315,
+      "baseline_count": 1316,
       "delta_pct": 0.08,
-      "domain_count": 1316,
+      "domain_count": 1317,
       "group": "badware_hoster",
       "kind": "service",
       "path": "services/lists/badware_hoster/hagezi_hoster.txt",
@@ -12310,9 +12310,9 @@
       "service": "googleDNS"
     },
     {
-      "baseline_count": 15407,
-      "delta_pct": 0.01,
-      "domain_count": 15409,
+      "baseline_count": 15409,
+      "delta_pct": 0.03,
+      "domain_count": 15413,
       "group": "dns_bypass",
       "kind": "service",
       "path": "services/lists/dns_bypass/hagezi_doh_vpn_proxy_bypass.txt",
@@ -12330,8 +12330,8 @@
       "service": "blp_drugs"
     },
     {
-      "baseline_count": 1406,
-      "delta_pct": 0.07,
+      "baseline_count": 1405,
+      "delta_pct": 0.0,
       "domain_count": 1405,
       "group": "dynamic_dns",
       "kind": "service",
@@ -12950,8 +12950,8 @@
       "service": "whatsapp"
     },
     {
-      "baseline_count": 239,
-      "delta_pct": 9.21,
+      "baseline_count": 217,
+      "delta_pct": 0.0,
       "domain_count": 217,
       "group": "phishing",
       "kind": "service",
@@ -12961,8 +12961,8 @@
     },
     {
       "baseline_count": 286104,
-      "delta_pct": 0.0,
-      "domain_count": 286104,
+      "delta_pct": 0.01,
+      "domain_count": 286133,
       "group": "phishing",
       "kind": "service",
       "path": "services/lists/phishing/phishing_army.txt",
@@ -12970,9 +12970,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 10844,
-      "delta_pct": 0.46,
-      "domain_count": 10794,
+      "baseline_count": 10794,
+      "delta_pct": 0.13,
+      "domain_count": 10780,
       "group": "phishing",
       "kind": "service",
       "path": "services/lists/phishing/phishtank.txt",
@@ -13040,9 +13040,9 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 9653,
-      "delta_pct": 0.09,
-      "domain_count": 9644,
+      "baseline_count": 9644,
+      "delta_pct": 0.02,
+      "domain_count": 9642,
       "group": "scam",
       "kind": "service",
       "path": "services/lists/scam/hagezi_fake.txt",
@@ -13941,8 +13941,8 @@
     },
     {
       "baseline_count": 9349,
-      "delta_pct": 0.0,
-      "domain_count": 9349,
+      "delta_pct": 0.02,
+      "domain_count": 9347,
       "group": "url_shortener",
       "kind": "service",
       "path": "services/lists/url_shortener/hagezi_urlshortener.txt",
@@ -13970,9 +13970,9 @@
       "service": null
     },
     {
-      "baseline_count": 78256,
-      "delta_pct": 0.36,
-      "domain_count": 78535,
+      "baseline_count": 78535,
+      "delta_pct": 0.0,
+      "domain_count": 78538,
       "group": "adult",
       "kind": "category",
       "path": "services/categories/adult.txt",
@@ -13990,9 +13990,9 @@
       "service": null
     },
     {
-      "baseline_count": 1315,
+      "baseline_count": 1316,
       "delta_pct": 0.08,
-      "domain_count": 1316,
+      "domain_count": 1317,
       "group": "badware_hoster",
       "kind": "category",
       "path": "services/categories/badware_hoster.txt",
@@ -14040,9 +14040,9 @@
       "service": null
     },
     {
-      "baseline_count": 15407,
-      "delta_pct": 0.01,
-      "domain_count": 15409,
+      "baseline_count": 15409,
+      "delta_pct": 0.03,
+      "domain_count": 15413,
       "group": "dns_bypass",
       "kind": "category",
       "path": "services/categories/dns_bypass.txt",
@@ -14060,8 +14060,8 @@
       "service": null
     },
     {
-      "baseline_count": 1406,
-      "delta_pct": 0.07,
+      "baseline_count": 1405,
+      "delta_pct": 0.0,
       "domain_count": 1405,
       "group": "dynamic_dns",
       "kind": "category",
@@ -14120,9 +14120,9 @@
       "service": null
     },
     {
-      "baseline_count": 296312,
-      "delta_pct": 0.02,
-      "domain_count": 296261,
+      "baseline_count": 296261,
+      "delta_pct": 0.0,
+      "domain_count": 296271,
       "group": "phishing",
       "kind": "category",
       "path": "services/categories/phishing.txt",
@@ -14160,9 +14160,9 @@
       "service": null
     },
     {
-      "baseline_count": 174732,
-      "delta_pct": 0.01,
-      "domain_count": 174723,
+      "baseline_count": 174723,
+      "delta_pct": 0.0,
+      "domain_count": 174721,
       "group": "scam",
       "kind": "category",
       "path": "services/categories/scam.txt",
@@ -14241,8 +14241,8 @@
     },
     {
       "baseline_count": 9349,
-      "delta_pct": 0.0,
-      "domain_count": 9349,
+      "delta_pct": 0.02,
+      "domain_count": 9347,
       "group": "url_shortener",
       "kind": "category",
       "path": "services/categories/url_shortener.txt",
@@ -14260,7 +14260,7 @@
       "service": null
     }
   ],
-  "generated_at": "2027-01-01T01:51:26.176194+00:00",
+  "generated_at": "2027-01-01T09:36:14.807644+00:00",
   "issues": [],
   "profile": "services",
   "status": "passed",
@@ -14268,7 +14268,7 @@
     "aggregates_checked": 3,
     "files_checked": 1419,
     "issues": 0,
-    "total_domains": 2129526
+    "total_domains": 2129559
   },
   "unavailable_sources": [
     {

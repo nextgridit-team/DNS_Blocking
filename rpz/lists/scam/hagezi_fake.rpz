@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2027-01-01 01:50:12 UTC
+; Generated: 2027-01-01 09:35:07 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9679
+; Original domains (before deduplication): 9677
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798768270 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798796160 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -263,7 +263,6 @@ allesescooter.de CNAME .
 allesfurzuhause.de CNAME .
 allesheizung.de CNAME .
 allesschneider.shop CNAME .
-allforyourlife.org CNAME .
 allfree.me CNAME .
 allgamesinone.com CNAME .
 allgifts.site CNAME .
@@ -4913,6 +4912,7 @@ korvenox.com CNAME .
 koupit-pilulky.com CNAME .
 koupit-pilulky.cz CNAME .
 koupitedpilulky.com CNAME .
+koupitpsychedelika.cz CNAME .
 kowela.com CNAME .
 kpnukknv.shop CNAME .
 kpoweronline.com CNAME .
@@ -7192,7 +7192,6 @@ regional.events CNAME .
 rehaubrandstore.com CNAME .
 reichwahl.de CNAME .
 reifen-dreyer.com CNAME .
-reifenaro.com CNAME .
 reifencheck.net CNAME .
 reifendienst-notdienst.jimdosite.com CNAME .
 reifenritter.com CNAME .
@@ -7471,6 +7470,7 @@ saleroadvwx.com CNAME .
 sales-deere.de CNAME .
 salesappv51.de CNAME .
 salesdaddymasterclass.com CNAME .
+saleshedet.click CNAME .
 saleshop24.shop CNAME .
 salesmaxxer.de CNAME .
 salesnaifest.net CNAME .
@@ -8809,7 +8809,6 @@ truft.de CNAME .
 trumanschuhe.com CNAME .
 trumerholz-store.shop CNAME .
 trupharmacbd.com CNAME .
-trusted-online-generic.com CNAME .
 trustedcroatian.com CNAME .
 trustedmedstore24.com CNAME .
 trustedrxsolutions.com CNAME .
@@ -9248,7 +9247,6 @@ wasserwelpen.de CNAME .
 wassono.myshopify.com CNAME .
 watch-zorlu.de CNAME .
 watchbyhand.com CNAME .
-watchclock.de CNAME .
 watchcod-nz.shop CNAME .
 watchdealseu.shop CNAME .
 watchfaceshub.com CNAME .

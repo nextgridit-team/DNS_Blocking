@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2027-01-01 01:50:12 UTC
+; Generated: 2027-01-01 09:35:07 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1320
+; Original domains (before deduplication): 1321
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798768271 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798796161 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -254,6 +254,7 @@ blogspot.co CNAME .
 blogspot.co.at CNAME .
 blogspot.co.id CNAME .
 blogspot.co.il CNAME .
+blogspot.co.in CNAME .
 blogspot.co.ke CNAME .
 blogspot.co.nz CNAME .
 blogspot.co.uk CNAME .

@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2027-01-01 01:50:12 UTC
+; Generated: 2027-01-01 09:35:07 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302984
+; Original domains (before deduplication): 302982
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798768275 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798796165 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -14707,7 +14707,6 @@ alleylike.tk CNAME .
 alleyofbaskerville.tk CNAME .
 allfiles.pl CNAME .
 allfontshere.press CNAME .
-allforyourlife.org CNAME .
 allfree.me CNAME .
 allfurryhome.com CNAME .
 allgamesinone.com CNAME .
@@ -86452,6 +86451,7 @@ kotsas.shop CNAME .
 koupit-pilulky.com CNAME .
 koupit-pilulky.cz CNAME .
 koupitedpilulky.com CNAME .
+koupitpsychedelika.cz CNAME .
 kousyel.shop CNAME .
 kouvian.shop CNAME .
 kovani.shop CNAME .
@@ -127404,7 +127404,6 @@ reiclub.com CNAME .
 reidocoin.com.br CNAME .
 reife-treffen.ch CNAME .
 reifen-dreyer.com CNAME .
-reifenaro.com CNAME .
 reifencheck.net CNAME .
 reifendienst-notdienst.jimdosite.com CNAME .
 reifenritter.com CNAME .
@@ -131383,6 +131382,7 @@ saleseuoutlet.com CNAME .
 salesewrestlingmats.com CNAME .
 salesforcejobsupport.com CNAME .
 salesforceoffshoresupport.com CNAME .
+saleshedet.click CNAME .
 saleshoes.shop CNAME .
 saleshop24.shop CNAME .
 saleshub.lat CNAME .
@@ -158227,7 +158227,6 @@ trustcial.com CNAME .
 truste-verified-accounts.online CNAME .
 trusted-broker-reviews.com CNAME .
 trusted-monitor.com CNAME .
-trusted-online-generic.com CNAME .
 trustedantivirusreview.com CNAME .
 trustedcompanyonly.com CNAME .
 trustedcroatian.com CNAME .
@@ -169451,7 +169450,6 @@ watchbeer.com CNAME .
 watchbrandco.com CNAME .
 watchbyhand.com CNAME .
 watchcartel.com CNAME .
-watchclock.de CNAME .
 watchcod-nz.shop CNAME .
 watchcopy.cn CNAME .
 watchdealseu.shop CNAME .
