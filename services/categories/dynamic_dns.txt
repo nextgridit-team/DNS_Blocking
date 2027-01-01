@@ -1,7 +1,7 @@
 # Dynamic Dns Blocklist
-# Generated: 2026-12-31 01:50:11 UTC
+# Generated: 2027-01-01 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
-# Original domains (before deduplication): 1406
+# Original domains (before deduplication): 1405
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -444,6 +444,7 @@
 0.0.0.0 epac.to
 0.0.0.0 epicgamer.org
 0.0.0.0 epicmilk.com
+0.0.0.0 erke.biz.tr
 0.0.0.0 esmtp.biz
 0.0.0.0 essentialventure.com
 0.0.0.0 essexregional.org
@@ -749,7 +750,6 @@
 0.0.0.0 lflinkup.net
 0.0.0.0 lflinkup.org
 0.0.0.0 librarybag.com
-0.0.0.0 limit.org.uk
 0.0.0.0 line.pm
 0.0.0.0 linkin.tw
 0.0.0.0 linkpc.net
@@ -905,7 +905,6 @@
 0.0.0.0 netlord.de
 0.0.0.0 netmask.ca
 0.0.0.0 networkguru.com
-0.0.0.0 networkoutpost.com
 0.0.0.0 nevalain.ru
 0.0.0.0 ninth.biz
 0.0.0.0 nip.io

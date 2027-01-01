@@ -1,7 +1,7 @@
 # Badware Hoster Blocklist
-# Generated: 2026-12-31 01:50:11 UTC
+# Generated: 2027-01-01 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 1319
+# Original domains (before deduplication): 1320
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -229,6 +229,7 @@
 0.0.0.0 blink.hirebiz.com
 0.0.0.0 blinkweb.com
 0.0.0.0 blog-online.eu
+0.0.0.0 blog.co.uk
 0.0.0.0 blog.lc
 0.0.0.0 blogcheese.com
 0.0.0.0 bloggt.de

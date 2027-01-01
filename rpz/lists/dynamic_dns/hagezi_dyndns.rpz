@@ -1,12 +1,12 @@
 ; HaGeZi Dynamic DNS
 ; Category: dynamic_dns
-; Generated: 2026-12-31 01:50:11 UTC
+; Generated: 2027-01-01 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-; Original domains (before deduplication): 1406
+; Original domains (before deduplication): 1405
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798681867 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798768268 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -452,6 +452,7 @@ eolicatalinay.cl CNAME .
 epac.to CNAME .
 epicgamer.org CNAME .
 epicmilk.com CNAME .
+erke.biz.tr CNAME .
 esmtp.biz CNAME .
 essentialventure.com CNAME .
 essexregional.org CNAME .
@@ -757,7 +758,6 @@ lflinkup.com CNAME .
 lflinkup.net CNAME .
 lflinkup.org CNAME .
 librarybag.com CNAME .
-limit.org.uk CNAME .
 line.pm CNAME .
 linkin.tw CNAME .
 linkpc.net CNAME .
@@ -911,7 +911,6 @@ netea.me CNAME .
 netlord.de CNAME .
 netmask.ca CNAME .
 networkguru.com CNAME .
-networkoutpost.com CNAME .
 nevalain.ru CNAME .
 ninth.biz CNAME .
 nip.io CNAME .

@@ -3,24 +3,24 @@
     {
       "bundle": "security",
       "category_counts": {
-        "badware_hoster": 1319,
-        "dynamic_dns": 1406,
+        "badware_hoster": 1320,
+        "dynamic_dns": 1405,
         "malware": 3610,
-        "phishing": 400259,
-        "scam": 302993
+        "phishing": 400172,
+        "scam": 302984
       },
-      "domain_count": 709364,
+      "domain_count": 709269,
       "matches_union": true,
       "path": "security/recommended/security.txt",
       "profile": "security",
-      "union_count": 709364
+      "union_count": 709269
     }
   ],
   "files": [
     {
-      "baseline_count": 1320,
+      "baseline_count": 1319,
       "delta_pct": 0.08,
-      "domain_count": 1319,
+      "domain_count": 1320,
       "group": "badware_hoster",
       "kind": "service",
       "path": "security/lists/badware_hoster/hagezi_hoster.txt",
@@ -29,8 +29,8 @@
     },
     {
       "baseline_count": 1406,
-      "delta_pct": 0.0,
-      "domain_count": 1406,
+      "delta_pct": 0.07,
+      "domain_count": 1405,
       "group": "dynamic_dns",
       "kind": "service",
       "path": "security/lists/dynamic_dns/hagezi_dyndns.txt",
@@ -68,9 +68,9 @@
       "service": "urlhaus"
     },
     {
-      "baseline_count": 235,
-      "delta_pct": 11.91,
-      "domain_count": 263,
+      "baseline_count": 263,
+      "delta_pct": 14.07,
+      "domain_count": 226,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/openphish.txt",
@@ -78,7 +78,7 @@
       "service": "openphish"
     },
     {
-      "baseline_count": 387186,
+      "baseline_count": 387185,
       "delta_pct": 0.0,
       "domain_count": 387185,
       "group": "phishing",
@@ -88,9 +88,9 @@
       "service": "phishing_army"
     },
     {
-      "baseline_count": 13710,
-      "delta_pct": 0.6,
-      "domain_count": 13628,
+      "baseline_count": 13628,
+      "delta_pct": 0.52,
+      "domain_count": 13557,
       "group": "phishing",
       "kind": "service",
       "path": "security/lists/phishing/phishtank.txt",
@@ -118,9 +118,9 @@
       "service": "blp_scam"
     },
     {
-      "baseline_count": 9686,
-      "delta_pct": 0.02,
-      "domain_count": 9688,
+      "baseline_count": 9688,
+      "delta_pct": 0.09,
+      "domain_count": 9679,
       "group": "scam",
       "kind": "service",
       "path": "security/lists/scam/hagezi_fake.txt",
@@ -128,9 +128,9 @@
       "service": "hagezi_fake"
     },
     {
-      "baseline_count": 1320,
+      "baseline_count": 1319,
       "delta_pct": 0.08,
-      "domain_count": 1319,
+      "domain_count": 1320,
       "group": "badware_hoster",
       "kind": "category",
       "path": "security/categories/badware_hoster.txt",
@@ -139,8 +139,8 @@
     },
     {
       "baseline_count": 1406,
-      "delta_pct": 0.0,
-      "domain_count": 1406,
+      "delta_pct": 0.07,
+      "domain_count": 1405,
       "group": "dynamic_dns",
       "kind": "category",
       "path": "security/categories/dynamic_dns.txt",
@@ -158,9 +158,9 @@
       "service": null
     },
     {
-      "baseline_count": 400316,
-      "delta_pct": 0.01,
-      "domain_count": 400259,
+      "baseline_count": 400259,
+      "delta_pct": 0.02,
+      "domain_count": 400172,
       "group": "phishing",
       "kind": "category",
       "path": "security/categories/phishing.txt",
@@ -168,9 +168,9 @@
       "service": null
     },
     {
-      "baseline_count": 302991,
+      "baseline_count": 302993,
       "delta_pct": 0.0,
-      "domain_count": 302993,
+      "domain_count": 302984,
       "group": "scam",
       "kind": "category",
       "path": "security/categories/scam.txt",
@@ -178,7 +178,7 @@
       "service": null
     }
   ],
-  "generated_at": "2026-12-31T01:51:30.687123+00:00",
+  "generated_at": "2027-01-01T01:51:32.309481+00:00",
   "issues": [],
   "profile": "security",
   "status": "passed",
@@ -186,7 +186,7 @@
     "aggregates_checked": 1,
     "files_checked": 16,
     "issues": 0,
-    "total_domains": 1420256
+    "total_domains": 1420043
   },
   "unavailable_sources": [
     {

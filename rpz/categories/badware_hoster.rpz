@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2026-12-31 01:50:11 UTC
+; Generated: 2027-01-01 01:50:12 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1319
+; Original domains (before deduplication): 1320
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798681870 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798768271 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -233,6 +233,7 @@ blackblogs.org CNAME .
 blink.hirebiz.com CNAME .
 blinkweb.com CNAME .
 blog-online.eu CNAME .
+blog.co.uk CNAME .
 blog.lc CNAME .
 blogcheese.com CNAME .
 bloggt.de CNAME .

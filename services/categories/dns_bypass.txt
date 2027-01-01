@@ -1,7 +1,7 @@
 # Dns Bypass Blocklist
-# Generated: 2026-12-31 01:50:11 UTC
+# Generated: 2027-01-01 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 15407
+# Original domains (before deduplication): 15409
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -1938,6 +1938,7 @@
 0.0.0.0 askordom.ru
 0.0.0.0 askproxygpt.com
 0.0.0.0 aslamovnl.duckdns.org
+0.0.0.0 asleep.zhangmuru.com
 0.0.0.0 aspheric-zombies.club
 0.0.0.0 aspiringvpn.xyz
 0.0.0.0 assets-prod-a230.s3.serverwild.com
@@ -2024,7 +2025,6 @@
 0.0.0.0 avovpn.lol
 0.0.0.0 avovpn.net
 0.0.0.0 avovpn.quest
-0.0.0.0 avovpn.site
 0.0.0.0 avovpnbot.info
 0.0.0.0 avpn.online
 0.0.0.0 avpn.win
@@ -3291,6 +3291,7 @@
 0.0.0.0 coverproxy.com
 0.0.0.0 covertproxy.com
 0.0.0.0 covpn.mom
+0.0.0.0 cppcoding.site
 0.0.0.0 cpru.dolbankoinc.lol
 0.0.0.0 cr777.goooalir.co.uk
 0.0.0.0 crackstuff.pages.dev
@@ -4844,6 +4845,7 @@
 0.0.0.0 dns.nic.in
 0.0.0.0 dns.niccoli.cc
 0.0.0.0 dns.nick-slowinski.de
+0.0.0.0 dns.nicolas-dorriere.fr
 0.0.0.0 dns.nicolas.vip
 0.0.0.0 dns.nieto.app
 0.0.0.0 dns.niffelen.com
@@ -5281,7 +5283,6 @@
 0.0.0.0 dns4all.eu
 0.0.0.0 dns4me.net
 0.0.0.0 dns5.home-albrecht.com
-0.0.0.0 dns6.web.id
 0.0.0.0 dns8.org
 0.0.0.0 dns9.quad9.net
 0.0.0.0 dns9999.duckdns.org
@@ -5563,6 +5564,7 @@
 0.0.0.0 doh.xfinity.com
 0.0.0.0 doh.xorlet.ru
 0.0.0.0 doh.xyz
+0.0.0.0 doh.yspv.ru
 0.0.0.0 doh.ywhost.com
 0.0.0.0 doh.zhongbr.uk
 0.0.0.0 doh.zknt.org
@@ -7142,7 +7144,6 @@
 0.0.0.0 getsurfboard.org
 0.0.0.0 gettwifi.com
 0.0.0.0 getuserapp.net
-0.0.0.0 getusvpn.com
 0.0.0.0 getvpn.name
 0.0.0.0 getvpngn.com
 0.0.0.0 getvpnx.com
@@ -7473,6 +7474,7 @@
 0.0.0.0 hahwugqe.com
 0.0.0.0 hai913.com
 0.0.0.0 hai915.com
+0.0.0.0 haidecihang.cn
 0.0.0.0 haihu-purokisi-2.easterndns.com
 0.0.0.0 haioujiasu.com
 0.0.0.0 haita.io
@@ -7535,6 +7537,7 @@
 0.0.0.0 hdyun.icu
 0.0.0.0 headproxy.com
 0.0.0.0 headsdns.yurigamma.org
+0.0.0.0 heala.cn
 0.0.0.0 heavenorhell.ru
 0.0.0.0 hebe.freedynamicdns.org
 0.0.0.0 hedongjsd.com
@@ -8203,6 +8206,7 @@
 0.0.0.0 ikuuu.one
 0.0.0.0 ikuuu.pw
 0.0.0.0 ikuuu.top
+0.0.0.0 ilikehomework.ftp.sh
 0.0.0.0 ilink-a.com
 0.0.0.0 ilove-asians.global.ssl.fastly.net
 0.0.0.0 iloveandroiddlvpn.com
@@ -8683,7 +8687,6 @@
 0.0.0.0 justmysorks.com
 0.0.0.0 justmysorks.vip
 0.0.0.0 justvpn.net
-0.0.0.0 jutblnlp.com
 0.0.0.0 juzi66.com
 0.0.0.0 juzi69.com
 0.0.0.0 juzicloud.info
@@ -8790,7 +8793,6 @@
 0.0.0.0 kilimandco.com
 0.0.0.0 kilo.ddns.net
 0.0.0.0 kimjikononikinikikomonomini-76huki.easterndns.com
-0.0.0.0 kingdomhearts.me
 0.0.0.0 kingyt6761.cc
 0.0.0.0 kino.ipcon9886546.space
 0.0.0.0 kintoun.alves.cc
@@ -9111,7 +9113,6 @@
 0.0.0.0 kuailianvsvpn.com
 0.0.0.0 kuailianvv.com
 0.0.0.0 kuailianworld.org.cn
-0.0.0.0 kuailianx.com
 0.0.0.0 kuailiian.com
 0.0.0.0 kuailkian.com
 0.0.0.0 kuaimiaojiasu.com
@@ -9627,7 +9628,6 @@
 0.0.0.0 mathhelp123.pages.dev
 0.0.0.0 mathhomeworkplus.arpangautam.com.np
 0.0.0.0 mathhomeworkplus.chickenkiller.com
-0.0.0.0 mathisawesome.lol
 0.0.0.0 mathisveryfun.theworkpc.com
 0.0.0.0 mathlearning.tech
 0.0.0.0 mathnodes.com
@@ -10632,6 +10632,7 @@
 0.0.0.0 onlineproxy.org
 0.0.0.0 onlineproxy.us
 0.0.0.0 onlinevpn.app
+0.0.0.0 onlinevpn.org
 0.0.0.0 only8.asia
 0.0.0.0 onlyforschool123.smarter-homes.com
 0.0.0.0 onyc-smallpp.global.ssl.fastly.net
@@ -11977,6 +11978,7 @@
 0.0.0.0 rungame20.com
 0.0.0.0 runnervamp.net
 0.0.0.0 runnigga.run.cdn.cloudflare.net
+0.0.0.0 runvpn.org
 0.0.0.0 rusa.loan
 0.0.0.0 rushproxy.com
 0.0.0.0 rushproxy.io
@@ -12540,6 +12542,7 @@
 0.0.0.0 sourceproxy.com
 0.0.0.0 south.clean.abrdns.com
 0.0.0.0 southpo.lo.aar.apolinarski.pl
+0.0.0.0 sova-vpn.info
 0.0.0.0 sova-vpn.lat
 0.0.0.0 sovavpn.biz
 0.0.0.0 soverin.shop
@@ -14436,7 +14439,6 @@
 0.0.0.0 vsrv15195.customer.xenway.de
 0.0.0.0 vst-sh-se.mooo.com
 0.0.0.0 vstkp.click
-0.0.0.0 vtbimdkh.com
 0.0.0.0 vtcuong.site
 0.0.0.0 vthiawvu.com
 0.0.0.0 vundekra.com

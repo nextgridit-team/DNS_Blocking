@@ -1,6 +1,6 @@
 # HaGeZi URL Shortener
 # Category: url_shortener
-# Generated: 2026-12-31 01:50:11 UTC
+# Generated: 2027-01-01 01:50:12 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/urlshortener-onlydomains.txt
 # Original domains (before deduplication): 9349
@@ -341,6 +341,7 @@
 0.0.0.0 8.ly
 0.0.0.0 8591.tw
 0.0.0.0 888df.com
+0.0.0.0 88win.link
 0.0.0.0 89bet69.cc
 0.0.0.0 89bet69.net
 0.0.0.0 89q.sk
@@ -1202,6 +1203,7 @@
 0.0.0.0 bonap.it
 0.0.0.0 bonsaifreespins.com
 0.0.0.0 bonsaiyamasignup.com
+0.0.0.0 boob.city
 0.0.0.0 boofola.link
 0.0.0.0 bookdjprime.com
 0.0.0.0 booki.ng
@@ -2665,6 +2667,7 @@
 0.0.0.0 genie.co.kr
 0.0.0.0 geniuslink.com
 0.0.0.0 geniusqr.io
+0.0.0.0 genlink.me
 0.0.0.0 genvalo.com
 0.0.0.0 genxlink.com
 0.0.0.0 genzurl.com
@@ -4301,7 +4304,6 @@
 0.0.0.0 linksa.me
 0.0.0.0 linksable.to
 0.0.0.0 linksbr.com.br
-0.0.0.0 linksc.click
 0.0.0.0 linkscop.me
 0.0.0.0 linksdr.com
 0.0.0.0 linksdude.com
@@ -6107,6 +6109,7 @@
 0.0.0.0 redsto.ne
 0.0.0.0 redtolnk.com
 0.0.0.0 redu.it
+0.0.0.0 reduced.to
 0.0.0.0 reducelnk.com
 0.0.0.0 reel.io
 0.0.0.0 reelsdownload.net
@@ -6560,7 +6563,6 @@
 0.0.0.0 shlink-app.ifo.am
 0.0.0.0 shlink.in
 0.0.0.0 shlink.io
-0.0.0.0 shln.io
 0.0.0.0 shln.me
 0.0.0.0 shlom.in
 0.0.0.0 shme.io
@@ -8325,6 +8327,7 @@
 0.0.0.0 urlchecker.info
 0.0.0.0 urlco.co
 0.0.0.0 urlcort.com
+0.0.0.0 urlcover.com
 0.0.0.0 urlcrop.com
 0.0.0.0 urlcut.at
 0.0.0.0 urlcut.ch
@@ -8343,7 +8346,6 @@
 0.0.0.0 urlflea.com
 0.0.0.0 urlforyou.com
 0.0.0.0 urlgeni.us
-0.0.0.0 urlgit.com
 0.0.0.0 urlgo.fr
 0.0.0.0 urlhub-rouge.vercel.app
 0.0.0.0 urlhub.ai
@@ -8966,7 +8968,6 @@
 0.0.0.0 x10.mx
 0.0.0.0 x11.pw
 0.0.0.0 x1a.eu
-0.0.0.0 x2c.eu
 0.0.0.0 x2l.ir
 0.0.0.0 x2t.com
 0.0.0.0 x2y.me
@@ -9068,7 +9069,6 @@
 0.0.0.0 xxs.pt
 0.0.0.0 xxxdwz.cc
 0.0.0.0 xxxdwz.co
-0.0.0.0 xxxdwz.com
 0.0.0.0 xxxl.ink
 0.0.0.0 xy.ar
 0.0.0.0 xzb.cc
