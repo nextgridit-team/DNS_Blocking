@@ -1,9 +1,9 @@
 # HaGeZi Badware Hoster
 # Category: badware_hoster
-# Generated: 2027-01-02 01:50:11 UTC
+# Generated: 2027-01-02 08:57:45 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster-onlydomains.txt
-# Original domains (before deduplication): 1321
+# Original domains (before deduplication): 1320
 
 0.0.0.0 000.pe
 0.0.0.0 000a.de
@@ -660,7 +660,6 @@
 0.0.0.0 hst5.com
 0.0.0.0 hstn.me
 0.0.0.0 html-5.me
-0.0.0.0 htmlpasta.com
 0.0.0.0 hu.gp
 0.0.0.0 hu.kg
 0.0.0.0 hund.in

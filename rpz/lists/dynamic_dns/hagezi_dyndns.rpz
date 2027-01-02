@@ -1,12 +1,12 @@
 ; HaGeZi Dynamic DNS
 ; Category: dynamic_dns
-; Generated: 2027-01-02 01:50:11 UTC
+; Generated: 2027-01-02 08:57:45 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
 ; Original domains (before deduplication): 1374
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798854665 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798880321 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .

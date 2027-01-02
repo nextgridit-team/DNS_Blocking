@@ -1,9 +1,9 @@
 # HaGeZi URL Shortener
 # Category: url_shortener
-# Generated: 2027-01-02 01:50:11 UTC
+# Generated: 2027-01-02 08:57:45 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/urlshortener-onlydomains.txt
-# Original domains (before deduplication): 9344
+# Original domains (before deduplication): 9345
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -1679,7 +1679,6 @@
 0.0.0.0 convertcase.org
 0.0.0.0 converterpanda.com
 0.0.0.0 convertloom.com
-0.0.0.0 conviva.live
 0.0.0.0 cookcenter.info
 0.0.0.0 coop.uk
 0.0.0.0 coopurl.com
@@ -1778,6 +1777,7 @@
 0.0.0.0 curturl.net
 0.0.0.0 curty.in
 0.0.0.0 cus.bio
+0.0.0.0 customurlshortener.com
 0.0.0.0 cut-ly.com
 0.0.0.0 cut.by
 0.0.0.0 cut.gl
@@ -6609,6 +6609,7 @@
 0.0.0.0 short.neos.eu
 0.0.0.0 short.organicweb.top
 0.0.0.0 short.ovh
+0.0.0.0 short.pe
 0.0.0.0 short.php8developer.com
 0.0.0.0 short.profi.lv
 0.0.0.0 short.razinj.com

@@ -1,10 +1,10 @@
 ; Badware Hoster Blocklist
-; Generated: 2027-01-02 01:50:11 UTC
+; Generated: 2027-01-02 08:57:45 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 1321
+; Original domains (before deduplication): 1320
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798854668 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798880324 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 000.pe CNAME .
@@ -662,7 +662,6 @@ hr-rewards.com CNAME .
 hst5.com CNAME .
 hstn.me CNAME .
 html-5.me CNAME .
-htmlpasta.com CNAME .
 hu.gp CNAME .
 hu.kg CNAME .
 hund.in CNAME .
