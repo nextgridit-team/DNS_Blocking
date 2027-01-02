@@ -1,5 +1,5 @@
 # Brand Impersonation Hardening
-# Generated: 2026-12-31 12:02:03 UTC
+# Generated: 2027-01-02 11:14:09 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Purpose: Aggregated DNSTwist-based impersonation hardening
 
@@ -2643,6 +2643,7 @@
 0.0.0.0 micorsoftonline.com
 0.0.0.0 micosoftonline.com
 0.0.0.0 micposoftonline.com
+0.0.0.0 micr.osoft.com
 0.0.0.0 micr.osoftonline.com
 0.0.0.0 micr0osoft.com
 0.0.0.0 micr0s0ft.com
@@ -2720,6 +2721,7 @@
 0.0.0.0 microsoct.com
 0.0.0.0 microsodft.com
 0.0.0.0 microsodt.com
+0.0.0.0 microsof-t.com
 0.0.0.0 microsof.com
 0.0.0.0 microsof5.com
 0.0.0.0 microsof6.com
@@ -3189,7 +3191,6 @@
 0.0.0.0 okya.com
 0.0.0.0 okyta.com
 0.0.0.0 okza.com
-0.0.0.0 olcta.com
 0.0.0.0 oleta.com
 0.0.0.0 olffice.com
 0.0.0.0 olive.com
@@ -3217,6 +3218,7 @@
 0.0.0.0 oneogin.com
 0.0.0.0 onfice.com
 0.0.0.0 onlogin.com
+0.0.0.0 onrlogin.com
 0.0.0.0 ontuit.com
 0.0.0.0 oogle.com
 0.0.0.0 ookta.com
@@ -4796,6 +4798,7 @@
 0.0.0.0 xn--gml-nla4d.com
 0.0.0.0 xn--gml-nla9c.com
 0.0.0.0 xn--gml-rla4b.com
+0.0.0.0 xn--gml-rla9b.com
 0.0.0.0 xn--gml-rla9c.com
 0.0.0.0 xn--gml-tgzvj.com
 0.0.0.0 xn--gml-vla9b.com

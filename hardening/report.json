@@ -2,7 +2,7 @@
   "categories": [
     {
       "category": "brand_impersonation",
-      "count": 5311,
+      "count": 5314,
       "matches_union": false,
       "missing_from_aggregate": [
         "1amazon.com",
@@ -274,11 +274,11 @@
       "retained_targets_not_in_aggregate": [
         "Amazon"
       ],
-      "served_count": 5311,
-      "union_count": 5573
+      "served_count": 5314,
+      "union_count": 5576
     }
   ],
-  "generated_at": "2026-12-31T12:11:19.988152+00:00",
+  "generated_at": "2027-01-02T11:23:40.170642+00:00",
   "jobs": 3,
   "nameservers": null,
   "targets": [
@@ -407,7 +407,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 513,
+      "count": 514,
       "had_skipped_seed": false,
       "name": "Google",
       "path": "hardening/lists/brand_impersonation/google.txt",
@@ -424,12 +424,12 @@
           "skipped": false
         },
         {
-          "count": 231,
+          "count": 232,
           "seed_domain": "gmail.com",
           "skipped": false
         }
       ],
-      "served_count": 513,
+      "served_count": 514,
       "service_id": "google"
     },
     {
@@ -518,7 +518,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 20,
+      "count": 21,
       "had_skipped_seed": false,
       "name": "OneLogin",
       "path": "hardening/lists/brand_impersonation/onelogin.txt",
@@ -529,12 +529,12 @@
       ],
       "seed_results": [
         {
-          "count": 20,
+          "count": 21,
           "seed_domain": "onelogin.com",
           "skipped": false
         }
       ],
-      "served_count": 20,
+      "served_count": 21,
       "service_id": "onelogin"
     },
     {
@@ -581,7 +581,7 @@
     },
     {
       "category": "brand_impersonation",
-      "count": 876,
+      "count": 878,
       "had_skipped_seed": false,
       "name": "Microsoft",
       "path": "hardening/lists/brand_impersonation/microsoft.txt",
@@ -596,7 +596,7 @@
       ],
       "seed_results": [
         {
-          "count": 259,
+          "count": 261,
           "seed_domain": "microsoft.com",
           "skipped": false
         },
@@ -621,12 +621,12 @@
           "skipped": false
         }
       ],
-      "served_count": 876,
+      "served_count": 878,
       "service_id": "microsoft"
     },
     {
       "category": "brand_impersonation",
-      "count": 103,
+      "count": 102,
       "had_skipped_seed": false,
       "name": "Okta",
       "path": "hardening/lists/brand_impersonation/okta.txt",
@@ -637,12 +637,12 @@
       ],
       "seed_results": [
         {
-          "count": 103,
+          "count": 102,
           "seed_domain": "okta.com",
           "skipped": false
         }
       ],
-      "served_count": 103,
+      "served_count": 102,
       "service_id": "okta"
     },
     {

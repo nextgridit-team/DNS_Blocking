@@ -1,6 +1,6 @@
 # DNSTwist Hardening Lists
 
-**Generated:** 2026-12-31 12:02:03 UTC
+**Generated:** 2027-01-02 11:14:09 UTC
 
 This section contains optional high-sensitivity blocklists generated from curated brand seeds with [dnstwist](https://github.com/elceef/dnstwist).
 
@@ -62,7 +62,7 @@ That resolver must **not** be the filtering resolver these lists feed: a blocked
 
 | Category | Exact Hosts | All Targets | Covers Every Target? | File | Raw URL |
 |----------|-------------|-------------|----------------------|------|---------|
-| Brand Impersonation | 5,311 | 5,573 | no — 262 from Amazon | [brand_impersonation.txt](categories/brand_impersonation.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/categories/brand_impersonation.txt) |
+| Brand Impersonation | 5,314 | 5,576 | no — 262 from Amazon | [brand_impersonation.txt](categories/brand_impersonation.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/categories/brand_impersonation.txt) |
 
 `Exact Hosts` is what the category file serves and `All Targets` is what the same category serves across every per-target list added together. They differ when a target produced nothing this run and kept its previous list (see `Status` under Per-Target Lists): the category file is built from freshly collected names only, so it does not re-state those older names. **To block everything published for a category, subscribe to the per-target lists as well as the category file** — or subscribe to the per-target lists alone. Both numbers are in [`report.json`](report.json) as `served_count`, `union_count` and `missing_from_aggregate`.
 
@@ -89,13 +89,13 @@ That resolver must **not** be the filtering resolver these lists feed: a blocked
 | Figma | 1 | 74 | published | [figma.txt](lists/brand_impersonation/figma.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/figma.txt) |
 | GitHub | 1 | 148 | published | [github.txt](lists/brand_impersonation/github.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/github.txt) |
 | GitLab | 1 | 64 | published | [gitlab.txt](lists/brand_impersonation/gitlab.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/gitlab.txt) |
-| Google | 2 | 513 | published | [google.txt](lists/brand_impersonation/google.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/google.txt) |
+| Google | 2 | 514 | published | [google.txt](lists/brand_impersonation/google.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/google.txt) |
 | Intuit | 1 | 130 | published | [intuit.txt](lists/brand_impersonation/intuit.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/intuit.txt) |
 | Jira | 1 | 89 | published | [jira.txt](lists/brand_impersonation/jira.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/jira.txt) |
-| Microsoft | 5 | 876 | published | [microsoft.txt](lists/brand_impersonation/microsoft.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/microsoft.txt) |
+| Microsoft | 5 | 878 | published | [microsoft.txt](lists/brand_impersonation/microsoft.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/microsoft.txt) |
 | Notion | 1 | 7 | published | [notion.txt](lists/brand_impersonation/notion.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/notion.txt) |
-| Okta | 1 | 103 | published | [okta.txt](lists/brand_impersonation/okta.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/okta.txt) |
-| OneLogin | 1 | 20 | published | [onelogin.txt](lists/brand_impersonation/onelogin.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/onelogin.txt) |
+| Okta | 1 | 102 | published | [okta.txt](lists/brand_impersonation/okta.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/okta.txt) |
+| OneLogin | 1 | 21 | published | [onelogin.txt](lists/brand_impersonation/onelogin.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/onelogin.txt) |
 | PayPal | 1 | 200 | published | [paypal.txt](lists/brand_impersonation/paypal.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/paypal.txt) |
 | Ping Identity | 1 | 29 | published | [pingidentity.txt](lists/brand_impersonation/pingidentity.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/pingidentity.txt) |
 | QuickBooks | 1 | 164 | published | [quickbooks.txt](lists/brand_impersonation/quickbooks.txt) | [Raw](https://raw.githubusercontent.com/nextgridit-team/DNS_Blocking/main/hardening/lists/brand_impersonation/quickbooks.txt) |

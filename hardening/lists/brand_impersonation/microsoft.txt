@@ -1,6 +1,6 @@
 # Microsoft Brand Impersonation Hardening
 # Category: brand_impersonation
-# Generated: 2026-12-31 12:02:03 UTC
+# Generated: 2027-01-02 11:14:09 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Seed domains: microsoft.com, microsoftonline.com, office.com, outlook.com, live.com
 # Purpose: Optional DNSTwist-based typo-squatting and impersonation hardening
@@ -191,6 +191,7 @@
 0.0.0.0 micorsoftonline.com
 0.0.0.0 micosoftonline.com
 0.0.0.0 micposoftonline.com
+0.0.0.0 micr.osoft.com
 0.0.0.0 micr.osoftonline.com
 0.0.0.0 micr0osoft.com
 0.0.0.0 micr0s0ft.com
@@ -268,6 +269,7 @@
 0.0.0.0 microsoct.com
 0.0.0.0 microsodft.com
 0.0.0.0 microsodt.com
+0.0.0.0 microsof-t.com
 0.0.0.0 microsof.com
 0.0.0.0 microsof5.com
 0.0.0.0 microsof6.com

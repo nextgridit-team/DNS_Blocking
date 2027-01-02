@@ -20,7 +20,7 @@ Canonical repository: https://github.com/nextgridit-team/DNS_Blocking
 | Services | 2,129,240 | 1,419 | 2027-01-02T08:58:59.207967+00:00 (passed) |
 | Security | 1,419,647 | 16 | 2027-01-02T08:59:05.227240+00:00 (passed) |
 | RPZ | 1,419,643 | 16 | 2027-01-02T08:59:12.374063+00:00 (passed) |
-| Hardening | 5,343 | 3 | none (counted from the tree) |
+| Hardening | 5,346 | 3 | none (counted from the tree) |
 | Tunneling | n/a | 7,182 | none (counted from the tree) |
 
 Counts are the `summary` block of each generated `quality_report.json`, so they describe the tree as it was last validated, not an older snapshot.
