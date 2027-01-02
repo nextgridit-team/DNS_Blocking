@@ -1,7 +1,7 @@
 ; Active Impersonation Blocklist
-; Generated: 2027-01-01T14:06:00.892725+00:00
+; Generated: 2027-01-02T12:46:45.404809+00:00
 ; Format: RPZ zone file (<hostname> CNAME .) - exact hostnames preserved
-; Entries: 32
+; Entries: 31
 
 coinhase.com CNAME .
 cuinbase.com CNAME .
@@ -33,5 +33,4 @@ mixrosoft.com CNAME .
 mlcrosoft0nline.com CNAME .
 rnicrosoft.com CNAME .
 rnicrosoftoniine.com CNAME .
-shopivy.com CNAME .
 xn--mcrosoftonline-llb.com CNAME .
