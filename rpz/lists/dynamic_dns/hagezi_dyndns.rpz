@@ -1,12 +1,12 @@
 ; HaGeZi Dynamic DNS
 ; Category: dynamic_dns
-; Generated: 2027-01-01 09:35:07 UTC
+; Generated: 2027-01-02 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-; Original domains (before deduplication): 1405
+; Original domains (before deduplication): 1374
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798796158 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798854665 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0000000000000000000000.com CNAME .
@@ -203,7 +203,6 @@ clawmap.com CNAME .
 cleansite.biz CNAME .
 cleansite.info CNAME .
 cleansite.us CNAME .
-clickip.de CNAME .
 clienturl.net CNAME .
 cloudwatch.net CNAME .
 cloudxns.net CNAME .
@@ -257,7 +256,6 @@ darweb.com CNAME .
 daveengineer.com CNAME .
 dd-dns.de CNAME .
 ddns-only.xyz CNAME .
-ddns.cam CNAME .
 ddns.com.br CNAME .
 ddns.com.co CNAME .
 ddns.info CNAME .
@@ -291,11 +289,9 @@ digikabel.hu CNAME .
 digitalgroupe.com CNAME .
 diskstation.eu CNAME .
 diskstation.org CNAME .
-dive2.net CNAME .
 diyplans.org CNAME .
 dlinkddns.com CNAME .
 dmtr.ru CNAME .
-dn3.co CNAME .
 dnc.su CNAME .
 dnet.hu CNAME .
 dnmcoffman.com CNAME .
@@ -385,7 +381,6 @@ dynamicdns.co.uk CNAME .
 dynamicdns.com.co CNAME .
 dynamicdns.me.uk CNAME .
 dynamicdns.org.uk CNAME .
-dynamix.run CNAME .
 dyndns-ip.org CNAME .
 dyndns.berlin CNAME .
 dyndns.com CNAME .
@@ -500,14 +495,10 @@ flashserv.net CNAME .
 flat4free.com CNAME .
 flazzard.com CNAME .
 flexiblegeeks.com CNAME .
-flick2.me CNAME .
-flick2.net CNAME .
 flnet.org CNAME .
 float-zone.com CNAME .
 flowergardendaycare.com CNAME .
 fluxus.org CNAME .
-flyme2.me CNAME .
-flyme2.net CNAME .
 foreignresident.com CNAME .
 foroemprende.com CNAME .
 forss.to CNAME .
@@ -530,8 +521,6 @@ freshdns.com CNAME .
 ftp.sh CNAME .
 ftp1.biz CNAME .
 ftpserver.biz CNAME .
-fxnxs.com CNAME .
-g2url.com CNAME .
 gally.jp CNAME .
 garenanow.com CNAME .
 garmanage.com CNAME .
@@ -543,11 +532,9 @@ gettrials.com CNAME .
 ghostnation.org CNAME .
 gicp.net CNAME .
 gigaportal.pl CNAME .
-glddns.com CNAME .
 global-instr.us CNAME .
 gluebank.com CNAME .
 gnway.cc CNAME .
-go2host.co CNAME .
 godrejeyetrace.com CNAME .
 goho.co CNAME .
 golaud.com CNAME .
@@ -568,7 +555,6 @@ gtodo.cn CNAME .
 guild-site.com CNAME .
 gurcanozturk.com CNAME .
 gurdit.com CNAME .
-guthriecontainers.com CNAME .
 gw.lt CNAME .
 gw1.org CNAME .
 h-o-s-t.name CNAME .
@@ -581,7 +567,6 @@ ham.gd CNAME .
 hamshack.info CNAME .
 happyforever.com CNAME .
 hbmc.net CNAME .
-her.name CNAME .
 herodias.net CNAME .
 heroinewarrior.com CNAME .
 heronquays.com CNAME .
@@ -591,7 +576,6 @@ hiddencorner.org CNAME .
 hijaxdesigns.com CNAME .
 hin.tw CNAME .
 hiprinter.com CNAME .
-his.name CNAME .
 hitremixes.com CNAME .
 hldns.com CNAME .
 hldns.ru CNAME .
@@ -605,9 +589,7 @@ homepc.it CNAME .
 homeplex.org CNAME .
 homingbeacon.net CNAME .
 hopto.com CNAME .
-host2.me CNAME .
 host2go.net CNAME .
-hostdns.me CNAME .
 hosthampster.com CNAME .
 hpc.tw CNAME .
 hs.vc CNAME .
@@ -706,7 +688,6 @@ joe.dj CNAME .
 jomblo.asia CNAME .
 jonward.com CNAME .
 jpe.gs CNAME .
-jump2me.com CNAME .
 jumpingcrab.com CNAME .
 jundy.org CNAME .
 jungleheart.com CNAME .
@@ -747,11 +728,9 @@ landomain.net CNAME .
 larzzons.com CNAME .
 ldtp.com CNAME .
 lee.mx CNAME .
-legitdns.com CNAME .
 leitud.ee CNAME .
 leivo.org CNAME .
 lessmiths.com CNAME .
-letsgo2.me CNAME .
 level3.net CNAME .
 lflink.com CNAME .
 lflinkup.com CNAME .
@@ -795,7 +774,6 @@ medbury.com CNAME .
 medittech.com CNAME .
 mefound.com CNAME .
 meibu.net CNAME .
-meicosoft.com CNAME .
 mein-vigor.de CNAME .
 melakaboy.com CNAME .
 melbrotech.co.za CNAME .
@@ -854,13 +832,11 @@ my-wan.de CNAME .
 my.to CNAME .
 my03.com CNAME .
 myclarevision.com CNAME .
-mycompany.tv CNAME .
 mydad.info CNAME .
 myddns.biz CNAME .
 myddns.com CNAME .
 myddns.me CNAME .
 myftp.info CNAME .
-myhouse.tv CNAME .
 myip.org CNAME .
 mykeenetic.ru CNAME .
 mylogisoft.com CNAME .
@@ -903,11 +879,9 @@ natrofa.com CNAME .
 nav.co.id CNAME .
 ndcg.com CNAME .
 nerdcamp.net CNAME .
-net2me.me CNAME .
 netcabo.pt CNAME .
 netcraze.pro CNAME .
 netdorm.com CNAME .
-netea.me CNAME .
 netlord.de CNAME .
 netmask.ca CNAME .
 networkguru.com CNAME .
@@ -1150,17 +1124,13 @@ sitelutions.com CNAME .
 sitodom.website CNAME .
 skc.su CNAME .
 skies.tw CNAME .
-skipurl.me CNAME .
-skipurl.org CNAME .
 slasdot.com CNAME .
 sleepless.hk CNAME .
-slide2.net CNAME .
 sline.net CNAME .
 sly.io CNAME .
 slyip.com CNAME .
 slyip.net CNAME .
 smelly.cc CNAME .
-snap2.info CNAME .
 sne.jp CNAME .
 socialadhesion.com CNAME .
 softether.net CNAME .
@@ -1205,7 +1175,6 @@ surak.kz CNAME .
 surfnet.ca CNAME .
 suroot.com CNAME .
 sux.ms CNAME .
-swoop2.me CNAME .
 swtest.ru CNAME .
 syno-ds.de CNAME .
 synology-diskstation.de CNAME .
@@ -1238,6 +1207,7 @@ theoceanforest.com CNAME .
 thesemmels.com CNAME .
 ticp.net CNAME .
 ticp.vip CNAME .
+tintira.com CNAME .
 tinyrealm.com CNAME .
 tobuy.us CNAME .
 toh.info CNAME .
@@ -1310,7 +1280,6 @@ vicp.io CNAME .
 vicp.la CNAME .
 vicp.me CNAME .
 vicp.net CNAME .
-vietnamddns.com CNAME .
 viewdns.net CNAME .
 viiic.net CNAME .
 vinaddns.com CNAME .

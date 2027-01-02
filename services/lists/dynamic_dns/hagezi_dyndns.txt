@@ -1,9 +1,9 @@
 # HaGeZi Dynamic DNS
 # Category: dynamic_dns
-# Generated: 2027-01-01 09:35:07 UTC
+# Generated: 2027-01-02 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/dyndns-onlydomains.txt
-# Original domains (before deduplication): 1405
+# Original domains (before deduplication): 1374
 
 0.0.0.0 0000000000000000000000.com
 0.0.0.0 0000004.xyz
@@ -199,7 +199,6 @@
 0.0.0.0 cleansite.biz
 0.0.0.0 cleansite.info
 0.0.0.0 cleansite.us
-0.0.0.0 clickip.de
 0.0.0.0 clienturl.net
 0.0.0.0 cloudwatch.net
 0.0.0.0 cloudxns.net
@@ -254,7 +253,6 @@
 0.0.0.0 daveengineer.com
 0.0.0.0 dd-dns.de
 0.0.0.0 ddns-only.xyz
-0.0.0.0 ddns.cam
 0.0.0.0 ddns.com.br
 0.0.0.0 ddns.com.co
 0.0.0.0 ddns.info
@@ -287,11 +285,9 @@
 0.0.0.0 digitalgroupe.com
 0.0.0.0 diskstation.eu
 0.0.0.0 diskstation.org
-0.0.0.0 dive2.net
 0.0.0.0 diyplans.org
 0.0.0.0 dlinkddns.com
 0.0.0.0 dmtr.ru
-0.0.0.0 dn3.co
 0.0.0.0 dnc.su
 0.0.0.0 dnet.hu
 0.0.0.0 dnmcoffman.com
@@ -379,7 +375,6 @@
 0.0.0.0 dynamicdns.com.co
 0.0.0.0 dynamicdns.me.uk
 0.0.0.0 dynamicdns.org.uk
-0.0.0.0 dynamix.run
 0.0.0.0 dyndns-ip.org
 0.0.0.0 dyndns.berlin
 0.0.0.0 dyndns.com
@@ -494,14 +489,10 @@
 0.0.0.0 flat4free.com
 0.0.0.0 flazzard.com
 0.0.0.0 flexiblegeeks.com
-0.0.0.0 flick2.me
-0.0.0.0 flick2.net
 0.0.0.0 flnet.org
 0.0.0.0 float-zone.com
 0.0.0.0 flowergardendaycare.com
 0.0.0.0 fluxus.org
-0.0.0.0 flyme2.me
-0.0.0.0 flyme2.net
 0.0.0.0 foreignresident.com
 0.0.0.0 foroemprende.com
 0.0.0.0 forss.to
@@ -524,8 +515,6 @@
 0.0.0.0 ftp.sh
 0.0.0.0 ftp1.biz
 0.0.0.0 ftpserver.biz
-0.0.0.0 fxnxs.com
-0.0.0.0 g2url.com
 0.0.0.0 gally.jp
 0.0.0.0 garenanow.com
 0.0.0.0 garmanage.com
@@ -537,11 +526,9 @@
 0.0.0.0 ghostnation.org
 0.0.0.0 gicp.net
 0.0.0.0 gigaportal.pl
-0.0.0.0 glddns.com
 0.0.0.0 global-instr.us
 0.0.0.0 gluebank.com
 0.0.0.0 gnway.cc
-0.0.0.0 go2host.co
 0.0.0.0 godrejeyetrace.com
 0.0.0.0 goho.co
 0.0.0.0 golaud.com
@@ -562,7 +549,6 @@
 0.0.0.0 guild-site.com
 0.0.0.0 gurcanozturk.com
 0.0.0.0 gurdit.com
-0.0.0.0 guthriecontainers.com
 0.0.0.0 gw.lt
 0.0.0.0 gw1.org
 0.0.0.0 h-o-s-t.name
@@ -575,7 +561,6 @@
 0.0.0.0 hamshack.info
 0.0.0.0 happyforever.com
 0.0.0.0 hbmc.net
-0.0.0.0 her.name
 0.0.0.0 herodias.net
 0.0.0.0 heroinewarrior.com
 0.0.0.0 heronquays.com
@@ -585,7 +570,6 @@
 0.0.0.0 hijaxdesigns.com
 0.0.0.0 hin.tw
 0.0.0.0 hiprinter.com
-0.0.0.0 his.name
 0.0.0.0 hitremixes.com
 0.0.0.0 hldns.com
 0.0.0.0 hldns.ru
@@ -599,9 +583,7 @@
 0.0.0.0 homeplex.org
 0.0.0.0 homingbeacon.net
 0.0.0.0 hopto.com
-0.0.0.0 host2.me
 0.0.0.0 host2go.net
-0.0.0.0 hostdns.me
 0.0.0.0 hosthampster.com
 0.0.0.0 hpc.tw
 0.0.0.0 hs.vc
@@ -700,7 +682,6 @@
 0.0.0.0 jomblo.asia
 0.0.0.0 jonward.com
 0.0.0.0 jpe.gs
-0.0.0.0 jump2me.com
 0.0.0.0 jumpingcrab.com
 0.0.0.0 jundy.org
 0.0.0.0 jungleheart.com
@@ -741,11 +722,9 @@
 0.0.0.0 larzzons.com
 0.0.0.0 ldtp.com
 0.0.0.0 lee.mx
-0.0.0.0 legitdns.com
 0.0.0.0 leitud.ee
 0.0.0.0 leivo.org
 0.0.0.0 lessmiths.com
-0.0.0.0 letsgo2.me
 0.0.0.0 level3.net
 0.0.0.0 lflink.com
 0.0.0.0 lflinkup.com
@@ -789,7 +768,6 @@
 0.0.0.0 medittech.com
 0.0.0.0 mefound.com
 0.0.0.0 meibu.net
-0.0.0.0 meicosoft.com
 0.0.0.0 mein-vigor.de
 0.0.0.0 melakaboy.com
 0.0.0.0 melbrotech.co.za
@@ -849,13 +827,11 @@
 0.0.0.0 my.to
 0.0.0.0 my03.com
 0.0.0.0 myclarevision.com
-0.0.0.0 mycompany.tv
 0.0.0.0 mydad.info
 0.0.0.0 myddns.biz
 0.0.0.0 myddns.com
 0.0.0.0 myddns.me
 0.0.0.0 myftp.info
-0.0.0.0 myhouse.tv
 0.0.0.0 myip.org
 0.0.0.0 mykeenetic.ru
 0.0.0.0 mylogisoft.com
@@ -899,11 +875,9 @@
 0.0.0.0 nbis.net
 0.0.0.0 ndcg.com
 0.0.0.0 nerdcamp.net
-0.0.0.0 net2me.me
 0.0.0.0 netcabo.pt
 0.0.0.0 netcraze.pro
 0.0.0.0 netdorm.com
-0.0.0.0 netea.me
 0.0.0.0 netlord.de
 0.0.0.0 netmask.ca
 0.0.0.0 networkguru.com
@@ -1146,17 +1120,13 @@
 0.0.0.0 sitodom.website
 0.0.0.0 skc.su
 0.0.0.0 skies.tw
-0.0.0.0 skipurl.me
-0.0.0.0 skipurl.org
 0.0.0.0 slasdot.com
 0.0.0.0 sleepless.hk
-0.0.0.0 slide2.net
 0.0.0.0 sline.net
 0.0.0.0 sly.io
 0.0.0.0 slyip.com
 0.0.0.0 slyip.net
 0.0.0.0 smelly.cc
-0.0.0.0 snap2.info
 0.0.0.0 sne.jp
 0.0.0.0 socialadhesion.com
 0.0.0.0 softether.net
@@ -1202,7 +1172,6 @@
 0.0.0.0 surfnet.ca
 0.0.0.0 suroot.com
 0.0.0.0 sux.ms
-0.0.0.0 swoop2.me
 0.0.0.0 swtest.ru
 0.0.0.0 syno-ds.de
 0.0.0.0 synology-diskstation.de
@@ -1235,6 +1204,7 @@
 0.0.0.0 thesemmels.com
 0.0.0.0 ticp.net
 0.0.0.0 ticp.vip
+0.0.0.0 tintira.com
 0.0.0.0 tinyrealm.com
 0.0.0.0 tobuy.us
 0.0.0.0 toh.info
@@ -1307,7 +1277,6 @@
 0.0.0.0 vicp.la
 0.0.0.0 vicp.me
 0.0.0.0 vicp.net
-0.0.0.0 vietnamddns.com
 0.0.0.0 viewdns.net
 0.0.0.0 viiic.net
 0.0.0.0 vinaddns.com

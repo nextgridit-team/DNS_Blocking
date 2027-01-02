@@ -1,10 +1,10 @@
 # Phishing Army
 # Category: phishing
-# Generated: 2027-01-01 09:35:07 UTC
+# Generated: 2027-01-02 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 domain.com) - blocks the domain, not its subdomains
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 # Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-# Original domains (before deduplication): 387214
+# Original domains (before deduplication): 387212
 
 0.0.0.0 0-105.com
 0.0.0.0 0-9-8-7-6-5-4-3-2-1-0.live
@@ -223116,7 +223116,6 @@
 0.0.0.0 open24review-security.com
 0.0.0.0 open24service-review.com
 0.0.0.0 open24services-online.com
-0.0.0.0 openai-service.world
 0.0.0.0 openai.one
 0.0.0.0 openaiproxy.top
 0.0.0.0 openairdropcoin.online
@@ -258562,7 +258561,6 @@
 0.0.0.0 rw3388.workers.dev
 0.0.0.0 rw625a.com
 0.0.0.0 rwandaupdate.com
-0.0.0.0 rwanftfi.com
 0.0.0.0 rwanrb.cn
 0.0.0.0 rwarex.tk
 0.0.0.0 rwatelier.com

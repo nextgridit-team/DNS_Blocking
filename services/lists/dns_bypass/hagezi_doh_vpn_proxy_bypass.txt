@@ -1,9 +1,9 @@
 # HaGeZi DoH VPN Proxy Bypass
 # Category: dns_bypass
-# Generated: 2027-01-01 09:35:07 UTC
+# Generated: 2027-01-02 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
 # Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
-# Original domains (before deduplication): 15413
+# Original domains (before deduplication): 15414
 
 0.0.0.0 000000555.xyz
 0.0.0.0 0025974bf482fe84ac6a59293ae0bc0432a7b9fc.com
@@ -649,7 +649,6 @@
 0.0.0.0 5.188.124.13.nip.io
 0.0.0.0 5.188.124.13.sslip.io
 0.0.0.0 5.188.124.13.traefik.me
-0.0.0.0 5.thetravelingtourguide.com
 0.0.0.0 502cloud.top
 0.0.0.0 502jsq.cc
 0.0.0.0 502jsq.com
@@ -6163,7 +6162,6 @@
 0.0.0.0 emmmmm.me
 0.0.0.0 emnzda.com
 0.0.0.0 emuby.com
-0.0.0.0 en-proxy.com
 0.0.0.0 enclosr.co
 0.0.0.0 enclypt.com
 0.0.0.0 encrypt-panicnitro.me
@@ -9382,6 +9380,7 @@
 0.0.0.0 liquidvpn.com
 0.0.0.0 lisproxy.com
 0.0.0.0 list.proxyloom.com
+0.0.0.0 listening.chinapoem.org
 0.0.0.0 listvpn.net
 0.0.0.0 lite.xdp.es
 0.0.0.0 litebrowser.net
@@ -10499,7 +10498,6 @@
 0.0.0.0 nsown.com
 0.0.0.0 nstabiology.org
 0.0.0.0 nsv4w.com
-0.0.0.0 ntdll.xyz
 0.0.0.0 nthelead.com
 0.0.0.0 nthlink.com
 0.0.0.0 nthu.cc
@@ -11465,6 +11463,7 @@
 0.0.0.0 proxyvpnserver.com
 0.0.0.0 proxyway.com
 0.0.0.0 proxyweb.com.es
+0.0.0.0 proxywebsite.co.uk
 0.0.0.0 proxywindow.com
 0.0.0.0 proxywing.com
 0.0.0.0 proxywizz.com
@@ -13231,6 +13230,7 @@
 0.0.0.0 toptip.cc
 0.0.0.0 topvpn-fr.com
 0.0.0.0 topvpn.cc
+0.0.0.0 topvpn.cn
 0.0.0.0 topvpnapp.me.uk
 0.0.0.0 topvpnguides.com
 0.0.0.0 tor.bravesoftware.com
@@ -14825,6 +14825,7 @@
 0.0.0.0 xfxvpn.life
 0.0.0.0 xg8tw7gfox.site
 0.0.0.0 xgndgeyn.com
+0.0.0.0 xhcvjesjdfhdjs.iocijkwedsf.saahee.cn
 0.0.0.0 xhj123.xyz
 0.0.0.0 xhj1314.com
 0.0.0.0 xhj777.com

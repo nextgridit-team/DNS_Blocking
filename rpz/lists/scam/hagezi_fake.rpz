@@ -1,12 +1,12 @@
 ; HaGeZi Fake
 ; Category: scam
-; Generated: 2027-01-01 09:35:07 UTC
+; Generated: 2027-01-02 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
-; Original domains (before deduplication): 9677
+; Original domains (before deduplication): 9674
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798796160 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798854667 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 01crypto.com CNAME .
@@ -450,7 +450,6 @@ apexmaquinariaindustrial.com CNAME .
 apharmacie.com CNAME .
 aplamzelte.com CNAME .
 apo-order-online.com CNAME .
-apollus24.com CNAME .
 apollus24.com.com CNAME .
 apotekb213.com CNAME .
 apotekrx.com CNAME .
@@ -1216,7 +1215,6 @@ boltenelion.com CNAME .
 bonashelonza.com CNAME .
 bonficegermany.myshopify.com CNAME .
 bongochat.de CNAME .
-bongochat.me CNAME .
 bonnavenegoce.com CNAME .
 bonnieandbloom.com CNAME .
 bonsaiexperte.com CNAME .
@@ -1613,6 +1611,7 @@ cheska-lekarna.com CNAME .
 chicandgo.com CNAME .
 chiemgaupellets.com CNAME .
 childeducationalshop.com CNAME .
+chimballsas.com CNAME .
 chinaworldnewstoday.com CNAME .
 chinesecanadianvoice.ca CNAME .
 chippewa--boots.com CNAME .
@@ -2676,7 +2675,6 @@ eu-pillstore.com CNAME .
 eu-segway.com CNAME .
 eu-venum.shop CNAME .
 eu.bagsvalley.cn CNAME .
-eu.zooplusclub.com CNAME .
 eufm.eu CNAME .
 eunits.de CNAME .
 eurlexodus.com CNAME .
@@ -3334,7 +3332,6 @@ gelvibe.de CNAME .
 gemeinderosengarten.de CNAME .
 geminiomnigenerator.com CNAME .
 gemoneo.com CNAME .
-genericeupills.com CNAME .
 generika-original.com CNAME .
 generika-profi.shop CNAME .
 genialbau.com CNAME .
@@ -3460,7 +3457,6 @@ gladiatorzoo.com CNAME .
 glaeubigerid-portal.de CNAME .
 glaeubigerid.de CNAME .
 glamkit.shop CNAME .
-glanzlampen.com CNAME .
 glanzschuh.com CNAME .
 glaserei.valyz.at CNAME .
 glasermodehaus.de CNAME .
@@ -3536,7 +3532,6 @@ goldhandel-testsieger.de CNAME .
 goldira.wiki CNAME .
 goldkauf-web.de CNAME .
 goldman-capital.com CNAME .
-goldofficemaster.com CNAME .
 goldpromocoes.com CNAME .
 goldshopsejahtera.com CNAME .
 goldstern-elektro.com CNAME .
@@ -4395,6 +4390,7 @@ investixcrypto.com CNAME .
 investly-explained.com CNAME .
 investmaza.com CNAME .
 investmentswiss.com CNAME .
+investproai.fr CNAME .
 invexxia.com CNAME .
 ioneebeauty.com CNAME .
 iovyshop.com CNAME .
@@ -4564,7 +4560,6 @@ juntacomercialleiloeiros.com CNAME .
 justrader.com CNAME .
 jutbhcv.shop CNAME .
 juwelierkunst.de CNAME .
-juzjtvud.shop CNAME .
 jywym.com CNAME .
 jyxzuas.shop CNAME .
 k-apotheke.de CNAME .
@@ -4728,6 +4723,7 @@ kashkeman-handel.de CNAME .
 kasynaonlineranking.net CNAME .
 kathewohlfahrt-de.com CNAME .
 katzende.de CNAME .
+katzenweltde.com CNAME .
 katzenweltde.de CNAME .
 katzenzeithavelland.de CNAME .
 kaufdeinfenster.de CNAME .
@@ -5322,6 +5318,7 @@ love-roses.com CNAME .
 loveideaet.click CNAME .
 loveisfreedomstore.com CNAME .
 loveknitzab.click CNAME .
+lovelyiqar.click CNAME .
 lovethefleamarket.com CNAME .
 loveylvioa.com CNAME .
 lovingtanonline.com CNAME .
@@ -5494,6 +5491,7 @@ market.glenleigha.com CNAME .
 market.livaxxen.org CNAME .
 market2trade.com CNAME .
 marketbarogmbh.de CNAME .
+marketct.com CNAME .
 marketing-research.net CNAME .
 marketoptions.com CNAME .
 marketorbitlabs.it.com CNAME .
@@ -6183,6 +6181,7 @@ nexonmarkets.com CNAME .
 nexsource.de CNAME .
 next-neu.de CNAME .
 nextbinary.com CNAME .
+nextchain.at CNAME .
 nexusbids.com CNAME .
 nexusonline.com.br CNAME .
 nexussolaraus.com CNAME .
@@ -6218,7 +6217,6 @@ nobulprojectnederland.me CNAME .
 nochesolar.com CNAME .
 noctiviostore.com CNAME .
 nogentais.finance CNAME .
-nookgobay.com CNAME .
 nookhavenz.com CNAME .
 nord-hand.com CNAME .
 nordbeinordost.de CNAME .
@@ -6874,7 +6872,6 @@ poolchlorrabatt.com CNAME .
 poolcleaningfortmyersfl.com CNAME .
 pooldayshop.shop CNAME .
 pooldealsus.com CNAME .
-poolfreunde.com CNAME .
 poolheaterpump.com CNAME .
 poollogin.com CNAME .
 poolsaunasupply.com CNAME .
@@ -6937,6 +6934,7 @@ priceslash.shop CNAME .
 pridesaunaclub.com CNAME .
 prima-sport.de CNAME .
 primalekarna.com CNAME .
+primavo24.de CNAME .
 prime-analytics.de CNAME .
 prime-deutschland.com CNAME .
 prime-smog.com CNAME .
@@ -6965,7 +6963,6 @@ procyclist.de CNAME .
 prodiviagroup.com CNAME .
 produceshop.de CNAME .
 produit-structure.com CNAME .
-prof-vet.com CNAME .
 profi-entruempelung.at CNAME .
 profibikes.de CNAME .
 profibrennde.com CNAME .
@@ -7115,7 +7112,6 @@ raetzmodellbau.de CNAME .
 ragwearaustria.com CNAME .
 rainer-baumarkt.de CNAME .
 rainer-wunderlich.shop CNAME .
-raisefx.com CNAME .
 rakaa24.de CNAME .
 ramo-investezza.com CNAME .
 ranari.de CNAME .
@@ -8122,6 +8118,7 @@ start-developing.de CNAME .
 start-ledger.at CNAME .
 startmarkets.com CNAME .
 startoptions.com CNAME .
+startrade.co CNAME .
 stationeryoptimal.com CNAME .
 stattkaffeegottesdienst.de CNAME .
 statz-haushaltprodukte.de CNAME .

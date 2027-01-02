@@ -1,14 +1,14 @@
 ; Phishing Army
 ; Category: phishing
-; Generated: 2027-01-01 09:35:07 UTC
+; Generated: 2027-01-02 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE1.adblock
 ; Source: https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE/phishing-domains-ACTIVE2.adblock
-; Original domains (before deduplication): 387214
+; Original domains (before deduplication): 387212
 
 ; Dropped: 2 name(s) too long to encode in a DNS zone (over 237 wire bytes inside the dnsb-security.rpz. origin)
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798796152 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798854659 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-105.com CNAME .
@@ -65639,7 +65639,6 @@ app.rewalletauth.com CNAME .
 app.rndex.xyz CNAME .
 app.robly.com CNAME .
 app.rureng.com CNAME .
-app.rwanftfi.com CNAME .
 app.sac-itau.com CNAME .
 app.safarilncfs.com CNAME .
 app.saffronfix.com CNAME .
@@ -291005,7 +291004,6 @@ microsoft-109338.weeblysite.com CNAME .
 microsoft-109501.square.site CNAME .
 microsoft-1723.conn.hk CNAME .
 microsoft-360es.com CNAME .
-microsoft-365-office.openai-service.world CNAME .
 microsoft-365-ow.weebly.com CNAME .
 microsoft-access-2-4fjnw.ondigitalocean.app CNAME .
 microsoft-account-security.oa.r.appspot.com CNAME .

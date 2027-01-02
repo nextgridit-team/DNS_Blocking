@@ -1,10 +1,10 @@
 ; Scam Blocklist
-; Generated: 2027-01-01 09:35:07 UTC
+; Generated: 2027-01-02 01:50:11 UTC
 ; Format: RPZ (exact hostnames preserved)
-; Original domains (before deduplication): 302982
+; Original domains (before deduplication): 302979
 
 $TTL 300
-@ 300 IN SOA localhost. root.localhost. 1798796165 3600 900 1209600 300
+@ 300 IN SOA localhost. root.localhost. 1798854672 3600 900 1209600 300
 @ 300 IN NS localhost.
 
 0-0-----------------------------------------------------------0.com CNAME .
@@ -17535,7 +17535,6 @@ apolkijuhs26.club CNAME .
 apollocurrency.com CNAME .
 apollofinanceltd.com CNAME .
 apollozone.com CNAME .
-apollus24.com CNAME .
 apollus24.com.com CNAME .
 apolluxe.com CNAME .
 apology-appal.stream CNAME .
@@ -25688,7 +25687,6 @@ bonficegermany.myshopify.com CNAME .
 bonging-cyclins.stream CNAME .
 bongkarpro.site CNAME .
 bongochat.de CNAME .
-bongochat.me CNAME .
 bongs.ru CNAME .
 boni-alert.info CNAME .
 bonialert24.info CNAME .
@@ -31953,6 +31951,7 @@ chillview.com CNAME .
 chiloriamm.cyou CNAME .
 chilyregistrycleaner.com CNAME .
 chimachinenow.com CNAME .
+chimballsas.com CNAME .
 chimepeter.cyou CNAME .
 chimera.cpcempower.com CNAME .
 chimeratry.icu CNAME .
@@ -55555,7 +55554,6 @@ eu.cfcnet.to CNAME .
 eu.cpcempower.com CNAME .
 eu.mineworks.co CNAME .
 eu.ozco.in CNAME .
-eu.zooplusclub.com CNAME .
 eu1-updateid01.com CNAME .
 eu1.eosdac.io CNAME .
 euaq5ld1.top CNAME .
@@ -65789,7 +65787,6 @@ generatmakeup.host CNAME .
 generatorgiftcard.club CNAME .
 generatorkodow.hpu.pl CNAME .
 generdefil.cyou CNAME .
-genericeupills.com CNAME .
 generika-original.com CNAME .
 generika-profi.shop CNAME .
 generone.plp7.ru CNAME .
@@ -66913,7 +66910,6 @@ glanciseo.myshopify.com CNAME .
 glanders.us CNAME .
 glandule.us CNAME .
 glanisneo.icu CNAME .
-glanzlampen.com CNAME .
 glanzschuh.com CNAME .
 glaprestige.com CNAME .
 glaredimmethodppical.info CNAME .
@@ -68216,7 +68212,6 @@ goldnbp.com CNAME .
 goldnbp.net CNAME .
 goldnetinternet.com CNAME .
 goldoffer.online CNAME .
-goldofficemaster.com CNAME .
 goldpoem.com CNAME .
 goldpoll.com CNAME .
 goldpromocoes.com CNAME .
@@ -79864,6 +79859,7 @@ investorsstartpage.com CNAME .
 investplan.co.nf CNAME .
 investplatforma.plp7.ru CNAME .
 investpltoday.site CNAME .
+investproai.fr CNAME .
 investragpt-platform.com CNAME .
 investrecord.com CNAME .
 investrent.live CNAME .
@@ -84293,7 +84289,6 @@ juyfhwxcvzft.com CNAME .
 juyhauioiduakoa.com CNAME .
 juytiojassaaisodsio.site CNAME .
 juyusjdhyaudisudaidud.site CNAME .
-juzjtvud.shop CNAME .
 jv7532f0-pop-7ks5xx2.win CNAME .
 jvc-helpers.ru CNAME .
 jvepcgbq.bid CNAME .
@@ -85060,6 +85055,7 @@ kattcoin.com CNAME .
 katvior.com CNAME .
 katydids.us CNAME .
 katzende.de CNAME .
+katzenweltde.com CNAME .
 katzenweltde.de CNAME .
 katzenzeithavelland.de CNAME .
 katzincorp.com CNAME .
@@ -92508,6 +92504,7 @@ lovelily.pw CNAME .
 lovelock.pw CNAME .
 lovelorn.pw CNAME .
 lovelyflowerz.com CNAME .
+lovelyiqar.click CNAME .
 lovelyofcute.com CNAME .
 lovelyvole.autos CNAME .
 lovelywhale.com CNAME .
@@ -95350,6 +95347,7 @@ marketaro.shop CNAME .
 marketbarogmbh.de CNAME .
 marketbaskethome.eu CNAME .
 marketboots.com CNAME .
+marketct.com CNAME .
 marketdesignpro.com CNAME .
 marketero.shop CNAME .
 marketgrove.eu CNAME .
@@ -105518,6 +105516,7 @@ nextantivirus.com CNAME .
 nextbdom.ru CNAME .
 nextbecause.tk CNAME .
 nextbinary.com CNAME .
+nextchain.at CNAME .
 nextdaybest.tk CNAME .
 nextdoor-lesbian.ca CNAME .
 nextdoor-lesbian.com CNAME .
@@ -106540,7 +106539,6 @@ nooci.ru CNAME .
 noodging.pw CNAME .
 noodlefame.online CNAME .
 noodling.pw CNAME .
-nookgobay.com CNAME .
 nookhavenz.com CNAME .
 nooksupport.co.nr CNAME .
 noonshdnkt.bid CNAME .
@@ -121263,7 +121261,6 @@ poolerino.com CNAME .
 poolflare.com CNAME .
 poolforce.io CNAME .
 poolforcoin.com CNAME .
-poolfreunde.com CNAME .
 poolgpu.com CNAME .
 poolharvest.io CNAME .
 poolhash.org CNAME .
@@ -122413,6 +122410,7 @@ primateaught.online CNAME .
 primatehaven.com CNAME .
 primatesoftheworld.com CNAME .
 primavera.shoppy.pl CNAME .
+primavo24.de CNAME .
 primciaperrente.cf CNAME .
 primdisos.cyou CNAME .
 prime-accounts.ru CNAME .
@@ -123155,7 +123153,6 @@ proessaywriting.com CNAME .
 prof-accountants.com CNAME .
 prof-bonus.ru CNAME .
 prof-certification.com CNAME .
-prof-vet.com CNAME .
 prof1008.ru CNAME .
 prof45k.sbs CNAME .
 profeatten.cyou CNAME .
@@ -125993,7 +125990,6 @@ rainstormty.pro CNAME .
 rainwharflane.vip CNAME .
 rainy-raise.stream CNAME .
 raise-compartment.tk CNAME .
-raisefx.com CNAME .
 raiseseeds.com CNAME .
 raising.stream CNAME .
 raisingof.tk CNAME .
@@ -140590,6 +140586,7 @@ startminer.com CNAME .
 startmining.pl CNAME .
 startolete-vn.ug CNAME .
 startoptions.com CNAME .
+startrade.co CNAME .
 startrader.com CNAME .
 startscanner.com CNAME .
 startup-call.center CNAME .

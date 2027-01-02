@@ -1,7 +1,7 @@
 # Url Shortener Blocklist
-# Generated: 2027-01-01 09:35:07 UTC
+# Generated: 2027-01-02 01:50:11 UTC
 # Format: Hosts file (0.0.0.0 hostname) - exact hostnames preserved
-# Original domains (before deduplication): 9347
+# Original domains (before deduplication): 9344
 
 0.0.0.0 0.gp
 0.0.0.0 00m.in
@@ -302,7 +302,6 @@
 0.0.0.0 6b.cz
 0.0.0.0 6bit.in
 0.0.0.0 6ct.org
-0.0.0.0 6du.in
 0.0.0.0 6g6.eu
 0.0.0.0 6mm.in
 0.0.0.0 6nmd.us
@@ -741,7 +740,6 @@
 0.0.0.0 appscross.com
 0.0.0.0 appsfly.co
 0.0.0.0 appurl.io
-0.0.0.0 appwhats.in
 0.0.0.0 apsense.cc
 0.0.0.0 apticirl.com
 0.0.0.0 aptsbyusu.com
@@ -7737,7 +7735,6 @@
 0.0.0.0 tisfri.se
 0.0.0.0 titaniumlinks.com
 0.0.0.0 titleagentmarketing.com
-0.0.0.0 titly.pro
 0.0.0.0 tiy.be
 0.0.0.0 tj-bet88.store
 0.0.0.0 tj.wtf
@@ -7891,6 +7888,7 @@
 0.0.0.0 travl.rs
 0.0.0.0 trbs.link
 0.0.0.0 trck.me
+0.0.0.0 treelinked.com
 0.0.0.0 treezy.com.br
 0.0.0.0 tres.at
 0.0.0.0 trezurl.ir
@@ -8654,6 +8652,7 @@
 0.0.0.0 visionia.site
 0.0.0.0 visit.my
 0.0.0.0 visit.st
+0.0.0.0 visitame.app
 0.0.0.0 visitmy.link
 0.0.0.0 visitmylinks.com
 0.0.0.0 visitsitenow.com
@@ -9063,8 +9062,6 @@
 0.0.0.0 xx.co.nz
 0.0.0.0 xxlink.me
 0.0.0.0 xxs.pt
-0.0.0.0 xxxdwz.cc
-0.0.0.0 xxxdwz.co
 0.0.0.0 xxxl.ink
 0.0.0.0 xy.ar
 0.0.0.0 xzb.cc
